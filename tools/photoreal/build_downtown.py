@@ -504,7 +504,7 @@ BB.done("bridge_decks", "ground")
 # ------------------------------------------------------------------ street life: curbs, paint, crosswalks, lamps, parked cars, props
 MAT_CURB = plain_mat("curb", "concrete_pavement", (0.85, 0.83, 0.8), 0.8, 0.0, 1.0)
 MAT_PAINT_Y = plain_mat("paint_yellow", "", (0.75, 0.55, 0.08), 0.7, 0.0, 1.0)
-MAT_PAINT_W = plain_mat("paint_white", "", (0.78, 0.78, 0.76), 0.7, 0.0, 1.0)
+MAT_PAINT_W = plain_mat("paint_white", "", (0.6, 0.6, 0.58), 0.7, 0.0, 1.0)
 MAT_POLE = plain_mat("lamp_pole", "", (0.03, 0.035, 0.04), 0.5, 0.8, 1.0)
 CB = MB()
 for p in polys(side_u):
@@ -553,7 +553,7 @@ for r in D["roads"]:
         strip(PB, MAT_PAINT_Y, ls, 0.12, 0.1); strip(PB, MAT_PAINT_Y, ls, -0.12, 0.1)
         if w >= 14: strip(PB, MAT_PAINT_W, ls, w / 4, 0.12, 3.0, 9.0); strip(PB, MAT_PAINT_W, ls, -w / 4, 0.12, 3.0, 9.0)
 # crosswalks: ladder stripes across every approach of each intersection of two through streets
-xs = set()
+xs = set(); XP = []
 for i, (a, wa, _) in enumerate(named):
     for b, wb_, _ in named[i + 1:]:
         if not a.intersects(b): continue
@@ -561,7 +561,7 @@ for i, (a, wa, _) in enumerate(named):
             if pt.geom_type != "Point": continue
             k = (round(pt.x / 6), round(pt.y / 6))
             if k in xs: continue
-            xs.add(k)
+            xs.add(k); XP.append((pt, a, wa, b, wb_))
             for ls, w, wo in ((a, wa, wb_), (b, wb_, wa)):
                 d0 = ls.project(pt)
                 for sgn in (-1, 1):
@@ -639,25 +639,177 @@ for f in sorted(os.listdir(os.path.join(REPO, "assets", "models", "fleet"))):
             if o2.parent is not None and o2.parent.name in c.objects:
                 pass
         fleet.append((cc, 0.0 if ex > ey else math.pi / 2, max(ex, ey), pr))
-CARS = plain_mat("unused", "", (0.5, 0.5, 0.5), 0.5, 0, 1)
 nl = ncar = 0
 from shapely.prepared import prep
-ROADS_P = prep(roads.buffer(0.5)); FOOT_P = prep(foot); WATER_P = prep(water)
-others = unary_union([ls.buffer(w / 2 + 6) for ls, w, _ in named])
+from shapely.strtree import STRtree
+ROADS_P = prep(roads.buffer(0.5)); FOOT_P = prep(foot); WATER_P = prep(water); SIDE_P = prep(side_u.buffer(0.05))
+# the business core: decorative black acorn lanterns, parking meters (owner 2026-11-28: "streetlights, trash cans, fire
+# hydrants, parking meters, accurate bus stops, trees")
+CORE = sbox(-150, -520, 520, 470)
+CORE_P = prep(CORE)
+ASSET = os.path.join(WORK, "photoreal", "assets", "model")
+
+
+def src_coll(name):
+    c = bpy.data.collections.new("src_" + name); return c
+
+
+def into(c, o):
+    for uc in list(o.users_collection): uc.objects.unlink(o)
+    c.objects.link(o); return o
+
+
+def p2(c, kind, loc, scale, m, rot=(0, 0, 0), verts=12):
+    if kind == "cyl": bpy.ops.mesh.primitive_cylinder_add(vertices=verts, location=loc, rotation=rot)
+    elif kind == "cone": bpy.ops.mesh.primitive_cone_add(vertices=verts, location=loc, rotation=rot)
+    elif kind == "sph": bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, location=loc, rotation=rot)
+    else: bpy.ops.mesh.primitive_cube_add(location=loc, rotation=rot)
+    o = bpy.context.active_object; o.scale = scale; o.data.materials.append(m)
+    bpy.ops.object.shade_smooth() if kind in ("cyl", "sph", "cone") else None
+    return into(c, o)
+
+
+def gltf_coll(name, fit=None):
+    """a Poly Haven model as a source collection; fit = target height (m) to rescale to"""
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=os.path.join(ASSET, name, name + ".gltf"))
+    new = [o for o in bpy.data.objects if o not in before]
+    c = src_coll(name)
+    for o in new: into(c, o)
+    zs = [(o.matrix_world @ Vector(q)).z for o in new if o.type == "MESH" for q in o.bound_box]
+    h = (max(zs) - min(zs)) if zs else 1.0
+    if fit:
+        for o in new:
+            if o.parent is None: o.scale = tuple(v * fit / h for v in o.scale)
+        h = fit
+    return c, h
+
+
+MAT_IRON = plain_mat("cast_iron", "", (0.012, 0.013, 0.014), 0.45, 0.7, 1.0)
+MAT_GALV = plain_mat("galvanized", "", (0.5, 0.52, 0.53), 0.4, 0.9, 1.0)
+MAT_GLOBE = bpy.data.materials.new("globe"); MAT_GLOBE.use_nodes = True
+_g = MAT_GLOBE.node_tree.nodes["Principled BSDF"]; _g.inputs["Base Color"].default_value = (0.92, 0.9, 0.84, 1)
+_g.inputs["Roughness"].default_value = 0.25; _g.inputs["Transmission Weight"].default_value = 0.6
+MAT_METER = plain_mat("meter_head", "", (0.07, 0.075, 0.08), 0.35, 0.6, 1.0)
+MAT_SCREEN = plain_mat("meter_glass", "", (0.15, 0.2, 0.18), 0.05, 0.0, 1.0)
+MAT_GRATE = plain_mat("tree_grate", "", (0.02, 0.02, 0.02), 0.6, 0.8, 1.0)
+MAT_SHELTER_GLASS = glass("shelter_glass", (0.25, 0.28, 0.28), 0.08)
+
+# acorn lantern (black fluted post, round glass lantern, finial) for the core streets
+acorn = src_coll("acorn")
+p2(acorn, "cyl", (0, 0, 0.45), (0.2, 0.2, 0.45), MAT_IRON, verts=16)
+p2(acorn, "cyl", (0, 0, 2.3), (0.075, 0.075, 1.5), MAT_IRON, verts=16)
+p2(acorn, "cyl", (0, 0, 3.85), (0.14, 0.14, 0.06), MAT_IRON, verts=16)
+p2(acorn, "sph", (0, 0, 4.25), (0.24, 0.24, 0.36), MAT_GLOBE)
+p2(acorn, "cone", (0, 0, 4.66), (0.2, 0.2, 0.12), MAT_IRON, verts=16)
+p2(acorn, "sph", (0, 0, 4.82), (0.04, 0.04, 0.06), MAT_IRON)
+# single-space parking meter (grey head with display, coin slot, on a 1 m post)
+meter = src_coll("meter")
+p2(meter, "cyl", (0, 0, 0.55), (0.035, 0.035, 0.55), MAT_GALV, verts=8)
+p2(meter, "cube", (0, 0, 1.25), (0.11, 0.08, 0.17), MAT_METER)
+p2(meter, "cube", (0, -0.081, 1.3), (0.07, 0.002, 0.06), MAT_SCREEN)
+p2(meter, "sph", (0, 0, 1.43), (0.11, 0.08, 0.05), MAT_METER)
+# tree grate (square cast iron)
+grate = src_coll("grate")
+p2(grate, "cube", (0, 0, 0.01), (0.75, 0.75, 0.012), MAT_GRATE)
+
+# FARTA bus stop sign (in-game name for the real transit authority, owner 2026-11-28): sign face drawn here
+from PIL import Image, ImageDraw, ImageFont
+SIGN = os.path.join(WORK, "photoreal", "assets", "signs"); os.makedirs(SIGN, exist_ok=True)
+sp = os.path.join(SIGN, "farta_stop.png")
+if not os.path.exists(sp):
+    im = Image.new("RGB", (300, 400), (16, 58, 140)); dr = ImageDraw.Draw(im)
+    try:
+        fb = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 74)
+        fs = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 34)
+    except Exception:
+        fb = fs = ImageFont.load_default()
+    dr.rectangle([0, 0, 300, 120], fill=(245, 245, 240)); dr.text((150, 62), "FARTA", font=fb, fill=(16, 58, 140), anchor="mm")
+    dr.rounded_rectangle([90, 150, 210, 250], 14, fill=(245, 245, 240))              # bus pictogram
+    dr.rectangle([106, 166, 194, 204], fill=(16, 58, 140)); dr.ellipse([108, 232, 130, 254], fill=(16, 58, 140)); dr.ellipse([170, 232, 192, 254], fill=(16, 58, 140))
+    dr.text((150, 300), "BUS STOP", font=fs, fill=(245, 245, 240), anchor="mm")
+    dr.text((150, 352), "FARTA.ORG", font=fs, fill=(250, 200, 40), anchor="mm")
+    im.save(sp)
+MAT_SIGN = bpy.data.materials.new("farta_sign"); MAT_SIGN.use_nodes = True
+_t = MAT_SIGN.node_tree.nodes.new("ShaderNodeTexImage"); _t.image = img(sp)
+MAT_SIGN.node_tree.links.new(_t.outputs["Color"], MAT_SIGN.node_tree.nodes["Principled BSDF"].inputs["Base Color"])
+MAT_SIGN.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.4
+
+
+def sign_face(c, x, y, z, w, h, mtl, flip=False):
+    """a vertical textured quad in the x-z plane (facing -y, or +y when flip)"""
+    yy = y - 0.006 if not flip else y + 0.006
+    V = [(x - w / 2, yy, z - h / 2), (x + w / 2, yy, z - h / 2), (x + w / 2, yy, z + h / 2), (x - w / 2, yy, z + h / 2)]
+    me = bpy.data.meshes.new("sign"); me.from_pydata(V, [], [[0, 1, 2, 3] if not flip else [1, 0, 3, 2]]); me.update()
+    uv = me.uv_layers.new(name="UVMap")
+    for li, q in zip(me.polygons[0].loop_indices, ([(0, 0), (1, 0), (1, 1), (0, 1)] if not flip else [(0, 0), (1, 0), (1, 1), (0, 1)])):
+        uv.data[li].uv = q
+    me.materials.append(mtl); o = bpy.data.objects.new("sign", me); c.objects.link(o); return o
+
+
+stop_sign = src_coll("farta_sign")
+p2(stop_sign, "cyl", (0, 0, 1.6), (0.035, 0.035, 1.6), MAT_GALV, verts=8)
+p2(stop_sign, "cube", (0, 0, 2.6), (0.23, 0.005, 0.3), MAT_GALV)
+sign_face(stop_sign, 0, 0, 2.6, 0.45, 0.6, MAT_SIGN); sign_face(stop_sign, 0, 0, 2.6, 0.45, 0.6, MAT_SIGN, flip=True)
+bench_c, _ = gltf_coll("painted_wooden_bench")
+can_c, _ = gltf_coll("metal_trash_can", fit=0.95)
+hyd_c, _ = gltf_coll("fire_hydrant", fit=0.8)
+box_c, _ = gltf_coll("utility_box_01", fit=1.3)
+# FARTA shelter: dark steel frame, glass back and side panels, flat roof, bench inside, route map panel
+shelter = src_coll("farta_shelter")
+for sx in (-1.9, 1.9):
+    for sy in (-0.7, 0.7): p2(shelter, "cube", (sx, sy, 1.2), (0.05, 0.05, 1.2), MAT_IRON)
+p2(shelter, "cube", (0, 0, 2.45), (2.05, 0.85, 0.06), MAT_IRON)
+p2(shelter, "cube", (0, 0.7, 1.25), (1.85, 0.01, 1.0), MAT_SHELTER_GLASS)
+for sx in (-1.9, 1.9): p2(shelter, "cube", (sx, 0.1, 1.25), (0.01, 0.55, 1.0), MAT_SHELTER_GLASS)
+sign_face(shelter, 1.4, 0.69, 1.3, 0.8, 1.06, MAT_SIGN)
+for o in list(bench_c.objects):
+    o2 = o.copy(); shelter.objects.link(o2)
+    if o2.parent is None: o2.location = (o.location.x - 0.4, o.location.y + 0.35, o.location.z)
+
+
+def put(c, x, y, rot, name, col="street", s=1.0, z=None):
+    e = bpy.data.objects.new(name, None); e.instance_type = "COLLECTION"; e.instance_collection = c
+    e.location = (x, y, TZ(x, y) + 0.15 if z is None else z); e.rotation_euler = (0, 0, rot); e.scale = (s, s, s)
+    coll(col).objects.link(e); return e
+
+
+def on_walk(x, y):
+    q = Point(x, y)
+    return SIDE_P.contains(q) and not FOOT_P.contains(q) and not ROADS_P.contains(q)
+
+
+# bus stop zones: no parking and no meters within 15 m of a stop (the bus pulls in there)
+STOPS = json.load(open(os.path.join(WORK, "photoreal", "transit_stops.json")))
+STOP_Z = prep(unary_union([Point(*st["p"]).buffer(15) for st in STOPS if X0 - 20 <= st["p"][0] <= X1 + 20 and Y0 - 20 <= st["p"][1] <= Y1 + 20] or [Polygon()]))
+# lamps at the kerb: acorns every 24 m in the core, cobra heads every 36 m elsewhere (arms reach over the road)
+nmeter = 0
 for ls, w, hw in named:
     for sgn in (-1, 1):
-        try: kerb = ls.parallel_offset(w / 2 + 3.6, "left" if sgn > 0 else "right")
+        try: kerb = ls.parallel_offset(w / 2 + 1.0, "left" if sgn > 0 else "right")
         except Exception: continue
         for line in getattr(kerb, "geoms", [kerb]):
-            d = rng.uniform(5, 15)
+            d = rng.uniform(4, 14)
             while d < line.length:
                 pt = line.interpolate(d)
-                if Point(pt).within(area) and not FOOT_P.contains(Point(pt)) and not WATER_P.contains(Point(pt)) and not ROADS_P.contains(Point(pt)):
-                    e = bpy.data.objects.new("lamp", None); e.instance_type = "COLLECTION"; e.instance_collection = lc
+                core = CORE_P.contains(pt)
+                if Point(pt).within(area) and on_walk(pt.x, pt.y):
                     q = line.interpolate(min(line.length, d + 1)); ang = math.atan2(q.y - pt.y, q.x - pt.x)
-                    e.location = (pt.x, pt.y, TZ(pt.x, pt.y) + 0.15); e.rotation_euler = (0, 0, ang - math.pi / 2 * sgn)
-                    coll("street").objects.link(e); nl += 1
-                d += 32
+                    tow = ls.interpolate(ls.project(pt)); rot = math.atan2(tow.y - pt.y, tow.x - pt.x)
+                    put(acorn if core else lc, pt.x, pt.y, rot, "lamp"); nl += 1
+                d += 24 if core else 36
+        # meters: one per parking space on core streets, at the kerb
+        if CORE.intersects(ls) and hw not in ("motorway", "trunk", "motorway_link", "trunk_link"):
+            try: kerb = ls.parallel_offset(w / 2 + 0.7, "left" if sgn > 0 else "right")
+            except Exception: kerb = None
+            for line in getattr(kerb, "geoms", [kerb]) if kerb is not None else []:
+                d = rng.uniform(6, 10)
+                while d < line.length:
+                    pt = line.interpolate(d)
+                    if CORE_P.contains(pt) and on_walk(pt.x, pt.y) and not STOP_Z.contains(pt):
+                        tow = ls.interpolate(ls.project(pt))
+                        put(meter, pt.x, pt.y, math.atan2(tow.y - pt.y, tow.x - pt.x) - math.pi / 2, "meter", s=0.8); nmeter += 1
+                    d += 6.8
         if hw in ("motorway", "trunk", "motorway_link", "trunk_link"): continue
         try: lane = ls.parallel_offset(w / 2 - 1.2, "left" if sgn > 0 else "right")
         except Exception: continue
@@ -666,33 +818,86 @@ for ls, w, hw in named:
             while d < line.length:
                 pt = line.interpolate(d)
                 busy = any(Point(pt).distance(o) < (wo / 2 + 9) for o, wo, _ in named if o is not ls and o.distance(pt) < 40)
-                if rng.random() < 0.55 and not busy and Point(pt).within(roads) and not Point(pt).within(water):
+                if rng.random() < 0.55 and not busy and not STOP_Z.contains(pt) and Point(pt).within(roads) and not Point(pt).within(water):
                     c, rot0, L, _ = rng.choices(fleet, weights=[q[3] for q in fleet])[0]
                     q = line.interpolate(min(line.length, d + 1)); ang = math.atan2(q.y - pt.y, q.x - pt.x)
                     e = bpy.data.objects.new("car", None); e.instance_type = "COLLECTION"; e.instance_collection = c
-                    e.location = (pt.x, pt.y, TZ(pt.x, pt.y)); e.rotation_euler = (0, 0, ang - rot0 + (math.pi if rng.random() < 0.5 else 0) * 0)
+                    e.location = (pt.x, pt.y, TZ(pt.x, pt.y)); e.rotation_euler = (0, 0, ang - rot0)
                     coll("cars").objects.link(e); ncar += 1
                 d += 6.8
-print("lamps", nl, "parked cars", ncar)
+print("lamps", nl, "meters", nmeter, "parked cars", ncar)
 
-# street trees (LiDAR) and lamps along the sidewalks
+# corners of every intersection: litter bins, hydrants (real OSM ones first), signal / utility cabinets
+LAT0, LON0, R = 41.6528, -83.5379, 6378137.0
+CL = math.cos(math.radians(LAT0))
+osm_h = []
+ptsf = os.path.join(WORK, "photoreal", "dt_points.json")
+if os.path.exists(ptsf):
+    for e in json.load(open(ptsf))["elements"]:
+        if e.get("tags", {}).get("emergency") == "fire_hydrant":
+            osm_h.append(((e["lon"] - LON0) * math.pi / 180 * R * CL, (e["lat"] - LAT0) * math.pi / 180 * R))
+nh = ncan = 0
+for x, y in osm_h:
+    if X0 <= x <= X1 and Y0 <= y <= Y1: put(hyd_c, x, y, rng.uniform(0, 6.28), "hydrant"); nh += 1
+for pt, a, wa, b, wb_ in XP:
+    da = a.interpolate(min(a.length, a.project(pt) + 1)); dax, day = da.x - pt.x, da.y - pt.y; n = math.hypot(dax, day) or 1; dax, day = dax / n, day / n
+    db = b.interpolate(min(b.length, b.project(pt) + 1)); dbx, dby = db.x - pt.x, db.y - pt.y; n = math.hypot(dbx, dby) or 1; dbx, dby = dbx / n, dby / n
+    corners = []
+    for sa in (-1, 1):
+        for sb in (-1, 1):
+            cx = pt.x + sa * dax * (wb_ / 2 + 1.6) + sb * dbx * (wa / 2 + 1.6)
+            cy = pt.y + sa * day * (wb_ / 2 + 1.6) + sb * dby * (wa / 2 + 1.6)
+            if on_walk(cx, cy): corners.append((cx, cy))
+    rng.shuffle(corners)
+    for i, (cx, cy) in enumerate(corners):
+        if i < 2 and CORE_P.contains(Point(cx, cy)) or i < 1:
+            put(can_c, cx, cy, rng.uniform(0, 6.28), "litter_bin"); ncan += 1
+        elif i == 2 and not any(math.hypot(cx - hx, cy - hy) < 70 for hx, hy in osm_h):
+            put(hyd_c, cx, cy, rng.uniform(0, 6.28), "hydrant"); nh += 1
+        elif i == 3 and rng.random() < 0.5:
+            put(box_c, cx, cy, math.atan2(pt.y - cy, pt.x - cx), "signal_cabinet")
+print("hydrants", nh, "litter bins", ncan)
+
+# FARTA stops at their real positions (public GTFS feed, tools/photoreal/fetch_transit.py): sign at the kerb, a shelter
+# at the downtown hub and on the busy core streets, bench, bin
+road_lines = [n_[0] for n_ in named]; RT = STRtree(road_lines)
+nst = nsh = 0
+for st in STOPS:
+    x, y = st["p"]
+    if not (X0 <= x <= X1 and Y0 <= y <= Y1): continue
+    i = RT.nearest(Point(x, y)); ls, w, hw = named[int(i)]
+    t = ls.interpolate(ls.project(Point(x, y)))
+    nx, ny = x - t.x, y - t.y; n = math.hypot(nx, ny)
+    if n < 0.01: continue
+    nx, ny = nx / n, ny / n
+    face = math.atan2(-ny, -nx)          # the sign / shelter opening looks at the road
+    sx, sy = t.x + nx * (w / 2 + 0.6), t.y + ny * (w / 2 + 0.6)
+    put(stop_sign, sx, sy, face - math.pi / 2, "farta_stop"); nst += 1
+    big = st["name"].upper().startswith("HUB") or (CORE_P.contains(Point(x, y)) and hash(st["id"]) % 3 == 0)
+    hx, hy = t.x + nx * (w / 2 + 2.4), t.y + ny * (w / 2 + 2.4)
+    if big and on_walk(hx, hy):
+        put(shelter, hx, hy, face + math.pi / 2, "farta_shelter"); nsh += 1
+    else:
+        bx, by = sx + nx * 1.2 + ny * 1.8, sy + ny * 1.2 - nx * 1.8
+        if on_walk(bx, by): put(bench_c, bx, by, face + math.pi / 2, "bench")
+    cx, cy = sx - ny * 2.5, sy + nx * 2.5
+    if on_walk(cx, cy): put(can_c, cx, cy, rng.uniform(0, 6.28), "litter_bin")
+print("FARTA stops", nst, "shelters", nsh)
+
+# trees: LiDAR positions and heights; three species models mixed; sidewalk trees get a cast-iron grate
 TT = json.load(open(os.path.join(WORK, "lidar", "trees.json")))["trees"]
-tree_src = os.path.join(WORK, "photoreal", "assets", "model", "tree_small_02", "tree_small_02.gltf")
-bpy.ops.import_scene.gltf(filepath=tree_src)
-tree_objs = list(bpy.context.selected_objects)
-tc = bpy.data.collections.new("src_tree")
-for o in tree_objs:
-    for uc in list(o.users_collection): uc.objects.unlink(o)
-    tc.objects.link(o)
-th = max((o.matrix_world @ Vector(c)).z for o in tree_objs if o.type == "MESH" for c in o.bound_box) or 1
-nt = 0
+species = [gltf_coll(n) for n in ("tree_small_02", "island_tree_02")
+           if os.path.exists(os.path.join(ASSET, n, n + ".gltf"))]
+nt = ng = 0
 for x, y, h, d in TT:
     if not (X0 <= x <= X1 and Y0 <= y <= Y1): continue
-    if Point(x, y).within(foot) or Point(x, y).within(water): continue
-    e = bpy.data.objects.new("tree", None); e.instance_type = "COLLECTION"; e.instance_collection = tc
-    s = max(0.4, min(2.6, h / th)); e.scale = (s, s, s); e.location = (x, y, TZ(x, y) + 0.1); e.rotation_euler = (0, 0, rng.uniform(0, 6.28))
-    coll("trees").objects.link(e); nt += 1
-print("trees", nt)
+    if FOOT_P.contains(Point(x, y)) or WATER_P.contains(Point(x, y)) or ROADS_P.contains(Point(x, y)): continue
+    c, th = species[hash((round(x), round(y))) % len(species)]
+    s = max(0.35, min(2.8, h / th))
+    put(c, x, y, rng.uniform(0, 6.28), "tree", col="trees", s=s, z=TZ(x, y) + 0.05); nt += 1
+    if SIDE_P.contains(Point(x, y)):
+        put(grate, x, y, math.atan2(*reversed((1, 0))), "grate", col="street", z=TZ(x, y) + 0.16); ng += 1
+print("trees", nt, "grates", ng)
 
 # ------------------------------------------------------------------ dirt pass (owner: "make it dirtier")
 sys.path.insert(0, os.path.dirname(__file__))
@@ -720,6 +925,7 @@ for mm in list(FAC.values()) + [M[k] for k in M if not k.startswith("glass")]:
 for mm, s, a, t in ((MAT_ASPH, 0.7, 0.85, (0.015, 0.015, 0.015)), (MAT_SIDE, 1.0, 0.7, (0.07, 0.065, 0.06)),
                     (MAT_LOT, 0.7, 0.85, (0.02, 0.02, 0.02)), (MAT_PLAZA, 0.8, 0.6, (0.1, 0.09, 0.08))):
     dirt(mm, s, 0.55, 0.66, a, t)                                                    # oil, gum, stains
+dirt(MAT_PAINT_W, 0.9, 0.4, 0.7, 0.75, (0.12, 0.12, 0.11)); dirt(MAT_PAINT_Y, 0.9, 0.45, 0.7, 0.6, (0.12, 0.11, 0.09))
 dirt(MAT_GRASS, 0.09, 0.55, 0.68, 0.55, (0.3, 0.26, 0.15))                              # worn patches
 dirt(MAT_SIDE, 0.3, 0.35, 0.6, 0.5, (0.42, 0.4, 0.36))
 
@@ -733,8 +939,9 @@ so = bpy.data.objects.new("sun", sun); SC.collection.objects.link(so)
 so.rotation_euler = (math.radians(90 - float(OPT.get("sun_el", 40))), 0, math.radians(float(OPT.get("sun_az", 150))))
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("saved", OUT)
-if OPT.get("render") and OPT.get("cam"):
-    (px, py, pz), (tx, ty, tz) = [tuple(map(float, q.split(","))) for q in OPT["cam"].split(":")]
+for RENDER, CAM in zip(OPT.get("render", "").split(";"), OPT.get("cam", "").split(";")):   # several views: ";"-separated
+    if not RENDER or not CAM: continue
+    (px, py, pz), (tx, ty, tz) = [tuple(map(float, q.split(","))) for q in CAM.split(":")]
     if OPT.get("cam_ground") == "1":        # camera heights given above the local ground
         pz += TZ(px, py); tz += TZ(tx, ty)
     cd = bpy.data.cameras.new("cam"); cd.lens = float(OPT.get("lens", 28)); cd.clip_end = 6000
@@ -746,6 +953,6 @@ if OPT.get("render") and OPT.get("cam"):
     SC.cycles.max_bounces = 4; SC.cycles.diffuse_bounces = 2; SC.cycles.glossy_bounces = 2; SC.cycles.tile_size = 256
     rx, ry = map(int, OPT.get("res", "1280x720").split("x")); SC.render.resolution_x, SC.render.resolution_y = rx, ry
     SC.view_settings.view_transform = "AgX"
-    SC.render.filepath = OPT["render"]
+    SC.render.filepath = RENDER
     bpy.ops.render.render(write_still=True)
-    print("rendered", OPT["render"])
+    print("rendered", RENDER)

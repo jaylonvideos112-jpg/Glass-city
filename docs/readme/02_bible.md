@@ -127,7 +127,7 @@
 - **Market:** dealers, used lots, private sellers, auctions, player trading.
 - **Cameras and interiors:** detailed interiors; views: third-person, cinematic, bumper, hood, cockpit. Entry and exit animations vary by vehicle. Passengers behave (talk, phones, react).
 - **Transit:**
-  - TARTA-inspired buses with routes, stops, schedules, fares and paratransit;
+  - FARTA buses (the real TARTA, renamed by the owner 2026-11-28) with routes, stops, schedules, fares and paratransit;
   - taxis, rideshare and shuttles;
   - freight and passenger trains with crossings.
 - **Water and air:** boats, marinas, swimming, kayaking, jet skis. Fishing with species, bait, gear and conditions. A small aircraft set.

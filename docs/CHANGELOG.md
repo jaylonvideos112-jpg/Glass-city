@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Downtown street details: acorn and cobra-head street lights, parking meters, litter bins, hydrants, signal cabinets, tree grates, two tree species, and the 88 real downtown bus stops from GTFS with FARTA signs, shelters and benches. Bus system named **FARTA** (owner).
 * Downtown photoreal build (`tools/photoreal/build_downtown.py`): landmarks re-dressed in photo-scanned materials, every other building with shader windows and storefronts, terrain-draped streets with curbs, paint, crosswalks, lamps, parked cars, the river and bridges, dirt pass.
 * Owner: build the map in Blender first, photo accurate and fully photoreal, convert later. Pilot: Weiler Homes (Eastport Homes).
 * `tools/photoreal/`: area extractor, Poly Haven CC0 asset fetcher, Blender area builder with the `weiler_row` typology and Cycles renders.

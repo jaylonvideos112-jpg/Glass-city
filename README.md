@@ -438,6 +438,7 @@ The owner moved to a new Claude account. Everything below is the state at handof
   - `tools/photoreal/fetch_assets.py DEST tex:ID hdri:ID model:ID`: CC0 Poly Haven materials, sky, props (kept in `../photoreal/assets`, outside the repo).
   - `tools/photoreal/build_area.py AREA.json ASSETS OUT.blend [render=PNG cam=x,y,z:tx,ty,tz samples= lens= grass=1]`: Blender scene (roads with curbs, sidewalks, entry walks, parking with stall lines, lawns, LiDAR trees, bushes) + Cycles render.
   - **Downtown (in progress, 2026-11-28):** `tools/photoreal/build_downtown.py -- AREA.json WORK OUT.blend [render=PNG cam=x,y,z:tx,ty,tz cam_ground=1]` builds all of downtown (plan box −1050 −1140 → 760 990) on the 4 m LiDAR terrain: the 42 hand-made landmark replicas in the box with photo-scanned materials (same name→texture table as `scripts/replicas.gd`), ~850 other buildings from the exact LiDAR tiers / OSM footprints with a shader window grid (punched windows with blinds and lit rooms, storefront ground floors, curtain walls on towers), parapets and rooftop units; the Maumee from the game's own water polygons, bridge decks; streets, curbs, sidewalks, lots, plazas, lane paint, ~320 crosswalks, ~3,400 street lamps, LiDAR street trees, ~5,600 parked fleet cars in real colour shares; dirt pass (rain streaks, soot, oil, worn grass). Builds in under a minute; renders `dt_skyline*.png`, `dt_madison*.png`.
+  - **Street details (owner, 2026-11-28: "streetlights, trash cans, fire hydrants, parking meters, accurate bus stops, trees"):** black acorn lanterns every 24 m on the core streets, cobra heads every 36 m elsewhere (at the kerb, arms over the road); ~2,100 single-space parking meters on core streets; litter bins and signal cabinets on intersection corners; fire hydrants (OSM's real ones, plus one per intersection where none is mapped); **all 88 downtown bus stops at their real positions** from the transit authority's public GTFS feed (`tools/photoreal/fetch_transit.py`), each with a **FARTA** stop sign (owner named the bus system FARTA), shelters at the downtown hub and busy core stops, benches and bins, and no-parking zones of 15 m; LiDAR trees in two species with cast-iron grates in the sidewalk.
   - Building typology `weiler_row` was matched to the county parcel photos (reference only, kept outside the repo): buff brick, low hip roof, white fascia, paired doors under copper-green canopies, sliders with stone sills, brown panels + downspouts, stoops, AC units.
   - Still to do in the pilot: overhead wires and poles, street lamps, parked cars, the community building and playground, fences, real context to the south (rail line, woods, industrial), then the Godot conversion path.
 
@@ -708,7 +709,7 @@ People: MakeHuman / MPFB2 assets (CC0) · Motion capture: CMU Graphics Lab · Fa
 - **Market:** dealers, used lots, private sellers, auctions, player trading.
 - **Cameras and interiors:** detailed interiors; views: third-person, cinematic, bumper, hood, cockpit. Entry and exit animations vary by vehicle. Passengers behave (talk, phones, react).
 - **Transit:**
-  - TARTA-inspired buses with routes, stops, schedules, fares and paratransit;
+  - FARTA buses (the real TARTA, renamed by the owner 2026-11-28) with routes, stops, schedules, fares and paratransit;
   - taxis, rideshare and shuttles;
   - freight and passenger trains with crossings.
 - **Water and air:** boats, marinas, swimming, kayaking, jet skis. Fishing with species, bait, gear and conditions. A small aircraft set.
@@ -3677,6 +3678,7 @@ Changes to the development bible made by the project owner. The latest explicit 
 ### Changelog
 
 #### Photoreal Blender map pilot (2026-11-28)
+* Downtown street details: acorn and cobra-head street lights, parking meters, litter bins, hydrants, signal cabinets, tree grates, two tree species, and the 88 real downtown bus stops from GTFS with FARTA signs, shelters and benches. Bus system named **FARTA** (owner).
 * Downtown photoreal build (`tools/photoreal/build_downtown.py`): landmarks re-dressed in photo-scanned materials, every other building with shader windows and storefronts, terrain-draped streets with curbs, paint, crosswalks, lamps, parked cars, the river and bridges, dirt pass.
 * Owner: build the map in Blender first, photo accurate and fully photoreal, convert later. Pilot: Weiler Homes (Eastport Homes).
 * `tools/photoreal/`: area extractor, Poly Haven CC0 asset fetcher, Blender area builder with the `weiler_row` typology and Cycles renders.
