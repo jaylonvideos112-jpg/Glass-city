@@ -1,0 +1,751 @@
+"""Photoreal Blender build of downtown Toledo (owner, 2026-11-28: "Let's get the whole downtown done in the photo
+realism style"; the photoreal, dirty look is the game's art direction).
+
+What goes in, all at true position and height (plan metres, z = game y = metres above the 176 m datum):
+  * terrain from the 4 m LiDAR DEM (downtown climbs from the Maumee), every ground surface draped on it
+  * the 97 hand-made landmark replicas (assets/models/bld_*.glb, placed from data/replicas.json), with each named
+    material swapped for a photo-scanned one (same name->texture table as scripts/replicas.gd)
+  * every other building from the exact downtown LiDAR massing (lidar/downtown_exact.pkl: tiers / setbacks), or the
+    OSM footprint + LiDAR height outside it; facades get a window/storefront grid in the shader (UV = metres along
+    the wall, height), so thousands of windows cost nothing; flat roofs with parapets and rooftop units
+  * streets (wider downtown), sidewalks, crosswalks, parking lots, plazas, parks, the river (water), street trees
+    from LiDAR, lamps; the dirt pass (grime, stains, oil, worn grass)
+
+usage: bpyenv/bin/python tools/photoreal/build_downtown.py -- AREA.json WORK OUT.blend
+           [render=PNG cam=x,y,z:tx,ty,tz] [samples=64] [lens=28] [res=1280x720] [sun_az=150] [sun_el=40]
+   AREA.json from tools/photoreal/extract_area.py; WORK = folder with lidar/ and the repo as proj/."""
+import sys, os, re, json, math, random, pickle
+import bpy, bmesh
+import numpy as np
+from mathutils import Vector
+import shapely
+from shapely import wkt
+from shapely.geometry import Polygon, MultiPolygon, LineString, Point, box as sbox
+from shapely.ops import unary_union
+
+argv = sys.argv[sys.argv.index("--") + 1:]
+AREA, WORK, OUT = (os.path.abspath(a) for a in argv[:3])
+OPT = dict(a.split("=", 1) for a in argv[3:] if "=" in a)
+REPO = os.path.join(WORK, "proj")
+D = json.load(open(AREA))
+X0, Y0, X1, Y1 = D["bbox"]
+DATUM = 176.0
+WATER_Z = -1.6
+rng = random.Random(11)
+
+# ------------------------------------------------------------------ terrain (same DEM and maths as build_city.TZ)
+_dem = {}
+
+
+def _tile(cx, cy):
+    if (cx, cy) not in _dem:
+        f = os.path.join(WORK, "lidar", "dem", "%d_%d.npz" % (cx, cy))
+        _dem[(cx, cy)] = np.load(f)["h"].astype(np.float32) / 100.0 + 150.0 - DATUM if os.path.exists(f) else None
+    return _dem[(cx, cy)]
+
+
+def TZ(x, y):
+    gx = x / 4.0 - 0.5; gy = y / 4.0 - 0.5
+    i0 = math.floor(gx); j0 = math.floor(gy); fx = gx - i0; fy = gy - j0
+    v = 0.0
+    for di, dj, w in ((0, 0, (1 - fx) * (1 - fy)), (1, 0, fx * (1 - fy)), (0, 1, (1 - fx) * fy), (1, 1, fx * fy)):
+        ci, cj = i0 + di, j0 + dj
+        t = _tile(ci // 125, cj // 125)
+        v += w * (float(t[124 - cj % 125, ci % 125]) if t is not None else 0.0)
+    return v
+
+
+# ------------------------------------------------------------------ scene + materials
+bpy.ops.wm.read_factory_settings(use_empty=True)
+SC = bpy.context.scene
+COLS = {}
+
+
+def coll(n):
+    if n not in COLS:
+        c = bpy.data.collections.new(n); SC.collection.children.link(c); COLS[n] = c
+    return COLS[n]
+
+
+def img(p, nc=False):
+    im = bpy.data.images.load(p, check_existing=True)
+    if nc: im.colorspace_settings.name = "Non-Color"
+    return im
+
+
+PBR = os.path.join(REPO, "textures", "pbr")
+PH = os.path.join(WORK, "photoreal", "assets", "tex")
+
+
+def tex_files(name):
+    """diffuse / normal / roughness for a texture set: textures/pbr/<name>_diff.jpg or photoreal assets/<name>/"""
+    out = {}
+    for k, alts in (("diff", ("_diff.jpg", "_diff.png")), ("nor", ("_nor.jpg", "_nor_gl.jpg", "_nor.png")), ("rough", ("_rough.jpg", "_rough.png"))):
+        for a in alts:
+            if os.path.exists(os.path.join(PBR, name + a)): out[k] = os.path.join(PBR, name + a); break
+        if k not in out and os.path.exists(os.path.join(PH, name, k + ".jpg")): out[k] = os.path.join(PH, name, k + ".jpg")
+    return out
+
+
+def surface(nt, tex, tint, size, rough, metal, uv=False, bump=0.8):
+    """builds the textured base of a material into node tree nt; returns (colour socket, roughness socket, normal)"""
+    N, Lk = nt.nodes, nt.links
+    files = tex_files(tex) if tex else {}
+    if uv:
+        src = N.new("ShaderNodeUVMap").outputs["UV"]
+    else:
+        src = N.new("ShaderNodeTexCoord").outputs["Object"]
+    mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1 / size,) * 3; Lk.new(src, mp.inputs["Vector"])
+    col = rs = nrm = None
+    if "diff" in files:
+        t = N.new("ShaderNodeTexImage"); t.image = img(files["diff"])
+        if not uv: t.projection = "BOX"; t.projection_blend = 0.25
+        Lk.new(mp.outputs["Vector"], t.inputs["Vector"])
+        m = N.new("ShaderNodeMix"); m.data_type = "RGBA"; m.blend_type = "MULTIPLY"; m.inputs["Factor"].default_value = 1
+        Lk.new(t.outputs["Color"], m.inputs["A"]); m.inputs["B"].default_value = (*tint, 1); col = m.outputs["Result"]
+    if "rough" in files:
+        t = N.new("ShaderNodeTexImage"); t.image = img(files["rough"], True)
+        if not uv: t.projection = "BOX"; t.projection_blend = 0.25
+        Lk.new(mp.outputs["Vector"], t.inputs["Vector"]); rs = t.outputs["Color"]
+    if "nor" in files:
+        t = N.new("ShaderNodeTexImage"); t.image = img(files["nor"], True)
+        if not uv: t.projection = "BOX"; t.projection_blend = 0.25
+        Lk.new(mp.outputs["Vector"], t.inputs["Vector"])
+        nm = N.new("ShaderNodeNormalMap"); nm.inputs["Strength"].default_value = bump
+        Lk.new(t.outputs["Color"], nm.inputs["Color"]); nrm = nm.outputs["Normal"]
+    if col is None:
+        rgb = N.new("ShaderNodeRGB"); rgb.outputs[0].default_value = (*tint, 1); col = rgb.outputs[0]
+    if rs is None:
+        v = N.new("ShaderNodeValue"); v.outputs[0].default_value = rough; rs = v.outputs[0]
+    return col, rs, nrm
+
+
+def plain_mat(name, tex, tint, rough, metal, size, bump=0.8):
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    b = m.node_tree.nodes["Principled BSDF"]
+    col, rs, nrm = surface(m.node_tree, tex, tint, size, rough, metal, bump=bump)
+    m.node_tree.links.new(col, b.inputs["Base Color"]); m.node_tree.links.new(rs, b.inputs["Roughness"])
+    if nrm: m.node_tree.links.new(nrm, b.inputs["Normal"])
+    b.inputs["Metallic"].default_value = metal
+    return m
+
+
+def glass(name, rgb=(0.05, 0.07, 0.08), rough=0.04):
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (*rgb, 1); b.inputs["Roughness"].default_value = rough
+    b.inputs["Metallic"].default_value = 0.0
+    if "Specular IOR Level" in b.inputs: b.inputs["Specular IOR Level"].default_value = 1.0
+    b.inputs["Coat Weight"].default_value = 0.6; b.inputs["Coat Roughness"].default_value = 0.02
+    return m
+
+
+# the replica material names -> [texture, tint, roughness, metallic, metres per repeat], read from the game itself
+REP = {}
+src = open(os.path.join(REPO, "scripts", "replicas.gd")).read()
+for m in re.finditer(r'"(\w+)": \["([\w]*)", Color\(([\d., ]+)\), ([\d.]+), ([\d.]+), ([\d.]+)\]', src):
+    nm, tx, c, r, mt, sz = m.groups()
+    c = [min(1.0, float(q)) * (float(q) if float(q) > 1 else 1.0) ** 0.0 for q in c.split(",")]
+    REP[nm] = (tx, tuple(min(1.6, float(q)) for q in m.group(3).split(",")), float(r), float(mt), float(sz))
+M = {}
+
+
+def mat(name):
+    """photoreal material for a replica material name (cached)"""
+    if name in M: return M[name]
+    if name.startswith("glass"):
+        tint = {"glass_curtain": (0.06, 0.09, 0.1), "glass_teal": (0.04, 0.12, 0.12), "glass_dark": (0.02, 0.025, 0.03),
+                "glass_shop": (0.04, 0.045, 0.05)}.get(name, (0.05, 0.06, 0.07))
+        M[name] = glass(name, tint)
+    else:
+        tx, tint, r, mt, sz = REP.get(name, ("", (0.6, 0.6, 0.6), 0.8, 0.0, 1.0))
+        tint = tuple(min(1.0, q) for q in tint)
+        M[name] = plain_mat(name, tx, tint, r, mt, sz)
+    return M[name]
+
+
+# ------------------------------------------------------------------ facade shader for generic buildings
+def facade_mat(name, wall_tex, tint, size, bay, floor, gf, curtain=False, cornice=None):
+    """walls with a window grid driven by UV (u = metres along the wall, v = metres above the building's base):
+    punched windows (deep frame shadow, varied blinds / lights per window) above a storefront ground floor;
+    curtain=True: glass bands with spandrels instead of punched windows"""
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    nt = m.node_tree; N, Lk = nt.nodes, nt.links
+    b = N["Principled BSDF"]
+    col, rs, nrm = surface(nt, wall_tex, tint, size, 0.85, 0.0)
+    uv = N.new("ShaderNodeUVMap"); sep = N.new("ShaderNodeSeparateXYZ"); Lk.new(uv.outputs["UV"], sep.inputs[0])
+    U, V = sep.outputs["X"], sep.outputs["Y"]
+
+    def math_(op, a, bb=None, clamp=False):
+        n = N.new("ShaderNodeMath"); n.operation = op; n.use_clamp = clamp
+        for i, s in enumerate((a, bb)):
+            if s is None: continue
+            if isinstance(s, (int, float)): n.inputs[i].default_value = s
+            else: Lk.new(s, n.inputs[i])
+        return n.outputs[0]
+
+    def band(x, lo, hi, soft=0.01):          # 1 inside [lo, hi] of a 0..1 value
+        a = math_("SUBTRACT", x, lo); a = math_("DIVIDE", a, soft); a = math_("MINIMUM", math_("MAXIMUM", a, 0.0), 1.0)
+        c = math_("SUBTRACT", hi, x); c = math_("DIVIDE", c, soft); c = math_("MINIMUM", math_("MAXIMUM", c, 0.0), 1.0)
+        return math_("MULTIPLY", a, c)
+    vu = math_("DIVIDE", U, bay); fu = math_("FRACT", vu); iu = math_("FLOOR", vu)
+    vv = math_("DIVIDE", math_("SUBTRACT", V, gf), floor); fv = math_("FRACT", vv); iv = math_("FLOOR", vv)
+    above = math_("GREATER_THAN", V, gf)
+    if curtain:
+        win = math_("MULTIPLY", band(fv, 0.0, 0.72, 0.004), band(fu, 0.02, 0.98, 0.004))
+    else:
+        win = math_("MULTIPLY", band(fu, 0.22, 0.78), band(fv, 0.22, 0.8))
+    win = math_("MULTIPLY", win, above)
+    # storefront: tall glass between thin mullions, a sign band above
+    sf = math_("MULTIPLY", band(math_("FRACT", math_("DIVIDE", U, 3.1)), 0.04, 0.96, 0.004), band(math_("DIVIDE", V, gf), 0.08, 0.72, 0.004))
+    sf = math_("MULTIPLY", sf, math_("LESS_THAN", V, gf))
+    glassm = math_("MAXIMUM", win, sf)
+    frame = math_("SUBTRACT", math_("MULTIPLY", band(fu, 0.18, 0.82), band(fv, 0.18, 0.84)), win, True) if not curtain else math_("MULTIPLY", 0.0, 0.0)
+    frame = math_("MULTIPLY", frame, above)
+    # per-window variety: blinds part-down, curtains, a few lit rooms
+    cell = N.new("ShaderNodeCombineXYZ"); Lk.new(iu, cell.inputs[0]); Lk.new(iv, cell.inputs[1]); cell.inputs[2].default_value = hash(name) % 97
+    wn = N.new("ShaderNodeTexWhiteNoise"); wn.noise_dimensions = "3D"; Lk.new(cell.outputs[0], wn.inputs["Vector"])
+    ramp = N.new("ShaderNodeValToRGB"); E = ramp.color_ramp.elements
+    E[0].position = 0.0; E[0].color = (0.012, 0.014, 0.018, 1)
+    e = E.new(0.55); e.color = (0.03, 0.035, 0.04, 1)
+    e = E.new(0.75); e.color = (0.22, 0.2, 0.16, 1)        # blinds
+    E[-1].position = 0.97; E[-1].color = (0.5, 0.42, 0.28, 1)   # lit / bright curtain
+    Lk.new(wn.outputs["Value"], ramp.inputs["Fac"])
+    blinds_dn = math_("GREATER_THAN", fv, math_("MULTIPLY", wn.outputs["Value"], 0.8))
+    gcol = N.new("ShaderNodeMix"); gcol.data_type = "RGBA"; Lk.new(blinds_dn, gcol.inputs["Factor"])
+    gcol.inputs["A"].default_value = (0.02, 0.025, 0.03, 1); Lk.new(ramp.outputs["Color"], gcol.inputs["B"])
+    sfc = N.new("ShaderNodeMix"); sfc.data_type = "RGBA"; Lk.new(sf, sfc.inputs["Factor"])
+    Lk.new(gcol.outputs["Result"], sfc.inputs["A"]); sfc.inputs["B"].default_value = (0.05, 0.05, 0.05, 1)
+    fr = N.new("ShaderNodeMix"); fr.data_type = "RGBA"; Lk.new(frame, fr.inputs["Factor"])
+    Lk.new(col, fr.inputs["A"]); fr.inputs["B"].default_value = (0.03, 0.028, 0.026, 1)    # deep reveal shadow
+    if cornice is not None:      # a darker stone cornice / parapet cap band at the top (v near the wall height)
+        pass
+    out = N.new("ShaderNodeMix"); out.data_type = "RGBA"; Lk.new(glassm, out.inputs["Factor"])
+    Lk.new(fr.outputs["Result"], out.inputs["A"]); Lk.new(sfc.outputs["Result"], out.inputs["B"])
+    Lk.new(out.outputs["Result"], b.inputs["Base Color"])
+    rr = N.new("ShaderNodeMix"); rr.data_type = "FLOAT"; Lk.new(glassm, rr.inputs["Factor"]); Lk.new(rs, rr.inputs["A"]); rr.inputs["B"].default_value = 0.03
+    Lk.new(rr.outputs["Result"], b.inputs["Roughness"])
+    if "Specular IOR Level" in b.inputs:
+        sp = N.new("ShaderNodeMix"); sp.data_type = "FLOAT"; Lk.new(glassm, sp.inputs["Factor"]); sp.inputs["A"].default_value = 0.4; sp.inputs["B"].default_value = 1.0
+        Lk.new(sp.outputs["Result"], b.inputs["Specular IOR Level"])
+    if nrm:
+        nm2 = N.new("ShaderNodeMix"); nm2.data_type = "VECTOR"; Lk.new(glassm, nm2.inputs["Factor"])
+        geo = N.new("ShaderNodeNewGeometry"); Lk.new(nrm, nm2.inputs["A"]); Lk.new(geo.outputs["Normal"], nm2.inputs["B"])
+        Lk.new(nm2.outputs["Result"], b.inputs["Normal"])
+    return m
+
+
+FAC = {}
+WALLS = [("brick_red", "red_brick_03", (1, 1, 1), 2.0), ("brick_brown", "brick_wall_001", (0.8, 0.7, 0.6), 2.0),
+         ("brick_buff", "brick_wall_003", (1.0, 0.98, 0.9), 1.4), ("brick_tan", "brick_wall_003", (1.0, 0.9, 0.78), 1.4),
+         ("limestone", "large_sandstone_blocks", (1.0, 0.97, 0.9), 3.0), ("precast", "concrete_wall_008", (1.0, 1.0, 0.97), 3.0)]
+
+
+def facade_for(key, h, area):
+    r = random.Random(hash(key) & 0xffffffff)
+    if h > 45 and r.random() < 0.6:
+        kind = ("curtain", "concrete_wall_008", (0.75, 0.78, 0.8), 3.0)
+        cur = True
+    else:
+        if h <= 16: kind = WALLS[r.choice([0, 0, 1, 1, 2, 3])]
+        elif h <= 45: kind = WALLS[r.choice([0, 1, 2, 4, 4, 5])]
+        else: kind = WALLS[r.choice([4, 5, 5])]
+        cur = False
+    bay = r.choice([2.2, 2.6, 3.0]) if not cur else r.choice([1.5, 3.0])
+    fl = 3.7 if h < 40 else 3.6
+    gf = 4.6 if area > 120 else 3.6
+    k = (kind[0], bay, fl, gf, cur)
+    if k not in FAC:
+        FAC[k] = facade_mat("fac_%s_%d" % (kind[0], len(FAC)), kind[1], tuple(min(1, q) for q in kind[2]), kind[3], bay, fl, gf, curtain=cur)
+    return FAC[k]
+
+
+ROOF = plain_mat("roof_membrane", "", (0.24, 0.24, 0.25), 0.95, 0.0, 1.0)
+ROOF_GRAVEL = plain_mat("roof_gravel", "brushed_concrete", (0.45, 0.44, 0.42), 0.95, 0.0, 2.5)
+HVAC = plain_mat("hvac", "", (0.55, 0.56, 0.55), 0.45, 0.6, 1.0)
+CAP = plain_mat("parapet_cap", "concrete_wall_008", (0.62, 0.6, 0.57), 0.8, 0.0, 3.0)
+
+
+# ------------------------------------------------------------------ geometry helpers
+def polys(g):
+    out = []
+    for q in getattr(g, "geoms", [g]):
+        if q.geom_type == "Polygon" and not q.is_empty and q.area > 0.05: out.append(q)
+        elif hasattr(q, "geoms"): out.extend(polys(q))
+    return out
+
+
+def tris(g):
+    t = shapely.constrained_delaunay_triangles(g)
+    return [list(q.exterior.coords)[:3] for q in getattr(t, "geoms", [t]) if not q.is_empty]
+
+
+class MB:
+    """one mesh per material; vertices + faces + optional per-loop UVs"""
+    def __init__(self): self.d = {}
+
+    def add(self, m, V, F, UV=None):
+        v, f, uv = self.d.setdefault(m, ([], [], []))
+        o = len(v); v.extend(V); f.extend([[i + o for i in q] for q in F])
+        uv.extend(UV if UV is not None else [None] * len(F))
+
+    def done(self, name, col):
+        for m, (V, F, UVs) in self.d.items():
+            me = bpy.data.meshes.new(name); me.from_pydata(V, [], F); me.update()
+            if any(u is not None for u in UVs):
+                lay = me.uv_layers.new(name="UVMap")
+                for p, u in zip(me.polygons, UVs):
+                    for k, li in enumerate(p.loop_indices):
+                        lay.data[li].uv = u[k] if u is not None else (0, 0)
+            o = bpy.data.objects.new(name, me); coll(col).objects.link(o); o.data.materials.append(m)
+        self.d = {}
+
+
+def drape(name, geom, mtl, col, dz=0.0, flat=None, cell=16.0):
+    """ground polygons cut on a grid so the surface follows the terrain; flat=z keeps it level (water)"""
+    B = MB()
+    for p in polys(geom):
+        minx, miny, maxx, maxy = p.bounds
+        pieces = []
+        for gx in np.arange(math.floor(minx / cell) * cell, maxx, cell):
+            for gy in np.arange(math.floor(miny / cell) * cell, maxy, cell):
+                q = p.intersection(sbox(gx, gy, gx + cell, gy + cell))
+                pieces.extend(polys(q))
+        for q in pieces:
+            for t in tris(q):
+                (ax, ay), (bx, by), (cx_, cy_) = t
+                if (bx - ax) * (cy_ - ay) - (by - ay) * (cx_ - ax) < 0: t = [t[0], t[2], t[1]]
+                V = [(x, y, (flat if flat is not None else TZ(x, y)) + dz) for x, y in t]
+                B.add(mtl, V, [[0, 1, 2]])
+    B.done(name, col)
+
+
+# ------------------------------------------------------------------ ground: roads, sidewalks, parking, parks, water
+area = sbox(X0, Y0, X1, Y1)
+W_ = {"motorway": 22, "trunk": 18, "primary": 16, "secondary": 14, "tertiary": 12, "residential": 10, "unclassified": 10,
+      "service": 6, "motorway_link": 8, "trunk_link": 8, "primary_link": 8, "secondary_link": 8, "living_street": 7}
+road_g, side_g, bridges = [], [], []
+for r in D["roads"]:
+    hw = r["tags"].get("highway")
+    if hw not in W_: continue
+    ls = LineString(r["pts"])
+    if not ls.intersects(area.buffer(30)): continue
+    w = W_[hw]
+    g = ls.buffer(w / 2, cap_style="flat")
+    if r["tags"].get("bridge") or r["tags"].get("layer", "0") not in ("0", ""):
+        bridges.append((ls, w, r["tags"])); continue
+    road_g.append(g)
+    if hw not in ("service", "motorway", "motorway_link", "trunk_link"):
+        side_g.append(ls.buffer(w / 2 + 4.5, cap_style="flat").difference(ls.buffer(w / 2, cap_style="flat")))
+roads = unary_union(road_g).buffer(1.0).buffer(-1.0).intersection(area)
+# the river: the same water polygons the game uses (OSM water + the Maumee relation, lidar/water.pkl)
+water = unary_union([g.buffer(0) for g in pickle.load(open(os.path.join(WORK, "lidar", "water.pkl"), "rb"))
+                     if g.intersects(area)] or [Polygon()]).intersection(area)
+parking = unary_union([Polygon(a["ring"]).buffer(0) for a in D["areas"] if a["tags"].get("amenity") == "parking"] or [Polygon()])
+parks = unary_union([Polygon(a["ring"]).buffer(0) for a in D["areas"] if a["tags"].get("leisure") in ("park", "garden", "pitch")
+                     or a["tags"].get("landuse") in ("grass", "recreation_ground")] or [Polygon()])
+plaza = unary_union([Polygon(a["ring"]).buffer(0) for a in D["areas"] if a["tags"].get("highway") == "pedestrian"
+                     or a["tags"].get("area:highway")] or [Polygon()])
+
+# buildings first (their footprints are cut out of the ground)
+REPL = json.load(open(os.path.join(REPO, "data", "replicas.json")))["replicas"]
+EXACT = pickle.load(open(os.path.join(WORK, "lidar", "downtown_exact.pkl"), "rb"))
+foot_all = []
+rep_here = []
+for r in REPL:
+    x, z = r["anchor"]; y = -z
+    if X0 - 50 <= x <= X1 + 50 and Y0 - 50 <= y <= Y1 + 50: rep_here.append(r)
+rep_keys = {r["key"] for r in rep_here}
+
+
+def import_replica(r):
+    p = os.path.join(REPO, "assets", "models", "bld_%s.glb" % r["key"])
+    if not os.path.exists(p): return None
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=p)
+    new = [o for o in bpy.data.objects if o not in before]
+    for o in new:
+        for uc in list(o.users_collection): uc.objects.unlink(o)
+        coll("landmarks").objects.link(o)
+        if o.parent is None:
+            o.location = (r["anchor"][0], -r["anchor"][1], r.get("y", 0.0))
+        if o.type == "MESH":
+            for i, ms in enumerate(o.data.materials):
+                if ms is None: continue
+                base = ms.name.split(".")[0]
+                o.data.materials[i] = mat(base)
+    # footprint for the ground cut: the meshes' xy hull
+    pts = [tuple((o.matrix_world @ Vector(c)).xy) for o in new if o.type == "MESH" for c in o.bound_box]
+    return sbox(min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts)) if pts else None
+
+
+for r in rep_here:
+    fp = import_replica(r)
+    if fp is not None: foot_all.append(fp.buffer(-1.0))
+rep_u = unary_union(foot_all) if foot_all else Polygon()
+print("landmarks", len(rep_here))
+
+
+def wall_uv_quads(B, mtl, ring, z0, z1, base):
+    """walls of one ring from z0 to z1 with UV = (metres along the wall, height above the building base)"""
+    cs = list(ring.coords)
+    run = 0.0
+    for (ax, ay), (bx, by) in zip(cs, cs[1:]):
+        L = math.hypot(bx - ax, by - ay)
+        if L < 0.05: continue
+        B.add(mtl, [(ax, ay, z0), (bx, by, z0), (bx, by, z1), (ax, ay, z1)], [[0, 1, 2, 3]],
+              [[(run, z0 - base), (run + L, z0 - base), (run + L, z1 - base), (run, z1 - base)]])
+        run += L
+
+
+def building(key, tiers, ground):
+    """tiers: [(z0_above_ground, z1_above_ground, polygon)]; ground = base z"""
+    B = MB()
+    top = max(t[1] for t in tiers)
+    area_ = max(t[2].area for t in tiers)
+    fm = facade_for(key, top, area_)
+    r = random.Random(hash(key) & 0xffffffff)
+    for z0, z1, pg in tiers:
+        for p in polys(shapely.geometry.polygon.orient(pg.buffer(0), 1.0)):
+            for ring in [p.exterior] + list(p.interiors):
+                wall_uv_quads(B, fm, ring, ground + z0 - (0.4 if z0 < 0.5 else 0.0), ground + z1, ground)
+            # flat roof + parapet cap + rooftop units
+            for t in tris(p):
+                B.add(ROOF if r.random() < 0.6 else ROOF_GRAVEL, [(x, y, ground + z1 - 0.05) for x, y in t], [[0, 1, 2]])
+            rim = p.difference(p.buffer(-0.35))
+            for q in polys(rim):
+                for t in tris(q): B.add(CAP, [(x, y, ground + z1 + 0.6) for x, y in t], [[0, 1, 2]])
+                for ring in [q.exterior] + list(q.interiors):
+                    cs = list(ring.coords)
+                    for (ax, ay), (bx, by) in zip(cs, cs[1:]):
+                        B.add(CAP, [(ax, ay, ground + z1), (bx, by, ground + z1), (bx, by, ground + z1 + 0.6), (ax, ay, ground + z1 + 0.6)], [[0, 1, 2, 3]])
+            if p.area > 150 and z1 > 6:
+                inner = p.buffer(-3.0)
+                for _ in range(min(6, int(p.area / 400) + 1)):
+                    if inner.is_empty: break
+                    minx, miny, maxx, maxy = inner.bounds
+                    cx, cy = r.uniform(minx, maxx), r.uniform(miny, maxy)
+                    if not Point(cx, cy).within(inner): continue
+                    w, d, hh = r.uniform(1.5, 4), r.uniform(1.5, 3), r.uniform(1.2, 2.5)
+                    zb = ground + z1
+                    V = [(cx - w, cy - d, zb), (cx + w, cy - d, zb), (cx + w, cy + d, zb), (cx - w, cy + d, zb)]
+                    V += [(x, y, zb + hh) for x, y, _ in V]
+                    B.add(HVAC, V, [[0, 3, 2, 1], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]])
+    B.done("b_" + key, "buildings")
+
+
+nb = 0
+for key, e in EXACT.items():
+    if key in rep_keys: continue
+    tiers = []
+    for z0, z1, w in e["tiers"]:
+        g = wkt.loads(w)
+        if g.is_empty or not g.intersects(area): continue
+        tiers.append((z0, z1, g))
+    if not tiers: continue
+    fp = unary_union([t[2] for t in tiers])
+    if fp.centroid.within(rep_u): continue
+    ground = float(e.get("ground", DATUM)) - DATUM
+    building(key, tiers, ground)
+    foot_all.append(fp); nb += 1
+exact_u = unary_union([wkt.loads(t[2]) for e in EXACT.values() for t in e["tiers"]])
+for b in D["buildings"]:
+    if b["id"] in rep_keys or b["id"] in EXACT: continue
+    pg = Polygon(b["ring"]).buffer(0)
+    if pg.is_empty or not pg.intersects(area) or pg.centroid.within(rep_u) or pg.centroid.within(exact_u): continue
+    L_ = b.get("lidar", {})
+    h = max(3.5, float(L_.get("h", 8.0)))
+    ground = float(L_.get("g", DATUM + TZ(pg.centroid.x, pg.centroid.y))) - DATUM
+    building(b["id"], [(0.0, h, pg)], ground)
+    foot_all.append(pg); nb += 1
+print("buildings", nb)
+foot = unary_union(foot_all)
+
+# ground layers, cut against each other
+MAT_ASPH = plain_mat("asphalt", "asphalt_02", (0.8, 0.8, 0.8), 0.9, 0.0, 3.0)
+MAT_SIDE = plain_mat("sidewalk", "concrete_pavement", (1.0, 0.98, 0.95), 0.85, 0.0, 1.8)
+MAT_GRASS = plain_mat("grass", "grass_ground", (0.55, 0.75, 0.4), 0.9, 0.0, 2.5)
+MAT_LOT = plain_mat("lot", "asphalt_04", (0.75, 0.75, 0.75), 0.9, 0.0, 3.0)
+MAT_PLAZA = plain_mat("plaza", "brushed_concrete", (0.95, 0.93, 0.9), 0.8, 0.0, 2.5)
+MAT_WATER = bpy.data.materials.new("maumee"); MAT_WATER.use_nodes = True
+wb = MAT_WATER.node_tree.nodes["Principled BSDF"]; wb.inputs["Base Color"].default_value = (0.03, 0.045, 0.035, 1)
+wb.inputs["Roughness"].default_value = 0.12
+wn = MAT_WATER.node_tree.nodes.new("ShaderNodeTexNoise"); wn.inputs["Scale"].default_value = 1.8; wn.inputs["Detail"].default_value = 8
+wbp = MAT_WATER.node_tree.nodes.new("ShaderNodeBump"); wbp.inputs["Strength"].default_value = 0.45
+MAT_WATER.node_tree.links.new(wn.outputs["Fac"], wbp.inputs["Height"]); MAT_WATER.node_tree.links.new(wbp.outputs["Normal"], wb.inputs["Normal"])
+
+water_g = water.difference(roads)
+road_g2 = roads.difference(water)
+side_u = unary_union(side_g).intersection(area).difference(roads).difference(foot).difference(water)
+lot_g = parking.intersection(area).difference(roads).difference(foot).difference(side_u)
+plaza_g = plaza.intersection(area).difference(roads).difference(foot)
+park_g = parks.intersection(area).difference(roads).difference(foot).difference(side_u).difference(lot_g)
+rest = area.difference(roads).difference(foot).difference(water).difference(side_u).difference(lot_g).difference(plaza_g)
+drape("water", water_g, MAT_WATER, "ground", flat=WATER_Z)
+drape("roads", road_g2, MAT_ASPH, "ground", dz=0.0)
+drape("sidewalks", side_u, MAT_SIDE, "ground", dz=0.15)
+drape("lots", lot_g, MAT_LOT, "ground", dz=0.02)
+drape("plazas", plaza_g, MAT_PLAZA, "ground", dz=0.12)
+drape("grass", rest, MAT_GRASS, "ground", dz=0.1)
+# bridges: decks at their own height over the river (absolute: road height at the ends)
+BB = MB()
+for ls, w, t in bridges:
+    a, b = ls.coords[0], ls.coords[-1]
+    za, zb = TZ(*a), TZ(*b)
+    deck = ls.buffer(w / 2, cap_style="flat")
+    for tr in tris(deck):
+        V = []
+        for x, y in tr:
+            f = ls.project(Point(x, y)) / max(ls.length, 1)
+            V.append((x, y, za + (zb - za) * f + 0.05))
+        BB.add(MAT_ASPH, V, [[0, 1, 2]])
+BB.done("bridge_decks", "ground")
+
+# ------------------------------------------------------------------ street life: curbs, paint, crosswalks, lamps, parked cars, props
+MAT_CURB = plain_mat("curb", "concrete_pavement", (0.85, 0.83, 0.8), 0.8, 0.0, 1.0)
+MAT_PAINT_Y = plain_mat("paint_yellow", "", (0.75, 0.55, 0.08), 0.7, 0.0, 1.0)
+MAT_PAINT_W = plain_mat("paint_white", "", (0.78, 0.78, 0.76), 0.7, 0.0, 1.0)
+MAT_POLE = plain_mat("lamp_pole", "", (0.03, 0.035, 0.04), 0.5, 0.8, 1.0)
+CB = MB()
+for p in polys(side_u):
+    for ring in [p.exterior] + list(p.interiors):
+        cs = list(ring.coords)
+        for (ax, ay), (bx, by) in zip(cs, cs[1:]):
+            if math.hypot(bx - ax, by - ay) < 0.05: continue
+            za, zb = TZ(ax, ay), TZ(bx, by)
+            CB.add(MAT_CURB, [(ax, ay, za - 0.1), (bx, by, zb - 0.1), (bx, by, zb + 0.15), (ax, ay, za + 0.15)], [[0, 1, 2, 3]])
+CB.done("curbs", "ground")
+
+
+def strip(B, m, ls, off, width, dash=None, gap=None, dz=0.03):
+    """a painted line offset sideways from a road centreline (dashed if dash/gap given)"""
+    try:
+        o = ls.parallel_offset(abs(off), "left" if off >= 0 else "right") if off else ls
+    except Exception:
+        return
+    for line in getattr(o, "geoms", [o]):
+        if line.is_empty or line.length < 1: continue
+        L = line.length; d = 0.0
+        while d < L:
+            e = min(L, d + (dash or L))
+            seg = shapely.ops.substring(line, d, e) if hasattr(shapely, "ops") else None
+            seg = seg or __import__("shapely.ops", fromlist=["substring"]).substring(line, d, e)
+            g = seg.buffer(width / 2, cap_style="flat").intersection(roads)
+            for q in polys(g):
+                for t in tris(q): B.add(m, [(x, y, TZ(x, y) + dz) for x, y in t], [[0, 1, 2]])
+            d = e + (gap or L)
+
+
+import shapely.ops
+PB = MB()
+named = []
+for r in D["roads"]:
+    hw = r["tags"].get("highway")
+    if hw not in W_ or r["tags"].get("bridge") or r["tags"].get("layer", "0") not in ("0", ""): continue
+    ls = LineString(r["pts"])
+    if not ls.intersects(area): continue
+    w = W_[hw]
+    if hw in ("service", "living_street"): continue
+    named.append((ls, w, hw))
+    if r["tags"].get("oneway") == "yes":
+        if w >= 12: strip(PB, MAT_PAINT_W, ls, 0, 0.12, 3.0, 9.0)
+    else:
+        strip(PB, MAT_PAINT_Y, ls, 0.12, 0.1); strip(PB, MAT_PAINT_Y, ls, -0.12, 0.1)
+        if w >= 14: strip(PB, MAT_PAINT_W, ls, w / 4, 0.12, 3.0, 9.0); strip(PB, MAT_PAINT_W, ls, -w / 4, 0.12, 3.0, 9.0)
+# crosswalks: ladder stripes across every approach of each intersection of two through streets
+xs = set()
+for i, (a, wa, _) in enumerate(named):
+    for b, wb_, _ in named[i + 1:]:
+        if not a.intersects(b): continue
+        for pt in getattr(a.intersection(b), "geoms", [a.intersection(b)]):
+            if pt.geom_type != "Point": continue
+            k = (round(pt.x / 6), round(pt.y / 6))
+            if k in xs: continue
+            xs.add(k)
+            for ls, w, wo in ((a, wa, wb_), (b, wb_, wa)):
+                d0 = ls.project(pt)
+                for sgn in (-1, 1):
+                    d = d0 + sgn * (wo / 2 + 2.2)
+                    if d < 0 or d > ls.length: continue
+                    c = ls.interpolate(d); c2 = ls.interpolate(min(ls.length, d + 0.5)) if sgn > 0 else ls.interpolate(max(0, d - 0.5))
+                    dx, dy = c2.x - c.x, c2.y - c.y; n = math.hypot(dx, dy) or 1; dx, dy = dx / n, dy / n
+                    nx, ny = -dy, dx
+                    k2 = int(w / 1.2)
+                    for j in range(k2):
+                        o = -w / 2 + 0.6 + j * 1.2
+                        cx, cy = c.x + nx * o, c.y + ny * o
+                        V = [(cx + nx * s1 + dx * s2, cy + ny * s1 + dy * s2) for s1, s2 in ((-0.3, -1.5), (0.3, -1.5), (0.3, 1.5), (-0.3, 1.5))]
+                        PB.add(MAT_PAINT_W, [(x, y, TZ(x, y) + 0.035) for x, y in V], [[0, 1, 2, 3]])
+PB.done("road_paint", "ground")
+print("intersections", len(xs))
+
+# lamp: black steel pole, curved arm, LED head (downtown Toledo style), one collection instanced along the curbs
+lc = bpy.data.collections.new("src_lamp")
+
+
+def prim(kind, loc, scale, m, rot=(0, 0, 0)):
+    if kind == "cyl": bpy.ops.mesh.primitive_cylinder_add(vertices=10, location=loc, rotation=rot)
+    else: bpy.ops.mesh.primitive_cube_add(location=loc, rotation=rot)
+    o = bpy.context.active_object; o.scale = scale; o.data.materials.append(m)
+    for uc in list(o.users_collection): uc.objects.unlink(o)
+    lc.objects.link(o); return o
+
+
+MAT_LED = bpy.data.materials.new("led"); MAT_LED.use_nodes = True
+MAT_LED.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.9, 0.9, 0.85, 1)
+prim("cyl", (0, 0, 4.5), (0.09, 0.09, 4.5), MAT_POLE)
+prim("cyl", (0, 0, 0.4), (0.16, 0.16, 0.4), MAT_POLE)
+prim("cyl", (0.9, 0, 8.85), (0.045, 0.045, 0.95), MAT_POLE, (0, math.radians(80), 0))
+prim("cube", (1.85, 0, 8.95), (0.38, 0.17, 0.06), MAT_POLE)
+prim("cube", (1.85, 0, 8.88), (0.3, 0.12, 0.012), MAT_LED)
+# parked cars: the fleet models, nose-to-tail along the kerb of through streets
+fleet = []
+PAINTS = [(0.24, (0.8, 0.8, 0.78)), (0.2, (0.015, 0.015, 0.017)), (0.17, (0.18, 0.19, 0.2)), (0.14, (0.5, 0.51, 0.52)),
+          (0.1, (0.025, 0.06, 0.18)), (0.08, (0.35, 0.02, 0.02)), (0.04, (0.05, 0.12, 0.06)), (0.03, (0.36, 0.3, 0.22))]
+PM = {}
+
+
+def paint_mat(rgb):
+    if rgb not in PM:
+        m = bpy.data.materials.new("carpaint"); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]
+        b.inputs["Base Color"].default_value = (*rgb, 1); b.inputs["Roughness"].default_value = 0.35
+        b.inputs["Metallic"].default_value = 0.35; b.inputs["Coat Weight"].default_value = 1.0; b.inputs["Coat Roughness"].default_value = 0.05
+        PM[rgb] = m
+    return PM[rgb]
+
+
+for f in sorted(os.listdir(os.path.join(REPO, "assets", "models", "fleet"))):
+    if not f.endswith(".glb"): continue
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=os.path.join(REPO, "assets", "models", "fleet", f))
+    new = [o for o in bpy.data.objects if o not in before]
+    c = bpy.data.collections.new("src_" + f[:-4])
+    for o in new:
+        for uc in list(o.users_collection): uc.objects.unlink(o)
+        c.objects.link(o)
+    pts = [o.matrix_world @ Vector(q) for o in new if o.type == "MESH" for q in o.bound_box]
+    ex, ey = max(p.x for p in pts) - min(p.x for p in pts), max(p.y for p in pts) - min(p.y for p in pts)
+    # the game tints "paint" per car; here each model gets copies in real-world colour shares (white/black/grey/silver lead)
+    for pr, rgb in PAINTS:
+        cc = bpy.data.collections.new(c.name + "_%d" % len(fleet))
+        for o in c.objects:
+            o2 = o.copy()
+            if o.type == "MESH":
+                o2.data = o.data.copy()
+                for i, ms in enumerate(o2.data.materials):
+                    if ms and ms.name.split(".")[0] == "paint": o2.data.materials[i] = paint_mat(rgb)
+            cc.objects.link(o2)
+        for o2 in cc.objects:          # keep the parent links inside the copy
+            if o2.parent is not None and o2.parent.name in c.objects:
+                pass
+        fleet.append((cc, 0.0 if ex > ey else math.pi / 2, max(ex, ey), pr))
+CARS = plain_mat("unused", "", (0.5, 0.5, 0.5), 0.5, 0, 1)
+nl = ncar = 0
+from shapely.prepared import prep
+ROADS_P = prep(roads.buffer(0.5)); FOOT_P = prep(foot); WATER_P = prep(water)
+others = unary_union([ls.buffer(w / 2 + 6) for ls, w, _ in named])
+for ls, w, hw in named:
+    for sgn in (-1, 1):
+        try: kerb = ls.parallel_offset(w / 2 + 3.6, "left" if sgn > 0 else "right")
+        except Exception: continue
+        for line in getattr(kerb, "geoms", [kerb]):
+            d = rng.uniform(5, 15)
+            while d < line.length:
+                pt = line.interpolate(d)
+                if Point(pt).within(area) and not FOOT_P.contains(Point(pt)) and not WATER_P.contains(Point(pt)) and not ROADS_P.contains(Point(pt)):
+                    e = bpy.data.objects.new("lamp", None); e.instance_type = "COLLECTION"; e.instance_collection = lc
+                    q = line.interpolate(min(line.length, d + 1)); ang = math.atan2(q.y - pt.y, q.x - pt.x)
+                    e.location = (pt.x, pt.y, TZ(pt.x, pt.y) + 0.15); e.rotation_euler = (0, 0, ang - math.pi / 2 * sgn)
+                    coll("street").objects.link(e); nl += 1
+                d += 32
+        if hw in ("motorway", "trunk", "motorway_link", "trunk_link"): continue
+        try: lane = ls.parallel_offset(w / 2 - 1.2, "left" if sgn > 0 else "right")
+        except Exception: continue
+        for line in getattr(lane, "geoms", [lane]):
+            d = rng.uniform(4, 12)
+            while d < line.length:
+                pt = line.interpolate(d)
+                busy = any(Point(pt).distance(o) < (wo / 2 + 9) for o, wo, _ in named if o is not ls and o.distance(pt) < 40)
+                if rng.random() < 0.55 and not busy and Point(pt).within(roads) and not Point(pt).within(water):
+                    c, rot0, L, _ = rng.choices(fleet, weights=[q[3] for q in fleet])[0]
+                    q = line.interpolate(min(line.length, d + 1)); ang = math.atan2(q.y - pt.y, q.x - pt.x)
+                    e = bpy.data.objects.new("car", None); e.instance_type = "COLLECTION"; e.instance_collection = c
+                    e.location = (pt.x, pt.y, TZ(pt.x, pt.y)); e.rotation_euler = (0, 0, ang - rot0 + (math.pi if rng.random() < 0.5 else 0) * 0)
+                    coll("cars").objects.link(e); ncar += 1
+                d += 6.8
+print("lamps", nl, "parked cars", ncar)
+
+# street trees (LiDAR) and lamps along the sidewalks
+TT = json.load(open(os.path.join(WORK, "lidar", "trees.json")))["trees"]
+tree_src = os.path.join(WORK, "photoreal", "assets", "model", "tree_small_02", "tree_small_02.gltf")
+bpy.ops.import_scene.gltf(filepath=tree_src)
+tree_objs = list(bpy.context.selected_objects)
+tc = bpy.data.collections.new("src_tree")
+for o in tree_objs:
+    for uc in list(o.users_collection): uc.objects.unlink(o)
+    tc.objects.link(o)
+th = max((o.matrix_world @ Vector(c)).z for o in tree_objs if o.type == "MESH" for c in o.bound_box) or 1
+nt = 0
+for x, y, h, d in TT:
+    if not (X0 <= x <= X1 and Y0 <= y <= Y1): continue
+    if Point(x, y).within(foot) or Point(x, y).within(water): continue
+    e = bpy.data.objects.new("tree", None); e.instance_type = "COLLECTION"; e.instance_collection = tc
+    s = max(0.4, min(2.6, h / th)); e.scale = (s, s, s); e.location = (x, y, TZ(x, y) + 0.1); e.rotation_euler = (0, 0, rng.uniform(0, 6.28))
+    coll("trees").objects.link(e); nt += 1
+print("trees", nt)
+
+# ------------------------------------------------------------------ dirt pass (owner: "make it dirtier")
+sys.path.insert(0, os.path.dirname(__file__))
+
+
+def dirt(mtl, scale, lo, hi, amount, tint, zmask=None, stretch=None):
+    nt_ = mtl.node_tree; N, Lk = nt_.nodes, nt_.links; b = N["Principled BSDF"]
+    if not b.inputs["Base Color"].links: return
+    src_ = b.inputs["Base Color"].links[0].from_socket
+    geo = N.new("ShaderNodeNewGeometry"); nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = scale; nz.inputs["Detail"].default_value = 8
+    if stretch:
+        mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = stretch; Lk.new(geo.outputs["Position"], mp.inputs["Vector"]); Lk.new(mp.outputs["Vector"], nz.inputs["Vector"])
+    else:
+        Lk.new(geo.outputs["Position"], nz.inputs["Vector"])
+    mr = N.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = lo; mr.inputs["From Max"].default_value = hi
+    Lk.new(nz.outputs["Fac"], mr.inputs["Value"])
+    am = N.new("ShaderNodeMath"); am.operation = "MULTIPLY"; am.inputs[1].default_value = amount; Lk.new(mr.outputs["Result"], am.inputs[0])
+    mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"; Lk.new(am.outputs[0], mx.inputs["Factor"])
+    Lk.new(src_, mx.inputs["A"]); mx.inputs["B"].default_value = (*tint, 1); Lk.new(mx.outputs["Result"], b.inputs["Base Color"])
+
+
+for mm in list(FAC.values()) + [M[k] for k in M if not k.startswith("glass")]:
+    dirt(mm, 1.0, 0.5, 0.68, 0.4, (0.17, 0.14, 0.11), stretch=(12, 12, 0.25))      # rain streaks
+    dirt(mm, 0.6, 0.4, 0.7, 0.45, (0.2, 0.17, 0.14))                                  # soot, blotches
+for mm, s, a, t in ((MAT_ASPH, 0.7, 0.85, (0.015, 0.015, 0.015)), (MAT_SIDE, 1.0, 0.7, (0.07, 0.065, 0.06)),
+                    (MAT_LOT, 0.7, 0.85, (0.02, 0.02, 0.02)), (MAT_PLAZA, 0.8, 0.6, (0.1, 0.09, 0.08))):
+    dirt(mm, s, 0.55, 0.66, a, t)                                                    # oil, gum, stains
+dirt(MAT_GRASS, 0.09, 0.55, 0.68, 0.55, (0.3, 0.26, 0.15))                              # worn patches
+dirt(MAT_SIDE, 0.3, 0.35, 0.6, 0.5, (0.42, 0.4, 0.36))
+
+# ------------------------------------------------------------------ sky, sun, save, render
+w = bpy.data.worlds.new("sky"); SC.world = w; w.use_nodes = True
+env = w.node_tree.nodes.new("ShaderNodeTexEnvironment")
+env.image = img(os.path.join(WORK, "photoreal", "assets", "hdri", "kloofendal_48d_partly_cloudy_puresky", "kloofendal_48d_partly_cloudy_puresky.hdr"))
+w.node_tree.links.new(env.outputs["Color"], w.node_tree.nodes["Background"].inputs["Color"])
+sun = bpy.data.lights.new("sun", "SUN"); sun.energy = 3.2; sun.angle = math.radians(1.0); sun.color = (1.0, 0.96, 0.9)
+so = bpy.data.objects.new("sun", sun); SC.collection.objects.link(so)
+so.rotation_euler = (math.radians(90 - float(OPT.get("sun_el", 40))), 0, math.radians(float(OPT.get("sun_az", 150))))
+bpy.ops.wm.save_as_mainfile(filepath=OUT)
+print("saved", OUT)
+if OPT.get("render") and OPT.get("cam"):
+    (px, py, pz), (tx, ty, tz) = [tuple(map(float, q.split(","))) for q in OPT["cam"].split(":")]
+    if OPT.get("cam_ground") == "1":        # camera heights given above the local ground
+        pz += TZ(px, py); tz += TZ(tx, ty)
+    cd = bpy.data.cameras.new("cam"); cd.lens = float(OPT.get("lens", 28)); cd.clip_end = 6000
+    co = bpy.data.objects.new("cam", cd); SC.collection.objects.link(co); co.location = (px, py, pz)
+    co.rotation_euler = (Vector((tx, ty, tz)) - Vector((px, py, pz))).to_track_quat("-Z", "Y").to_euler()
+    SC.camera = co
+    SC.render.engine = "CYCLES"; SC.cycles.device = "CPU"; SC.cycles.samples = int(OPT.get("samples", 64))
+    SC.cycles.use_denoising = True
+    SC.cycles.max_bounces = 4; SC.cycles.diffuse_bounces = 2; SC.cycles.glossy_bounces = 2; SC.cycles.tile_size = 256
+    rx, ry = map(int, OPT.get("res", "1280x720").split("x")); SC.render.resolution_x, SC.render.resolution_y = rx, ry
+    SC.view_settings.view_transform = "AgX"
+    SC.render.filepath = OPT["render"]
+    bpy.ops.render.render(write_still=True)
+    print("rendered", OPT["render"])
