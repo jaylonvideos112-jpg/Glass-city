@@ -304,7 +304,7 @@ WALLS = [("brick_red", "red_brick_03", (1, 1, 1), 2.0), ("brick_brown", "brick_w
 BLOOK = {}       # building key -> photo wall class / colour (bld_looks_keys.json), filled by the building loop
 
 
-def facade_for(key, h, area):
+def facade_for(key, h, area, shop=True):
     r = random.Random(shash(key) & 0xffffffff)
     bl = BLOOK.get(key)
     if bl and h <= 45:         # the wall seen in the county photo: brick / buff brick / light or grey (precast, block) / painted
@@ -316,9 +316,9 @@ def facade_for(key, h, area):
         elif wc in ("light", "grey"): kind = ("photo_%s" % hexs, "concrete_wall_008", tuple(min(1, v * 1.5) for v in rgb), 3.0)
         else: kind = ("paint_%s" % hexs, "", rgb, 1.0)
         bay = r.choice([2.2, 2.6, 3.0]); fl = 3.7; gf = 4.6 if area > 120 else 3.6
-        k = (kind[0], bay, fl, gf, False)
+        k = (kind[0], bay, fl, gf, False, shop)
         if k not in FAC:
-            FAC[k] = facade_mat("fac_%s_%d" % (kind[0][:12], len(FAC)), kind[1], tuple(min(1, q) for q in kind[2]), kind[3], bay, fl, gf)
+            FAC[k] = facade_mat("fac_%s_%d" % (kind[0][:12], len(FAC)), kind[1], tuple(min(1, q) for q in kind[2]), kind[3], bay, fl, gf, shop=shop)
         return FAC[k]
     if h > 45 and r.random() < 0.6:
         kind = ("curtain", "concrete_wall_008", (0.75, 0.78, 0.8), 3.0)
@@ -331,9 +331,9 @@ def facade_for(key, h, area):
     bay = r.choice([2.2, 2.6, 3.0]) if not cur else r.choice([1.5, 3.0])
     fl = 3.7 if h < 40 else 3.6
     gf = 4.6 if area > 120 else 3.6
-    k = (kind[0], bay, fl, gf, cur)
+    k = (kind[0], bay, fl, gf, cur, shop)
     if k not in FAC:
-        FAC[k] = facade_mat("fac_%s_%d" % (kind[0], len(FAC)), kind[1], tuple(min(1, q) for q in kind[2]), kind[3], bay, fl, gf, curtain=cur)
+        FAC[k] = facade_mat("fac_%s_%d" % (kind[0], len(FAC)), kind[1], tuple(min(1, q) for q in kind[2]), kind[3], bay, fl, gf, curtain=cur, shop=shop)
     return FAC[k]
 
 
@@ -501,12 +501,12 @@ def wall_uv_quads(B, mtl, ring, z0, z1, base):
 GWALL = []      # ground-floor wall segments (graffiti, bags against the wall)
 
 
-def building(key, tiers, ground):
+def building(key, tiers, ground, shop=True):
     """tiers: [(z0_above_ground, z1_above_ground, polygon)]; ground = base z"""
     B = MB()
     top = max(t[1] for t in tiers)
     area_ = max(t[2].area for t in tiers)
-    fm = facade_for(key, top, area_)
+    fm = facade_for(key, top, area_, shop)
     r = random.Random(shash(key) & 0xffffffff)
     for z0, z1, pg in tiers:
         for p in polys(shapely.geometry.polygon.orient(pg.buffer(0), 1.0)):
@@ -763,7 +763,14 @@ for b in D["buildings"]:
         try: st_ = float(b["tags"].get("c:stories") or 0)
         except ValueError: st_ = 0
         if st_ and h > st_ * 4.6 + 4: h = st_ * 4.2 + 1.2          # county storeys over a canopy-inflated LiDAR top
-        building(b["id"], [(0.0, h, pg)], ground)
+        # shop fronts only where there are shops: commercial parcels (county land use 4xx), OSM shops / retail,
+        # the downtown core; apartments, public housing (Weiler Homes), schools, churches, industry get windows
+        tg = b["tags"]; luc = tg.get("c:luc", "")
+        shop = (luc[:1] == "4" or tg.get("shop") or tg.get("building") in ("retail", "commercial", "supermarket")
+                or tg.get("amenity") in ("restaurant", "fast_food", "bar", "cafe", "pharmacy", "bank") or CORE_T.contains(pg.centroid))
+        if tg.get("building") in ("apartments", "residential", "school", "church", "industrial", "warehouse", "hospital") or luc[:1] in ("5", "3", "6"):
+            shop = bool(luc[:1] == "4" or tg.get("shop"))
+        building(b["id"], [(0.0, h, pg)], ground, bool(shop))
     foot_all.append(pg); nb += 1
 HB.done("houses", "houses")
 print("buildings", nb, "of them houses / garages", nhouse, "house parts", NPARTS[0])
@@ -1334,6 +1341,7 @@ for x, y, h, d in TT:
     if FOOT_P.contains(Point(x, y)) or WATER_P.contains(Point(x, y)) or ROADS_P.contains(Point(x, y)): continue
     c, th = species[shash((round(x), round(y))) % len(species)]
     s = max(0.35, min(2.8, h / th))
+    if not clear_of_cams(x, y, 3.5): continue
     put(c, x, y, rng.uniform(0, 6.28), "tree", col="trees", s=s, z=TZ(x, y) + 0.05); nt += 1
     if SIDE_P.contains(Point(x, y)):
         put(grate, x, y, math.atan2(*reversed((1, 0))), "grate", col="street", z=TZ(x, y) + 0.16); ng += 1
