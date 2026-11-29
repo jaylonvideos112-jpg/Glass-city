@@ -129,6 +129,20 @@
    -1
   ]
  },
+ "T_-2_-2": {
+  "bbox": [
+   -2950,
+   -5600,
+   -1150,
+   -3500
+  ],
+  "state": "running",
+  "t0": "2026-11-29 11:16",
+  "tile": [
+   -2,
+   -2
+  ]
+ },
  "T_-2_0": {
   "bbox": [
    -2950,
@@ -162,7 +176,19 @@
    -1150,
    2800
   ],
-  "state": "running",
+  "buildings_osm": 3228,
+  "cam": "-2026.2,1750.6,1.7:-2025.2,1810.7,2.4",
+  "minutes": 7.1,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 63 shelters 0",
+   "buildings": "2908 of them houses / garages 2634 house parts 14152",
+   "lamps": "1133 meters 0 parked cars 5119",
+   "landmarks": "3",
+   "litter": "pieces 6838",
+   "trees": "3055 grates 176",
+   "wire": "spans 864"
+  },
   "t0": "2026-11-29 10:59",
   "tile": [
    -2,
@@ -299,6 +325,32 @@
    -1
   ]
  },
+ "T_1_-2": {
+  "bbox": [
+   2450,
+   -5600,
+   4250,
+   -3500
+  ],
+  "buildings_osm": 672,
+  "cam": "3359.9,-4883.2,1.7:3419.9,-4884.8,2.4",
+  "minutes": 2.0,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 0 shelters 0",
+   "buildings": "502 of them houses / garages 452 house parts 0",
+   "lamps": "246 meters 0 parked cars 1299",
+   "landmarks": "0",
+   "litter": "pieces 6747",
+   "trees": "4021 grates 42",
+   "wire": "spans 203"
+  },
+  "t0": "2026-11-29 11:06",
+  "tile": [
+   1,
+   -2
+  ]
+ },
  "T_1_0": {
   "bbox": [
    2450,
@@ -349,6 +401,58 @@
   "tile": [
    1,
    1
+  ]
+ },
+ "T_2_-1": {
+  "bbox": [
+   4250,
+   -3500,
+   6050,
+   -1400
+  ],
+  "buildings_osm": 1272,
+  "cam": "5148.3,-2393.1,1.7:5088.3,-2392.4,2.4",
+  "minutes": 3.3,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 9 shelters 0",
+   "buildings": "951 of them houses / garages 697 house parts 2846",
+   "lamps": "627 meters 0 parked cars 2560",
+   "landmarks": "0",
+   "litter": "pieces 9210",
+   "trees": "2239 grates 59",
+   "wire": "spans 508"
+  },
+  "t0": "2026-11-29 11:12",
+  "tile": [
+   2,
+   -1
+  ]
+ },
+ "T_2_0": {
+  "bbox": [
+   4250,
+   -1400,
+   6050,
+   700
+  ],
+  "buildings_osm": 2856,
+  "cam": "5149.7,-335.6,1.7:5209.7,-336.9,2.4",
+  "minutes": 4.7,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 1 shelters 0",
+   "buildings": "2634 of them houses / garages 2562 house parts 7761",
+   "lamps": "959 meters 0 parked cars 4825",
+   "landmarks": "0",
+   "litter": "pieces 9600",
+   "trees": "2700 grates 90",
+   "wire": "spans 796"
+  },
+  "t0": "2026-11-29 11:08",
+  "tile": [
+   2,
+   0
   ]
  }
 }

@@ -1397,7 +1397,7 @@ LM = {k: flat_mat(k, *v) for k, v in {
     "leaf_brown": ((0.22, 0.12, 0.04), 0.8), "leaf_yellow": ((0.45, 0.3, 0.05), 0.8), "bag_black": ((0.012, 0.012, 0.014), 0.25),
     "bag_white": ((0.6, 0.6, 0.58), 0.35), "dumpster_green": ((0.03, 0.12, 0.05), 0.55, 0.3), "dumpster_blue": ((0.02, 0.06, 0.2), 0.55, 0.3),
     "lid_black": ((0.015, 0.015, 0.015), 0.5), "manhole": ((0.04, 0.035, 0.03), 0.5, 0.7), "drain": ((0.02, 0.02, 0.02), 0.5, 0.7),
-    "patch": ((0.06, 0.06, 0.06), 0.75), "puddle": ((0.02, 0.02, 0.02), 0.02), "grime": ((0.03, 0.028, 0.022), 0.6), "stain": ((0.05, 0.045, 0.035), 0.5)}.items()}
+    "patch": ((0.085, 0.085, 0.082), 0.8), "puddle": ((0.02, 0.02, 0.02), 0.02), "grime": ((0.03, 0.028, 0.022), 0.6), "stain": ((0.05, 0.045, 0.035), 0.5)}.items()}
 dirt(LM["dumpster_green"], 2.0, 0.4, 0.7, 0.8, (0.2, 0.1, 0.04)); dirt(LM["dumpster_blue"], 2.0, 0.4, 0.7, 0.8, (0.2, 0.1, 0.04))
 dirt(LM["manhole"], 4.0, 0.4, 0.7, 0.6, (0.15, 0.07, 0.03))
 dirt(LM["patch"], 0.8, 0.5, 0.7, 0.5, (0.02, 0.02, 0.02))
@@ -1601,7 +1601,7 @@ for ls, w, hw in named:
         q = ls.interpolate(d); q2 = ls.interpolate(min(ls.length, d + 1)); a = math.atan2(q2.y - q.y, q2.x - q.x)
         off = rng.uniform(-w / 2 + 1.5, w / 2 - 1.5)
         px, py = q.x - math.sin(a) * off, q.y + math.cos(a) * off
-        if ROADS_P.contains(Point(px, py)): rect(LM["patch"], px, py, a + rng.choice((0, math.pi / 2)), rng.uniform(0.6, 3.0), rng.uniform(0.5, 1.5), 0.028)
+        if ROADS_P.contains(Point(px, py)): rect(LM["patch"], px, py, a + rng.choice((0, math.pi / 2)), rng.uniform(0.6, 3.0), rng.uniform(0.5, 1.5), 0.016)
         d += rng.uniform(20, 70)
 for pgk in polys(roads):
     ring = pgk.exterior; Lr = ring.length; d = rng.uniform(0, 30)
