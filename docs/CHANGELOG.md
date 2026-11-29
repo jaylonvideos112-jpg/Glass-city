@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Render memory: a dense tile had ~2,500 materials (one per house paint), which alone pushed Cycles past 6 GB. Houses now share one material per wall kind / trim / roof and carry their real colours as a per-face colour attribute ("fcol"); house parts take the trim colour from their instance (INSTANCER attribute); commercial photo colours are bucketed. Renders run in a fresh process after the save (`render_views.py`), so the build's Python data is gone.
 * Non-house buildings take their wall from the county photo (brick, buff brick, light / grey precast, painted colour) and their height from the county storeys when LiDAR is inflated; all houses share one mesh per material and previews only place 3D house parts near the camera (render memory).
 * Real houses: county footprints and assessor records, LiDAR wings, photo colours and labels drive every house (`tools/photoreal/houses.py`), dressed with the game's 3D house parts; the first grid pass was discarded and the grid restarted.
 * Sports: artificial-turf / grass football fields with yard lines and hash marks, a running track and bleachers with a press box round stadium fields (Northwood Stadium), courts with lines; houses under tree canopy no longer become 3-storey blocks (classified by eave, roof top capped). Owner-requested views: 914 Freedom St, the FARTA hub, Northwood HS field.
