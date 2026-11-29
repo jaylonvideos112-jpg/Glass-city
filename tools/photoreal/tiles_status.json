@@ -129,6 +129,32 @@
    -5
   ]
  },
+ "T_-1_-6": {
+  "bbox": [
+   -1150,
+   -14000,
+   650,
+   -11900
+  ],
+  "buildings_osm": 1,
+  "cam": "-32.5,-12953.0,1.7:-29.2,-12893.0,2.4",
+  "minutes": 0.8,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 0 shelters 0",
+   "buildings": "0 of them houses / garages 0 house parts 0",
+   "lamps": "135 meters 0 parked cars 728",
+   "landmarks": "0",
+   "litter": "pieces 6566",
+   "trees": "0 grates 0",
+   "wire": "spans 127"
+  },
+  "t0": "2026-11-29 17:11",
+  "tile": [
+   -1,
+   -6
+  ]
+ },
  "T_-1_0": {
   "bbox": [
    -1150,
@@ -413,6 +439,32 @@
   "tile": [
    -2,
    -5
+  ]
+ },
+ "T_-2_-6": {
+  "bbox": [
+   -2950,
+   -14000,
+   -1150,
+   -11900
+  ],
+  "buildings_osm": 13,
+  "cam": "-2256.6,-13070.0,1.7:-2240.9,-13123.9,2.4",
+  "minutes": 0.9,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 0 shelters 0",
+   "buildings": "13 of them houses / garages 4 house parts 27",
+   "lamps": "178 meters 0 parked cars 754",
+   "landmarks": "0",
+   "litter": "pieces 7774",
+   "trees": "0 grates 0",
+   "wire": "spans 164"
+  },
+  "t0": "2026-11-29 17:15",
+  "tile": [
+   -2,
+   -6
   ]
  },
  "T_-2_0": {
@@ -831,6 +883,32 @@
    4
   ]
  },
+ "T_-3_5": {
+  "bbox": [
+   -4750,
+   9100,
+   -2950,
+   11200
+  ],
+  "buildings_osm": 9,
+  "cam": "-4125.0,9224.5,1.7:-4064.9,9223.6,2.4",
+  "minutes": 1.1,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 0 shelters 0",
+   "buildings": "4 of them houses / garages 4 house parts 0",
+   "lamps": "28 meters 0 parked cars 164",
+   "landmarks": "0",
+   "litter": "pieces 4099",
+   "trees": "2155 grates 6",
+   "wire": "spans 23"
+  },
+  "t0": "2026-11-29 17:15",
+  "tile": [
+   -3,
+   5
+  ]
+ },
  "T_-4_-1": {
   "bbox": [
    -6550,
@@ -933,6 +1011,32 @@
   "tile": [
    -4,
    -4
+  ]
+ },
+ "T_-4_-5": {
+  "bbox": [
+   -6550,
+   -11900,
+   -4750,
+   -9800
+  ],
+  "buildings_osm": 1273,
+  "cam": "-5654.3,-10890.0,1.7:-5594.9,-10898.9,2.4",
+  "minutes": 2.9,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 0 shelters 0",
+   "buildings": "1125 of them houses / garages 930 house parts 3829",
+   "lamps": "865 meters 0 parked cars 3320",
+   "landmarks": "0",
+   "litter": "pieces 10879",
+   "trees": "0 grates 0",
+   "wire": "spans 713"
+  },
+  "t0": "2026-11-29 17:07",
+  "tile": [
+   -4,
+   -5
   ]
  },
  "T_-4_0": {
@@ -1375,6 +1479,32 @@
   "tile": [
    -6,
    -3
+  ]
+ },
+ "T_-6_-4": {
+  "bbox": [
+   -10150,
+   -9800,
+   -8350,
+   -7700
+  ],
+  "buildings_osm": 2465,
+  "cam": "-9258.0,-8755.0,1.7:-9201.6,-8736.7,2.4",
+  "minutes": 4.5,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 3 shelters 0",
+   "buildings": "2232 of them houses / garages 2013 house parts 9927",
+   "lamps": "816 meters 0 parked cars 3579",
+   "landmarks": "0",
+   "litter": "pieces 10138",
+   "trees": "1635 grates 44",
+   "wire": "spans 688"
+  },
+  "t0": "2026-11-29 17:21",
+  "tile": [
+   -6,
+   -4
   ]
  },
  "T_-6_0": {
@@ -2053,6 +2183,32 @@
    -5
   ]
  },
+ "T_0_-6": {
+  "bbox": [
+   650,
+   -14000,
+   2450,
+   -11900
+  ],
+  "buildings_osm": 0,
+  "cam": "2220.3,-12940.9,1.7:2218.6,-13000.9,2.4",
+  "minutes": 0.8,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 0 shelters 0",
+   "buildings": "0 of them houses / garages 0 house parts 0",
+   "lamps": "246 meters 0 parked cars 1262",
+   "landmarks": "0",
+   "litter": "pieces 7130",
+   "trees": "0 grates 0",
+   "wire": "spans 227"
+  },
+  "t0": "2026-11-29 17:10",
+  "tile": [
+   0,
+   -6
+  ]
+ },
  "T_0_0": {
   "bbox": [
    650,
@@ -2337,6 +2493,32 @@
   "tile": [
    1,
    -5
+  ]
+ },
+ "T_1_-6": {
+  "bbox": [
+   2450,
+   -14000,
+   4250,
+   -11900
+  ],
+  "buildings_osm": 0,
+  "cam": "3349.8,-12927.2,1.7:3409.9,-12929.2,2.4",
+  "minutes": 0.8,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 0 shelters 0",
+   "buildings": "0 of them houses / garages 0 house parts 0",
+   "lamps": "210 meters 0 parked cars 1081",
+   "landmarks": "0",
+   "litter": "pieces 4378",
+   "trees": "0 grates 0",
+   "wire": "spans 198"
+  },
+  "t0": "2026-11-29 17:14",
+  "tile": [
+   1,
+   -6
   ]
  },
  "T_1_0": {
@@ -2625,6 +2807,32 @@
    -5
   ]
  },
+ "T_2_-6": {
+  "bbox": [
+   4250,
+   -14000,
+   6050,
+   -11900
+  ],
+  "buildings_osm": 9,
+  "cam": "5016.5,-12951.4,1.7:5014.7,-13011.4,2.4",
+  "minutes": 0.8,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 0 shelters 0",
+   "buildings": "9 of them houses / garages 0 house parts 0",
+   "lamps": "338 meters 0 parked cars 1609",
+   "landmarks": "0",
+   "litter": "pieces 7642",
+   "trees": "0 grates 0",
+   "wire": "spans 307"
+  },
+  "t0": "2026-11-29 17:19",
+  "tile": [
+   2,
+   -6
+  ]
+ },
  "T_2_0": {
   "bbox": [
    4250,
@@ -2753,6 +2961,32 @@
   "tile": [
    2,
    4
+  ]
+ },
+ "T_2_5": {
+  "bbox": [
+   4250,
+   9100,
+   6050,
+   11200
+  ],
+  "buildings_osm": 45,
+  "cam": "4822.2,9352.1,1.7:4823.4,9412.1,2.4",
+  "minutes": 0.9,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 0 shelters 0",
+   "buildings": "25 of them houses / garages 24 house parts 145",
+   "lamps": "23 meters 0 parked cars 158",
+   "landmarks": "0",
+   "litter": "pieces 3230",
+   "trees": "968 grates 1",
+   "wire": "spans 18"
+  },
+  "t0": "2026-11-29 17:13",
+  "tile": [
+   2,
+   5
   ]
  },
  "T_3_-1": {
@@ -3005,6 +3239,20 @@
    4
   ]
  },
+ "T_3_5": {
+  "bbox": [
+   6050,
+   9100,
+   7850,
+   11200
+  ],
+  "state": "running",
+  "t0": "2026-11-29 17:25",
+  "tile": [
+   3,
+   5
+  ]
+ },
  "T_4_-1": {
   "bbox": [
    7850,
@@ -3109,6 +3357,32 @@
    -4
   ]
  },
+ "T_4_-5": {
+  "bbox": [
+   7850,
+   -11900,
+   9650,
+   -9800
+  ],
+  "buildings_osm": 122,
+  "cam": "8604.9,-10852.1,1.7:8606.5,-10792.1,2.4",
+  "minutes": 0.8,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 0 shelters 0",
+   "buildings": "103 of them houses / garages 95 house parts 0",
+   "lamps": "211 meters 0 parked cars 1153",
+   "landmarks": "0",
+   "litter": "pieces 5357",
+   "trees": "0 grates 0",
+   "wire": "spans 182"
+  },
+  "t0": "2026-11-29 17:19",
+  "tile": [
+   4,
+   -5
+  ]
+ },
  "T_4_0": {
   "bbox": [
    7850,
@@ -3203,6 +3477,22 @@
    3
   ]
  },
+ "T_4_4": {
+  "bbox": [
+   7850,
+   7000,
+   9650,
+   9100
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 17:14",
+  "tile": [
+   4,
+   4
+  ]
+ },
  "T_5_-1": {
   "bbox": [
    9650,
@@ -3279,6 +3569,32 @@
   "tile": [
    5,
    -3
+  ]
+ },
+ "T_5_-4": {
+  "bbox": [
+   9650,
+   -9800,
+   11450,
+   -7700
+  ],
+  "buildings_osm": 0,
+  "cam": "10550.0,-8772.4,1.7:10610.0,-8774.9,2.4",
+  "minutes": 0.8,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 0 shelters 0",
+   "buildings": "0 of them houses / garages 0 house parts 0",
+   "lamps": "195 meters 0 parked cars 931",
+   "landmarks": "0",
+   "litter": "pieces 5340",
+   "trees": "0 grates 0",
+   "wire": "spans 176"
+  },
+  "t0": "2026-11-29 17:17",
+  "tile": [
+   5,
+   -4
   ]
  },
  "T_5_0": {
@@ -3359,6 +3675,22 @@
    2
   ]
  },
+ "T_5_3": {
+  "bbox": [
+   9650,
+   4900,
+   11450,
+   7000
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 17:12",
+  "tile": [
+   5,
+   3
+  ]
+ },
  "T_6_-1": {
   "bbox": [
    11450,
@@ -3383,6 +3715,58 @@
   "tile": [
    6,
    -1
+  ]
+ },
+ "T_6_-2": {
+  "bbox": [
+   11450,
+   -5600,
+   13250,
+   -3500
+  ],
+  "buildings_osm": 0,
+  "cam": "12690.8,-4876.8,1.7:12693.9,-4936.7,2.4",
+  "minutes": 0.9,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 0 shelters 0",
+   "buildings": "0 of them houses / garages 0 house parts 0",
+   "lamps": "156 meters 0 parked cars 793",
+   "landmarks": "0",
+   "litter": "pieces 2758",
+   "trees": "1161 grates 10",
+   "wire": "spans 145"
+  },
+  "t0": "2026-11-29 17:12",
+  "tile": [
+   6,
+   -2
+  ]
+ },
+ "T_6_-3": {
+  "bbox": [
+   11450,
+   -7700,
+   13250,
+   -5600
+  ],
+  "buildings_osm": 1,
+  "cam": "12353.0,-7145.9,1.7:12413.0,-7148.0,2.4",
+  "minutes": 0.8,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 0 shelters 0",
+   "buildings": "1 of them houses / garages 0 house parts 0",
+   "lamps": "134 meters 0 parked cars 724",
+   "landmarks": "0",
+   "litter": "pieces 4347",
+   "trees": "0 grates 0",
+   "wire": "spans 122"
+  },
+  "t0": "2026-11-29 17:20",
+  "tile": [
+   6,
+   -3
   ]
  },
  "T_6_0": {
@@ -3418,11 +3802,49 @@
    13250,
    2800
   ],
-  "state": "running",
+  "buildings_osm": 170,
+  "cam": "12279.9,1750.0,1.7:12282.4,1810.0,2.4",
+  "minutes": 1.2,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 0 shelters 0",
+   "buildings": "143 of them houses / garages 109 house parts 403",
+   "lamps": "169 meters 0 parked cars 966",
+   "landmarks": "0",
+   "litter": "pieces 5405",
+   "trees": "405 grates 3",
+   "wire": "spans 149"
+  },
   "t0": "2026-11-29 17:06",
   "tile": [
    6,
    1
+  ]
+ },
+ "T_6_2": {
+  "bbox": [
+   11450,
+   2800,
+   13250,
+   4900
+  ],
+  "buildings_osm": 211,
+  "cam": "12197.6,4059.1,1.7:12255.1,4043.7,2.4",
+  "minutes": 1.2,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 0 shelters 0",
+   "buildings": "158 of them houses / garages 150 house parts 1889",
+   "lamps": "217 meters 0 parked cars 1149",
+   "landmarks": "0",
+   "litter": "pieces 5777",
+   "trees": "386 grates 0",
+   "wire": "spans 187"
+  },
+  "t0": "2026-11-29 17:17",
+  "tile": [
+   6,
+   2
   ]
  }
 }
