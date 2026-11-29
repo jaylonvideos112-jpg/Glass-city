@@ -1410,11 +1410,49 @@
    -10150,
    7000
   ],
-  "state": "running",
+  "buildings_osm": 1679,
+  "cam": "-10996.9,5830.6,1.7:-11050.2,5802.9,2.4",
+  "minutes": 3.5,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 14 shelters 0",
+   "buildings": "1480 of them houses / garages 1328 house parts 4902",
+   "lamps": "744 meters 0 parked cars 3825",
+   "landmarks": "0",
+   "litter": "pieces 7043",
+   "trees": "3646 grates 95",
+   "wire": "spans 624"
+  },
   "t0": "2026-11-29 15:07",
   "tile": [
    -7,
    3
+  ]
+ },
+ "T_-7_4": {
+  "bbox": [
+   -11950,
+   7000,
+   -10150,
+   9100
+  ],
+  "buildings_osm": 1286,
+  "cam": "-10967.0,8085.3,1.7:-11027.0,8087.6,2.4",
+  "minutes": 2.4,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 0 shelters 0",
+   "buildings": "1087 of them houses / garages 995 house parts 3269",
+   "lamps": "632 meters 0 parked cars 3447",
+   "landmarks": "0",
+   "litter": "pieces 10441",
+   "trees": "2572 grates 54",
+   "wire": "spans 543"
+  },
+  "t0": "2026-11-29 15:23",
+  "tile": [
+   -7,
+   4
   ]
  },
  "T_-8_-1": {
@@ -1443,6 +1481,58 @@
    -1
   ]
  },
+ "T_-8_-2": {
+  "bbox": [
+   -13750,
+   -5600,
+   -11950,
+   -3500
+  ],
+  "buildings_osm": 650,
+  "cam": "-12875.2,-4438.2,1.7:-12815.3,-4433.5,2.4",
+  "minutes": 2.1,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 3 shelters 0",
+   "buildings": "552 of them houses / garages 352 house parts 167",
+   "lamps": "610 meters 0 parked cars 2388",
+   "landmarks": "0",
+   "litter": "pieces 7168",
+   "trees": "4166 grates 93",
+   "wire": "spans 507"
+  },
+  "t0": "2026-11-29 15:15",
+  "tile": [
+   -8,
+   -2
+  ]
+ },
+ "T_-8_-3": {
+  "bbox": [
+   -13750,
+   -7700,
+   -11950,
+   -5600
+  ],
+  "buildings_osm": 1077,
+  "cam": "-12956.0,-6645.7,1.7:-12953.3,-6585.7,2.4",
+  "minutes": 2.8,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 4 shelters 0",
+   "buildings": "948 of them houses / garages 783 house parts 3976",
+   "lamps": "735 meters 0 parked cars 2896",
+   "landmarks": "0",
+   "litter": "pieces 7985",
+   "trees": "4060 grates 102",
+   "wire": "spans 611"
+  },
+  "t0": "2026-11-29 15:20",
+  "tile": [
+   -8,
+   -3
+  ]
+ },
  "T_-8_0": {
   "bbox": [
    -13750,
@@ -1467,6 +1557,98 @@
   "tile": [
    -8,
    0
+  ]
+ },
+ "T_-8_1": {
+  "bbox": [
+   -13750,
+   700,
+   -11950,
+   2800
+  ],
+  "buildings_osm": 1719,
+  "cam": "-12862.3,1749.6,1.7:-12861.1,1809.7,2.4",
+  "minutes": 4.1,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 16 shelters 0",
+   "buildings": "1451 of them houses / garages 1244 house parts 5412",
+   "lamps": "941 meters 0 parked cars 3878",
+   "landmarks": "0",
+   "litter": "pieces 11079",
+   "trees": "3694 grates 123",
+   "wire": "spans 743"
+  },
+  "t0": "2026-11-29 15:11",
+  "tile": [
+   -8,
+   1
+  ]
+ },
+ "T_-8_2": {
+  "bbox": [
+   -13750,
+   2800,
+   -11950,
+   4900
+  ],
+  "buildings_osm": 1675,
+  "cam": "-12709.1,3752.4,1.7:-12705.3,3811.3,2.4",
+  "minutes": 3.0,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 5 shelters 0",
+   "buildings": "1483 of them houses / garages 1286 house parts 3702",
+   "lamps": "778 meters 0 parked cars 3169",
+   "landmarks": "0",
+   "litter": "pieces 6769",
+   "trees": "2588 grates 52",
+   "wire": "spans 668"
+  },
+  "t0": "2026-11-29 15:17",
+  "tile": [
+   -8,
+   2
+  ]
+ },
+ "T_-8_3": {
+  "bbox": [
+   -13750,
+   4900,
+   -11950,
+   7000
+  ],
+  "buildings_osm": 1191,
+  "cam": "-12845.2,5896.2,1.7:-12905.2,5892.3,2.4",
+  "minutes": 3.0,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 22 shelters 0",
+   "buildings": "1042 of them houses / garages 845 house parts 1889",
+   "lamps": "689 meters 0 parked cars 2610",
+   "landmarks": "0",
+   "litter": "pieces 7400",
+   "trees": "4359 grates 95",
+   "wire": "spans 553"
+  },
+  "t0": "2026-11-29 15:25",
+  "tile": [
+   -8,
+   3
+  ]
+ },
+ "T_-8_4": {
+  "bbox": [
+   -13750,
+   7000,
+   -11950,
+   9100
+  ],
+  "state": "running",
+  "t0": "2026-11-29 15:28",
+  "tile": [
+   -8,
+   4
   ]
  },
  "T_0_-1": {
