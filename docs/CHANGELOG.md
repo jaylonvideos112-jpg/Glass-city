@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Downtown 3D grass: instanced blade tiles on lawns near the camera, edge tufts, worn patches; render memory fixes (1K texture cap, shared car meshes, build data freed); stable hashing so builds repeat exactly.
 * Downtown trash and grit: litter, gutter debris and grime, dumpsters and bag piles, manholes, storm drains and puddles, asphalt patches, graffiti; facade relief (window reveals, base grime, belt courses, cornices). Clutter limited to the cameras' surroundings when rendering (`detail_r`).
 * Downtown street details: acorn and cobra-head street lights, parking meters, litter bins, hydrants, signal cabinets, tree grates, two tree species, and the 88 real downtown bus stops from GTFS with FARTA signs, shelters and benches. Bus system named **FARTA** (owner).
 * Downtown photoreal build (`tools/photoreal/build_downtown.py`): landmarks re-dressed in photo-scanned materials, every other building with shader windows and storefronts, terrain-draped streets with curbs, paint, crosswalks, lamps, parked cars, the river and bridges, dirt pass.

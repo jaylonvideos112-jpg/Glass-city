@@ -33,6 +33,13 @@ X0, Y0, X1, Y1 = D["bbox"]
 DATUM = 176.0
 WATER_Z = -1.6
 rng = random.Random(11)
+import zlib
+
+
+def shash(v):
+    """stable hash (Python's hash() of strings changes every run, which reshuffled facades and shelters)"""
+    return zlib.crc32(repr(v).encode())
+
 
 # ------------------------------------------------------------------ terrain (same DEM and maths as build_city.TZ)
 _dem = {}
@@ -204,7 +211,7 @@ def facade_mat(name, wall_tex, tint, size, bay, floor, gf, curtain=False, cornic
     frame = math_("SUBTRACT", math_("MULTIPLY", band(fu, 0.18, 0.82), band(fv, 0.18, 0.84)), win, True) if not curtain else math_("MULTIPLY", 0.0, 0.0)
     frame = math_("MULTIPLY", frame, above)
     # per-window variety: blinds part-down, curtains, a few lit rooms
-    cell = N.new("ShaderNodeCombineXYZ"); Lk.new(iu, cell.inputs[0]); Lk.new(iv, cell.inputs[1]); cell.inputs[2].default_value = hash(name) % 97
+    cell = N.new("ShaderNodeCombineXYZ"); Lk.new(iu, cell.inputs[0]); Lk.new(iv, cell.inputs[1]); cell.inputs[2].default_value = shash(name) % 97
     wn = N.new("ShaderNodeTexWhiteNoise"); wn.noise_dimensions = "3D"; Lk.new(cell.outputs[0], wn.inputs["Vector"])
     ramp = N.new("ShaderNodeValToRGB"); E = ramp.color_ramp.elements
     E[0].position = 0.0; E[0].color = (0.012, 0.014, 0.018, 1)
@@ -255,7 +262,7 @@ WALLS = [("brick_red", "red_brick_03", (1, 1, 1), 2.0), ("brick_brown", "brick_w
 
 
 def facade_for(key, h, area):
-    r = random.Random(hash(key) & 0xffffffff)
+    r = random.Random(shash(key) & 0xffffffff)
     if h > 45 and r.random() < 0.6:
         kind = ("curtain", "concrete_wall_008", (0.75, 0.78, 0.8), 3.0)
         cur = True
@@ -420,7 +427,7 @@ def building(key, tiers, ground):
     top = max(t[1] for t in tiers)
     area_ = max(t[2].area for t in tiers)
     fm = facade_for(key, top, area_)
-    r = random.Random(hash(key) & 0xffffffff)
+    r = random.Random(shash(key) & 0xffffffff)
     for z0, z1, pg in tiers:
         for p in polys(shapely.geometry.polygon.orient(pg.buffer(0), 1.0)):
             for ring in [p.exterior] + list(p.interiors):
@@ -662,11 +669,11 @@ for f in sorted(os.listdir(os.path.join(REPO, "assets", "models", "fleet"))):
     for pr, rgb in PAINTS:
         cc = bpy.data.collections.new(c.name + "_%d" % len(fleet))
         for o in c.objects:
-            o2 = o.copy()
+            o2 = o.copy()                  # shares the mesh; the paint is swapped per object (object-linked slot)
             if o.type == "MESH":
-                o2.data = o.data.copy()
-                for i, ms in enumerate(o2.data.materials):
-                    if ms and ms.name.split(".")[0] == "paint": o2.data.materials[i] = paint_mat(rgb)
+                for i, ms in enumerate(o.data.materials):
+                    if ms and ms.name.split(".")[0] == "paint":
+                        o2.material_slots[i].link = "OBJECT"; o2.material_slots[i].material = paint_mat(rgb)
             cc.objects.link(o2)
         for o2 in cc.objects:          # keep the parent links inside the copy
             if o2.parent is not None and o2.parent.name in c.objects:
@@ -906,7 +913,7 @@ for st in STOPS:
     face = math.atan2(-ny, -nx)          # the sign / shelter opening looks at the road
     sx, sy = t.x + nx * (w / 2 + 0.6), t.y + ny * (w / 2 + 0.6)
     put(stop_sign, sx, sy, face - math.pi / 2, "farta_stop"); nst += 1
-    big = st["name"].upper().startswith("HUB") or (CORE_P.contains(Point(x, y)) and hash(st["id"]) % 3 == 0)
+    big = st["name"].upper().startswith("HUB") or (CORE_P.contains(Point(x, y)) and shash(st["id"]) % 3 == 0)
     hx, hy = t.x + nx * (w / 2 + 2.4), t.y + ny * (w / 2 + 2.4)
     if big and on_walk(hx, hy):
         put(shelter, hx, hy, face + math.pi / 2, "farta_shelter"); nsh += 1
@@ -925,7 +932,7 @@ nt = ng = 0
 for x, y, h, d in TT:
     if not (X0 <= x <= X1 and Y0 <= y <= Y1): continue
     if FOOT_P.contains(Point(x, y)) or WATER_P.contains(Point(x, y)) or ROADS_P.contains(Point(x, y)): continue
-    c, th = species[hash((round(x), round(y))) % len(species)]
+    c, th = species[shash((round(x), round(y))) % len(species)]
     s = max(0.35, min(2.8, h / th))
     put(c, x, y, rng.uniform(0, 6.28), "tree", col="trees", s=s, z=TZ(x, y) + 0.05); nt += 1
     if SIDE_P.contains(Point(x, y)):
@@ -1239,6 +1246,101 @@ for ax, ay, bx, by, g in GWALL:
 GG.done("graffiti", "buildings")
 print("graffiti", ng)
 
+# ------------------------------------------------------------------ 3D grass (owner 2026-11-28: "add 3d grass on grass areas so it
+# looks more genuine"): real blades as hair strands on every lawn within grass_r of a render camera (default 50 m; all
+# lawns at once would be tens of millions of blades). Mown city lawn: 5-9 cm, dense, uneven colour, thin and patchy where
+# worn, taller ragged tufts along the sidewalk and wall edges where the mower misses.
+GR = float(OPT.get("grass_r", 50))
+if CAMS and OPT.get("grass", "1") != "0":
+    near_g = unary_union([Point(cx, cy).buffer(GR) for cx, cy in CAMS])
+    lawn = rest.intersection(near_g)
+    gm = bpy.data.materials.new("grass_blade"); gm.use_nodes = True
+    gN, gL = gm.node_tree.nodes, gm.node_tree.links
+    gb = gN["Principled BSDF"]; gb.inputs["Roughness"].default_value = 0.5
+    if "Subsurface Weight" in gb.inputs: gb.inputs["Subsurface Weight"].default_value = 0.15
+    hi = gN.new("ShaderNodeHairInfo"); rp = gN.new("ShaderNodeValToRGB")         # dark at the root, lighter at the tip
+    rp.color_ramp.elements[0].color = (0.02, 0.045, 0.01, 1); rp.color_ramp.elements[1].color = (0.16, 0.26, 0.05, 1)
+    gL.new(hi.outputs["Intercept"], rp.inputs["Fac"])
+    rnd = gN.new("ShaderNodeValToRGB")                                              # per-blade variation, some straw-dead blades
+    E = rnd.color_ramp.elements; E[0].position = 0.0; E[0].color = (0.75, 0.85, 0.7, 1)
+    e = E.new(0.8); e.color = (1.05, 1.0, 0.9, 1); E[-1].position = 0.92; E[-1].color = (2.2, 1.6, 0.8, 1)
+    gL.new(hi.outputs["Random"], rnd.inputs["Fac"])
+    gg = gN.new("ShaderNodeNewGeometry"); gnz = gN.new("ShaderNodeTexNoise"); gnz.inputs["Scale"].default_value = 0.2; gnz.inputs["Detail"].default_value = 6
+    gL.new(gg.outputs["Position"], gnz.inputs["Vector"])
+    grp = gN.new("ShaderNodeValToRGB"); grp.color_ramp.elements[0].position = 0.35; grp.color_ramp.elements[0].color = (0.85, 0.72, 0.42, 1)
+    grp.color_ramp.elements[1].position = 0.55; grp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1)
+    gL.new(gnz.outputs["Fac"], grp.inputs["Fac"])
+    m1 = gN.new("ShaderNodeMix"); m1.data_type = "RGBA"; m1.blend_type = "MULTIPLY"; m1.inputs["Factor"].default_value = 1
+    gL.new(rp.outputs["Color"], m1.inputs["A"]); gL.new(rnd.outputs["Color"], m1.inputs["B"])
+    m2 = gN.new("ShaderNodeMix"); m2.data_type = "RGBA"; m2.blend_type = "MULTIPLY"; m2.inputs["Factor"].default_value = 1
+    gL.new(m1.outputs["Result"], m2.inputs["A"]); gL.new(grp.outputs["Color"], m2.inputs["B"]); gL.new(m2.outputs["Result"], gb.inputs["Base Color"])
+
+    # blades are real triangles, built once into a few 1 m tiles and instanced over the lawns (instances share the
+    # mesh, so a lawn costs almost nothing; Blender hair cost ~2 GB per 800k strands and ran this machine out of memory)
+    def grass_tile(name, n, h0, h1, w, lean, seed):
+        gr_ = random.Random(seed); V = []; F = []; C = []
+        for _ in range(n):
+            x, y = gr_.uniform(-0.5, 0.5), gr_.uniform(-0.5, 0.5); h = gr_.uniform(h0, h1)
+            a = gr_.uniform(0, 6.28); ca, sa = math.cos(a), math.sin(a)
+            bend = gr_.uniform(0.1, lean) * h; ba = gr_.uniform(0, 6.28); bx, by = math.cos(ba) * bend, math.sin(ba) * bend
+            ww = w * gr_.uniform(0.7, 1.3); o = len(V)
+            V += [(x - ca * ww, y - sa * ww, 0.0), (x + ca * ww, y + sa * ww, 0.0),
+                  (x - ca * ww * 0.6 + bx * 0.35, y - sa * ww * 0.6 + by * 0.35, h * 0.55),
+                  (x + ca * ww * 0.6 + bx * 0.35, y + sa * ww * 0.6 + by * 0.35, h * 0.55),
+                  (x + bx, y + by, h * gr_.uniform(0.92, 1.0))]
+            F += [[o, o + 1, o + 3, o + 2], [o + 2, o + 3, o + 4]]
+            C.append(gr_.random())
+        me = bpy.data.meshes.new(name); me.from_pydata(V, [], F); me.update()
+        at = me.attributes.new("blade_rand", "FLOAT", "FACE")
+        for i in range(len(F)): at.data[i].value = C[i // 2]
+        me.materials.append(gm)
+        o = bpy.data.objects.new(name, me); c = src_coll(name); c.objects.link(o); return c
+
+    # blade material: dark root -> lighter tip (object z), per-blade tint and some dead straw blades, patchy at metre scale
+    for nd in list(gN):
+        if nd.type not in ("BSDF_PRINCIPLED", "OUTPUT_MATERIAL"): gN.remove(nd)
+    tc = gN.new("ShaderNodeTexCoord"); sx = gN.new("ShaderNodeSeparateXYZ"); gL.new(tc.outputs["Object"], sx.inputs[0])
+    hz = gN.new("ShaderNodeMath"); hz.operation = "MULTIPLY"; hz.inputs[1].default_value = 12.0; hz.use_clamp = True; gL.new(sx.outputs["Z"], hz.inputs[0])
+    rp = gN.new("ShaderNodeValToRGB"); rp.color_ramp.elements[0].color = (0.02, 0.04, 0.008, 1); rp.color_ramp.elements[1].color = (0.17, 0.27, 0.05, 1)
+    gL.new(hz.outputs[0], rp.inputs["Fac"])
+    att = gN.new("ShaderNodeAttribute"); att.attribute_name = "blade_rand"
+    rnd = gN.new("ShaderNodeValToRGB"); E = rnd.color_ramp.elements; E[0].position = 0.0; E[0].color = (0.7, 0.82, 0.65, 1)
+    e = E.new(0.85); e.color = (1.05, 1.0, 0.9, 1); E[-1].position = 0.93; E[-1].color = (2.4, 1.7, 0.8, 1)
+    gL.new(att.outputs["Fac"], rnd.inputs["Fac"])
+    gg = gN.new("ShaderNodeNewGeometry"); gnz = gN.new("ShaderNodeTexNoise"); gnz.inputs["Scale"].default_value = 0.25; gnz.inputs["Detail"].default_value = 6
+    gL.new(gg.outputs["Position"], gnz.inputs["Vector"])
+    grp = gN.new("ShaderNodeValToRGB"); grp.color_ramp.elements[0].position = 0.35; grp.color_ramp.elements[0].color = (0.9, 0.75, 0.45, 1)
+    grp.color_ramp.elements[1].position = 0.55; grp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1)
+    gL.new(gnz.outputs["Fac"], grp.inputs["Fac"])
+    m1 = gN.new("ShaderNodeMix"); m1.data_type = "RGBA"; m1.blend_type = "MULTIPLY"; m1.inputs["Factor"].default_value = 1
+    gL.new(rp.outputs["Color"], m1.inputs["A"]); gL.new(rnd.outputs["Color"], m1.inputs["B"])
+    m2 = gN.new("ShaderNodeMix"); m2.data_type = "RGBA"; m2.blend_type = "MULTIPLY"; m2.inputs["Factor"].default_value = 1
+    gL.new(m1.outputs["Result"], m2.inputs["A"]); gL.new(grp.outputs["Color"], m2.inputs["B"]); gL.new(m2.outputs["Result"], gb.inputs["Base Color"])
+    gb.inputs["Roughness"].default_value = 0.45
+    if "Subsurface Weight" in gb.inputs: gb.inputs["Subsurface Weight"].default_value = 0.0
+    if "Transmission Weight" in gb.inputs: gb.inputs["Transmission Weight"].default_value = 0.1
+
+    tiles = [grass_tile("grass_tile_%d" % i, 650, 0.045, 0.095, 0.0022, 0.35, 7 + i) for i in range(3)]
+    thin = [grass_tile("grass_thin_%d" % i, 260, 0.03, 0.07, 0.0022, 0.3, 17 + i) for i in range(2)]
+    tufts = [grass_tile("grass_tuft_%d" % i, 220, 0.1, 0.28, 0.003, 0.6, 27 + i) for i in range(2)]
+    LP = prep(lawn.buffer(-0.4)); edge_zone = prep(lawn.buffer(-0.4).difference(lawn.buffer(-1.0)))
+    wear = bpy.data.textures.new("wear", "CLOUDS")     # only used for its value: worn / thin patches
+    nb_ = 0
+    for q in polys(lawn):
+        minx, miny, maxx, maxy = q.bounds
+        for gx in np.arange(math.floor(minx), maxx + 1, 0.9):
+            for gy in np.arange(math.floor(miny), maxy + 1, 0.9):
+                x, y = gx + rng.uniform(-0.2, 0.2), gy + rng.uniform(-0.2, 0.2)
+                if not LP.contains(Point(x, y)): continue
+                w_ = 0.5 + 0.5 * math.sin(x * 0.37 + math.sin(y * 0.21) * 2.1) * math.cos(y * 0.29 + math.sin(x * 0.17) * 1.7)
+                c = rng.choice(thin) if w_ < 0.22 else rng.choice(tiles)
+                e = put(c, x, y, rng.choice((0, 1.5708, 3.1416, 4.7124)) + rng.uniform(-0.3, 0.3), "grass", col="grass3d",
+                        s=rng.uniform(0.9, 1.15), z=TZ(x, y) + 0.1)
+                nb_ += len(c.objects[0].data.polygons) // 2
+                if edge_zone.contains(Point(x, y)) and rng.random() < 0.6:
+                    put(rng.choice(tufts), x, y, rng.uniform(0, 6.28), "grass_tuft", col="grass3d", s=rng.uniform(0.6, 0.9), z=TZ(x, y) + 0.1)
+    print("grass blades ~", nb_)
+
 # ------------------------------------------------------------------ sky, sun, save, render
 w = bpy.data.worlds.new("sky"); SC.world = w; w.use_nodes = True
 env = w.node_tree.nodes.new("ShaderNodeTexEnvironment")
@@ -1249,6 +1351,14 @@ so = bpy.data.objects.new("sun", sun); SC.collection.objects.link(so)
 so.rotation_euler = (math.radians(90 - float(OPT.get("sun_el", 40))), 0, math.radians(float(OPT.get("sun_az", 150))))
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("saved", OUT)
+# free the build-time data (map geometry, LiDAR, DEM tiles) before Cycles copies the scene: needed on a 7 GB machine
+import gc
+_keep_tz = {k: v for k, v in _dem.items()} if OPT.get("cam_ground") == "1" else {}
+for _n in ("EXACT", "exact_u", "D", "REPL", "foot_all", "foot", "side_u", "rest", "TT", "STOPS", "GWALL", "named", "road_g",
+           "side_g", "lawn", "near_g", "edge", "RT", "road_lines", "XP", "park_g", "lot_g", "plaza_g", "water_g", "road_g2", "parks",
+           "parking", "plaza", "FOOT_P", "SIDE_P", "ROADS_P", "WATER_P", "STOP_Z", "NEAR_G", "rep_u", "B", "LB", "GB", "SB", "RB", "GG", "PB", "CB", "BB"):
+    globals().pop(_n, None)
+gc.collect()
 for RENDER, CAM in zip(OPT.get("render", "").split(";"), OPT.get("cam", "").split(";")):   # several views: ";"-separated
     if not RENDER or not CAM: continue
     (px, py, pz), (tx, ty, tz) = [tuple(map(float, q.split(","))) for q in CAM.split(":")]
@@ -1263,6 +1373,7 @@ for RENDER, CAM in zip(OPT.get("render", "").split(";"), OPT.get("cam", "").spli
     SC.cycles.max_bounces = 4; SC.cycles.diffuse_bounces = 2; SC.cycles.glossy_bounces = 2; SC.cycles.tile_size = 256
     rx, ry = map(int, OPT.get("res", "1280x720").split("x")); SC.render.resolution_x, SC.render.resolution_y = rx, ry
     SC.view_settings.view_transform = "AgX"
+    SC.render.use_simplify = True; SC.cycles.texture_limit_render = OPT.get("tex_limit", "1024")   # memory: 7 GB machine
     SC.render.filepath = RENDER
     bpy.ops.render.render(write_still=True)
     print("rendered", RENDER)
