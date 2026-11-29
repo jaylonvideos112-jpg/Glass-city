@@ -1204,10 +1204,8 @@
    7850,
    -3500
   ],
-  "buildings_osm": 603,
-  "err": "home/claude/proj/tools/photoreal/build_downtown.py\", line 717, in <module>\n    park_g = parks.intersection(area).difference(roads).difference(foot).difference(side_u).difference(lot_g)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/claude/bpyenv/lib/python3.11/site-packages/shapely/decorators.py\", line 184, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/claude/bpyenv/lib/python3.11/site-packages/shapely/geometry/base.py\", line 685, in difference\n    return shapely.lib.difference_scalar(self, other)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nshapely.errors.GEOSException: AssertionFailedException: Should never reach here: Unable to determine overlay result geometry dimension\n",
-  "state": "error",
-  "t0": "2026-11-29 04:09",
+  "state": "running",
+  "t0": "2026-11-29 05:19",
   "tile": [
    3,
    -2

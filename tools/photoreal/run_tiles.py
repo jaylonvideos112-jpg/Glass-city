@@ -61,12 +61,14 @@ for i, j in order:
     args = [os.path.join(WORK, "bpyenv/bin/python"), os.path.join(REPO, "tools/photoreal/build_downtown.py"), "--", aj, WORK, blend]
     log = os.path.join(T, key + ".log")
     # preview settings, lighter on each retry (a big render can run the 7 GB machine out of memory)
-    for det, gr_, tex in (("120", "25", "1024"), ("60", "10", "512"), ("30", "0", "256")):
+    for det, gr_, tex in (("120", "25", "1024"), ("60", "10", "512"), ("30", "0", "256"), ("30", "0", "norender")):
         a2 = list(args)
         if cam: a2 += ["render=" + png, "cam=" + cam, "cam_ground=1", "lens=26", "samples=24", "res=960x540", "detail_r=" + det,
-                       "grass_r=" + gr_, "grass=" + ("0" if gr_ == "0" else "1"), "tex_limit=" + tex]
+                       "grass_r=" + gr_, "grass=" + ("0" if gr_ == "0" else "1"), "tex_limit=" + (tex if tex != "norender" else "256")]
+        if tex == "norender": a2 += ["norender=1"]     # last resort on very dense tiles: build and save, no preview
         with open(log, "w") as lf:
-            r = subprocess.run(a2, stdout=lf, stderr=subprocess.STDOUT, timeout=5400)
+            r = subprocess.run(a2, stdout=lf, stderr=subprocess.STDOUT, timeout=5400,
+                               preexec_fn=lambda: open("/proc/self/oom_score_adj", "w").write("1000"))   # OOM kills the build, not the runner
         txt = open(log).read()
         if r.returncode == 0 or "saved" not in txt: break
     stats = {k: v for k, v in (ln.split(" ", 1) for ln in txt.splitlines() if ln.split(" ", 1)[0] in

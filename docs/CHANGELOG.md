@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Tile runner: builds run with a high OOM score so an out-of-memory kill hits the build, not the runner; a last-resort pass builds and saves a very dense tile without a preview (`norender=1`).
 * Shapely overlays retry snapped / made-valid when GEOS fails on messy OSM geometry (tile (3,-2) failed on a park polygon).
 * No dumpsters along house driveways (only alleys, lot aisles and plain service roads).
 * Commercial strips keep curb-to-wall sidewalks (no tree lawn where shops front the street); the tile runner retries a tile with lighter preview settings if the render runs out of memory. Tiles done: (-1,0) Warehouse District, (-1,-1), (1,0).

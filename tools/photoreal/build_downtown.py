@@ -1611,7 +1611,7 @@ for _n in ("EXACT", "exact_u", "D", "REPL", "foot_all", "foot", "side_u", "rest"
            "parking", "plaza", "FOOT_P", "SIDE_P", "ROADS_P", "WATER_P", "STOP_Z", "NEAR_G", "rep_u", "B", "LB", "GB", "SB", "RB", "GG", "PB", "CB", "BB"):
     globals().pop(_n, None)
 gc.collect()
-for RENDER, CAM in zip(OPT.get("render", "").split(";"), OPT.get("cam", "").split(";")):   # several views: ";"-separated
+for RENDER, CAM in zip(OPT.get("render", "").split(";") if OPT.get("norender") != "1" else [], OPT.get("cam", "").split(";")):   # several views: ";"-separated
     if not RENDER or not CAM: continue
     (px, py, pz), (tx, ty, tz) = [tuple(map(float, q.split(","))) for q in CAM.split(":")]
     if OPT.get("cam_ground") == "1":        # camera heights given above the local ground
