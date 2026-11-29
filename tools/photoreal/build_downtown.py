@@ -156,10 +156,14 @@ def surface(nt, tex, tint, size, rough, metal, uv=False, bump=0.8):
     return col, rs, nrm
 
 
-def plain_mat(name, tex, tint, rough, metal, size, bump=0.8):
+def plain_mat(name, tex, tint, rough, metal, size, bump=0.8, attr=None, attr_type="GEOMETRY"):
     m = bpy.data.materials.new(name); m.use_nodes = True
     b = m.node_tree.nodes["Principled BSDF"]
     col, rs, nrm = surface(m.node_tree, tex, tint, size, rough, metal, bump=bump)
+    if attr:
+        an = m.node_tree.nodes.new("ShaderNodeAttribute"); an.attribute_name = attr; an.attribute_type = attr_type
+        am = m.node_tree.nodes.new("ShaderNodeMix"); am.data_type = "RGBA"; am.blend_type = "MULTIPLY"; am.inputs["Factor"].default_value = 1
+        m.node_tree.links.new(col, am.inputs["A"]); m.node_tree.links.new(an.outputs["Color"], am.inputs["B"]); col = am.outputs["Result"]
     m.node_tree.links.new(col, b.inputs["Base Color"]); m.node_tree.links.new(rs, b.inputs["Roughness"])
     if nrm: m.node_tree.links.new(nrm, b.inputs["Normal"])
     b.inputs["Metallic"].default_value = metal
@@ -202,7 +206,7 @@ def mat(name):
 
 # ------------------------------------------------------------------ facade shader for generic buildings
 def facade_mat(name, wall_tex, tint, size, bay, floor, gf, curtain=False, cornice=None, shop=True, win_u=(0.22, 0.78),
-               win_v=(0.22, 0.8), lap=0.0):
+               win_v=(0.22, 0.8), lap=0.0, attr=None):
     """walls with a window grid driven by UV (u = metres along the wall, v = metres above the building's base):
     punched windows (deep frame shadow, varied blinds / lights per window) above a storefront ground floor;
     curtain=True: glass bands with spandrels instead of punched windows"""
@@ -210,6 +214,10 @@ def facade_mat(name, wall_tex, tint, size, bay, floor, gf, curtain=False, cornic
     nt = m.node_tree; N, Lk = nt.nodes, nt.links
     b = N["Principled BSDF"]
     col, rs, nrm = surface(nt, wall_tex, tint, size, 0.85, 0.0)
+    if attr:                     # per-face paint colour from the mesh (shared material, each house its own colour)
+        an = N.new("ShaderNodeAttribute"); an.attribute_name = attr
+        am = N.new("ShaderNodeMix"); am.data_type = "RGBA"; am.blend_type = "MULTIPLY"; am.inputs["Factor"].default_value = 1
+        Lk.new(col, am.inputs["A"]); Lk.new(an.outputs["Color"], am.inputs["B"]); col = am.outputs["Result"]
     uv = N.new("ShaderNodeUVMap"); sep = N.new("ShaderNodeSeparateXYZ"); Lk.new(uv.outputs["UV"], sep.inputs[0])
     U, V = sep.outputs["X"], sep.outputs["Y"]
 
@@ -301,6 +309,7 @@ def facade_for(key, h, area):
     bl = BLOOK.get(key)
     if bl and h <= 45:         # the wall seen in the county photo: brick / buff brick / light or grey (precast, block) / painted
         wc = bl.get("cls"); hexs = bl.get("wall", "#888888").lstrip("#")
+        hexs = "".join("%02x" % min(255, int(int(hexs[i:i + 2], 16) / 40 + 0.5) * 40) for i in (0, 2, 4))   # few materials: colour buckets
         rgb = tuple((int(hexs[i:i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4))
         if wc == "brick": kind = WALLS[r.choice([0, 1])]
         elif wc == "buff": kind = WALLS[r.choice([2, 3])]
@@ -349,22 +358,29 @@ def tris(g):
 
 
 class MB:
-    """one mesh per material; vertices + faces + optional per-loop UVs"""
-    def __init__(self): self.d = {}
+    """one mesh per material; vertices + faces + optional per-loop UVs + optional per-face colour ("fcol", read by
+    shared materials: thousands of houses in their own paint cost one material, not one each)"""
+    def __init__(self): self.d = {}; self.cur = {}
 
     def add(self, m, V, F, UV=None):
-        v, f, uv = self.d.setdefault(m, ([], [], []))
+        v, f, uv, cl = self.d.setdefault(m, ([], [], [], []))
         o = len(v); v.extend(V); f.extend([[i + o for i in q] for q in F])
         uv.extend(UV if UV is not None else [None] * len(F))
+        cl.extend([self.cur.get(m)] * len(F))
 
     def done(self, name, col):
-        for m, (V, F, UVs) in self.d.items():
+        for m, (V, F, UVs, CL) in self.d.items():
             me = bpy.data.meshes.new(name); me.from_pydata(V, [], F); me.update()
             if any(u is not None for u in UVs):
                 lay = me.uv_layers.new(name="UVMap")
                 for p, u in zip(me.polygons, UVs):
                     for k, li in enumerate(p.loop_indices):
                         lay.data[li].uv = u[k] if u is not None else (0, 0)
+            if any(c is not None for c in CL):
+                at = me.attributes.new("fcol", "FLOAT_COLOR", "FACE")
+                flat_ = []
+                for c in CL: flat_.extend(c if c is not None else (1.0, 1.0, 1.0, 1.0))
+                at.data.foreach_set("color", flat_)
             o = bpy.data.objects.new(name, me); coll(col).objects.link(o); o.data.materials.append(m)
         self.d = {}
 
@@ -1734,31 +1750,27 @@ w.node_tree.links.new(env.outputs["Color"], w.node_tree.nodes["Background"].inpu
 sun = bpy.data.lights.new("sun", "SUN"); sun.energy = 3.2; sun.angle = math.radians(1.0); sun.color = (1.0, 0.96, 0.9)
 so = bpy.data.objects.new("sun", sun); SC.collection.objects.link(so)
 so.rotation_euler = (math.radians(90 - float(OPT.get("sun_el", 40))), 0, math.radians(float(OPT.get("sun_az", 150))))
-bpy.ops.wm.save_as_mainfile(filepath=OUT)
-print("saved", OUT)
-# free the build-time data (map geometry, LiDAR, DEM tiles) before Cycles copies the scene: needed on a 7 GB machine
-import gc
-_keep_tz = {k: v for k, v in _dem.items()} if OPT.get("cam_ground") == "1" else {}
-for _n in ("EXACT", "exact_u", "D", "REPL", "foot_all", "foot", "side_u", "rest", "TT", "STOPS", "GWALL", "named", "road_g",
-           "side_g", "lawn", "near_g", "edge", "RT", "road_lines", "XP", "park_g", "lot_g", "plaza_g", "water_g", "road_g2", "parks",
-           "parking", "plaza", "FOOT_P", "SIDE_P", "ROADS_P", "WATER_P", "STOP_Z", "NEAR_G", "rep_u", "B", "LB", "GB", "SB", "RB", "GG", "PB", "CB", "BB"):
-    globals().pop(_n, None)
-gc.collect()
+# cameras and render settings go into the saved .blend; the render then runs in a fresh process (os.execv below), so
+# none of the build's Python data (map geometry, LiDAR, DEM, lists) sits in memory next to Cycles' copy of the scene
+VIEWS = []
 for RENDER, CAM in zip(OPT.get("render", "").split(";") if OPT.get("norender") != "1" else [], OPT.get("cam", "").split(";")):   # several views: ";"-separated
     if not RENDER or not CAM: continue
     (px, py, pz), (tx, ty, tz) = [tuple(map(float, q.split(","))) for q in CAM.split(":")]
     if OPT.get("cam_ground") == "1":        # camera heights given above the local ground
         pz += TZ(px, py); tz += TZ(tx, ty)
     cd = bpy.data.cameras.new("cam"); cd.lens = float(OPT.get("lens", 28)); cd.clip_end = 6000
-    co = bpy.data.objects.new("cam", cd); SC.collection.objects.link(co); co.location = (px, py, pz)
+    co = bpy.data.objects.new("cam_%d" % len(VIEWS), cd); SC.collection.objects.link(co); co.location = (px, py, pz)
     co.rotation_euler = (Vector((tx, ty, tz)) - Vector((px, py, pz))).to_track_quat("-Z", "Y").to_euler()
-    SC.camera = co
-    SC.render.engine = "CYCLES"; SC.cycles.device = "CPU"; SC.cycles.samples = int(OPT.get("samples", 64))
-    SC.cycles.use_denoising = True
-    SC.cycles.max_bounces = 4; SC.cycles.diffuse_bounces = 2; SC.cycles.glossy_bounces = 2; SC.cycles.tile_size = 256
-    rx, ry = map(int, OPT.get("res", "1280x720").split("x")); SC.render.resolution_x, SC.render.resolution_y = rx, ry
-    SC.view_settings.view_transform = "AgX"
-    SC.render.use_simplify = True; SC.cycles.texture_limit_render = OPT.get("tex_limit", "1024")   # memory: 7 GB machine
-    SC.render.filepath = RENDER
-    bpy.ops.render.render(write_still=True)
-    print("rendered", RENDER)
+    VIEWS.append((co.name, RENDER))
+SC.render.engine = "CYCLES"; SC.cycles.device = "CPU"; SC.cycles.samples = int(OPT.get("samples", 64))
+SC.cycles.use_denoising = True
+SC.cycles.max_bounces = 4; SC.cycles.diffuse_bounces = 2; SC.cycles.glossy_bounces = 2; SC.cycles.tile_size = 256
+rx, ry = map(int, OPT.get("res", "1280x720").split("x")); SC.render.resolution_x, SC.render.resolution_y = rx, ry
+SC.view_settings.view_transform = "AgX"
+SC.render.use_simplify = True; SC.cycles.texture_limit_render = OPT.get("tex_limit", "1024")   # memory: 7 GB machine
+bpy.ops.wm.save_as_mainfile(filepath=OUT)
+print("saved", OUT)
+if VIEWS:
+    sys.stdout.flush()
+    rs = os.path.join(os.path.dirname(os.path.abspath(__file__)), "render_views.py")
+    os.execv(sys.executable, [sys.executable, rs, OUT, json.dumps(VIEWS)])

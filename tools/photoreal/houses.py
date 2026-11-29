@@ -38,31 +38,21 @@ WALK = plain_mat("front_walk", "concrete_pavement", (0.8, 0.78, 0.74), 0.85, 0.0
 def _era(y): return "old" if y < 1915 else "mid" if y < 1946 else "post" if y < 1980 else "new"
 
 
-def wall_mat(kind, hexs):
-    k = (kind, hexs)
-    if k in HWALL: return HWALL[k]
-    nowin = dict(shop=False, win_u=(2.0, 2.0), win_v=(2.0, 2.0))
-    if kind == "brick":
-        m = facade_mat("hw_brick_%d" % len(HWALL), "red_brick_03", tuple(min(1, v * 2.2) for v in _lin(hexs)) if hexs else (0.85, 0.8, 0.78), 2.0, 9, 9, 0.1, **nowin)
-    elif kind == "stone":
-        m = facade_mat("hw_stone_%d" % len(HWALL), "large_sandstone_blocks", (0.9, 0.86, 0.8), 3.0, 9, 9, 0.1, **nowin)
-    elif kind in ("stucco", "block"):
-        m = facade_mat("hw_%s_%d" % (kind, len(HWALL)), "concrete_wall_008", tuple(min(1, v * 1.4) for v in _lin(hexs)), 3.0, 9, 9, 0.1, **nowin)
-    else:      # lap siding (vinyl / wood)
-        m = facade_mat("hw_sid_%d" % len(HWALL), "", _lin(hexs), 1.0, 9, 9, 0.1, lap=0.18 if kind == "vinyl" else 0.13, **nowin)
-    HWALL[k] = m; return m
+def wall_mat(kind):
+    """one shared material per wall kind; the paint comes from the per-face "fcol" attribute"""
+    if kind in HWALL: return HWALL[kind]
+    nowin = dict(shop=False, win_u=(2.0, 2.0), win_v=(2.0, 2.0), attr="fcol")
+    if kind == "brick": m = facade_mat("hw_brick", "red_brick_03", (0.85, 0.8, 0.78), 2.0, 9, 9, 0.1, **nowin)
+    elif kind == "stone": m = facade_mat("hw_stone", "large_sandstone_blocks", (0.9, 0.86, 0.8), 3.0, 9, 9, 0.1, **nowin)
+    elif kind in ("stucco", "block"): m = facade_mat("hw_" + kind, "concrete_wall_008", (1.4, 1.4, 1.4), 3.0, 9, 9, 0.1, **nowin)
+    else: m = facade_mat("hw_" + kind, "", (1, 1, 1), 1.0, 9, 9, 0.1, lap=0.18 if kind == "vinyl" else 0.13, **nowin)
+    HWALL[kind] = m; return m
 
 
-def trim_mat(hexs):
-    if hexs not in HTRIM:
-        HTRIM[hexs] = plain_mat("htrim_%d" % len(HTRIM), "", _lin(hexs), 0.55, 0.0, 1.0)
-    return HTRIM[hexs]
-
-
-def roof_mat(hexs):
-    if hexs not in HROOF:
-        HROOF[hexs] = plain_mat("hroof_%d" % len(HROOF), "grey_roof_01", tuple(min(1.0, v * 2.6 + 0.02) for v in _lin(hexs)), 0.9, 0.0, 3.0)
-    return HROOF[hexs]
+TRIM_SH = plain_mat("house_trim", "", (1, 1, 1), 0.55, 0.0, 1.0, attr="fcol")
+ROOF_SH = plain_mat("house_roof", "grey_roof_01", (1, 1, 1), 0.9, 0.0, 3.0, attr="fcol")
+TRIM_PART = plain_mat("house_part_trim", "", (1, 1, 1), 0.55, 0.0, 1.0, attr="color", attr_type="INSTANCER")   # the part's empty carries the trim colour
+HTRIM["shared"] = TRIM_SH; HROOF["shared"] = ROOF_SH; HTRIM["parts"] = TRIM_PART
 
 
 # ---- the game's house parts, instanced and recoloured to each house's trim
@@ -89,24 +79,25 @@ def _hp_src(name):
     return HP_SRC[name]
 
 
-def _hp(name, trim_hex):
-    k = (name, trim_hex)
+def _hp(name, trim_hex=None):
+    k = name
     if k not in HP_VAR:
         src = _hp_src(name)
-        c = bpy.data.collections.new("hp_%s_%s" % (name, trim_hex))
-        tm = trim_mat(trim_hex)
         for o in src.objects:
-            o2 = o.copy()
             if o.type == "MESH":
                 for i, ms in enumerate(o.data.materials):
-                    if ms and ms.name.startswith("hp_trim"):
-                        o2.material_slots[i].link = "OBJECT"; o2.material_slots[i].material = tm
-            c.objects.link(o2)
-        HP_VAR[k] = c
+                    if ms and ms.name.startswith("hp_trim"): o.data.materials[i] = TRIM_PART
+        HP_VAR[k] = src
     return HP_VAR[k]
 
 
 NPARTS = [0]
+_RGB = {}
+
+
+def _rgba(hexs):
+    if hexs not in _RGB: _RGB[hexs] = (*_lin(hexs), 1.0)
+    return _RGB[hexs]
 
 
 PART_R = float(OPT.get("parts_r", 350))       # previews: 3D parts only near the camera (a full build has them all)
@@ -115,7 +106,8 @@ PART_R = float(OPT.get("parts_r", 350))       # previews: 3D parts only near the
 def part(name, trim_hex, x, y, z, nx, ny):
     """a house part on a wall: origin bottom centre on the wall plane, its front (+Y after import) along (nx, ny)"""
     if CAMS0 and clear_of_cams(x, y, PART_R): return
-    e = bpy.data.objects.new(name, None); e.instance_type = "COLLECTION"; e.instance_collection = _hp(name, trim_hex)
+    e = bpy.data.objects.new(name, None); e.instance_type = "COLLECTION"; e.instance_collection = _hp(name)
+    e.color = _rgba(trim_hex)
     e.location = (x, y, z); e.rotation_euler = (0, 0, math.atan2(ny, nx) - math.pi / 2)
     coll("houseparts").objects.link(e); NPARTS[0] += 1
 
@@ -236,9 +228,11 @@ def real_house(b, pg, L_, ground):
     kind = {"brick": "brick", "partbrick": "brick", "stone": "stone", "stucco": "stucco", "block": "block", "wood": "wood"}.get(wallk, "vinyl")
     paint = look.get("wall") or ERA_PAINT[era][int(rnd * 997) % 8]
     trim_hex = look.get("trim") or ("#ece9e0" if hsh(1) < 0.8 else "#3a3632")
-    wm = wall_mat(kind, paint if kind != "brick" else "")
-    tm = trim_mat(trim_hex)
-    rm = roof_mat(look.get("roof") or ["#3e3a38", "#4a4644", "#5a4a40", "#2e3034", "#55504b"][int(rnd * 89) % 5])
+    wm = wall_mat(kind); tm = TRIM_SH; rm = ROOF_SH
+    roof_hex = look.get("roof") or ["#3e3a38", "#4a4644", "#5a4a40", "#2e3034", "#55504b"][int(rnd * 89) % 5]
+    rl = _lin(roof_hex)
+    HB.cur = {wm: (1, 1, 1, 1) if kind in ("brick", "stone") else _rgba(paint), TRIM_SH: _rgba(trim_hex),
+              ROOF_SH: (min(1, rl[0] * 2.6 + 0.02), min(1, rl[1] * 2.6 + 0.02), min(1, rl[2] * 2.6 + 0.02), 1.0)}
     found = FOUND
     # ---- wings (LiDAR), capped by the storey count; the main body's eave at least what the storeys need
     ws = []
@@ -445,6 +439,7 @@ def real_house(b, pg, L_, ground):
 
 
 HB = MB()
+HB.cur = {}
 
 
 def _porch(B, base, sx, sy, ux, uy, nx, ny, pw, rnd, st_, wm, tm, rm, trim_hex):
