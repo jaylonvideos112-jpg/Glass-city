@@ -731,6 +731,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "houses.py"))
 
 nb = 0
 nhouse = 0
+BLOCKS = []        # non-house buildings (dumpsters go behind these, not beside houses)
 for key, e in EXACT.items():
     if key in rep_keys: continue
     tiers = []
@@ -744,7 +745,7 @@ for key, e in EXACT.items():
     if not area.contains(fp.centroid): continue
     if fp.centroid.within(rep_u): continue
     ground = float(e.get("ground", DATUM)) - DATUM
-    building(key, tiers, ground)
+    building(key, tiers, ground); BLOCKS.append(unary_union([t[2] for t in tiers]))
     foot_all.append(fp); nb += 1
 exact_u = unary_union([wkt.loads(t[2]) for e in EXACT.values() for t in e["tiers"]])
 for b in D["buildings"]:
@@ -770,7 +771,7 @@ for b in D["buildings"]:
                 or tg.get("amenity") in ("restaurant", "fast_food", "bar", "cafe", "pharmacy", "bank") or CORE_T.contains(pg.centroid))
         if tg.get("building") in ("apartments", "residential", "school", "church", "industrial", "warehouse", "hospital") or luc[:1] in ("5", "3", "6"):
             shop = bool(luc[:1] == "4" or tg.get("shop"))
-        building(b["id"], [(0.0, h, pg)], ground, bool(shop))
+        building(b["id"], [(0.0, h, pg)], ground, bool(shop)); BLOCKS.append(pg)
     foot_all.append(pg); nb += 1
 HB.done("houses", "houses")
 print("buildings", nb, "of them houses / garages", nhouse, "house parts", NPARTS[0])
@@ -1532,6 +1533,7 @@ for col_ in ("dumpster_green", "dumpster_blue"):
         for sy in (-0.45, 0.45): p2(c, "cyl", (sx, sy, 0.08), (0.08, 0.08, 0.04), LM["lid_black"], rot=(math.radians(90), 0, 0))
     p2(c, "cube", (1.0, 0, 0.9), (0.05, 0.4, 0.04), LM[col_])
     dump.append(c)
+BLK_T = STRtree(BLOCKS) if BLOCKS else None
 bag_c, _ = gltf_coll("trashbag"); cbox_c, cbh = gltf_coll("cardboard_box_01")
 nd = 0
 for r in D["roads"]:
@@ -1545,7 +1547,8 @@ for r in D["roads"]:
         alley = r["tags"].get("service") == "alley"
         off = 2.0 if alley else 4.4
         px, py = q.x - ay_ * sgn * off, q.y + ax_ * sgn * off
-        if NEAR(px, py) and area.contains(Point(px, py)) and not FOOT_P.contains(Point(px, py)) and (alley or not ROADS_P.contains(Point(px, py))) and not WATER_P.contains(Point(px, py)):
+        biz = BLK_T is not None and any(BLOCKS[int(k)].distance(Point(px, py)) < 25 for k in BLK_T.query(Point(px, py).buffer(25)))
+        if biz and NEAR(px, py) and area.contains(Point(px, py)) and not FOOT_P.contains(Point(px, py)) and (alley or not ROADS_P.contains(Point(px, py))) and not WATER_P.contains(Point(px, py)):
             ang = math.atan2(ay_, ax_)
             put(rng.choice(dump), px, py, ang, "dumpster", z=TZ(px, py)); nd += 1
             for _ in range(rng.randint(1, 6)):
