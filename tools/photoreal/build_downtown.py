@@ -579,7 +579,7 @@ def house(key, pg, L_, ground):
     _, n, hd, hw = best
     t = (-n[1], n[0])
     eave = max(2.9, min(6.2, float(L_.get("eave", 4.6)))) if L_.get("eave") else (5.6 if hd * hw > 40 else 3.2)
-    h_top = float(L_.get("h", eave + 2.4))
+    h_top = min(float(L_.get("h", eave + 2.4)), eave + 4.5)      # canopy over the roof inflates the LiDAR top
     flat = L_.get("roof") == "flat" or h_top - eave < 0.6
     rise = 0.0 if flat else max(1.4, min(h_top - eave, hw * 1.05))
     wm = house_mat(r)
@@ -680,6 +680,8 @@ def kind_of(b, pg, L_):
     if tag in ("garage", "shed", "carport") or (A < 55 and h < 5.5): return "garage"
     if tag in ("house", "detached", "semidetached_house", "residential", "bungalow") and A < 450: return "house"
     if tag in ("yes",) and A < 300 and h < 12.5: return "house"
+    # LiDAR height over a house is often the tree canopy above it: trust the eave on small footprints
+    if tag in ("yes", "house", "residential", "detached") and A < 330 and float(L_.get("eave", 99)) < 7.5: return "house"
     return "block"
 
 
@@ -742,6 +744,102 @@ drape("roads", road_g2, MAT_ASPH, "ground", dz=0.0)
 drape("sidewalks", side_u, MAT_SIDE, "ground", dz=0.15)
 drape("lots", lot_g, MAT_LOT, "ground", dz=0.02)
 drape("plazas", plaza_g, MAT_PLAZA, "ground", dz=0.12)
+# sports: artificial-turf and grass fields with their lines, a running track round stadium fields, courts, bleachers
+SP = MB(); NOGRASS = []
+MAT_TURF = plain_mat("turf", "", (0.03, 0.12, 0.03), 0.75, 0.0, 1.0)
+_tn = MAT_TURF.node_tree; _tc = _tn.nodes.new("ShaderNodeTexCoord"); _mp = _tn.nodes.new("ShaderNodeMapping"); _mp.inputs["Scale"].default_value = (0.2, 0.2, 0.2)
+_tn.links.new(_tc.outputs["Object"], _mp.inputs["Vector"]); _wv = _tn.nodes.new("ShaderNodeTexWave"); _wv.wave_profile = "SAW"
+_tn.links.new(_mp.outputs["Vector"], _wv.inputs["Vector"]); _wv.inputs["Scale"].default_value = 1.0
+_rp = _tn.nodes.new("ShaderNodeValToRGB"); _rp.color_ramp.elements[0].color = (0.018, 0.075, 0.016, 1); _rp.color_ramp.elements[1].color = (0.03, 0.11, 0.025, 1)
+_tn.links.new(_wv.outputs["Fac"], _rp.inputs["Fac"]); _tn.links.new(_rp.outputs["Color"], _tn.nodes["Principled BSDF"].inputs["Base Color"])
+MAT_TRACK = plain_mat("track_rubber", "", (0.2, 0.045, 0.025), 0.9, 0.0, 1.0)
+MAT_COURT = plain_mat("court", "concrete_pavement", (0.6, 0.6, 0.58), 0.8, 0.0, 2.0)
+MAT_LINE = plain_mat("field_line", "", (0.85, 0.85, 0.83), 0.7, 0.0, 1.0)
+MAT_ALU = plain_mat("bleacher_alu", "", (0.6, 0.62, 0.63), 0.35, 0.9, 1.0)
+PRESS_GLASS = glass("press_glass", (0.05, 0.06, 0.07), 0.05)
+
+
+def _rect_frame(pg):
+    r = pg.minimum_rotated_rectangle; cs = list(r.exterior.coords)[:4]
+    e0 = (cs[1][0] - cs[0][0], cs[1][1] - cs[0][1]); e1 = (cs[2][0] - cs[1][0], cs[2][1] - cs[1][1])
+    l0, l1 = math.hypot(*e0), math.hypot(*e1)
+    if l0 < l1: e0, e1, l0, l1 = e1, e0, l1, l0
+    return (r.centroid.x, r.centroid.y), (e0[0] / l0, e0[1] / l0), (e1[0] / l1, e1[1] / l1), l0 / 2, l1 / 2
+
+
+def _flat(m, geom, dz):
+    for q in polys(geom):
+        for t in tris(q): SP.add(m, [(x, y, TZ(x, y) + dz) for x, y in t], [[0, 1, 2]])
+
+
+def _line(c, u, v, a0, b0, a1, b1, w, dz=0.135):
+    P = lambda a, b: (c[0] + u[0] * a + v[0] * b, c[1] + u[1] * a + v[1] * b)
+    seg = LineString([P(a0, b0), P(a1, b1)]).buffer(w / 2, cap_style="flat")
+    _flat(MAT_LINE, seg, dz)
+
+
+for a_ in D["areas"]:
+    tg = a_["tags"]
+    if tg.get("leisure") not in ("pitch", "track"): continue
+    pg = Polygon(a_["ring"]).buffer(0)
+    if pg.is_empty or not area.intersects(pg) or pg.area < 50: continue
+    sport = tg.get("sport", ""); surf = tg.get("surface", "")
+    if tg.get("leisure") == "track":
+        _flat(MAT_TRACK, pg.intersection(area), 0.125); NOGRASS.append(pg); continue
+    if sport in ("basketball", "tennis") or surf in ("concrete", "asphalt"):
+        _flat(MAT_COURT, pg.intersection(area), 0.125); NOGRASS.append(pg)
+        c, u, v, hu, hv = _rect_frame(pg)
+        for a0 in (-hu, hu): _line(c, u, v, a0, -hv, a0, hv, 0.06)
+        for b0 in (-hv, hv): _line(c, u, v, -hu, b0, hu, b0, 0.06)
+        _line(c, u, v, 0, -hv, 0, hv, 0.06)
+        continue
+    if "american_football" in sport or "soccer" in sport:
+        c, u, v, hu, hv = _rect_frame(pg)
+        if surf == "artificial_turf": _flat(MAT_TURF, pg.intersection(area), 0.125); NOGRASS.append(pg)
+        if "american_football" in sport and hu > 40:
+            L = min(hu - 1, 54.86); W = min(hv - 1, 24.4)            # 120 yd x 53.3 yd
+            for b0 in (-W, W): _line(c, u, v, -L, b0, L, b0, 0.12)
+            for k in range(-12, 13):                                 # goal lines, every 5 yd, end lines
+                a0 = k * 4.572
+                if abs(a0) <= L + 0.01: _line(c, u, v, a0, -W, a0, W, 0.1 if k % 2 else 0.12)
+            for k in range(-50, 51):                                 # 1-yd hash ticks
+                a0 = k * 0.9144
+                if abs(a0) < 45.72 and k % 5:
+                    for b0 in (-W + 0.3, -6.2, 6.2, W - 0.3): _line(c, u, v, a0, b0 - 0.3, a0, b0 + 0.3, 0.1)
+            if "athletics" in " ".join(q_["tags"].get("sport", "") for q_ in D["areas"] if q_["tags"].get("leisure") == "stadium" and Polygon(q_["ring"]).buffer(0).contains(pg.centroid)):
+                inner = sbox(-L - 2, -W - 3, L + 2, W + 3)
+                # 400 m-style oval: straights along the field, semicircle ends, 8 lanes of 1.22 m
+                R0 = W + 5.0; S = L
+                def oval(R):
+                    pts = [(S + R * math.cos(t), R * math.sin(t)) for t in np.linspace(-math.pi / 2, math.pi / 2, 24)]
+                    pts += [(-S + R * math.cos(t), R * math.sin(t)) for t in np.linspace(math.pi / 2, 3 * math.pi / 2, 24)]
+                    return Polygon([(c[0] + u[0] * a + v[0] * b, c[1] + u[1] * a + v[1] * b) for a, b in pts])
+                ring_ = oval(R0 + 8 * 1.22 + 0.5).difference(oval(R0))
+                _flat(MAT_TRACK, ring_.intersection(area), 0.13); NOGRASS.append(ring_)
+                for k in range(1, 9):
+                    lr = oval(R0 + k * 1.22).exterior.buffer(0.025)
+                    _flat(MAT_LINE, lr.intersection(area), 0.135)
+                # home and visitor bleachers along the straights, a press box on top of the home side
+                for side, rows in ((1, 12), (-1, 6)):
+                    b_in = R0 + 8 * 1.22 + 2.0
+                    for rr in range(rows):
+                        bb = b_in + rr * 0.75; hgt = 0.45 + rr * 0.4
+                        P = lambda a, b: (c[0] + u[0] * a + v[0] * b, c[1] + u[1] * a + v[1] * b)
+                        q0, q1, q2, q3 = P(-30, side * bb), P(30, side * bb), P(30, side * (bb + 0.75)), P(-30, side * (bb + 0.75))
+                        zb = TZ(*c)
+                        V = [(q[0], q[1], zb + hgt - 0.05) for q in (q0, q1, q2, q3)] + [(q[0], q[1], zb + hgt) for q in (q0, q1, q2, q3)]
+                        SP.add(MAT_ALU, V, [[0, 3, 2, 1], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]])
+                    if side == 1:
+                        bb = b_in + rows * 0.75; zb = TZ(*c) + 0.45 + rows * 0.4
+                        P = lambda a, b: (c[0] + u[0] * a + v[0] * b, c[1] + u[1] * a + v[1] * b)
+                        q = [P(-8, bb), P(8, bb), P(8, bb + 3.5), P(-8, bb + 3.5)]
+                        V = [(x, y, zb) for x, y in q] + [(x, y, zb + 2.8) for x, y in q]
+                        SP.add(TRIM, V, [[0, 3, 2, 1], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]])
+                        V2 = [(x, y, zb + 1.2) for x, y in q[:2]] + [(x, y, zb + 2.4) for x, y in reversed(q[:2])]
+                        SP.add(PRESS_GLASS, [(x + v[0] * -0.02, y + v[1] * -0.02, z) for x, y, z in V2], [[0, 1, 2, 3]])
+SP.done("sports", "ground")
+NOGRASS_U = unary_union(NOGRASS) if NOGRASS else Polygon()
+rest = rest.difference(NOGRASS_U)
 drape("grass", rest, MAT_GRASS, "ground", dz=0.1)
 # bridges: decks at their own height over the river (absolute: road height at the ends)
 BB = MB()

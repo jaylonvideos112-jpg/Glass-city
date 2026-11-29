@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Sports: artificial-turf / grass football fields with yard lines and hash marks, a running track and bleachers with a press box round stadium fields (Northwood Stadium), courts with lines; houses under tree canopy no longer become 3-storey blocks (classified by eave, roof top capped). Owner-requested views: 914 Freedom St, the FARTA hub, Northwood HS field.
 * Tile runner: builds run with a high OOM score so an out-of-memory kill hits the build, not the runner; a last-resort pass builds and saves a very dense tile without a preview (`norender=1`).
 * Shapely overlays retry snapped / made-valid when GEOS fails on messy OSM geometry (tile (3,-2) failed on a park polygon).
 * No dumpsters along house driveways (only alleys, lot aisles and plain service roads).
