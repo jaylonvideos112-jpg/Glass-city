@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Commercial strips keep curb-to-wall sidewalks (no tree lawn where shops front the street); the tile runner retries a tile with lighter preview settings if the render runs out of memory. Tiles done: (-1,0) Warehouse District, (-1,-1), (1,0).
 * Nonstop tile runner `tools/photoreal/run_tiles.py` with progress in `tools/photoreal/tiles_status.json`; buildings / landmarks assigned to one tile by centre.
 * Photoreal map expands to East Toledo (tile ET1): house and garage typologies, tree lawns, wooden utility poles with wires, curbs on the road edge; the builder takes any tile.
 * Downtown 3D grass: instanced blade tiles on lawns near the camera, edge tufts, worn patches; render memory fixes (1K texture cap, shared car meshes, build data freed); stable hashing so builds repeat exactly.

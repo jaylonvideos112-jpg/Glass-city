@@ -59,11 +59,16 @@ for i, j in order:
         st[key].update(state="empty", note="almost no buildings (water / fields)"); os.remove(aj); save(); continue
     cam = camera(aj); png = os.path.join(T, key + ".png"); blend = os.path.join(T, key + ".blend")
     args = [os.path.join(WORK, "bpyenv/bin/python"), os.path.join(REPO, "tools/photoreal/build_downtown.py"), "--", aj, WORK, blend]
-    if cam: args += ["render=" + png, "cam=" + cam, "cam_ground=1", "lens=26", "samples=24", "res=960x540", "detail_r=120", "grass_r=25"]
     log = os.path.join(T, key + ".log")
-    with open(log, "w") as lf:
-        r = subprocess.run(args, stdout=lf, stderr=subprocess.STDOUT, timeout=5400)
-    txt = open(log).read()
+    # preview settings, lighter on each retry (a big render can run the 7 GB machine out of memory)
+    for det, gr_, tex in (("120", "25", "1024"), ("60", "10", "512"), ("30", "0", "256")):
+        a2 = list(args)
+        if cam: a2 += ["render=" + png, "cam=" + cam, "cam_ground=1", "lens=26", "samples=24", "res=960x540", "detail_r=" + det,
+                       "grass_r=" + gr_, "grass=" + ("0" if gr_ == "0" else "1"), "tex_limit=" + tex]
+        with open(log, "w") as lf:
+            r = subprocess.run(a2, stdout=lf, stderr=subprocess.STDOUT, timeout=5400)
+        txt = open(log).read()
+        if r.returncode == 0 or "saved" not in txt: break
     stats = {k: v for k, v in (ln.split(" ", 1) for ln in txt.splitlines() if ln.split(" ", 1)[0] in
              ("buildings", "trees", "lamps", "litter", "FARTA", "wire", "landmarks") and " " in ln)}
     if os.path.exists(blend): os.remove(blend)

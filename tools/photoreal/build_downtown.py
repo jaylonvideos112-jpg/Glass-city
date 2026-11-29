@@ -350,6 +350,17 @@ W_ = {"motorway": 22, "trunk": 18, "primary": 16, "secondary": 14, "tertiary": 1
       "service": 6, "motorway_link": 8, "trunk_link": 8, "primary_link": 8, "secondary_link": 8, "living_street": 7}
 road_g, side_g, bridges = [], [], []
 CORE_T = sbox(-150, -520, 520, 470)     # downtown business core (wide walks to the curb, meters, lanterns)
+# commercial strips (East Toledo's Main St, Starr, ...): shops built up to the sidewalk -> walk runs to the curb, no tree lawn
+from shapely.strtree import STRtree as _STR0
+_BP = [Polygon(b_["ring"]).buffer(0) for b_ in D["buildings"]]
+_BT = _STR0(_BP)
+
+
+def shopfront_street(ls, w):
+    near = [_BP[int(k)] for k in _BT.query(ls.buffer(w / 2 + 7))]
+    if not near: return False
+    band = ls.buffer(w / 2 + 7, cap_style="flat").difference(ls.buffer(w / 2 + 1.5, cap_style="flat"))
+    return unary_union([q.intersection(band) for q in near]).area / max(ls.length, 1) > 2.2
 for r in D["roads"]:
     hw = r["tags"].get("highway")
     if hw not in W_: continue
@@ -361,7 +372,8 @@ for r in D["roads"]:
         bridges.append((ls, w, r["tags"])); continue
     road_g.append(g)
     if hw not in ("service", "motorway", "motorway_link", "trunk_link"):
-        if hw in ("residential", "unclassified", "living_street") or (hw == "tertiary" and not CORE_T.contains(ls.centroid)):
+        if (hw in ("residential", "unclassified", "living_street", "tertiary", "secondary") and not CORE_T.contains(ls.centroid)
+                and not shopfront_street(ls, w)):
             side_g.append(ls.buffer(w / 2 + 4.0, cap_style="flat").difference(ls.buffer(w / 2 + 2.6, cap_style="flat")))   # tree lawn, then a 1.4 m walk
         else:
             side_g.append(ls.buffer(w / 2 + 4.5, cap_style="flat").difference(ls.buffer(w / 2, cap_style="flat")))

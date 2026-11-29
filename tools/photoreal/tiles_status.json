@@ -1,0 +1,122 @@
+{
+ "ET1": {
+  "bbox": [
+   650,
+   -1400,
+   2450,
+   700
+  ],
+  "note": "built 2026-11-28 (et1.json)",
+  "state": "done",
+  "tile": [
+   0,
+   0
+  ]
+ },
+ "T_-1_-1": {
+  "bbox": [
+   -1150,
+   -3500,
+   650,
+   -1400
+  ],
+  "buildings_osm": 1075,
+  "cam": "-245.6,-2458.0,1.7:-188.8,-2441.1,2.4",
+  "minutes": 2.5,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 9 shelters 0",
+   "buildings": "865 of them houses / garages 683",
+   "lamps": "562 meters 0 parked cars 2609",
+   "landmarks": "1",
+   "litter": "pieces 8233",
+   "trees": "2646 grates 87",
+   "wire": "spans 392"
+  },
+  "t0": "2026-11-29 01:24",
+  "tile": [
+   -1,
+   -1
+  ]
+ },
+ "T_-1_0": {
+  "bbox": [
+   -1150,
+   -1400,
+   650,
+   700
+  ],
+  "buildings_osm": 822,
+  "cam": "-229.2,-363.2,1.7:-194.9,-313.9,2.4",
+  "minutes": 5.0,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 78 shelters 7",
+   "buildings": "803 of them houses / garages 117",
+   "lamps": "1645 meters 1577 parked cars 5307",
+   "landmarks": "42",
+   "litter": "pieces 19776",
+   "trees": "1774 grates 173",
+   "wire": "spans 723"
+  },
+  "t0": "2026-11-29 01:11",
+  "tile": [
+   -1,
+   0
+  ]
+ },
+ "T_0_-1": {
+  "bbox": [
+   650,
+   -3500,
+   2450,
+   -1400
+  ],
+  "state": "running",
+  "t0": "2026-11-29 01:32",
+  "tile": [
+   0,
+   -1
+  ]
+ },
+ "T_1_-1": {
+  "bbox": [
+   2450,
+   -3500,
+   4250,
+   -1400
+  ],
+  "state": "running",
+  "t0": "2026-11-29 01:32",
+  "tile": [
+   1,
+   -1
+  ]
+ },
+ "T_1_0": {
+  "bbox": [
+   2450,
+   -1400,
+   4250,
+   700
+  ],
+  "buildings_osm": 3280,
+  "cam": "3391.6,-348.6,1.7:3391.0,-408.7,2.4",
+  "minutes": 5.1,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 19 shelters 0",
+   "buildings": "2748 of them houses / garages 2190",
+   "lamps": "961 meters 0 parked cars 4454",
+   "landmarks": "2",
+   "litter": "pieces 12494",
+   "trees": "2882 grates 97",
+   "wire": "spans 751"
+  },
+  "t0": "2026-11-29 01:27",
+  "tile": [
+   1,
+   0
+  ]
+ }
+}
