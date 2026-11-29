@@ -1259,6 +1259,7 @@ for ls, w, hw in named:
                         put(meter, pt.x, pt.y, math.atan2(tow.y - pt.y, tow.x - pt.x) - math.pi / 2, "meter", s=0.8); nmeter += 1
                     d += 6.8
         if hw in ("motorway", "trunk", "motorway_link", "trunk_link"): continue
+        if hw in ("primary", "primary_link") and not CORE_T.contains(ls.centroid) and not shopfront_street(ls, w): continue   # no parking on arterials
         try: lane = ls.parallel_offset(w / 2 - 1.2, "left" if sgn > 0 else "right")
         except Exception: continue
         for line in getattr(lane, "geoms", [lane]):
@@ -1601,7 +1602,12 @@ for ls, w, hw in named:
         q = ls.interpolate(d); q2 = ls.interpolate(min(ls.length, d + 1)); a = math.atan2(q2.y - q.y, q2.x - q.x)
         off = rng.uniform(-w / 2 + 1.5, w / 2 - 1.5)
         px, py = q.x - math.sin(a) * off, q.y + math.cos(a) * off
-        if ROADS_P.contains(Point(px, py)): rect(LM["patch"], px, py, a + rng.choice((0, math.pi / 2)), rng.uniform(0.6, 3.0), rng.uniform(0.5, 1.5), 0.016)
+        if ROADS_P.contains(Point(px, py)) and NEAR(px, py):       # clipped to the road, draped on the terrain
+            aa = a + rng.choice((0, math.pi / 2)); hx_, hy_ = rng.uniform(0.6, 3.0), rng.uniform(0.5, 1.5)
+            ca, sa = math.cos(aa), math.sin(aa)
+            pq = Polygon([(px + ca * u - sa * v, py + sa * u + ca * v) for u, v in ((-hx_, -hy_), (hx_, -hy_), (hx_, hy_), (-hx_, hy_))]).intersection(roads.buffer(-0.4))
+            for qq in polys(pq):
+                for t in tris(qq): RB.add(LM["patch"], [(x, y, TZ(x, y) + 0.012) for x, y in t], [[0, 1, 2]])
         d += rng.uniform(20, 70)
 for pgk in polys(roads):
     ring = pgk.exterior; Lr = ring.length; d = rng.uniform(0, 30)

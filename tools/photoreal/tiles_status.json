@@ -363,6 +363,20 @@
    -4
   ]
  },
+ "T_-2_-5": {
+  "bbox": [
+   -2950,
+   -11900,
+   -1150,
+   -9800
+  ],
+  "state": "running",
+  "t0": "2026-11-29 16:48",
+  "tile": [
+   -2,
+   -5
+  ]
+ },
  "T_-2_0": {
   "bbox": [
    -2950,
@@ -812,7 +826,19 @@
    -4750,
    -7700
   ],
-  "state": "running",
+  "buildings_osm": 1101,
+  "cam": "-5659.9,-8743.0,1.7:-5618.7,-8699.5,2.4",
+  "minutes": 2.1,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 0 shelters 0",
+   "buildings": "934 of them houses / garages 781 house parts 1325",
+   "lamps": "584 meters 0 parked cars 2656",
+   "landmarks": "0",
+   "litter": "pieces 6227",
+   "trees": "1153 grates 33",
+   "wire": "spans 474"
+  },
   "t0": "2026-11-29 16:46",
   "tile": [
    -4,

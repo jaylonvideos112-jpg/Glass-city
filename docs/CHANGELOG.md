@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Asphalt patches clipped to the road and draped (no more raised slabs at the curb); no parked cars along arterials outside the core and shop strips.
 * Tile runner covers the whole game map with TILES_ALL=1 (Toledo grid first, then outward; tiles with no game chunk skipped; rural tiles with roads but few buildings are built, not skipped).
 * Dumpsters only behind non-house buildings (shops, apartments, industry), never beside houses.
 * Shop fronts only where there are shops (county commercial land use, OSM shops / retail, the downtown core); apartments, public housing (Weiler Homes), schools, churches and industry get windows on the ground floor too. Trees keep clear of render cameras.
