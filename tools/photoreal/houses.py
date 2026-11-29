@@ -109,8 +109,12 @@ def _hp(name, trim_hex):
 NPARTS = [0]
 
 
+PART_R = float(OPT.get("parts_r", 350))       # previews: 3D parts only near the camera (a full build has them all)
+
+
 def part(name, trim_hex, x, y, z, nx, ny):
     """a house part on a wall: origin bottom centre on the wall plane, its front (+Y after import) along (nx, ny)"""
+    if CAMS0 and clear_of_cams(x, y, PART_R): return
     e = bpy.data.objects.new(name, None); e.instance_type = "COLLECTION"; e.instance_collection = _hp(name, trim_hex)
     e.location = (x, y, z); e.rotation_euler = (0, 0, math.atan2(ny, nx) - math.pi / 2)
     coll("houseparts").objects.link(e); NPARTS[0] += 1
@@ -263,7 +267,7 @@ def real_house(b, pg, L_, ground):
     foot = max(polys(foot), key=lambda q: q.area)
     foot = shapely.geometry.polygon.orient(foot, 1.0)
     base = ground
-    B = MB()
+    B = HB                     # all houses share one mesh per material (thousands of tiny objects cost render memory)
     # ---- walls: every outside edge of every wing, up to that wing's eave (UV: metres along, height above grade)
     others = lambda i: unary_union([w[1] for j, w in enumerate(ws) if j != i]) if len(ws) > 1 else Polygon()
     edges = []           # (ax, ay, bx, by, eave, wing index)
@@ -438,7 +442,9 @@ def real_house(b, pg, L_, ground):
             mx, my = c[0] + u[0] * hu * sg, c[1] + u[1] * hu * sg
             if foot.exterior.distance(Point(mx, my)) > 0.5 or 2 * hv < 3.0: continue
             part("hp_attic", trim_hex, mx + u[0] * sg * 0.01, my + u[1] * sg * 0.01, base + eave + 0.3, u[0] * sg, u[1] * sg)
-    B.done("h_" + key, "houses")
+
+
+HB = MB()
 
 
 def _porch(B, base, sx, sy, ux, uy, nx, ny, pw, rnd, st_, wm, tm, rm, trim_hex):

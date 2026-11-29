@@ -293,8 +293,24 @@ WALLS = [("brick_red", "red_brick_03", (1, 1, 1), 2.0), ("brick_brown", "brick_w
          ("limestone", "large_sandstone_blocks", (1.0, 0.97, 0.9), 3.0), ("precast", "concrete_wall_008", (1.0, 1.0, 0.97), 3.0)]
 
 
+BLOOK = {}       # building key -> photo wall class / colour (bld_looks_keys.json), filled by the building loop
+
+
 def facade_for(key, h, area):
     r = random.Random(shash(key) & 0xffffffff)
+    bl = BLOOK.get(key)
+    if bl and h <= 45:         # the wall seen in the county photo: brick / buff brick / light or grey (precast, block) / painted
+        wc = bl.get("cls"); hexs = bl.get("wall", "#888888").lstrip("#")
+        rgb = tuple((int(hexs[i:i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4))
+        if wc == "brick": kind = WALLS[r.choice([0, 1])]
+        elif wc == "buff": kind = WALLS[r.choice([2, 3])]
+        elif wc in ("light", "grey"): kind = ("photo_%s" % hexs, "concrete_wall_008", tuple(min(1, v * 1.5) for v in rgb), 3.0)
+        else: kind = ("paint_%s" % hexs, "", rgb, 1.0)
+        bay = r.choice([2.2, 2.6, 3.0]); fl = 3.7; gf = 4.6 if area > 120 else 3.6
+        k = (kind[0], bay, fl, gf, False)
+        if k not in FAC:
+            FAC[k] = facade_mat("fac_%s_%d" % (kind[0][:12], len(FAC)), kind[1], tuple(min(1, q) for q in kind[2]), kind[3], bay, fl, gf)
+        return FAC[k]
     if h > 45 and r.random() < 0.6:
         kind = ("curtain", "concrete_wall_008", (0.75, 0.78, 0.8), 3.0)
         cur = True
@@ -726,8 +742,14 @@ for b in D["buildings"]:
     k_ = kind_of(b, pg, L_)
     if k_ == "house": real_house(b, pg, L_, ground); nhouse += 1
     elif k_ == "garage": garage(b["id"], pg, L_, ground); nhouse += 1
-    else: building(b["id"], [(0.0, h, pg)], ground)
+    else:
+        if b.get("blook"): BLOOK[b["id"]] = b["blook"]
+        try: st_ = float(b["tags"].get("c:stories") or 0)
+        except ValueError: st_ = 0
+        if st_ and h > st_ * 4.6 + 4: h = st_ * 4.2 + 1.2          # county storeys over a canopy-inflated LiDAR top
+        building(b["id"], [(0.0, h, pg)], ground)
     foot_all.append(pg); nb += 1
+HB.done("houses", "houses")
 print("buildings", nb, "of them houses / garages", nhouse, "house parts", NPARTS[0])
 foot = unary_union(foot_all)
 

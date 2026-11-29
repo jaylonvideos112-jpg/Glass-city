@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Non-house buildings take their wall from the county photo (brick, buff brick, light / grey precast, painted colour) and their height from the county storeys when LiDAR is inflated; all houses share one mesh per material and previews only place 3D house parts near the camera (render memory).
 * Real houses: county footprints and assessor records, LiDAR wings, photo colours and labels drive every house (`tools/photoreal/houses.py`), dressed with the game's 3D house parts; the first grid pass was discarded and the grid restarted.
 * Sports: artificial-turf / grass football fields with yard lines and hash marks, a running track and bleachers with a press box round stadium fields (Northwood Stadium), courts with lines; houses under tree canopy no longer become 3-storey blocks (classified by eave, roof top capped). Owner-requested views: 914 Freedom St, the FARTA hub, Northwood HS field.
 * Tile runner: builds run with a high OOM score so an out-of-memory kill hits the build, not the runner; a last-resort pass builds and saves a very dense tile without a preview (`norender=1`).
