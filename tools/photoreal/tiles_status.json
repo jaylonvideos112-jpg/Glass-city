@@ -8,8 +8,8 @@
   ],
   "buildings_osm": 1426,
   "cam": "-245.6,-2458.0,1.7:-188.8,-2441.1,2.4",
-  "minutes": 2.7,
-  "state": "redo",
+  "minutes": 2.2,
+  "state": "done",
   "stats": {
    "FARTA": "stops 9 shelters 0",
    "buildings": "1182 of them houses / garages 981 house parts 1099",
@@ -19,7 +19,7 @@
    "trees": "2631 grates 89",
    "wire": "spans 399"
   },
-  "t0": "2026-11-29 10:19",
+  "t0": "2026-11-29 15:46",
   "tile": [
    -1,
    -1
@@ -86,8 +86,8 @@
   ],
   "buildings_osm": 1135,
   "cam": "-229.2,-363.2,1.7:-194.9,-313.9,2.4",
-  "minutes": 4.1,
-  "state": "redo",
+  "minutes": 3.9,
+  "state": "done",
   "stats": {
    "FARTA": "stops 78 shelters 7",
    "buildings": "852 of them houses / garages 103 house parts 23",
@@ -97,7 +97,7 @@
    "trees": "1768 grates 179",
    "wire": "spans 730"
   },
-  "t0": "2026-11-29 09:03",
+  "t0": "2026-11-29 15:35",
   "tile": [
    -1,
    0
@@ -1672,8 +1672,8 @@
   ],
   "buildings_osm": 5568,
   "cam": "1525.4,-2468.6,1.7:1561.6,-2516.1,2.4",
-  "minutes": 6.9,
-  "state": "redo",
+  "minutes": 6.8,
+  "state": "done",
   "stats": {
    "FARTA": "stops 24 shelters 0",
    "buildings": "4979 of them houses / garages 4711 house parts 5663",
@@ -1683,7 +1683,7 @@
    "trees": "2954 grates 164",
    "wire": "spans 866"
   },
-  "t0": "2026-11-29 10:12",
+  "t0": "2026-11-29 15:39",
   "tile": [
    0,
    -1
@@ -1748,7 +1748,19 @@
    2450,
    700
   ],
-  "state": "running",
+  "buildings_osm": 3874,
+  "cam": "1507.7,-384.8,1.7:1543.8,-432.8,2.4",
+  "minutes": 5.1,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 37 shelters 0",
+   "buildings": "3383 of them houses / garages 2974 house parts 4606",
+   "lamps": "949 meters 0 parked cars 4734",
+   "landmarks": "10",
+   "litter": "pieces 12931",
+   "trees": "1887 grates 112",
+   "wire": "spans 715"
+  },
   "t0": "2026-11-29 15:30",
   "tile": [
    0,
@@ -1944,20 +1956,8 @@
    4250,
    700
   ],
-  "buildings_osm": 3345,
-  "cam": "3391.6,-348.6,1.7:3391.0,-408.7,2.4",
-  "minutes": 4.1,
-  "state": "redo",
-  "stats": {
-   "FARTA": "stops 19 shelters 0",
-   "buildings": "2804 of them houses / garages 2495 house parts 1788",
-   "lamps": "962 meters 0 parked cars 4455",
-   "landmarks": "2",
-   "litter": "pieces 12070",
-   "trees": "2924 grates 97",
-   "wire": "spans 752"
-  },
-  "t0": "2026-11-29 10:21",
+  "state": "running",
+  "t0": "2026-11-29 15:48",
   "tile": [
    1,
    0
