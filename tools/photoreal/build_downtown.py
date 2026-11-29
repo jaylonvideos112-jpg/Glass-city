@@ -173,7 +173,8 @@ def mat(name):
 
 
 # ------------------------------------------------------------------ facade shader for generic buildings
-def facade_mat(name, wall_tex, tint, size, bay, floor, gf, curtain=False, cornice=None):
+def facade_mat(name, wall_tex, tint, size, bay, floor, gf, curtain=False, cornice=None, shop=True, win_u=(0.22, 0.78),
+               win_v=(0.22, 0.8), lap=0.0):
     """walls with a window grid driven by UV (u = metres along the wall, v = metres above the building's base):
     punched windows (deep frame shadow, varied blinds / lights per window) above a storefront ground floor;
     curtain=True: glass bands with spandrels instead of punched windows"""
@@ -202,13 +203,14 @@ def facade_mat(name, wall_tex, tint, size, bay, floor, gf, curtain=False, cornic
     if curtain:
         win = math_("MULTIPLY", band(fv, 0.0, 0.72, 0.004), band(fu, 0.02, 0.98, 0.004))
     else:
-        win = math_("MULTIPLY", band(fu, 0.22, 0.78), band(fv, 0.22, 0.8))
+        win = math_("MULTIPLY", band(fu, *win_u), band(fv, *win_v))
     win = math_("MULTIPLY", win, above)
     # storefront: tall glass between thin mullions, a sign band above
     sf = math_("MULTIPLY", band(math_("FRACT", math_("DIVIDE", U, 3.1)), 0.04, 0.96, 0.004), band(math_("DIVIDE", V, gf), 0.08, 0.72, 0.004))
     sf = math_("MULTIPLY", sf, math_("LESS_THAN", V, gf))
+    if not shop: sf = math_("MULTIPLY", sf, 0.0)
     glassm = math_("MAXIMUM", win, sf)
-    frame = math_("SUBTRACT", math_("MULTIPLY", band(fu, 0.18, 0.82), band(fv, 0.18, 0.84)), win, True) if not curtain else math_("MULTIPLY", 0.0, 0.0)
+    frame = math_("SUBTRACT", math_("MULTIPLY", band(fu, win_u[0] - 0.04, win_u[1] + 0.04), band(fv, win_v[0] - 0.04, win_v[1] + 0.04)), win, True) if not curtain else math_("MULTIPLY", 0.0, 0.0)
     frame = math_("MULTIPLY", frame, above)
     # per-window variety: blinds part-down, curtains, a few lit rooms
     cell = N.new("ShaderNodeCombineXYZ"); Lk.new(iu, cell.inputs[0]); Lk.new(iv, cell.inputs[1]); cell.inputs[2].default_value = shash(name) % 97
@@ -225,7 +227,7 @@ def facade_mat(name, wall_tex, tint, size, bay, floor, gf, curtain=False, cornic
     sfc = N.new("ShaderNodeMix"); sfc.data_type = "RGBA"; Lk.new(sf, sfc.inputs["Factor"])
     Lk.new(gcol.outputs["Result"], sfc.inputs["A"]); sfc.inputs["B"].default_value = (0.05, 0.05, 0.05, 1)
     fr = N.new("ShaderNodeMix"); fr.data_type = "RGBA"; Lk.new(frame, fr.inputs["Factor"])
-    Lk.new(col, fr.inputs["A"]); fr.inputs["B"].default_value = (0.03, 0.028, 0.026, 1)    # deep reveal shadow
+    Lk.new(col, fr.inputs["A"]); fr.inputs["B"].default_value = (0.7, 0.7, 0.68, 1) if lap else (0.03, 0.028, 0.026, 1)    # white trim on houses, deep reveal elsewhere
     if cornice is not None:      # a darker stone cornice / parapet cap band at the top (v near the wall height)
         pass
     out = N.new("ShaderNodeMix"); out.data_type = "RGBA"; Lk.new(glassm, out.inputs["Factor"])
@@ -238,6 +240,8 @@ def facade_mat(name, wall_tex, tint, size, bay, floor, gf, curtain=False, cornic
         Lk.new(sp.outputs["Result"], b.inputs["Specular IOR Level"])
     # relief: windows and storefronts read as set into the wall (bump from the window masks, ~10 cm deep)
     hgt = math_("SUBTRACT", 1.0, math_("MINIMUM", math_("ADD", glassm, math_("MULTIPLY", frame, 0.5)), 1.0))
+    if lap:      # lap siding: a 3 cm step every board
+        hgt = math_("ADD", hgt, math_("MULTIPLY", math_("FRACT", math_("DIVIDE", V, lap)), 0.3))
     bp = N.new("ShaderNodeBump"); bp.inputs["Distance"].default_value = 0.1; bp.inputs["Strength"].default_value = 1.0
     Lk.new(hgt, bp.inputs["Height"])
     if nrm:
@@ -345,6 +349,7 @@ area = sbox(X0, Y0, X1, Y1)
 W_ = {"motorway": 22, "trunk": 18, "primary": 16, "secondary": 14, "tertiary": 12, "residential": 10, "unclassified": 10,
       "service": 6, "motorway_link": 8, "trunk_link": 8, "primary_link": 8, "secondary_link": 8, "living_street": 7}
 road_g, side_g, bridges = [], [], []
+CORE_T = sbox(-150, -520, 520, 470)     # downtown business core (wide walks to the curb, meters, lanterns)
 for r in D["roads"]:
     hw = r["tags"].get("highway")
     if hw not in W_: continue
@@ -356,7 +361,10 @@ for r in D["roads"]:
         bridges.append((ls, w, r["tags"])); continue
     road_g.append(g)
     if hw not in ("service", "motorway", "motorway_link", "trunk_link"):
-        side_g.append(ls.buffer(w / 2 + 4.5, cap_style="flat").difference(ls.buffer(w / 2, cap_style="flat")))
+        if hw in ("residential", "unclassified", "living_street") or (hw == "tertiary" and not CORE_T.contains(ls.centroid)):
+            side_g.append(ls.buffer(w / 2 + 4.0, cap_style="flat").difference(ls.buffer(w / 2 + 2.6, cap_style="flat")))   # tree lawn, then a 1.4 m walk
+        else:
+            side_g.append(ls.buffer(w / 2 + 4.5, cap_style="flat").difference(ls.buffer(w / 2, cap_style="flat")))
 roads = unary_union(road_g).buffer(1.0).buffer(-1.0).intersection(area)
 # the river: the same water polygons the game uses (OSM water + the Maumee relation, lidar/water.pkl)
 water = unary_union([g.buffer(0) for g in pickle.load(open(os.path.join(WORK, "lidar", "water.pkl"), "rb"))
@@ -474,11 +482,181 @@ def building(key, tiers, ground):
     B.done("b_" + key, "buildings")
 
 
+# ------------------------------------------------------------------ houses (residential tiles: East Toledo and on)
+# A light house: real walls, gable / hip roof, porch, foundation, chimney as geometry (a few hundred faces), siding laps,
+# trim and windows in the shader. Classified from the footprint and the LiDAR eave height.
+SIDINGS = [((0.82, 0.82, 0.78), "white"), ((0.6, 0.6, 0.57), "grey"), ((0.68, 0.62, 0.5), "beige"), ((0.75, 0.7, 0.48), "yellow"),
+           ((0.5, 0.58, 0.62), "blue"), ((0.42, 0.5, 0.4), "green"), ((0.42, 0.33, 0.25), "brown"), ((0.55, 0.53, 0.5), "taupe")]
+HFAC = {}
+
+
+def house_mat(r):
+    if r.random() < 0.15:
+        k = ("brick", 0)
+        if k not in HFAC: HFAC[k] = facade_mat("house_brick", "red_brick_03", (0.85, 0.8, 0.78), 2.0, 2.6, 2.75, 0.75, shop=False,
+                                               win_u=(0.33, 0.67), win_v=(0.2, 0.78), lap=0.0)
+        return HFAC[k]
+    i = r.randrange(len(SIDINGS)); k = ("sid", i)
+    if k not in HFAC:
+        HFAC[k] = facade_mat("house_" + SIDINGS[i][1], "", SIDINGS[i][0], 1.0, 2.6, 2.75, 0.75, shop=False,
+                             win_u=(0.33, 0.67), win_v=(0.2, 0.78), lap=0.18)
+    return HFAC[k]
+
+
+SHINGLE = plain_mat("shingles", "grey_roof_01", (0.55, 0.53, 0.52), 0.9, 0.0, 3.0)
+SHINGLE_B = plain_mat("shingles_brown", "grey_roof_01", (0.5, 0.38, 0.3), 0.9, 0.0, 3.0)
+TRIM = plain_mat("trim", "", (0.78, 0.78, 0.75), 0.6, 0.0, 1.0)
+FOUND = plain_mat("foundation", "concrete_wall_008", (0.6, 0.58, 0.55), 0.9, 0.0, 1.5)
+CHIM = plain_mat("chimney", "red_brick_03", (0.8, 0.75, 0.72), 0.9, 0.0, 1.5)
+DOOR = plain_mat("door", "", (0.15, 0.08, 0.05), 0.5, 0.0, 1.0)
+GARAGE_DOOR = plain_mat("garage_door", "", (0.7, 0.7, 0.68), 0.5, 0.2, 1.0)
+for _m in (SHINGLE, SHINGLE_B, TRIM, FOUND, GARAGE_DOOR):
+    pass
+ROAD_LINES = [LineString(r_["pts"]) for r_ in D["roads"] if r_["tags"].get("highway") in W_ and r_["tags"].get("highway") != "service"]
+from shapely.strtree import STRtree as _STR
+ROAD_T = _STR(ROAD_LINES)
+
+
+def orient_rect(pg):
+    r = pg.minimum_rotated_rectangle
+    cs = list(r.exterior.coords)[:4]
+    e0 = (cs[1][0] - cs[0][0], cs[1][1] - cs[0][1]); e1 = (cs[2][0] - cs[1][0], cs[2][1] - cs[1][1])
+    l0, l1 = math.hypot(*e0), math.hypot(*e1)
+    if l0 < l1: e0, e1, l0, l1 = e1, e0, l1, l0
+    c = r.centroid
+    return (c.x, c.y), (e0[0] / l0, e0[1] / l0), (e1[0] / l1, e1[1] / l1), l0 / 2, l1 / 2
+
+
+def hbox(B, m, c, u, v, hu, hv, z0, z1, top=True):
+    P = lambda a, b, z: (c[0] + u[0] * a + v[0] * b, c[1] + u[1] * a + v[1] * b, z)
+    V = [P(-hu, -hv, z0), P(hu, -hv, z0), P(hu, hv, z0), P(-hu, hv, z0), P(-hu, -hv, z1), P(hu, -hv, z1), P(hu, hv, z1), P(-hu, hv, z1)]
+    F = [[0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]] + ([[4, 5, 6, 7]] if top else [])
+    B.add(m, V, F)
+
+
+def house(key, pg, L_, ground):
+    r = random.Random(shash(key))
+    c, u, v, hu, hv = orient_rect(pg)
+    # front: the side looking at the nearest street
+    best = None
+    for ax_, hl, ho in ((u, hu, hv), (v, hv, hu), ((-u[0], -u[1]), hu, hv), ((-v[0], -v[1]), hv, hu)):
+        q = Point(c[0] + ax_[0] * (hl + 5), c[1] + ax_[1] * (hl + 5))
+        i = ROAD_T.nearest(q); d = ROAD_LINES[int(i)].distance(q) if i is not None else 99
+        if best is None or d < best[0]: best = (d, ax_, hl, ho)
+    _, n, hd, hw = best
+    t = (-n[1], n[0])
+    eave = max(2.9, min(6.2, float(L_.get("eave", 4.6)))) if L_.get("eave") else (5.6 if hd * hw > 40 else 3.2)
+    h_top = float(L_.get("h", eave + 2.4))
+    flat = L_.get("roof") == "flat" or h_top - eave < 0.6
+    rise = 0.0 if flat else max(1.4, min(h_top - eave, hw * 1.05))
+    wm = house_mat(r)
+    B = MB()
+    base = ground
+    # walls (UV: metres along the wall, height above the ground), with the gable ends carried up into the roof
+    P = lambda a, b, z: (c[0] + n[0] * a + t[0] * b, c[1] + n[1] * a + t[1] * b, z)
+    corners = [P(hd, -hw, 0), P(hd, hw, 0), P(-hd, hw, 0), P(-hd, -hw, 0)]      # front-right ... clockwise seen from above?
+    ring = corners + [corners[0]]
+    run = 0.0
+    side_gable = (not flat) and r.random() < 0.25 and hw > hd * 0.9   # ridge parallel to the street on some
+    for k, (a_, b_) in enumerate(zip(ring, ring[1:])):
+        L = math.hypot(b_[0] - a_[0], b_[1] - a_[1])
+        z0, z1 = base - 0.3, base + eave
+        quad = [(a_[0], a_[1], z0), (b_[0], b_[1], z0), (b_[0], b_[1], z1), (a_[0], a_[1], z1)]
+        uvs = [(run, -0.3), (run + L, -0.3), (run + L, eave), (run, eave)]
+        B.add(wm, quad, [[0, 1, 2, 3]], [uvs])
+        gable_wall = (k in (0, 2)) if not side_gable else (k in (1, 3))
+        if not flat and gable_wall:
+            mx, my = (a_[0] + b_[0]) / 2, (a_[1] + b_[1]) / 2
+            B.add(wm, [(a_[0], a_[1], z1), (b_[0], b_[1], z1), (mx, my, z1 + rise - 0.15)], [[0, 1, 2]],
+                  [[(run, eave), (run + L, eave), (run + L / 2, eave + rise - 0.15)]])
+        run += L
+    # make sure the walls face outward
+    # foundation band, slightly proud of the wall
+    hbox(B, FOUND, c, n, t, hd + 0.03, hw + 0.03, base - 0.3, base + 0.55, top=False)
+    # roof
+    rm = SHINGLE if r.random() < 0.65 else SHINGLE_B
+    ov = 0.35; ze = base + eave
+    if flat:
+        hbox(B, ROOF, c, n, t, hd + 0.05, hw + 0.05, ze, ze + 0.15)
+    else:
+        if side_gable:
+            A, Bv, ha, hb = t, n, hw, hd           # ridge along the street
+        else:
+            A, Bv, ha, hb = n, t, hd, hw           # ridge front to back (East Toledo's usual front gable)
+        Q = lambda a, b, z: (c[0] + A[0] * a + Bv[0] * b, c[1] + A[1] * a + Bv[1] * b, z)
+        hip = r.random() < 0.12
+        e = [Q(-ha - ov, -hb - ov, ze - 0.12), Q(ha + ov, -hb - ov, ze - 0.12), Q(ha + ov, hb + ov, ze - 0.12), Q(-ha - ov, hb + ov, ze - 0.12)]
+        if hip:
+            rl = max(ha - hb, 0.2)
+            r0, r1 = Q(-rl, 0, ze + rise), Q(rl, 0, ze + rise)
+            B.add(rm, e + [r0, r1], [[0, 1, 5, 4], [2, 3, 4, 5], [1, 2, 5], [3, 0, 4]])
+        else:
+            r0, r1 = Q(-ha - ov, 0, ze + rise), Q(ha + ov, 0, ze + rise)
+            B.add(rm, e + [r0, r1], [[0, 1, 5, 4], [2, 3, 4, 5]])
+            B.add(rm, [(x, y, z - 0.06) for x, y, z in e + [r0, r1]], [[4, 5, 1, 0], [5, 4, 3, 2]])     # underside (soffit)
+        # fascia boards along the eaves
+        for a_, b_ in ((e[0], e[1]), (e[2], e[3])):
+            B.add(TRIM, [a_, b_, (b_[0], b_[1], b_[2] - 0.18), (a_[0], a_[1], a_[2] - 0.18)], [[0, 1, 2, 3]])
+    if r.random() < 0.35 and not flat:          # brick chimney through the roof
+        cx_, cy_ = c[0] + t[0] * hw * r.choice((-0.6, 0.6)) - n[0] * hd * 0.3, c[1] + t[1] * hw * r.choice((-0.6, 0.6)) - n[1] * hd * 0.3
+        hbox(B, CHIM, (cx_, cy_), n, t, 0.3, 0.35, ze, ze + rise + 0.9)
+    # front door + porch (deck, posts, roof, steps, railing)
+    fc = (c[0] + n[0] * hd, c[1] + n[1] * hd)
+    dpos = r.uniform(-hw * 0.4, hw * 0.4)
+    hbox(B, DOOR, (fc[0] + t[0] * dpos + n[0] * 0.03, fc[1] + t[1] * dpos + n[1] * 0.03), n, t, 0.03, 0.46, base + 0.75, base + 2.8)
+    if r.random() < 0.8 and hw > 2.5:
+        pw = min(hw - 0.2, r.uniform(2.2, hw)); pd = r.uniform(1.8, 2.6)
+        pc = (fc[0] + n[0] * pd / 2, fc[1] + n[1] * pd / 2)
+        hbox(B, FOUND if r.random() < 0.5 else TRIM, pc, n, t, pd / 2, pw, base - 0.2, base + 0.72)
+        for k in range(3):
+            sc = (fc[0] + n[0] * (pd + 0.15 + k * 0.28), fc[1] + n[1] * (pd + 0.15 + k * 0.28))
+            hbox(B, FOUND, (sc[0] + t[0] * dpos * 0.5, sc[1] + t[1] * dpos * 0.5), n, t, 0.14, 0.6, base - 0.2, base + 0.72 - 0.2 * (k + 1))
+        for e_ in (-1, 1):
+            q = (fc[0] + n[0] * (pd - 0.15) + t[0] * e_ * (pw - 0.15), fc[1] + n[1] * (pd - 0.15) + t[1] * e_ * (pw - 0.15))
+            hbox(B, TRIM, q, n, t, 0.08, 0.08, base + 0.72, base + 3.0)
+            rq = (fc[0] + n[0] * (pd - 0.1) + t[0] * e_ * pw * 0.6, fc[1] + n[1] * (pd - 0.1) + t[1] * e_ * pw * 0.6)
+            hbox(B, TRIM, rq, n, t, 0.03, pw * 0.36, base + 1.55, base + 1.62)
+            hbox(B, TRIM, rq, n, t, 0.03, pw * 0.36, base + 0.8, base + 0.86)
+        hbox(B, rm, pc, n, t, pd / 2 + 0.2, pw + 0.2, base + 3.0, base + 3.12)
+    B.done("h_" + key, "houses")
+
+
+def garage(key, pg, L_, ground):
+    r = random.Random(shash(key))
+    c, u, v, hu, hv = orient_rect(pg)
+    B = MB(); wm = house_mat(r); h = 2.7
+    P = lambda a, b, z: (c[0] + u[0] * a + v[0] * b, c[1] + u[1] * a + v[1] * b, z)
+    cs = [P(-hu, -hv, 0), P(hu, -hv, 0), P(hu, hv, 0), P(-hu, hv, 0)]; run = 0
+    for a_, b_ in zip(cs, cs[1:] + cs[:1]):
+        L = math.hypot(b_[0] - a_[0], b_[1] - a_[1])
+        B.add(FOUND if r.random() < 0.3 else wm, [(a_[0], a_[1], ground - 0.2), (b_[0], b_[1], ground - 0.2), (b_[0], b_[1], ground + h), (a_[0], a_[1], ground + h)],
+              [[0, 1, 2, 3]], [[(run, 3), (run + L, 3), (run + L, 3), (run, 3)]]); run += L      # v=3 keeps windows off garages
+    hbox(B, GARAGE_DOOR, P(0, -hv - 0.02, 0)[:2], u, v, min(hu - 0.3, 1.25), 0.02, ground, ground + 2.1, top=False)
+    Q = lambda a, b, z: (c[0] + u[0] * a + v[0] * b, c[1] + u[1] * a + v[1] * b, z)
+    rise = 1.0; e = [Q(-hu - 0.2, -hv - 0.2, ground + h), Q(hu + 0.2, -hv - 0.2, ground + h), Q(hu + 0.2, hv + 0.2, ground + h), Q(-hu - 0.2, hv + 0.2, ground + h)]
+    B.add(SHINGLE, e + [Q(-hu - 0.2, 0, ground + h + rise), Q(hu + 0.2, 0, ground + h + rise)], [[0, 1, 5, 4], [2, 3, 4, 5]])
+    B.add(wm, [Q(-hu, -hv, ground + h), Q(-hu, hv, ground + h), Q(-hu, 0, ground + h + rise)], [[0, 1, 2]], [[(0, 3), (1, 3), (0.5, 3)]])
+    B.add(wm, [Q(hu, -hv, ground + h), Q(hu, hv, ground + h), Q(hu, 0, ground + h + rise)], [[0, 2, 1]], [[(0, 3), (0.5, 3), (1, 3)]])
+    B.done("g_" + key, "houses")
+
+
+def kind_of(b, pg, L_):
+    """house / garage / block from the footprint, OSM tag and LiDAR"""
+    tag = b["tags"].get("building", "yes")
+    h = float(L_.get("h", 6.0)); A = pg.area
+    if tag in ("garage", "shed", "carport") or (A < 55 and h < 5.5): return "garage"
+    if tag in ("house", "detached", "semidetached_house", "residential", "bungalow") and A < 450: return "house"
+    if tag in ("yes",) and A < 300 and h < 12.5: return "house"
+    return "block"
+
+
 nb = 0
+nhouse = 0
 for key, e in EXACT.items():
     if key in rep_keys: continue
     tiers = []
-    for z0, z1, w in e["tiers"]:
+    for t_ in e["tiers"]:
+        z0, z1, w = t_[:3]
         g = wkt.loads(w)
         if g.is_empty or not g.intersects(area): continue
         tiers.append((z0, z1, g))
@@ -496,9 +674,12 @@ for b in D["buildings"]:
     L_ = b.get("lidar", {})
     h = max(3.5, float(L_.get("h", 8.0)))
     ground = float(L_.get("g", DATUM + TZ(pg.centroid.x, pg.centroid.y))) - DATUM
-    building(b["id"], [(0.0, h, pg)], ground)
+    k_ = kind_of(b, pg, L_)
+    if k_ == "house": house(b["id"], pg, L_, ground); nhouse += 1
+    elif k_ == "garage": garage(b["id"], pg, L_, ground); nhouse += 1
+    else: building(b["id"], [(0.0, h, pg)], ground)
     foot_all.append(pg); nb += 1
-print("buildings", nb)
+print("buildings", nb, "of them houses / garages", nhouse)
 foot = unary_union(foot_all)
 
 # ground layers, cut against each other
@@ -547,7 +728,7 @@ MAT_PAINT_Y = plain_mat("paint_yellow", "", (0.75, 0.55, 0.08), 0.7, 0.0, 1.0)
 MAT_PAINT_W = plain_mat("paint_white", "", (0.6, 0.6, 0.58), 0.7, 0.0, 1.0)
 MAT_POLE = plain_mat("lamp_pole", "", (0.03, 0.035, 0.04), 0.5, 0.8, 1.0)
 CB = MB()
-for p in polys(side_u):
+for p in polys(roads.difference(water.buffer(2))):          # the curb runs along the road edge (tree lawns sit behind it)
     for ring in [p.exterior] + list(p.interiors):
         cs = list(ring.coords)
         for (ax, ay), (bx, by) in zip(cs, cs[1:]):
@@ -824,20 +1005,56 @@ STOPS = json.load(open(os.path.join(WORK, "photoreal", "transit_stops.json")))
 STOP_Z = prep(unary_union([Point(*st["p"]).buffer(15) for st in STOPS if X0 - 20 <= st["p"][0] <= X1 + 20 and Y0 - 20 <= st["p"][1] <= Y1 + 20] or [Polygon()]))
 # lamps at the kerb: acorns every 24 m in the core, cobra heads every 36 m elsewhere (arms reach over the road)
 nmeter = 0
+# outside the core: wooden utility poles (one side of the street, ~38 m apart) carrying the wires and a cobra head
+MAT_WOOD = plain_mat("pole_wood", "", (0.2, 0.15, 0.1), 0.9, 0.0, 1.0)
+dirt(MAT_WOOD, 3.0, 0.4, 0.7, 0.6, (0.09, 0.08, 0.07), stretch=(10, 10, 0.3)) if "dirt" in globals() else None
+wpole = src_coll("wood_pole")
+p2(wpole, "cyl", (0, 0, 5.4), (0.14, 0.14, 5.4), MAT_WOOD, verts=10)
+p2(wpole, "cube", (0, 0, 10.0), (0.05, 1.1, 0.05), MAT_WOOD)                 # crossarm
+for yy in (-0.95, 0.0, 0.95): p2(wpole, "cyl", (0, yy, 10.12), (0.04, 0.04, 0.08), MAT_GALV, verts=6)   # insulators
+p2(wpole, "cyl", (0.35, 0.3, 8.6), (0.3, 0.3, 0.45), MAT_GALV, verts=10)    # pole-top transformer can (some poles)
+p2(wpole, "cyl", (0.9, 0, 7.9), (0.04, 0.04, 0.95), MAT_POLE, (0, math.radians(80), 0))
+p2(wpole, "cube", (1.85, 0, 8.0), (0.38, 0.17, 0.06), MAT_POLE)
+p2(wpole, "cube", (1.85, 0, 7.93), (0.3, 0.12, 0.012), MAT_LED)
+WIRES = []
 for ls, w, hw in named:
+    res_side = 1 if shash((round(ls.coords[0][0]), round(ls.coords[0][1]))) % 2 else -1     # poles on one side only
     for sgn in (-1, 1):
-        try: kerb = ls.parallel_offset(w / 2 + 1.0, "left" if sgn > 0 else "right")
+        res_off = w / 2 + (1.3 if hw in ("residential", "unclassified", "tertiary") else 1.0)
+        try: kerb = ls.parallel_offset(res_off, "left" if sgn > 0 else "right")
         except Exception: continue
         for line in getattr(kerb, "geoms", [kerb]):
-            d = rng.uniform(4, 14)
+            d = rng.uniform(4, 14); prev = None
             while d < line.length:
                 pt = line.interpolate(d)
                 core = CORE_P.contains(pt)
-                if Point(pt).within(area) and on_walk(pt.x, pt.y):
-                    q = line.interpolate(min(line.length, d + 1)); ang = math.atan2(q.y - pt.y, q.x - pt.x)
+                okg = Point(pt).within(area) and not FOOT_P.contains(Point(pt)) and not ROADS_P.contains(Point(pt)) and not WATER_P.contains(Point(pt))
+                if okg and (core or sgn == res_side):
                     tow = ls.interpolate(ls.project(pt)); rot = math.atan2(tow.y - pt.y, tow.x - pt.x)
-                    put(acorn if core else lc, pt.x, pt.y, rot, "lamp"); nl += 1
-                d += 24 if core else 36
+                    if core: put(acorn, pt.x, pt.y, rot, "lamp")
+                    else:
+                        put(wpole, pt.x, pt.y, rot, "utility_pole", z=TZ(pt.x, pt.y))
+                        if prev is not None and math.hypot(pt.x - prev[0], pt.y - prev[1]) < 60:
+                            WIRES.append((prev, (pt.x, pt.y, TZ(pt.x, pt.y)), rot))
+                        prev = (pt.x, pt.y, TZ(pt.x, pt.y))
+                    nl += 1
+                elif not okg: prev = None
+                d += 24 if core else 38
+# sagging wires between neighbouring poles (three conductors on the crossarm)
+if WIRES:
+    cu = bpy.data.curves.new("wires", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = 0.008; cu.bevel_resolution = 0
+    for (ax, ay, az), (bx, by, bz), rot in WIRES:
+        ox, oy = -math.sin(rot), math.cos(rot)      # crossarm axis (pole local y)
+        for k, yy in enumerate((-0.95, 0.0, 0.95)):
+            sp = cu.splines.new("POLY"); sp.points.add(4)
+            for j in range(5):
+                f = j / 4; sag = 4 * f * (1 - f) * (0.55 + 0.05 * k)
+                x = ax + (bx - ax) * f + ox * yy; y = ay + (by - ay) * f + oy * yy; z = az + (bz - az) * f + 10.2 - sag
+                sp.points[j].co = (x, y, z, 1)
+    wo = bpy.data.objects.new("wires", cu); wo.data.materials.append(MAT_POLE); coll("street").objects.link(wo)
+print("wire spans", len(WIRES))
+for ls, w, hw in named:
+    for sgn in (-1, 1):
         # meters: one per parking space on core streets, at the kerb
         if CORE.intersects(ls) and hw not in ("motorway", "trunk", "motorway_link", "trunk_link"):
             try: kerb = ls.parallel_offset(w / 2 + 0.7, "left" if sgn > 0 else "right")
