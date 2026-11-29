@@ -382,7 +382,7 @@ foot_all = []
 rep_here = []
 for r in REPL:
     x, z = r["anchor"]; y = -z
-    if X0 - 50 <= x <= X1 + 50 and Y0 - 50 <= y <= Y1 + 50: rep_here.append(r)
+    if X0 <= x < X1 and Y0 <= y < Y1: rep_here.append(r)
 rep_keys = {r["key"] for r in rep_here}
 
 
@@ -662,6 +662,7 @@ for key, e in EXACT.items():
         tiers.append((z0, z1, g))
     if not tiers: continue
     fp = unary_union([t[2] for t in tiers])
+    if not area.contains(fp.centroid): continue
     if fp.centroid.within(rep_u): continue
     ground = float(e.get("ground", DATUM)) - DATUM
     building(key, tiers, ground)
@@ -670,6 +671,7 @@ exact_u = unary_union([wkt.loads(t[2]) for e in EXACT.values() for t in e["tiers
 for b in D["buildings"]:
     if b["id"] in rep_keys or b["id"] in EXACT: continue
     pg = Polygon(b["ring"]).buffer(0)
+    if pg.is_empty or not area.contains(pg.centroid): continue      # tiles: each building belongs to the tile holding its centre
     if pg.is_empty or not pg.intersects(area) or pg.centroid.within(rep_u) or pg.centroid.within(exact_u): continue
     L_ = b.get("lidar", {})
     h = max(3.5, float(L_.get("h", 8.0)))

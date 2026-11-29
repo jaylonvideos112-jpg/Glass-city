@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Nonstop tile runner `tools/photoreal/run_tiles.py` with progress in `tools/photoreal/tiles_status.json`; buildings / landmarks assigned to one tile by centre.
 * Photoreal map expands to East Toledo (tile ET1): house and garage typologies, tree lawns, wooden utility poles with wires, curbs on the road edge; the builder takes any tile.
 * Downtown 3D grass: instanced blade tiles on lawns near the camera, edge tufts, worn patches; render memory fixes (1K texture cap, shared car meshes, build data freed); stable hashing so builds repeat exactly.
 * Downtown trash and grit: litter, gutter debris and grime, dumpsters and bag piles, manholes, storm drains and puddles, asphalt patches, graffiti; facade relief (window reveals, base grime, belt courses, cornices). Clutter limited to the cameras' surroundings when rendering (`detail_r`).
