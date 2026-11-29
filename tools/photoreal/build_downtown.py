@@ -1357,7 +1357,7 @@ for col_ in ("dumpster_green", "dumpster_blue"):
 bag_c, _ = gltf_coll("trashbag"); cbox_c, cbh = gltf_coll("cardboard_box_01")
 nd = 0
 for r in D["roads"]:
-    if r["tags"].get("highway") != "service": continue
+    if r["tags"].get("highway") != "service" or r["tags"].get("service") in ("driveway", "drive-through", "emergency_access"): continue
     ls = LineString(r["pts"])
     if not ls.intersects(area): continue
     d = rng.uniform(5, 25)
