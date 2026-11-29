@@ -15,7 +15,22 @@ REPO = os.path.join(WORK, "proj"); T = os.path.join(WORK, "photoreal", "tiles");
 STATUS = os.path.join(REPO, "tools", "photoreal", "tiles_status.json")
 TW, TH, AX, AY = 1800, 2100, 650, -1400
 st = json.load(open(STATUS)) if os.path.exists(STATUS) else {}
-order = sorted(((i, j) for i in range(-8, 4) for j in range(-3, 5)), key=lambda t: (t[0] * TW + TW / 2 - 300) ** 2 + (t[1] * TH + TH / 2 - 300) ** 2)
+# the Toledo grid first (i -8..3, j -3..4), then outward over the whole game map (data/manifest.json bbox: x -31.4..24.8 km,
+# y -15.3..21.9 km), tiles with no game chunk skipped
+IR = range(-18, 14) if os.environ.get("TILES_ALL") else range(-8, 4)
+JR = range(-7, 11) if os.environ.get("TILES_ALL") else range(-3, 5)
+order = sorted(((i, j) for i in IR for j in JR), key=lambda t: (not (-8 <= t[0] <= 3 and -3 <= t[1] <= 4),
+               (t[0] * TW + TW / 2 - 300) ** 2 + (t[1] * TH + TH / 2 - 300) ** 2))
+try:
+    _ch = set(tuple(c) for c in json.load(open(os.path.join(REPO, "data", "manifest.json")))["chunks"])
+except Exception:
+    _ch = None
+
+
+def has_game_land(bb):
+    if not _ch: return True
+    return any((cx, cy) in _ch for cx in range(int(bb[0] // 200), int(bb[2] // 200) + 1) for cy in range(int(-bb[3] // 200), int(-bb[1] // 200) + 1)) \
+        or any((cx, cy) in _ch for cx in range(int(bb[0] // 200), int(bb[2] // 200) + 1) for cy in range(int(bb[1] // 200), int(bb[3] // 200) + 1))
 
 
 def save():
@@ -45,6 +60,8 @@ for i, j in order:
     if st.get(key, {}).get("state") in ("done", "empty"): continue
     if done >= MAXT: break
     bb = [AX + i * TW, AY + j * TH, AX + (i + 1) * TW, AY + (j + 1) * TH]
+    if not has_game_land(bb):
+        st[key] = {"tile": [i, j], "bbox": bb, "state": "empty", "note": "outside the game map"}; save(); continue
     st[key] = {"tile": [i, j], "bbox": bb, "state": "running", "t0": time.strftime("%Y-%m-%d %H:%M")}; save()
     aj = os.path.join(T, key + ".json"); t0 = time.time()
     if not os.path.exists(aj):
@@ -54,8 +71,9 @@ for i, j in order:
             st[key].update(state="error", err=r.stderr[-600:]); save(); continue
     nb = len(json.load(open(aj))["buildings"])
     st[key]["buildings_osm"] = nb
-    if nb < 25:
-        st[key].update(state="empty", note="almost no buildings (water / fields)"); os.remove(aj); save(); continue
+    nr = len(json.load(open(aj))["roads"])
+    if nb < 5 and nr < 5:
+        st[key].update(state="empty", note="no buildings or roads (water / open land)"); os.remove(aj); save(); continue
     cam = camera(aj); png = os.path.join(T, key + ".png"); blend = os.path.join(T, key + ".blend")
     args = [os.path.join(WORK, "bpyenv/bin/python"), os.path.join(REPO, "tools/photoreal/build_downtown.py"), "--", aj, WORK, blend]
     log = os.path.join(T, key + ".log")
