@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Shapely overlays retry snapped / made-valid when GEOS fails on messy OSM geometry (tile (3,-2) failed on a park polygon).
 * No dumpsters along house driveways (only alleys, lot aisles and plain service roads).
 * Commercial strips keep curb-to-wall sidewalks (no tree lawn where shops front the street); the tile runner retries a tile with lighter preview settings if the render runs out of memory. Tiles done: (-1,0) Warehouse District, (-1,-1), (1,0).
 * Nonstop tile runner `tools/photoreal/run_tiles.py` with progress in `tools/photoreal/tiles_status.json`; buildings / landmarks assigned to one tile by centre.

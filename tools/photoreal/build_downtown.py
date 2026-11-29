@@ -20,6 +20,27 @@ import numpy as np
 from mathutils import Vector
 import shapely
 import shapely.affinity
+import shapely.errors
+from shapely.geometry.base import BaseGeometry as _BG
+
+
+def _robust(name):
+    """overlay ops that survive GEOS 'unable to determine result dimension' on messy OSM geometry: retry snapped"""
+    orig = getattr(_BG, name)
+
+    def f(self, other, grid_size=None):
+        try:
+            return orig(self, other, grid_size=grid_size)
+        except shapely.errors.GEOSException:
+            a = shapely.make_valid(self); b = shapely.make_valid(other) if isinstance(other, _BG) else other
+            try:
+                return orig(a, b, grid_size=0.01)
+            except shapely.errors.GEOSException:
+                return orig(a.buffer(0), b.buffer(0) if isinstance(b, _BG) else b, grid_size=0.05)
+    setattr(_BG, name, f)
+
+
+for _n in ("difference", "intersection", "union"): _robust(_n)
 from shapely import wkt
 from shapely.geometry import Polygon, MultiPolygon, LineString, Point, box as sbox
 from shapely.ops import unary_union
