@@ -1644,7 +1644,19 @@
    -11950,
    9100
   ],
-  "state": "running",
+  "buildings_osm": 988,
+  "cam": "-12667.2,8057.1,1.7:-12667.4,7997.0,2.4",
+  "minutes": 2.1,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 0 shelters 0",
+   "buildings": "815 of them houses / garages 746 house parts 2063",
+   "lamps": "482 meters 0 parked cars 1981",
+   "landmarks": "0",
+   "litter": "pieces 7420",
+   "trees": "2885 grates 54",
+   "wire": "spans 399"
+  },
   "t0": "2026-11-29 15:28",
   "tile": [
    -8,
