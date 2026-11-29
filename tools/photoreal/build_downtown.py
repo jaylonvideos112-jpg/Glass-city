@@ -19,6 +19,7 @@ import bpy, bmesh
 import numpy as np
 from mathutils import Vector
 import shapely
+import shapely.affinity
 from shapely import wkt
 from shapely.geometry import Polygon, MultiPolygon, LineString, Point, box as sbox
 from shapely.ops import unary_union
@@ -228,10 +229,22 @@ def facade_mat(name, wall_tex, tint, size, bay, floor, gf, curtain=False, cornic
     if "Specular IOR Level" in b.inputs:
         sp = N.new("ShaderNodeMix"); sp.data_type = "FLOAT"; Lk.new(glassm, sp.inputs["Factor"]); sp.inputs["A"].default_value = 0.4; sp.inputs["B"].default_value = 1.0
         Lk.new(sp.outputs["Result"], b.inputs["Specular IOR Level"])
+    # relief: windows and storefronts read as set into the wall (bump from the window masks, ~10 cm deep)
+    hgt = math_("SUBTRACT", 1.0, math_("MINIMUM", math_("ADD", glassm, math_("MULTIPLY", frame, 0.5)), 1.0))
+    bp = N.new("ShaderNodeBump"); bp.inputs["Distance"].default_value = 0.1; bp.inputs["Strength"].default_value = 1.0
+    Lk.new(hgt, bp.inputs["Height"])
     if nrm:
         nm2 = N.new("ShaderNodeMix"); nm2.data_type = "VECTOR"; Lk.new(glassm, nm2.inputs["Factor"])
         geo = N.new("ShaderNodeNewGeometry"); Lk.new(nrm, nm2.inputs["A"]); Lk.new(geo.outputs["Normal"], nm2.inputs["B"])
-        Lk.new(nm2.outputs["Result"], b.inputs["Normal"])
+        Lk.new(nm2.outputs["Result"], bp.inputs["Normal"])
+    Lk.new(bp.outputs["Normal"], b.inputs["Normal"])
+    # splash-back grime: the bottom metre of every wall is darker and dirtier (rain splash, street dirt, dogs)
+    gb = math_("MULTIPLY", math_("MAXIMUM", math_("SUBTRACT", 1.0, math_("DIVIDE", V, 1.1)), 0.0), 0.6)
+    gnz = N.new("ShaderNodeTexNoise"); gnz.inputs["Scale"].default_value = 3.0; Lk.new(uv.outputs["UV"], gnz.inputs["Vector"])
+    gb = math_("MULTIPLY", gb, math_("ADD", gnz.outputs["Fac"], 0.4))
+    gm_ = N.new("ShaderNodeMix"); gm_.data_type = "RGBA"; Lk.new(gb, gm_.inputs["Factor"])
+    Lk.new(out.outputs["Result"], gm_.inputs["A"]); gm_.inputs["B"].default_value = (0.06, 0.055, 0.045, 1)
+    Lk.new(gm_.outputs["Result"], b.inputs["Base Color"])
     return m
 
 
@@ -398,6 +411,9 @@ def wall_uv_quads(B, mtl, ring, z0, z1, base):
         run += L
 
 
+GWALL = []      # ground-floor wall segments (graffiti, bags against the wall)
+
+
 def building(key, tiers, ground):
     """tiers: [(z0_above_ground, z1_above_ground, polygon)]; ground = base z"""
     B = MB()
@@ -409,6 +425,23 @@ def building(key, tiers, ground):
         for p in polys(shapely.geometry.polygon.orient(pg.buffer(0), 1.0)):
             for ring in [p.exterior] + list(p.interiors):
                 wall_uv_quads(B, fm, ring, ground + z0 - (0.4 if z0 < 0.5 else 0.0), ground + z1, ground)
+            # stone belt course over the shop fronts and a projecting cornice at the top (not on glass towers)
+            if "curtain" not in fm.name and z1 - z0 > 5:
+                bands = [(z1 - 0.7, z1 - 0.1, 0.32)]
+                if z0 < 0.5 and z1 > 7: bands.append((4.3, 4.6, 0.14))
+                for b0, b1, out_ in bands:
+                    ob = p.buffer(out_, join_style=2)
+                    for q in polys(ob):
+                        cs = list(q.exterior.coords)
+                        for (ax, ay), (bx, by) in zip(cs, cs[1:]):
+                            B.add(CAP, [(ax, ay, ground + b0), (bx, by, ground + b0), (bx, by, ground + b1), (ax, ay, ground + b1)], [[0, 1, 2, 3]])
+                        for t in tris(q.difference(p)):
+                            B.add(CAP, [(x, y, ground + b1) for x, y in t], [[0, 1, 2]])
+                            B.add(CAP, [(x, y, ground + b0) for x, y in t], [[0, 2, 1]])
+            if z0 < 0.5:
+                cs = list(p.exterior.coords)
+                for (ax, ay), (bx, by) in zip(cs, cs[1:]):
+                    if math.hypot(bx - ax, by - ay) > 5: GWALL.append((ax, ay, bx, by, ground))
             # flat roof + parapet cap + rooftop units
             for t in tris(p):
                 B.add(ROOF if r.random() < 0.6 else ROOF_GRAVEL, [(x, y, ground + z1 - 0.05) for x, y in t], [[0, 1, 2]])
@@ -463,7 +496,7 @@ foot = unary_union(foot_all)
 
 # ground layers, cut against each other
 MAT_ASPH = plain_mat("asphalt", "asphalt_02", (0.8, 0.8, 0.8), 0.9, 0.0, 3.0)
-MAT_SIDE = plain_mat("sidewalk", "concrete_pavement", (1.0, 0.98, 0.95), 0.85, 0.0, 1.8)
+MAT_SIDE = plain_mat("sidewalk", "concrete_pavement", (0.78, 0.76, 0.72), 0.85, 0.0, 1.8)
 MAT_GRASS = plain_mat("grass", "grass_ground", (0.55, 0.75, 0.4), 0.9, 0.0, 2.5)
 MAT_LOT = plain_mat("lot", "asphalt_04", (0.75, 0.75, 0.75), 0.9, 0.0, 3.0)
 MAT_PLAZA = plain_mat("plaza", "brushed_concrete", (0.95, 0.93, 0.9), 0.8, 0.0, 2.5)
@@ -850,7 +883,7 @@ for pt, a, wa, b, wb_ in XP:
             if on_walk(cx, cy): corners.append((cx, cy))
     rng.shuffle(corners)
     for i, (cx, cy) in enumerate(corners):
-        if i < 2 and CORE_P.contains(Point(cx, cy)) or i < 1:
+        if (i < 2 and CORE_P.contains(Point(cx, cy)) or i < 1) and not STOP_Z.contains(Point(cx, cy)):
             put(can_c, cx, cy, rng.uniform(0, 6.28), "litter_bin"); ncan += 1
         elif i == 2 and not any(math.hypot(cx - hx, cy - hy) < 70 for hx, hy in osm_h):
             put(hyd_c, cx, cy, rng.uniform(0, 6.28), "hydrant"); nh += 1
@@ -928,6 +961,283 @@ for mm, s, a, t in ((MAT_ASPH, 0.7, 0.85, (0.015, 0.015, 0.015)), (MAT_SIDE, 1.0
 dirt(MAT_PAINT_W, 0.9, 0.4, 0.7, 0.75, (0.12, 0.12, 0.11)); dirt(MAT_PAINT_Y, 0.9, 0.45, 0.7, 0.6, (0.12, 0.11, 0.09))
 dirt(MAT_GRASS, 0.09, 0.55, 0.68, 0.55, (0.3, 0.26, 0.15))                              # worn patches
 dirt(MAT_SIDE, 0.3, 0.35, 0.6, 0.5, (0.42, 0.4, 0.36))
+
+# ------------------------------------------------------------------ trash and grit (owner 2026-11-28: "add realistic trash and
+# shi to give it more realism and look less flat"): litter piled against walls and curbs, gutter leaves and butts, dumpsters
+# in the alleys, bag piles, manholes, storm drains with puddles, asphalt patches, graffiti, gum on the sidewalks
+def flat_mat(name, rgb, rough=0.7, metal=0.0, transm=0.0):
+    m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (*rgb, 1); b.inputs["Roughness"].default_value = rough; b.inputs["Metallic"].default_value = metal
+    if transm: b.inputs["Transmission Weight"].default_value = transm
+    return m
+
+
+LM = {k: flat_mat(k, *v) for k, v in {
+    "paper": ((0.78, 0.77, 0.72), 0.85), "newsprint": ((0.5, 0.49, 0.46), 0.9), "kraft": ((0.42, 0.3, 0.17), 0.85),
+    "cup_white": ((0.82, 0.82, 0.8), 0.4), "cup_red": ((0.55, 0.04, 0.04), 0.35), "can_red": ((0.5, 0.04, 0.04), 0.3, 0.8),
+    "can_blue": ((0.03, 0.08, 0.35), 0.3, 0.8), "can_silver": ((0.6, 0.6, 0.6), 0.25, 1.0), "bottle_green": ((0.05, 0.2, 0.06), 0.05, 0.0, 0.8),
+    "bottle_brown": ((0.2, 0.08, 0.02), 0.05, 0.0, 0.8), "plastic": ((0.8, 0.82, 0.85), 0.1, 0.0, 0.9), "butt": ((0.78, 0.62, 0.38), 0.8),
+    "leaf_brown": ((0.22, 0.12, 0.04), 0.8), "leaf_yellow": ((0.45, 0.3, 0.05), 0.8), "bag_black": ((0.012, 0.012, 0.014), 0.25),
+    "bag_white": ((0.6, 0.6, 0.58), 0.35), "dumpster_green": ((0.03, 0.12, 0.05), 0.55, 0.3), "dumpster_blue": ((0.02, 0.06, 0.2), 0.55, 0.3),
+    "lid_black": ((0.015, 0.015, 0.015), 0.5), "manhole": ((0.04, 0.035, 0.03), 0.5, 0.7), "drain": ((0.02, 0.02, 0.02), 0.5, 0.7),
+    "patch": ((0.06, 0.06, 0.06), 0.75), "puddle": ((0.02, 0.02, 0.02), 0.02), "grime": ((0.03, 0.028, 0.022), 0.6), "stain": ((0.05, 0.045, 0.035), 0.5)}.items()}
+dirt(LM["dumpster_green"], 2.0, 0.4, 0.7, 0.8, (0.2, 0.1, 0.04)); dirt(LM["dumpster_blue"], 2.0, 0.4, 0.7, 0.8, (0.2, 0.1, 0.04))
+dirt(LM["manhole"], 4.0, 0.4, 0.7, 0.6, (0.15, 0.07, 0.03))
+dirt(LM["patch"], 0.8, 0.5, 0.7, 0.5, (0.02, 0.02, 0.02))
+# the manhole and drain faces get a cast pattern from the bump of a brick/checker texture
+for k, sc in (("manhole", 14.0), ("drain", 18.0)):
+    nt_ = LM[k].node_tree; ck = nt_.nodes.new("ShaderNodeTexChecker"); ck.inputs["Scale"].default_value = sc
+    bpn = nt_.nodes.new("ShaderNodeBump"); bpn.inputs["Distance"].default_value = 0.01
+    nt_.links.new(ck.outputs["Fac"], bpn.inputs["Height"]); nt_.links.new(bpn.outputs["Normal"], nt_.nodes["Principled BSDF"].inputs["Normal"])
+for k in ("grime", "stain"):
+    nt_ = LM[k].node_tree; nz = nt_.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 2.5; nz.inputs["Detail"].default_value = 6
+    mr = nt_.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0.35; mr.inputs["From Max"].default_value = 0.6
+    mr.inputs["To Max"].default_value = 0.95
+    nt_.links.new(nz.outputs["Fac"], mr.inputs["Value"]); nt_.links.new(mr.outputs["Result"], nt_.nodes["Principled BSDF"].inputs["Alpha"])
+LB = MB()
+# fine clutter is heavy (hundreds of thousands of pieces): when rendering, it is only built near the cameras
+# (detail_r metres, default 300); without cameras (full build for conversion) it is built everywhere
+CAMS = [tuple(map(float, c.split(":")[0].split(",")[:2])) for c in OPT.get("cam", "").split(";") if c]
+DR = float(OPT.get("detail_r", 300))
+
+
+def NEAR(x, y):
+    return not CAMS or any((x - cx) ** 2 + (y - cy) ** 2 < DR * DR for cx, cy in CAMS)
+
+
+NEAR_G = unary_union([Point(cx, cy).buffer(DR) for cx, cy in CAMS]) if CAMS else area
+
+
+def lbox(m, x, y, a, hx, hy, z0, z1):
+    ca, sa = math.cos(a), math.sin(a)
+    V = [(x + ca * u - sa * v, y + sa * u + ca * v) for u, v in ((-hx, -hy), (hx, -hy), (hx, hy), (-hx, hy))]
+    V = [(px, py, z0) for px, py in V] + [(px, py, z1) for px, py in V]
+    LB.add(LM[m], V, [[0, 3, 2, 1], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]])
+
+
+def lcyl(m, x, y, a, r, L, z, n=8, upright=False):
+    """a can / bottle / cup / butt: lying on its side along angle a (or standing)"""
+    ca, sa = math.cos(a), math.sin(a); V = []; F = []
+    for end in (-L / 2, L / 2):
+        for i in range(n):
+            t = 2 * math.pi * i / n; u, w = r * math.cos(t), r * math.sin(t)
+            if upright: V.append((x + u, y + w, z + L / 2 + end))
+            else: V.append((x + ca * end - sa * u, y + sa * end + ca * u, z + r + w))
+    for i in range(n):
+        j = (i + 1) % n; F.append([i, j, n + j, n + i])
+    F.append(list(range(n - 1, -1, -1))); F.append(list(range(n, 2 * n)))
+    LB.add(LM[m], V, F)
+
+
+def lcrumple(m, x, y, r, z):
+    """crumpled paper / plastic: a jittered octahedron-ish ball, squashed"""
+    pts = [(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1), (0.6, 0.6, 0.5), (-0.6, -0.6, 0.5), (0.6, -0.6, -0.4), (-0.6, 0.6, -0.4)]
+    V = [(x + r * px * rng.uniform(0.6, 1.3), y + r * py * rng.uniform(0.6, 1.3), z + r * 0.7 + r * 0.7 * pz * rng.uniform(0.5, 1.2)) for px, py, pz in pts]
+    F = [[0, 2, 4], [2, 1, 4], [1, 3, 4], [3, 0, 4], [2, 0, 5], [1, 2, 5], [3, 1, 5], [0, 3, 5]]
+    LB.add(LM[m], V, F)
+
+
+def lflat(m, x, y, a, hx, hy, z, curl=0.01):
+    ca, sa = math.cos(a), math.sin(a)
+    V = [(x + ca * u - sa * v, y + sa * u + ca * v, z + (curl if (u > 0) == (v > 0) else 0.002)) for u, v in ((-hx, -hy), (hx, -hy), (hx, hy), (-hx, hy))]
+    LB.add(LM[m], V, [[0, 1, 2, 3]])
+
+
+def litter(x, y, z, kind=None):
+    if not NEAR(x, y): return
+    a = rng.uniform(0, 6.28)
+    k = kind or rng.choices(["paper", "news", "cup", "can", "bottle", "butt", "leaf", "bag", "wrapper"],
+                            [14, 5, 8, 7, 4, 20, 18, 4, 10])[0]
+    if k == "paper": lcrumple(rng.choice(["paper", "paper", "kraft"]), x, y, rng.uniform(0.03, 0.06), z)
+    elif k == "news": lflat("newsprint", x, y, a, rng.uniform(0.15, 0.28), rng.uniform(0.12, 0.2), z + 0.003, 0.03)
+    elif k == "cup": lcyl(rng.choice(["cup_white", "cup_white", "cup_red"]), x, y, a, 0.042, 0.11, z)
+    elif k == "can": lcyl(rng.choice(["can_red", "can_blue", "can_silver"]), x, y, a, 0.033, 0.12, z)
+    elif k == "bottle": lcyl(rng.choice(["bottle_green", "bottle_brown", "plastic"]), x, y, a, 0.035, 0.24, z)
+    elif k == "butt": lcyl("butt", x, y, a, 0.004, 0.03, z, n=5)
+    elif k == "leaf": lflat(rng.choice(["leaf_brown", "leaf_brown", "leaf_yellow"]), x, y, a, 0.04, 0.025, z + 0.002, 0.008)
+    elif k == "bag": lcrumple(rng.choice(["plastic", "bag_white"]), x, y, rng.uniform(0.07, 0.12), z)
+    else: lflat(rng.choice(["paper", "kraft", "cup_red"]), x, y, a, 0.06, 0.04, z + 0.004, 0.012)
+
+
+nlit = 0
+# along every sidewalk edge: the building side and the curb side collect the most
+for pgk in polys(side_u.intersection(NEAR_G)):
+    for ring in [pgk.exterior] + list(pgk.interiors):
+        Lr = ring.length; d = 0.0
+        while d < Lr:
+            d += rng.expovariate(1 / 0.55)
+            q = ring.interpolate(d % Lr)
+            ox, oy = rng.uniform(-0.45, 0.45), rng.uniform(-0.45, 0.45)
+            if not SIDE_P.contains(Point(q.x + ox, q.y + oy)): continue
+            litter(q.x + ox, q.y + oy, TZ(q.x, q.y) + 0.15); nlit += 1
+            if rng.random() < 0.15:          # a little drift of butts / leaves / wrappers
+                for _ in range(rng.randint(8, 25)):
+                    px, py = q.x + ox + rng.gauss(0, 0.35), q.y + oy + rng.gauss(0, 0.35)
+                    if SIDE_P.contains(Point(px, py)): litter(px, py, TZ(px, py) + 0.15, rng.choice(["butt", "butt", "leaf", "wrapper"])); nlit += 1
+    # loose scatter across the open sidewalk, gum and butts mostly
+    for _ in range(int(pgk.area * 0.012)):
+        minx, miny, maxx, maxy = pgk.bounds; px, py = rng.uniform(minx, maxx), rng.uniform(miny, maxy)
+        if SIDE_P.contains(Point(px, py)): litter(px, py, TZ(px, py) + 0.15, rng.choice(["butt", "butt", "leaf", "wrapper", "paper"])); nlit += 1
+SB = MB()
+for pgk in polys(side_u.intersection(NEAR_G)):
+    for t in tris(pgk.difference(pgk.buffer(-0.35)).intersection(foot.buffer(0.4))):
+        SB.add(LM["grime"], [(x, y, TZ(x, y) + 0.17) for x, y in t], [[0, 1, 2]])
+    for _ in range(int(pgk.area * 0.15)):
+        minx, miny, maxx, maxy = pgk.bounds; px, py = rng.uniform(minx, maxx), rng.uniform(miny, maxy)
+        blob = shapely.affinity.scale(Point(px, py).buffer(rng.uniform(0.15, 0.7), 5), rng.uniform(0.6, 1.6), rng.uniform(0.6, 1.6)).intersection(pgk)
+        for qq in polys(blob):
+            for t in tris(qq): SB.add(LM["stain"], [(x, y, TZ(x, y) + 0.168) for x, y in t], [[0, 1, 2]])
+SB.done("sidewalk_grime", "ground")
+# gutters: leaves, butts, cups, cans pushed against the curb, plus a dark wet grime strip
+GB = MB()
+for pgk in polys(roads.intersection(NEAR_G)):
+    for ring in [pgk.exterior] + list(pgk.interiors):
+        Lr = ring.length; d = 0.0
+        while d < Lr:
+            d += rng.expovariate(1 / 0.3)
+            q = ring.interpolate(d % Lr)
+            ox, oy = rng.uniform(-0.3, 0.3), rng.uniform(-0.3, 0.3)
+            if not ROADS_P.contains(Point(q.x + ox, q.y + oy)): continue
+            litter(q.x + ox, q.y + oy, TZ(q.x, q.y) + 0.033, rng.choices(["leaf", "butt", "paper", "cup", "can", "wrapper", "bottle"], [40, 20, 10, 6, 6, 12, 3])[0]); nlit += 1
+        strip_ = ring.buffer(0.45, cap_style="flat").intersection(pgk)
+        for q in polys(strip_):
+            for t in tris(q): GB.add(LM["grime"], [(x, y, TZ(x, y) + 0.03) for x, y in t], [[0, 1, 2]])
+GB.done("gutter_grime", "ground")
+dirt(LM["grime"], 1.5, 0.35, 0.65, 1.0, (0.12, 0.11, 0.09))
+print("litter pieces", nlit)
+
+# alleys and lots: dumpsters (green or blue, rusty, lids half open) with bags and boxes around them
+dump = []
+for col_ in ("dumpster_green", "dumpster_blue"):
+    c = src_coll(col_)
+    p2(c, "cube", (0, 0, 0.7), (0.95, 0.6, 0.55), LM[col_])
+    p2(c, "cube", (0, -0.1, 1.33), (0.97, 0.62, 0.03), LM["lid_black"], rot=(math.radians(-8), 0, 0))
+    for sx in (-0.8, 0.8):
+        for sy in (-0.45, 0.45): p2(c, "cyl", (sx, sy, 0.08), (0.08, 0.08, 0.04), LM["lid_black"], rot=(math.radians(90), 0, 0))
+    p2(c, "cube", (1.0, 0, 0.9), (0.05, 0.4, 0.04), LM[col_])
+    dump.append(c)
+bag_c, _ = gltf_coll("trashbag"); cbox_c, cbh = gltf_coll("cardboard_box_01")
+nd = 0
+for r in D["roads"]:
+    if r["tags"].get("highway") != "service": continue
+    ls = LineString(r["pts"])
+    if not ls.intersects(area): continue
+    d = rng.uniform(5, 25)
+    while d < ls.length:
+        sgn = rng.choice((-1, 1)); q = ls.interpolate(d); q2 = ls.interpolate(min(ls.length, d + 1))
+        ax_, ay_ = q2.x - q.x, q2.y - q.y; n = math.hypot(ax_, ay_) or 1; ax_, ay_ = ax_ / n, ay_ / n
+        alley = r["tags"].get("service") == "alley"
+        off = 2.0 if alley else 4.4
+        px, py = q.x - ay_ * sgn * off, q.y + ax_ * sgn * off
+        if NEAR(px, py) and area.contains(Point(px, py)) and not FOOT_P.contains(Point(px, py)) and (alley or not ROADS_P.contains(Point(px, py))) and not WATER_P.contains(Point(px, py)):
+            ang = math.atan2(ay_, ax_)
+            put(rng.choice(dump), px, py, ang, "dumpster", z=TZ(px, py)); nd += 1
+            for _ in range(rng.randint(1, 6)):
+                bx, by = px + rng.gauss(0, 1.0), py + rng.gauss(0, 1.0)
+                put(bag_c, bx, by, rng.uniform(0, 6.28), "trash_bag", s=rng.uniform(0.8, 1.15), z=TZ(bx, by))
+            for _ in range(rng.randint(0, 3)):
+                bx, by = px + rng.gauss(0, 1.3), py + rng.gauss(0, 1.3)
+                put(cbox_c, bx, by, rng.uniform(0, 6.28), "box", s=rng.uniform(0.35, 0.6) / max(cbh, 0.1), z=TZ(bx, by))
+            for _ in range(rng.randint(6, 20)):
+                litter(px + rng.gauss(0, 1.8), py + rng.gauss(0, 1.8), TZ(px, py) + 0.005); nlit += 1
+        d += rng.uniform(30, 70)
+# bag piles out front for pickup, against the shop walls on the core streets
+nbag = 0
+for ax, ay, bx, by, g in GWALL:
+    if rng.random() > 0.05 or not NEAR(ax, ay): continue
+    t = rng.uniform(0.2, 0.8); x, y = ax + (bx - ax) * t, ay + (by - ay) * t
+    L = math.hypot(bx - ax, by - ay); nx, ny = (by - ay) / L, -(bx - ax) / L
+    for _ in range(rng.randint(2, 7)):
+        px, py = x + nx * rng.uniform(0.4, 1.1) + (bx - ax) / L * rng.gauss(0, 0.7), y + ny * rng.uniform(0.4, 1.1) + (by - ay) / L * rng.gauss(0, 0.7)
+        if on_walk(px, py): put(bag_c, px, py, rng.uniform(0, 6.28), "trash_bag", s=rng.uniform(0.8, 1.15)); nbag += 1
+print("dumpsters", nd, "bags out front", nbag)
+
+# road furniture: manholes on the centre lines, storm drains at the curbs with puddles, patched utility cuts
+RB = MB()
+
+
+def disc(m, x, y, r, dz, n=16):
+    if not NEAR(x, y): return
+    V = [(x, y, TZ(x, y) + dz)] + [(x + r * math.cos(2 * math.pi * i / n), y + r * math.sin(2 * math.pi * i / n), TZ(x, y) + dz) for i in range(n)]
+    RB.add(m, V, [[0, i + 1, (i + 1) % n + 1] for i in range(n)])
+
+
+def rect(m, x, y, a, hx, hy, dz):
+    if not NEAR(x, y): return
+    ca, sa = math.cos(a), math.sin(a)
+    V = [(x + ca * u - sa * v, y + sa * u + ca * v) for u, v in ((-hx, -hy), (hx, -hy), (hx, hy), (-hx, hy))]
+    RB.add(m, [(px, py, TZ(px, py) + dz) for px, py in V], [[0, 1, 2, 3]])
+
+
+nm = ndr = 0
+for ls, w, hw in named:
+    d = rng.uniform(10, 40)
+    while d < ls.length:
+        q = ls.interpolate(d)
+        if area.contains(q) and ROADS_P.contains(q):
+            disc(LM["manhole"], q.x + rng.uniform(-1.5, 1.5), q.y + rng.uniform(-1.5, 1.5), 0.33, 0.035); nm += 1
+        d += rng.uniform(45, 90)
+    d = rng.uniform(5, 40)
+    while d < ls.length:      # utility cut patches across the lanes
+        q = ls.interpolate(d); q2 = ls.interpolate(min(ls.length, d + 1)); a = math.atan2(q2.y - q.y, q2.x - q.x)
+        off = rng.uniform(-w / 2 + 1.5, w / 2 - 1.5)
+        px, py = q.x - math.sin(a) * off, q.y + math.cos(a) * off
+        if ROADS_P.contains(Point(px, py)): rect(LM["patch"], px, py, a + rng.choice((0, math.pi / 2)), rng.uniform(0.6, 3.0), rng.uniform(0.5, 1.5), 0.028)
+        d += rng.uniform(20, 70)
+for pgk in polys(roads):
+    ring = pgk.exterior; Lr = ring.length; d = rng.uniform(0, 30)
+    while d < Lr:
+        q = ring.interpolate(d); q2 = ring.interpolate((d + 1) % Lr); a = math.atan2(q2.y - q.y, q2.x - q.x)
+        px, py = q.x - math.sin(a) * 0.3, q.y + math.cos(a) * 0.3
+        if not ROADS_P.contains(Point(px, py)): px, py = q.x + math.sin(a) * 0.3, q.y - math.cos(a) * 0.3
+        if ROADS_P.contains(Point(px, py)) and area.contains(Point(px, py)):
+            rect(LM["drain"], px, py, a, 0.45, 0.22, 0.036); ndr += 1
+            if rng.random() < 0.45:      # standing water at the drain
+                pud = Point(px, py).buffer(rng.uniform(0.6, 1.8), 6)
+                pud = shapely.affinity.scale(pud, rng.uniform(1.2, 2.2), rng.uniform(0.5, 0.9))
+                pud = shapely.affinity.rotate(pud, math.degrees(a)).intersection(roads)
+                for qq in polys(pud):
+                    for t in tris(qq): RB.add(LM["puddle"], [(x, y, TZ(x, y) + 0.032) for x, y in t], [[0, 1, 2]])
+        d += rng.uniform(40, 80)
+RB.done("road_bits", "ground")
+LB.done("litter", "litter")
+print("manholes", nm, "drains", ndr)
+
+# graffiti tags on blank ground-floor walls (original scribbles drawn here, nothing copied)
+GD = os.path.join(WORK, "photoreal", "assets", "graffiti"); os.makedirs(GD, exist_ok=True)
+gmats = []
+for i in range(8):
+    f = os.path.join(GD, "tag_%d.png" % i)
+    if not os.path.exists(f):
+        gr = random.Random(100 + i); W_i, H_i = 512, 256
+        im = Image.new("RGBA", (W_i, H_i), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
+        colr = gr.choice([(20, 20, 20), (200, 30, 40), (40, 90, 200), (230, 200, 40), (240, 240, 240), (120, 40, 160), (30, 150, 60)])
+        x = 30
+        for _ in range(gr.randint(4, 7)):           # letter-like strokes, a fat outline style for some
+            pts = [(x + gr.randint(-10, 50), gr.randint(40, 210)) for _ in range(gr.randint(3, 6))]
+            wdt = gr.randint(6, 18)
+            if i % 3 == 0: dr.line(pts, fill=(255, 255, 255, 255), width=wdt + 10, joint="curve")
+            dr.line(pts, fill=(*colr, 255), width=wdt, joint="curve")
+            x += gr.randint(55, 85)
+        dr.line([(25, gr.randint(200, 235)), (x, gr.randint(190, 235))], fill=(*colr, 230), width=5)    # underline swoosh
+        for _ in range(40):           # overspray dots
+            px, py = gr.randint(0, W_i), gr.randint(0, H_i); dr.ellipse([px, py, px + 2, py + 2], fill=(*colr, 160))
+        im.save(f)
+    m = bpy.data.materials.new("graffiti_%d" % i); m.use_nodes = True; nt_ = m.node_tree
+    tx = nt_.nodes.new("ShaderNodeTexImage"); tx.image = img(f); bsdf = nt_.nodes["Principled BSDF"]
+    nt_.links.new(tx.outputs["Color"], bsdf.inputs["Base Color"]); nt_.links.new(tx.outputs["Alpha"], bsdf.inputs["Alpha"])
+    bsdf.inputs["Roughness"].default_value = 0.8
+    gmats.append(m)
+GG = MB(); ng = 0
+for ax, ay, bx, by, g in GWALL:
+    if rng.random() > 0.09 or not NEAR(ax, ay): continue
+    L = math.hypot(bx - ax, by - ay); ux, uy = (bx - ax) / L, (by - ay) / L; nx, ny = uy, -ux
+    w = rng.uniform(1.6, min(4.5, L - 0.5)); t0 = rng.uniform(0.2, L - w - 0.2); z0 = g + rng.uniform(0.3, 0.9); h = w * 0.5
+    x0, y0 = ax + ux * t0 + nx * 0.03, ay + uy * t0 + ny * 0.03
+    V = [(x0, y0, z0), (x0 + ux * w, y0 + uy * w, z0), (x0 + ux * w, y0 + uy * w, z0 + h), (x0, y0, z0 + h)]
+    GG.add(rng.choice(gmats), V, [[0, 1, 2, 3]], [[(0, 0), (1, 0), (1, 1), (0, 1)]]); ng += 1
+GG.done("graffiti", "buildings")
+print("graffiti", ng)
 
 # ------------------------------------------------------------------ sky, sun, save, render
 w = bpy.data.worlds.new("sky"); SC.world = w; w.use_nodes = True
