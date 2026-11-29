@@ -645,7 +645,7 @@
    4900
   ],
   "state": "running",
-  "t0": "2026-11-29 04:53",
+  "t0": "2026-11-29 05:21",
   "tile": [
    -4,
    2
@@ -1204,7 +1204,19 @@
    7850,
    -3500
   ],
-  "state": "running",
+  "buildings_osm": 603,
+  "cam": "6850.6,-4268.8,1.7:6848.9,-4328.8,2.4",
+  "minutes": 1.6,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 0 shelters 0",
+   "buildings": "490 of them houses / garages 444",
+   "lamps": "261 meters 0 parked cars 1310",
+   "landmarks": "0",
+   "litter": "pieces 3515",
+   "trees": "1958 grates 17",
+   "wire": "spans 215"
+  },
   "t0": "2026-11-29 05:19",
   "tile": [
    3,
