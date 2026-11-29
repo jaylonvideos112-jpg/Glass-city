@@ -15,7 +15,6 @@ REPO = os.path.join(WORK, "proj"); T = os.path.join(WORK, "photoreal", "tiles");
 STATUS = os.path.join(REPO, "tools", "photoreal", "tiles_status.json")
 TW, TH, AX, AY = 1800, 2100, 650, -1400
 st = json.load(open(STATUS)) if os.path.exists(STATUS) else {}
-st.setdefault("ET1", {"tile": [0, 0], "bbox": [650, -1400, 2450, 700], "state": "done", "note": "built 2026-11-28 (et1.json)"})
 order = sorted(((i, j) for i in range(-8, 4) for j in range(-3, 5)), key=lambda t: (t[0] * TW + TW / 2 - 300) ** 2 + (t[1] * TH + TH / 2 - 300) ** 2)
 
 
@@ -43,7 +42,7 @@ def camera(area_json):
 done = 0
 for i, j in order:
     key = "T_%d_%d" % (i, j)
-    if (i, j) == (0, 0) or st.get(key, {}).get("state") in ("done", "empty"): continue
+    if st.get(key, {}).get("state") in ("done", "empty"): continue
     if done >= MAXT: break
     bb = [AX + i * TW, AY + j * TH, AX + (i + 1) * TW, AY + (j + 1) * TH]
     st[key] = {"tile": [i, j], "bbox": bb, "state": "running", "t0": time.strftime("%Y-%m-%d %H:%M")}; save()
