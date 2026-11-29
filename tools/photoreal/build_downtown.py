@@ -54,6 +54,13 @@ X0, Y0, X1, Y1 = D["bbox"]
 DATUM = 176.0
 WATER_Z = -1.6
 rng = random.Random(11)
+CAMS0 = [tuple(map(float, c.split(":")[0].split(",")[:2])) for c in OPT.get("cam", "").split(";") if c]
+
+
+def clear_of_cams(x, y, r):
+    """keep the render cameras out of parked cars and poles"""
+    return all((x - cx) ** 2 + (y - cy) ** 2 > r * r for cx, cy in CAMS0)
+
 import zlib
 
 
@@ -679,11 +686,16 @@ def kind_of(b, pg, L_):
     h = float(L_.get("h", 6.0)); A = pg.area
     if tag in ("garage", "shed", "carport") or (A < 55 and h < 5.5): return "garage"
     if tag in ("house", "detached", "semidetached_house", "residential", "bungalow") and A < 450: return "house"
+    luc = b["tags"].get("c:luc", ""); ccls = b["tags"].get("c:cls", "")
+    if (luc[:1] == "5" or ccls == "R") and A < 650 and tag not in ("garage", "shed", "apartments"): return "house"   # county: residential parcel
+    if luc and luc[:1] != "5" and ccls and ccls != "R": return "block"
     if tag in ("yes",) and A < 300 and h < 12.5: return "house"
     # LiDAR height over a house is often the tree canopy above it: trust the eave on small footprints
     if tag in ("yes", "house", "residential", "detached") and A < 330 and float(L_.get("eave", 99)) < 7.5: return "house"
     return "block"
 
+
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "houses.py")).read())      # real houses
 
 nb = 0
 nhouse = 0
@@ -712,11 +724,11 @@ for b in D["buildings"]:
     h = max(3.5, float(L_.get("h", 8.0)))
     ground = float(L_.get("g", DATUM + TZ(pg.centroid.x, pg.centroid.y))) - DATUM
     k_ = kind_of(b, pg, L_)
-    if k_ == "house": house(b["id"], pg, L_, ground); nhouse += 1
+    if k_ == "house": real_house(b, pg, L_, ground); nhouse += 1
     elif k_ == "garage": garage(b["id"], pg, L_, ground); nhouse += 1
     else: building(b["id"], [(0.0, h, pg)], ground)
     foot_all.append(pg); nb += 1
-print("buildings", nb, "of them houses / garages", nhouse)
+print("buildings", nb, "of them houses / garages", nhouse, "house parts", NPARTS[0])
 foot = unary_union(foot_all)
 
 # ground layers, cut against each other
@@ -1162,7 +1174,7 @@ for ls, w, hw in named:
                 pt = line.interpolate(d)
                 core = CORE_P.contains(pt)
                 okg = Point(pt).within(area) and not FOOT_P.contains(Point(pt)) and not ROADS_P.contains(Point(pt)) and not WATER_P.contains(Point(pt))
-                if okg and (core or sgn == res_side):
+                if okg and (core or sgn == res_side) and clear_of_cams(pt.x, pt.y, 3.0):
                     tow = ls.interpolate(ls.project(pt)); rot = math.atan2(tow.y - pt.y, tow.x - pt.x)
                     if core: put(acorn, pt.x, pt.y, rot, "lamp")
                     else:
@@ -1208,7 +1220,7 @@ for ls, w, hw in named:
             while d < line.length:
                 pt = line.interpolate(d)
                 busy = any(Point(pt).distance(o) < (wo / 2 + 9) for o, wo, _ in named if o is not ls and o.distance(pt) < 40)
-                if rng.random() < 0.55 and not busy and not STOP_Z.contains(pt) and Point(pt).within(roads) and not Point(pt).within(water):
+                if rng.random() < 0.55 and not busy and clear_of_cams(pt.x, pt.y, 6.0) and not STOP_Z.contains(pt) and Point(pt).within(roads) and not Point(pt).within(water):
                     c, rot0, L, _ = rng.choices(fleet, weights=[q[3] for q in fleet])[0]
                     q = line.interpolate(min(line.length, d + 1)); ang = math.atan2(q.y - pt.y, q.x - pt.x)
                     e = bpy.data.objects.new("car", None); e.instance_type = "COLLECTION"; e.instance_collection = c
@@ -1309,13 +1321,14 @@ def dirt(mtl, scale, lo, hi, amount, tint, zmask=None, stretch=None):
     Lk.new(src_, mx.inputs["A"]); mx.inputs["B"].default_value = (*tint, 1); Lk.new(mx.outputs["Result"], b.inputs["Base Color"])
 
 
-for mm in list(FAC.values()) + [M[k] for k in M if not k.startswith("glass")]:
+for mm in list(FAC.values()) + [M[k] for k in M if not k.startswith("glass")] + list(HWALL.values()):
     dirt(mm, 1.0, 0.5, 0.68, 0.4, (0.17, 0.14, 0.11), stretch=(12, 12, 0.25))      # rain streaks
     dirt(mm, 0.6, 0.4, 0.7, 0.45, (0.2, 0.17, 0.14))                                  # soot, blotches
 for mm, s, a, t in ((MAT_ASPH, 0.7, 0.85, (0.015, 0.015, 0.015)), (MAT_SIDE, 1.0, 0.7, (0.07, 0.065, 0.06)),
                     (MAT_LOT, 0.7, 0.85, (0.02, 0.02, 0.02)), (MAT_PLAZA, 0.8, 0.6, (0.1, 0.09, 0.08))):
     dirt(mm, s, 0.55, 0.66, a, t)                                                    # oil, gum, stains
 dirt(MAT_PAINT_W, 0.9, 0.4, 0.7, 0.75, (0.12, 0.12, 0.11)); dirt(MAT_PAINT_Y, 0.9, 0.45, 0.7, 0.6, (0.12, 0.11, 0.09))
+for mm in list(HTRIM.values()) + list(HROOF.values()): dirt(mm, 1.5, 0.5, 0.7, 0.4, (0.16, 0.14, 0.12))
 dirt(MAT_GRASS, 0.09, 0.55, 0.68, 0.55, (0.3, 0.26, 0.15))                              # worn patches
 dirt(MAT_SIDE, 0.3, 0.35, 0.6, 0.5, (0.42, 0.4, 0.36))
 
