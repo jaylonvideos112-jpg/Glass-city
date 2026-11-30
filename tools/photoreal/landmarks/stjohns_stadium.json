@@ -122,12 +122,12 @@
   "SAINT JAMES"
  ],
  "colors": {
-  "royal": "#6a1b2c",
+  "royal": "#0f6e6e",
   "gold": "#b9bdc3",
-  "navy": "#3a0e18",
-  "_note": "in-game team colours (maroon and silver; owner 2026-11-30: no real colours). Real stadium paint seen in the aerial: {\"royal\": \"#1d3f8f\", \"gold\": \"#e4b31b\", \"navy\": \"#14245a\"}"
+  "navy": "#083c3c",
+  "_note": "in-game team colours (teal and silver; owner 2026-11-30: no real colours). Real stadium paint seen in the aerial: {\"royal\": \"#1d3f8f\", \"gold\": \"#e4b31b\", \"navy\": \"#14245a\"}"
  },
- "endzone_fill": "#6a1b2c",
+ "endzone_fill": "#0f6e6e",
  "midfield_logo": true,
  "logo_letter": "J",
  "team": "Stags"

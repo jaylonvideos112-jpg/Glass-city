@@ -1,7 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
-* School teams: an off-brand mascot and new colours for every high school, none matching the real school; real mascot and colours listed beside each (`source_data/school_teams.json`). Stadium end zones, trim and borders in the team colours, with the team word in an end zone.
+* School teams: an off-brand mascot and new colours for every high school, none matching the real school; real mascot and colours listed beside each (`source_data/school_teams.json`). Stadium end zones, trim and borders in the team colours, with the team word in an end zone. Hold On is the Ironmen (maroon and grey) to match the story canon.
 * Stadiums by hand: Saint James Prep, Southpoint, Hold On, South Glass, Perrysburg, Southland (Bowsher).
 * Our Lady of the Lake (Notre Dame), Cardinal Stritch (closed) and Five County Career Center (Penta) by hand.
 * Tornado Alley (Lake), Portage River (Genoa) and Old Money Hills (Ottawa Hills) by hand.

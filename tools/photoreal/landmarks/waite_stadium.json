@@ -101,17 +101,17 @@
   45.72
  ],
  "endzones": [
-  "THUNDERHAWKS",
+  "IRONMEN",
   "HOLD ON"
  ],
  "colors": {
-  "royal": "#0f6e6e",
-  "gold": "#b9bdc3",
-  "navy": "#083c3c",
-  "_note": "in-game team colours (teal and silver; owner 2026-11-30: no real colours). Real stadium paint seen in the aerial: {\"royal\": \"#4b2a7b\", \"gold\": \"#e1b31f\", \"navy\": \"#2e1a4d\"}"
+  "royal": "#6a1b2c",
+  "gold": "#9a9da1",
+  "navy": "#3a0e18",
+  "_note": "in-game team colours (maroon and grey; owner 2026-11-30: no real colours). Real stadium paint seen in the aerial: {\"royal\": \"#4b2a7b\", \"gold\": \"#e1b31f\", \"navy\": \"#2e1a4d\"}"
  },
- "endzone_fill": "#0f6e6e",
+ "endzone_fill": "#6a1b2c",
  "midfield_logo": true,
  "logo_letter": "H",
- "team": "Thunderhawks"
+ "team": "Ironmen"
 }
