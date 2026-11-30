@@ -1,0 +1,9 @@
+{"key":"notredame_hs","name":"Notre Dame Academy, 3535 W Sylvania Ave, Toledo (Catholic girls' school)",
+ "game_name":"Our Lady of the Lake Academy",
+ "_research":"Plan and heights from 2016 LiDAR (lidar mode): academic wings and gym at about 7-10 m, one-storey links; the convent block north of the school included. Softball diamond and practice fields south (aerial).",
+ "centre":[-7580,4150],
+ "wall":{"tex":"brick_wall_003","tint":[1.0,0.88,0.74],"size":1.4},
+ "base":{"h":0.9,"wall":{"tex":"large_sandstone_blocks","tint":[1.0,0.96,0.88],"size":3.0}},
+ "roof_color":"#3b3c3e",
+ "fields":[{"kind":"softball","home":[-7543,4033],"dir":[0,1],"base_ft":60,"mound_ft":43,"arc_ft":60,"skinned":true,"foul_ft":200,"backstop_ft":25},
+           {"kind":"practice","centre":[-7470,4010],"dir":[0,1],"len":100,"wid":60,"goals":"soccer"}]}

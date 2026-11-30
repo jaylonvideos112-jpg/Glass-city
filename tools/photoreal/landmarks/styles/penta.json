@@ -1,0 +1,7 @@
+{"key":"penta_hs","name":"Penta Career Center, 9301 Buck Rd, Perrysburg Township (vocational high school for five counties)",
+ "game_name":"Five County Career Center",
+ "_research":"Plan and heights from 2016 LiDAR (lidar mode): a long spine of lab and shop wings with white roofs, a taller glazed centre where the wings meet, a block of shops south of the pond and a separate building south of the loop road (aerial).",
+ "centre":[-2770,-7700],
+ "wall":{"tex":"brick_wall_003","tint":[1.0,0.9,0.78],"size":1.4},
+ "base":{"h":0.8,"wall":{"tex":"concrete_wall_008","tint":[0.8,0.77,0.7],"size":2.5}},
+ "roof_color":"#dcdcd8","min_area":60}

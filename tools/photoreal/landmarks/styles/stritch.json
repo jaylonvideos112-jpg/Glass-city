@@ -1,0 +1,8 @@
+{"key":"stritch_hs","name":"Cardinal Stritch Catholic High School and Academy, 3225 Pickle Rd, Oregon (closed in the game)",
+ "game_name":"(closed in the game: no signs)",
+ "_research":"Plan and heights from 2016 LiDAR (lidar mode): the gym block with a pitched roof at about 9-10 m, two long one-storey classroom wings with white roofs, links. Baseball diamond north of the school (aerial). In the game the school is closed (source_data/school_names.json).",
+ "centre":[5670,-2430],
+ "wall":{"tex":"brick_wall_001","tint":[0.82,0.64,0.52],"size":2.0},
+ "base":{"h":0.8,"wall":{"tex":"concrete_wall_008","tint":[0.8,0.77,0.7],"size":2.5}},
+ "roof_color":"#d6d6d3",
+ "fields":[{"kind":"baseball","home":[5678,-2264],"dir":[0,1],"base_ft":90,"mound_ft":60.5,"arc_ft":95,"foul_ft":300,"backstop_ft":45}]}

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Our Lady of the Lake (Notre Dame), Cardinal Stritch (closed) and Five County Career Center (Penta) by hand.
 * Tornado Alley (Lake), Portage River (Genoa) and Old Money Hills (Ottawa Hills) by hand.
 * Windmill High (Springfield) campus and stadium by hand.
 * Brick High (Clay) campus and stadium by hand.
