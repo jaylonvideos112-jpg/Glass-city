@@ -1,0 +1,15 @@
+{
+ "_about": "Northwood Stadium (Northwood High School, 700 Lemoyne Rd, Northwood OH; Rangers, royal blue and gold; 2,253 seats, artificial turf, track; ohiostadiums.com id 2278). Geometry measured 2026-11-29 from full-density USGS 3DEP LiDAR (USGS_LPC_OH_LowerMaumee_B16_2016, height above ground, 0.5 m grid). Plan metres. Turf graphics beyond standard markings are not known: plain green field, white numbers.",
+ "osm_stadium": "w1084924137",
+ "osm_pitch": "w554131980",
+ "field_centre": [5174.0, -5575.0],
+ "field_axis": [0.0, 1.0],
+ "track": {"inner_radius": 36.5, "straight": 84.39, "lanes": 6, "lane_w": 1.22},
+ "home_stands": {"side": -1, "front": 5134.0, "back": 5120.0, "y0": -5607.0, "y1": -5534.0, "front_z": 1.2, "back_z": 5.8, "rows": 15},
+ "press_box": {"x0": 5119.5, "x1": 5125.5, "y0": -5584.0, "y1": -5568.0, "z0": 5.8, "z1": 9.3},
+ "visitor_stands": {"side": 1, "front": 5216.0, "back": 5224.5, "y0": -5599.0, "y1": -5552.0, "front_z": 1.1, "back_z": 3.4, "rows": 9},
+ "light_poles": [[5127.0, -5549.0, 25.3], [5127.5, -5604.5, 25.2], [5222.0, -5546.0, 23.9], [5222.0, -5602.0, 24.1]],
+ "scoreboard": {"x": 5177.0, "y": -5670.0, "top": 7.8, "w": 7.3, "h": 3.0, "faces": [0.0, 1.0]},
+ "goal_lines_y": [-5520.0, -5630.0],
+ "colors": {"royal": "#1f3f9e", "gold": "#f2b51c"}
+}

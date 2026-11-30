@@ -301,6 +301,22 @@
    5
   ]
  },
+ "T_-10_6": {
+  "bbox": [
+   -17350,
+   11200,
+   -15550,
+   13300
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 20:36",
+  "tile": [
+   -10,
+   6
+  ]
+ },
  "T_-11_-1": {
   "bbox": [
    -19150,
@@ -715,6 +731,20 @@
   "tile": [
    -12,
    2
+  ]
+ },
+ "T_-12_3": {
+  "bbox": [
+   -20950,
+   4900,
+   -19150,
+   7000
+  ],
+  "state": "running",
+  "t0": "2026-11-29 20:38",
+  "tile": [
+   -12,
+   3
   ]
  },
  "T_-1_-1": {
@@ -1367,6 +1397,22 @@
   "tile": [
    -2,
    1
+  ]
+ },
+ "T_-2_10": {
+  "bbox": [
+   -2950,
+   19600,
+   -1150,
+   21700
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 20:37",
+  "tile": [
+   -2,
+   10
   ]
  },
  "T_-2_2": {
@@ -3129,6 +3175,22 @@
    8
   ]
  },
+ "T_-6_9": {
+  "bbox": [
+   -10150,
+   17500,
+   -8350,
+   19600
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 20:38",
+  "tile": [
+   -6,
+   9
+  ]
+ },
  "T_-7_-1": {
   "bbox": [
    -11950,
@@ -4229,6 +4291,22 @@
    6
   ]
  },
+ "T_-9_7": {
+  "bbox": [
+   -15550,
+   13300,
+   -13750,
+   15400
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 20:37",
+  "tile": [
+   -9,
+   7
+  ]
+ },
  "T_0_-1": {
   "bbox": [
    650,
@@ -4737,6 +4815,32 @@
    -5
   ]
  },
+ "T_10_-6": {
+  "bbox": [
+   18650,
+   -14000,
+   20450,
+   -11900
+  ],
+  "buildings_osm": 0,
+  "cam": "19235.1,-12789.6,1.7:19295.1,-12791.6,2.4",
+  "minutes": 0.8,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 0 shelters 0",
+   "buildings": "0 of them houses / garages 0 house parts 0",
+   "lamps": "76 meters 0 parked cars 472",
+   "landmarks": "0",
+   "litter": "pieces 3388",
+   "trees": "0 grates 0",
+   "wire": "spans 73"
+  },
+  "t0": "2026-11-29 20:37",
+  "tile": [
+   10,
+   -6
+  ]
+ },
  "T_10_0": {
   "bbox": [
    18650,
@@ -4908,7 +5012,9 @@
    22250,
    -7700
   ],
-  "state": "running",
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
   "t0": "2026-11-29 20:35",
   "tile": [
    11,
@@ -5211,6 +5317,22 @@
   "tile": [
    1,
    1
+  ]
+ },
+ "T_1_10": {
+  "bbox": [
+   2450,
+   19600,
+   4250,
+   21700
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 20:36",
+  "tile": [
+   1,
+   10
   ]
  },
  "T_1_2": {
@@ -6903,6 +7025,22 @@
    8
   ]
  },
+ "T_5_9": {
+  "bbox": [
+   9650,
+   17500,
+   11450,
+   19600
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 20:36",
+  "tile": [
+   5,
+   9
+  ]
+ },
  "T_6_-1": {
   "bbox": [
    11450,
@@ -7599,6 +7737,22 @@
    7
   ]
  },
+ "T_7_8": {
+  "bbox": [
+   13250,
+   15400,
+   15050,
+   17500
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 20:37",
+  "tile": [
+   7,
+   8
+  ]
+ },
  "T_8_-1": {
   "bbox": [
    15050,
@@ -8093,6 +8247,32 @@
   "tile": [
    9,
    -6
+  ]
+ },
+ "T_9_-7": {
+  "bbox": [
+   16850,
+   -16100,
+   18650,
+   -14000
+  ],
+  "buildings_osm": 0,
+  "cam": "17753.0,-15237.1,1.7:17813.1,-15238.6,2.4",
+  "minutes": 1.1,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 0 shelters 0",
+   "buildings": "0 of them houses / garages 0 house parts 0",
+   "lamps": "148 meters 0 parked cars 684",
+   "landmarks": "0",
+   "litter": "pieces 4456",
+   "trees": "0 grates 0",
+   "wire": "spans 142"
+  },
+  "t0": "2026-11-29 20:35",
+  "tile": [
+   9,
+   -7
   ]
  },
  "T_9_0": {

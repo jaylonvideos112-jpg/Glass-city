@@ -839,9 +839,11 @@ def _line(c, u, v, a0, b0, a1, b1, w, dz=0.135):
     _flat(MAT_LINE, seg, dz)
 
 
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stadiums.py")).read())     # hand-measured stadiums
 for a_ in D["areas"]:
     tg = a_["tags"]
     if tg.get("leisure") not in ("pitch", "track"): continue
+    if a_["id"] in SKIP_PITCH and DONE_STADIUMS: continue
     pg = Polygon(a_["ring"]).buffer(0)
     if pg.is_empty or not area.intersects(pg) or pg.area < 50: continue
     sport = tg.get("sport", ""); surf = tg.get("surface", "")
