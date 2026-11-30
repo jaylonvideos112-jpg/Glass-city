@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Stadium pass: Windmill frame fixed, grandstands swapped to their real sides, six light towers; Old Money Hills stands re-measured (no lights in reality).
 * Stadium pass: Old West and Woodpecker re-measured (they really have no lights); Silica Springs grandstand with wings, press box, four light towers, east stand removed. stadiums.py: extra_stands.
 * Kingsferry: the high-school field is a track and practice field (grass, one stand, no lights); new Steinecker Stadium in town as the Monarchs' real home (four light towers, two stands, two press boxes). stadiums.py: football / surface switches, optional visitor stands, visitor press box and scoreboard.
 * Stadium accuracy pass started. Southpoint (Mel Nusbaum): home grandstand and press box on the real (east) side at measured size, visitor stand west, two 28 m light towers. Press boxes face the field from either side.

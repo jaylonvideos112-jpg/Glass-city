@@ -1,6 +1,6 @@
 {
  "name": "Ottawa Hills stadium (Old Money Hills High)",
- "_research": "East-west field east of the school (OSIP aerial; not mapped in OSM); LiDAR: south grandstand 36 to 48 m off centre rising 1.2 to 6.7 m with the press box to 9.1 m, north stands 42 to 48 m to 3.2 m.",
+ "_research": "East-west field east of the school (OSIP aerial; not mapped in OSM); LiDAR: south grandstand 36 to 48 m off centre rising 1.2 to 6.7 m with the press box to 9.1 m, north stands 42 to 48 m to 3.2 m. Accuracy pass 2026-11-30 (2016 LiDAR + OSIP aerial): home stand east, 34.5 to 46 m off centre, 32 m long, rising 1.1 to 6.4 m, with a press box running its whole length on top (to 9.1 m); visitor stand west, 41 to 49 m, 22 m long, to 3.2 m. No light towers in the LiDAR or the aerial: the stadium really has none. The real turf has a sponsor name painted along the sidelines; per the owner's rule no sponsor names go on fields in game.",
  "frame": {
   "origin": [
    -7597.0,
@@ -30,33 +30,33 @@
  },
  "home_stands": {
   "side": 1,
-  "front": 36.5,
-  "back": 48.0,
-  "y0": -18.0,
-  "y1": 12.0,
-  "front_z": 1.2,
-  "back_z": 6.7,
+  "front": 34.5,
+  "back": 46.0,
+  "y0": -18.2,
+  "y1": 13.8,
+  "front_z": 1.1,
+  "back_z": 6.4,
   "rows": 15
  },
  "press_box": {
-  "x0": 48.0,
-  "x1": 51.0,
-  "y0": -6.0,
-  "y1": 4.0,
-  "z0": 6.7,
+  "x0": 46.0,
+  "x1": 49.4,
+  "y0": -18.0,
+  "y1": 13.6,
+  "z0": 6.4,
   "z1": 9.1,
   "roof": "#5c5d60",
   "walls": "#d9dad6"
  },
  "visitor_stands": {
   "side": -1,
-  "front": -42.0,
-  "back": -48.0,
-  "y0": -12.0,
-  "y1": 12.0,
+  "front": -41.0,
+  "back": -49.0,
+  "y0": -17.8,
+  "y1": 3.8,
   "front_z": 1.1,
   "back_z": 3.2,
-  "rows": 8
+  "rows": 10
  },
  "light_poles": [],
  "scoreboard": {

@@ -1,14 +1,14 @@
 {
  "name": "Springfield stadium (Windmill High)",
- "_research": "Turf field running east-west with navy end zones (aerial, newer than the 2016 LiDAR): home stands on the south side, a smaller stand and a white-roofed building on the north side.",
+ "_research": "Turf field running east-west with navy end zones (aerial, newer than the 2016 LiDAR): home stands on the south side, a smaller stand and a white-roofed building on the north side. Accuracy pass 2026-11-30: the field frame was turned about 9 deg and off by 3 m; re-measured on the end-zone corners in the OSIP aerial (110 m long). The big grandstand is on the NORTH side (2016 LiDAR: 36 to 52 m off centre, 68 m long, rising 1.6 to 8.5 m, with a 12.2 m back wall and the press box to 12.9 m); the smaller south stand is 36.5 to 47 m out, 58 m long, to 3.6 m. Six light towers in the LiDAR: two 27.6 m at midfield on each side and four 18.4 m at the corners.",
  "frame": {
   "origin": [
-   -14038.0,
-   -4085.0
+   -14034.92,
+   -4085.8
   ],
   "axis": [
-   1.0,
-   0.0
+   0.9886,
+   0.1507
   ]
  },
  "osm_pitch": [
@@ -24,36 +24,67 @@
  ],
  "track": null,
  "home_stands": {
-  "side": 1,
-  "front": 32.0,
-  "back": 43.0,
-  "y0": -28.0,
-  "y1": 28.0,
-  "front_z": 1.0,
-  "back_z": 4.6,
-  "rows": 14
+  "side": -1,
+  "front": -36.0,
+  "back": -52.0,
+  "y0": -33.0,
+  "y1": 35.0,
+  "front_z": 1.6,
+  "back_z": 8.5,
+  "rows": 20
  },
  "press_box": {
-  "x0": 43.0,
-  "x1": 47.0,
-  "y0": -7.0,
-  "y1": 7.0,
-  "z0": 4.6,
-  "z1": 8.0,
+  "x0": -56.0,
+  "x1": -52.0,
+  "y0": -15.0,
+  "y1": 8.0,
+  "z0": 8.5,
+  "z1": 12.9,
   "roof": "#5c5d60",
   "walls": "#d9dad6"
  },
  "visitor_stands": {
-  "side": -1,
-  "front": -30.0,
-  "back": -31.0,
-  "y0": -6.0,
-  "y1": 6.0,
-  "front_z": 0.4,
-  "back_z": 0.8,
-  "rows": 2
+  "side": 1,
+  "front": 36.5,
+  "back": 47.0,
+  "y0": -28.0,
+  "y1": 30.0,
+  "front_z": 1.0,
+  "back_z": 3.6,
+  "rows": 12
  },
- "light_poles": [],
+ "light_poles": [
+  [
+   -60.0,
+   -0.5,
+   27.5
+  ],
+  [
+   56.5,
+   0.0,
+   27.7
+  ],
+  [
+   -36.0,
+   -62.2,
+   18.4
+  ],
+  [
+   36.7,
+   -61.7,
+   18.4
+  ],
+  [
+   -36.8,
+   61.9,
+   18.3
+  ],
+  [
+   32.7,
+   63.9,
+   18.3
+  ]
+ ],
  "scoreboard": {
   "x": 0.0,
   "y": -62.0,
