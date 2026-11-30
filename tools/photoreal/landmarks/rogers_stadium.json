@@ -1,0 +1,132 @@
+{
+ "name": "Rogers stadium (South Glass)",
+ "_research": "Frame, stands and lights from the OSM pitch and 2016 LiDAR; red track and red end zones from the aerial.",
+ "frame": {
+  "origin": [
+   -11430.63,
+   -1079.86
+  ],
+  "axis": [
+   -0.0037,
+   1.0
+  ]
+ },
+ "osm_pitch": [
+  "w365615321"
+ ],
+ "field_centre": [
+  0.0,
+  0.0
+ ],
+ "field_axis": [
+  0.0,
+  1.0
+ ],
+ "track": {
+  "inner_radius": 36.5,
+  "straight": 84.39,
+  "lanes": 8,
+  "lane_w": 1.22,
+  "color": "#9c3a2e",
+  "apron": 0.4
+ },
+ "home_stands": {
+  "side": 1,
+  "front": 47.0,
+  "back": 56.0,
+  "y0": -23.0,
+  "y1": 23.5,
+  "front_z": 1.2,
+  "back_z": 4.2,
+  "rows": 12,
+  "coverage": 0.21
+ },
+ "press_box": {
+  "x0": 56.0,
+  "x1": 59.2,
+  "y0": -8.0,
+  "y1": 8.0,
+  "z0": 4.2,
+  "z1": 7.2
+ },
+ "visitor_stands": {
+  "side": -1,
+  "front": -48.0,
+  "back": -53.0,
+  "y0": -25.5,
+  "y1": 26.0,
+  "front_z": 1.8,
+  "back_z": 2.5,
+  "rows": 6,
+  "coverage": 0.17
+ },
+ "light_poles": [
+  [
+   -51.0,
+   -39.5,
+   29.1
+  ],
+  [
+   51.5,
+   -38.5,
+   29.2
+  ],
+  [
+   -51.5,
+   -35.5,
+   29.1
+  ],
+  [
+   52.0,
+   -34.5,
+   29.1
+  ],
+  [
+   52.0,
+   33.0,
+   29.2
+  ],
+  [
+   -52.0,
+   34.0,
+   29.3
+  ],
+  [
+   51.5,
+   37.0,
+   29.2
+  ],
+  [
+   -51.0,
+   38.0,
+   29.1
+  ]
+ ],
+ "scoreboard": {
+  "x": 5.5,
+  "y": 101.5,
+  "top": 7.6,
+  "w": 7.3,
+  "h": 3.0,
+  "faces": [
+   0.0,
+   -1.0
+  ]
+ },
+ "goal_lines_y": [
+  -45.72,
+  45.72
+ ],
+ "endzones": [
+  "",
+  "SOUTH GLASS"
+ ],
+ "colors": {
+  "royal": "#b3202a",
+  "gold": "#f0f0ee",
+  "navy": "#1c1c1e"
+ },
+ "endzone_fill": "#b3202a",
+ "midfield_logo": true,
+ "logo_letter": "S"
+}

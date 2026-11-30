@@ -1,0 +1,83 @@
+{
+ "name": "Perrysburg stadium (in-game name not chosen yet)",
+ "_research": "No OSM pitch: frame from the OSM track way (w753590010) centre, axis north from the aerial; small west bleachers and press box from the aerial. End zones left blank until the school gets a game name.",
+ "frame": {
+  "origin": [
+   -9454.0,
+   -15125.0
+  ],
+  "axis": [
+   0.0,
+   1.0
+  ]
+ },
+ "field_centre": [
+  0.0,
+  0.0
+ ],
+ "field_axis": [
+  0.0,
+  1.0
+ ],
+ "track": {
+  "inner_radius": 36.5,
+  "straight": 84.39,
+  "lanes": 8,
+  "lane_w": 1.22,
+  "color": "#323336",
+  "apron": 0.4
+ },
+ "home_stands": {
+  "side": -1,
+  "front": -45.4,
+  "back": -51.0,
+  "y0": -25.0,
+  "y1": 25.0,
+  "front_z": 1.2,
+  "back_z": 3.2,
+  "rows": 8
+ },
+ "press_box": {
+  "x0": -52.6,
+  "x1": -50.0,
+  "y0": -6.0,
+  "y1": 6.0,
+  "z0": 3.2,
+  "z1": 5.8
+ },
+ "visitor_stands": {
+  "side": 1,
+  "front": 44.0,
+  "back": 47.5,
+  "y0": -12.0,
+  "y1": 12.0,
+  "front_z": 0.6,
+  "back_z": 1.8,
+  "rows": 5
+ },
+ "light_poles": [],
+ "scoreboard": {
+  "x": 0.0,
+  "y": -92.0,
+  "top": 7.5,
+  "w": 7.3,
+  "h": 3.0,
+  "faces": [
+   0.0,
+   1.0
+  ]
+ },
+ "goal_lines_y": [
+  -45.72,
+  45.72
+ ],
+ "endzones": [
+  "",
+  ""
+ ],
+ "colors": {
+  "royal": "#6e1b2b",
+  "gold": "#e8b923",
+  "navy": "#3d0f18"
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "name": "Mollenkopf Stadium, Waite (Hold On)",
+ "_research": "Turf field with no track (aerial); frame, stands and lights from the OSM pitch and 2016 LiDAR; purple end zones.",
+ "frame": {
+  "origin": [
+   1906.2,
+   -536.56
+  ],
+  "axis": [
+   0.9997,
+   0.0235
+  ]
+ },
+ "osm_pitch": [
+  "w634367768"
+ ],
+ "field_centre": [
+  0.0,
+  0.0
+ ],
+ "field_axis": [
+  0.0,
+  1.0
+ ],
+ "track": null,
+ "home_stands": {
+  "side": -1,
+  "front": -29.0,
+  "back": -38.5,
+  "y0": -49.0,
+  "y1": 49.5,
+  "front_z": 1.1,
+  "back_z": 2.8,
+  "rows": 12,
+  "coverage": 0.3
+ },
+ "press_box": {
+  "x0": -38.5,
+  "x1": -37.0,
+  "y0": -9.5,
+  "y1": -4.0,
+  "z0": 2.8,
+  "z1": 5.0
+ },
+ "visitor_stands": {
+  "side": 1,
+  "front": 31.5,
+  "back": 43.0,
+  "y0": -96.0,
+  "y1": 28.5,
+  "front_z": 0.9,
+  "back_z": 4.4,
+  "rows": 15,
+  "coverage": 0.22
+ },
+ "light_poles": [
+  [
+   -46.5,
+   -47.5,
+   22.6
+  ],
+  [
+   47.5,
+   -47.5,
+   24.2
+  ],
+  [
+   47.5,
+   -43.5,
+   24.2
+  ],
+  [
+   -45.5,
+   -2.0,
+   22.6
+  ],
+  [
+   48.5,
+   -1.5,
+   24.1
+  ],
+  [
+   -46.5,
+   44.0,
+   23.2
+  ]
+ ],
+ "scoreboard": {
+  "x": 18.5,
+  "y": 104.5,
+  "top": 11.7,
+  "w": 7.3,
+  "h": 3.0,
+  "faces": [
+   0.0,
+   -1.0
+  ]
+ },
+ "goal_lines_y": [
+  -45.72,
+  45.72
+ ],
+ "endzones": [
+  "",
+  "HOLD ON"
+ ],
+ "colors": {
+  "royal": "#4b2a7b",
+  "gold": "#e1b31f",
+  "navy": "#2e1a4d"
+ },
+ "endzone_fill": "#4b2a7b",
+ "midfield_logo": true,
+ "logo_letter": "H"
+}

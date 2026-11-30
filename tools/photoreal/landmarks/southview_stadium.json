@@ -1,0 +1,91 @@
+{
+ "name": "Mel Nusbaum Stadium, Sylvania Southview (Southpoint)",
+ "_research": "Frame, stands and lights from the OSM pitch and 2016 LiDAR; orange end zones and dark track from the aerial. LiDAR tall points west of the field are the tree line, so no light poles.",
+ "frame": {
+  "origin": [
+   -14915.07,
+   3517.99
+  ],
+  "axis": [
+   -0.0197,
+   0.9998
+  ]
+ },
+ "osm_pitch": [
+  "w638574800"
+ ],
+ "field_centre": [
+  0.0,
+  0.0
+ ],
+ "field_axis": [
+  0.0,
+  1.0
+ ],
+ "track": {
+  "inner_radius": 36.5,
+  "straight": 84.39,
+  "lanes": 8,
+  "lane_w": 1.22,
+  "color": "#323336",
+  "apron": 0.4
+ },
+ "home_stands": {
+  "side": -1,
+  "front": -48.0,
+  "back": -55.0,
+  "y0": -35.0,
+  "y1": 35.0,
+  "front_z": 1.2,
+  "back_z": 3.6,
+  "rows": 10,
+  "coverage": 0.18
+ },
+ "press_box": {
+  "x0": -58.2,
+  "x1": -55.0,
+  "y0": -8.0,
+  "y1": 8.0,
+  "z0": 3.6,
+  "z1": 6.6
+ },
+ "visitor_stands": {
+  "side": 1,
+  "front": 48.0,
+  "back": 53.0,
+  "y0": -41.0,
+  "y1": 34.0,
+  "front_z": 1.0,
+  "back_z": 2.7,
+  "rows": 7,
+  "coverage": 0.26
+ },
+ "light_poles": [],
+ "scoreboard": {
+  "x": -19.5,
+  "y": 88.0,
+  "top": 8.7,
+  "w": 7.3,
+  "h": 3.0,
+  "faces": [
+   0.0,
+   -1.0
+  ]
+ },
+ "goal_lines_y": [
+  -45.72,
+  45.72
+ ],
+ "endzones": [
+  "",
+  "SOUTHPOINT"
+ ],
+ "colors": {
+  "royal": "#d4581f",
+  "gold": "#f0f0ee",
+  "navy": "#1f3d2b"
+ },
+ "endzone_fill": "#d4581f",
+ "midfield_logo": true,
+ "logo_letter": "S"
+}
