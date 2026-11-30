@@ -1,0 +1,157 @@
+{
+ "name": "Glass Bowl (University of Glass City)",
+ "osm_stadium": "r8944963",
+ "osm_pitch": [
+  "w234141571"
+ ],
+ "replaces_buildings": [
+  "w644741934",
+  "w644741940",
+  "w644741943",
+  "w654951720"
+ ],
+ "_research": "The Glass Bowl, University of Toledo (University of Glass City in game; team Glass City Flight). Built 1937 as a WPA project in a ravine: the field sits about 6 to 10 m below the ground outside, so every seat here is measured from the field level (z_ref field). 1966 south end-zone stands; 1990 second level on both sidelines, the three-storey press tower, suites and the Larimer Athletic Complex at the north end; 2014 video board on Larimer; 2016 east-side renovation; capacity about 26,000 (Wikipedia, utrockets.com, UToledo News). Measured on the 2016 LiDAR (absolute heights, field at 181.6 m) and the OSIP aerial in the frame of the OSM pitch (w234141571): west lower bowl 37 to 61.5 m off centre rising to 10.2 m; press tower 62.5 to 82.5 m out, 90 m long, roof at 34.8 m with light banks on top to about 37.9 m; east lower deck 36 to 56.5 m to 8.6 m, upper deck 59 to 80.5 m from 10 to 16 m; south end-zone stand 62 to 82 m past midfield to 7.2 m and the curved corners as end-facing sections; Larimer (drawn by the general builder) closes the north end, with the video board on its field face (size estimated). Real paint: TOLEDO / ROCKETS end zones; in game GLASS CITY / FLIGHT. No light towers in the LiDAR apart from the press-tower banks; the east side's lights are not known.",
+ "frame": {
+  "origin": [
+   -6294.32,
+   498.41
+  ],
+  "axis": [
+   0.0378,
+   0.9993
+  ]
+ },
+ "field_centre": [
+  0.0,
+  0.0
+ ],
+ "field_axis": [
+  0.0,
+  1.0
+ ],
+ "track": null,
+ "home_stands": {
+  "side": -1,
+  "front": -37.0,
+  "back": -61.5,
+  "y0": -60.0,
+  "y1": 46.0,
+  "front_z": 0.6,
+  "back_z": 10.2,
+  "rows": 30,
+  "z_ref": "field"
+ },
+ "press_box": {
+  "x0": -82.5,
+  "x1": -62.5,
+  "y0": -48.0,
+  "y1": 42.0,
+  "z0": 10.5,
+  "z1": 34.8,
+  "z_ref": "field",
+  "roof": "#5c5d60",
+  "walls": "#cfcac0",
+  "levels": 4
+ },
+ "visitor_stands": {
+  "side": 1,
+  "front": 36.0,
+  "back": 56.5,
+  "y0": -60.0,
+  "y1": 46.0,
+  "front_z": 0.6,
+  "back_z": 8.6,
+  "rows": 26,
+  "z_ref": "field"
+ },
+ "extra_stands": [
+  {
+   "side": 1,
+   "front": 59.0,
+   "back": 80.5,
+   "y0": -60.0,
+   "y1": 46.0,
+   "front_z": 10.0,
+   "back_z": 16.0,
+   "rows": 22,
+   "z_ref": "field"
+  },
+  {
+   "dir": "s",
+   "side": 1,
+   "front": 62.0,
+   "back": 82.0,
+   "y0": -20.0,
+   "y1": 20.0,
+   "front_z": 0.4,
+   "back_z": 7.2,
+   "rows": 24,
+   "z_ref": "field"
+  },
+  {
+   "dir": "s",
+   "side": 1,
+   "front": 64.0,
+   "back": 80.0,
+   "y0": -58.0,
+   "y1": -20.0,
+   "front_z": 0.8,
+   "back_z": 6.5,
+   "rows": 18,
+   "z_ref": "field"
+  },
+  {
+   "dir": "s",
+   "side": 1,
+   "front": 64.0,
+   "back": 80.0,
+   "y0": 20.0,
+   "y1": 58.0,
+   "front_z": 0.8,
+   "back_z": 6.5,
+   "rows": 18,
+   "z_ref": "field"
+  }
+ ],
+ "light_poles": [
+  [
+   -73.0,
+   -22.0,
+   27.9
+  ],
+  [
+   -73.0,
+   16.0,
+   27.9
+  ]
+ ],
+ "scoreboard": {
+  "x": 0.0,
+  "y": 63.5,
+  "top": 13.0,
+  "w": 26.0,
+  "h": 8.0,
+  "faces": [
+   0.0,
+   -1.0
+  ]
+ },
+ "goal_lines_y": [
+  -45.72,
+  45.72
+ ],
+ "endzones": [
+  "FLIGHT",
+  "GLASS CITY"
+ ],
+ "colors": {
+  "royal": "#4a5d7e",
+  "gold": "#b87333",
+  "navy": "#262f40",
+  "_note": "Glass City Flight in game: slate blue and copper (picked 2026-11-30, owner can change; real UT colours are midnight blue and gold)."
+ },
+ "endzone_fill": "#4a5d7e",
+ "midfield_logo": true,
+ "logo_letter": "G",
+ "team": "Glass City Flight"
+}

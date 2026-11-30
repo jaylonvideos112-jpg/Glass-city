@@ -2,7 +2,7 @@
 Executed inside build_downtown.py's sports section. One JSON per stadium in tools/photoreal/landmarks/ holds what was
 measured off full-density LiDAR (stands, press box, light poles, scoreboard, goal lines) and known facts (colours,
 surface). Optional keys: "football": false (track / practice field, no football paint), "surface": "grass",
-visitor_stands, extra_stands (wings), visitor_press_box (a second press box), scoreboard. Builds: turf field with standard high-school markings and yard numbers, a lane-counted track with its kerb,
+visitor_stands, extra_stands (wings; "dir": "s"/"n" for end-zone stands, "z_ref": "field" for bowls), visitor_press_box (a second press box), press box "levels" (a press tower) and "z_ref", scoreboard. Builds: turf field with standard high-school markings and yard numbers, a lane-counted track with its kerb,
 aluminium bleachers row by row with risers, aisles and rails on their real footprints and heights, the press box,
 light towers with lamp banks, a scoreboard in school colours, gooseneck goalposts, a chain-link fence."""
 import glob as _glob
@@ -346,10 +346,29 @@ def build_stadium(S):
             _flat(MAT_LINE, LineString([(x_ + th["r"] * math.cos(t_), y_ + th["r"] * math.sin(t_)), (x_ + th["len"] * math.cos(t_), y_ + th["len"] * math.sin(t_))]).buffer(0.025), 0.06)
     # ---- grandstands: aluminium planks row by row from the measured front / back edges and heights
     def stands(st, label):
+        """one stand; "dir": "s" / "n" turns it to face along the field (end-zone stands: front / back are then
+        distances out from midfield past that end, y0 / y1 run across the field); "z_ref": "field" measures
+        front_z / back_z from the field level (bowl stadiums whose seats sit on the slope of the ground)"""
+        global SP, TZ
+        gzf = TZ(cx, cy)
+        if st.get("dir") in ("s", "n"):
+            sp_, tz_ = SP, TZ; sg_ = 1 if st["dir"] == "s" else -1
+            rot = lambda x, y: (sg_ * y, -sg_ * x)        # s: front 62 -> y -62; rows across the field
+            class _Rot:
+                def add(self, m, V, F, UV=None):
+                    V2 = [(*rot(v_[0], v_[1]), v_[2]) for v_ in V]
+                    return sp_.add(m, V2, F, UV) if UV is not None else sp_.add(m, V2, F)
+                def __getattr__(self, k): return getattr(sp_, k)
+            SP = _Rot(); TZ = lambda x, y: tz_(*rot(x, y))
+            try: _stands(st, label, gzf)
+            finally: SP, TZ = sp_, tz_
+        else: _stands(st, label, gzf)
+
+    def _stands(st, label, gzf):
         rows = st["rows"]; xf, xb = st["front"], st["back"]; y0, y1 = st["y0"], st["y1"]
         RISER = plain_mat("st_riser_" + label, "", _hexlin(st["riser_color"]), 0.5, 0.3, 1.0) if st.get("riser_color") else M_STEEL
         zf, zbk = st["front_z"], st["back_z"]; dx = (xb - xf) / rows; dz = (zbk - zf) / max(rows - 1, 1)
-        gz = TZ((xf + xb) / 2, (y0 + y1) / 2)
+        gz = gzf if st.get("z_ref") == "field" else TZ((xf + xb) / 2, (y0 + y1) / 2)
         ym = (y0 + y1) / 2; hl = (y1 - y0) / 2
         aisles = [y0 + (y1 - y0) * k / 5 for k in range(1, 5)]
         for r in range(rows):
@@ -405,11 +424,14 @@ def build_stadium(S):
     if S.get("fieldhouse"): build_fieldhouse(S["fieldhouse"], S["colors"])
     # ---- press box on top of the home stands (measured: 16 x 6 m, 5.8 -> 9.3 m), glass toward the field, school colours
     for pb in [S["press_box"]] + ([S["visitor_press_box"]] if S.get("visitor_press_box") else []):   # an older second press box on the visitors' side
-        gz = TZ((pb["x0"] + pb["x1"]) / 2, (pb["y0"] + pb["y1"]) / 2)
+        gz = TZ(cx, cy) if pb.get("z_ref") == "field" else TZ((pb["x0"] + pb["x1"]) / 2, (pb["y0"] + pb["y1"]) / 2)
         pcx, pcy = (pb["x0"] + pb["x1"]) / 2, (pb["y0"] + pb["y1"]) / 2; phx, phy = (pb["x1"] - pb["x0"]) / 2, (pb["y1"] - pb["y0"]) / 2
         fs = 1 if pcx < cx else -1              # the glass faces the field: +x for a west press box, -x for an east one
         _box(M_PBW, pcx, pcy, (1, 0), (0, 1), phx, phy, gz + pb["z0"], gz + pb["z1"] - 0.35)
-        _box(M_DARK, pcx + fs * (phx + 0.01), pcy, (1, 0), (0, 1), 0.02, phy - 0.4, gz + pb["z0"] + 1.0, gz + pb["z1"] - 0.75)   # window band
+        nlv = int(pb.get("levels", 1)); lh_ = (pb["z1"] - 0.35 - pb["z0"]) / nlv          # a press tower: one glass band per storey
+        for lv in range(nlv):
+            zb_ = gz + pb["z0"] + lv * lh_
+            _box(M_DARK, pcx + fs * (phx + 0.01), pcy, (1, 0), (0, 1), 0.02, phy - 0.4, zb_ + (1.0 if nlv == 1 else lh_ * 0.3), zb_ + lh_ - (0.4 if nlv == 1 else lh_ * 0.12))   # window band
         _box(M_PBR, pcx + fs * 0.15, pcy, (1, 0), (0, 1), phx + 0.45, phy + 0.3, gz + pb["z1"] - 0.35, gz + pb["z1"])          # roof
         _box(M_GOLD, pcx + fs * (phx + 0.03), pcy, (1, 0), (0, 1), 0.02, phy, gz + pb["z1"] - 0.7, gz + pb["z1"] - 0.4)        # gold fascia band
     # ---- light towers: steel pole to the measured height, a crossarm head of lamps aimed at the field
