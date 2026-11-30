@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Baseball team renamed Glass City Swamp Rats (owner's pick); ballpark is Half and Half Field (Fifth Third Field), Hensville is Ratville.
 * University Hall (University of Glass City) built by hand with its 206 ft bell tower; the game replica's misplaced tower fixed and the model rebuilt; campuses can replace an older replica.
 * The Glass Bowl (University of Glass City) built: sunken bowl, press tower, east decks, end-zone stands. stadiums.py: end-zone stands (dir), field-level heights (z_ref), press-tower levels. New tools/photoreal/osm_area.py.
 * Woodpecker (Woodward) track is red (owner).
@@ -117,7 +118,7 @@
   * **GlassPay** balance, cash and recent transactions · **Jobs** apply/quit from the phone · **Messages** - every
     on-screen notice is kept here · **Contacts** - Mike's Towing brings your car to you ($150), boss, landlord, transit,
     Mom · **My Stuff** cars (GPS to them), businesses, home · **News** - the Glass City Gazette, headlines from the
-    weather, Swamp Hens, police and economy · **Profile** - needs, stats, fish log · **Camera** - photo mode: zoom
+    weather, Swamp Rats, police and economy · **Profile** - needs, stats, fish log · **Camera** - photo mode: zoom
     (Z/X or wheel), filters (normal, black & white, warm, vivid), Space saves a PNG to `user://photos` ·
     **Settings** - wallpaper.
 * Saved as section `phone`. 1 new test. Fixed a crash when quitting while far-city meshes were still building.
@@ -131,7 +132,7 @@
 * **Activities (`scripts/activities.gd`, places in `source_data/activities.json` from `make_activities.py`),
   T at each place:** eat at restaurants and fast food; buy groceries (3 home meals + a snack) and cook at home;
   gyms (17) - an hour's workout; bowling alleys (9) - a 10-frame game with a timing meter (Space); ballparks (42) -
-  watch the Glass City Swamp Hens (minor-league baseball, evenings on game days); cinemas (4) - a movie; fishing
+  watch the Glass City Swamp Rats (minor-league baseball, evenings on game days); cinemas (4) - a movie; fishing
   (20 spots on the river and creeks) - cast, wait for the bite, Space; 7 local species, biggest catches logged,
   fish can be cooked at home.
 * 2 new tests (50 game tests + 9 data tests in all).

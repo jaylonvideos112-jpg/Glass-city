@@ -15,3 +15,5 @@ Changes to the development bible made by the project owner. The latest explicit 
 | 2026-11-15 | River and lake names | real names | Owner picked: Maumee River = **Stone Ridge River** (Maumee Bay = Stone Ridge Bay), Ottawa River = Northfork River, Swan Creek = Mallard Creek, Lake Erie = **Lake Glassmere**; Claude picked Crane Creek = Egret Creek. Stored under `_water` in `source_data/place_names.json`; also swapped inside park and business names. |
 | 2026-11-15 | Payment app name | - | Placeholder "GlassPay" (`economy.json` `app_name`) until the owner picks a name. Missions are not being built yet (owner, 2026-11-15). |
 | 2026-11-15 | Vehicle brands | GTA brand names as placeholders | Original made-up makes and models in `vehicles.json` (Bible: fictional manufacturers, original badges). Owner can rename any. No fuel, no insurance (Bible). |
+
+* 2026-11-30: owner named the Mud Hens parody the Glass City Swamp Rats (was Swamp Hens), Fifth Third Field "Half and Half Field" (like the bank) and Hensville "Ratville".

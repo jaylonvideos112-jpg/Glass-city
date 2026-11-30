@@ -172,7 +172,7 @@ It is the owner's passion project for his own city.
 - **Schools:** 184 named individually (`source_data/school_names.json`). University of Toledo is **University of Glass City** (teams: Glass City Flight).
 - **Businesses, brands, banks, cars, sports teams, media:** always made-up parody names. **Every real business gets a non-copyrighted variant.** Real names are used only internally, for placement.
   - The owner wants to be **asked** to pick names, given a few options with one marked as recommended.
-  - Examples: the Eastwood Theater is **EASTGATE**; the baseball team is the Glass City Swamp Hens; the payment app is "GlassPay" (placeholder).
+  - Examples: the Eastwood Theater is **EASTGATE**; the baseball team is the Glass City Swamp Rats; the payment app is "GlassPay" (placeholder).
   - Bar brands: Shot Clock, The Salty Hull, Cardboard Club, Easy Pour, Velvet Mile, Erie Tiki, Neon Coyote, Alligator Club, plus cheap dives.
 
 ### Map accuracy campaign (owner's order, 2026-11-20)
@@ -770,7 +770,7 @@ People: MakeHuman / MPFB2 assets (CC0) · Motion capture: CMU Graphics Lab · Fa
 ### §11 Sports, schools, recreation, entertainment
 - **Pro teams (fictional, original branding):**
   - basketball: Glass City Fishmen (inspired by the Glass City Wranglers);
-  - baseball: Mud Hens-inspired (in game: Glass City Swamp Hens);
+  - baseball: Mud Hens-inspired (in game: Glass City Swamp Rats; ballpark Half and Half Field, after Fifth Third Field; Hensville is Ratville);
   - hockey: Walleye-inspired;
   - college: Glass City Flight (UToledo Rockets-inspired), with a full athletic department.
   - Leagues have schedules, standings, rivalries and playable pro games. College games are events only.
@@ -1009,7 +1009,7 @@ Run `build_city.py` with a small lat/lon bbox into `/tmp/x`, then copy just thos
 
 | file | what it is |
 |---|---|
-| `scripts/activities.gd` | Activities (Bible section 3/9): eating out, groceries and cooking at home, gyms, bowling, watching the Glass City Swamp Hens, going to the movies, and fishing. T is the activity key at each place's sign. * Restaurants / fast food (the workplaces of those kinds): T eats a meal. * Grocery / convenience stores: T buys groceries (meals to cook at home) - also snacks. * Your home: T cooks a meal from your groceries (or your fish). * Gyms: T works out (an hour; fitness up). Bowling alleys: T bowls a game (Space to roll, timing matters). * Ballparks: T buys a ticket when the Swamp Hens play (evenings), watch the game (3 h). * Cinemas: T watches a movie (2 h). Fishing spots: T casts; when the … |
+| `scripts/activities.gd` | Activities (Bible section 3/9): eating out, groceries and cooking at home, gyms, bowling, watching the Glass City Swamp Rats, going to the movies, and fishing. T is the activity key at each place's sign. * Restaurants / fast food (the workplaces of those kinds): T eats a meal. * Grocery / convenience stores: T buys groceries (meals to cook at home) - also snacks. * Your home: T cooks a meal from your groceries (or your fish). * Gyms: T works out (an hour; fitness up). Bowling alleys: T bowls a game (Space to roll, timing matters). * Ballparks: T buys a ticket when the Swamp Rats play (evenings), watch the game (3 h). * Cinemas: T watches a movie (2 h). Fishing spots: T casts; when the … |
 | `scripts/audio.gd` | Procedural game audio: no sound files, everything is synthesised (placeholder quality until real recordings). engine  - the car you drive: harmonic hum at engine rpm with a 5-gear model, louder with throttle; tyre hiss on wet roads rain    - filtered noise, loudness follows the weather's precipitation rate (muffled indoors) wind    - slow gusty low noise, stronger in storms and at height city    - distant traffic hum, from the number of AI cars nearby and the hour thunder - low rumble a moment after each lightning flash (weather.gd emits `lightning`) Levels live in source_data/audio.json. --mute silences everything (tests, benchmarks). |
 | `scripts/bars.gd` | Themed bars: street exteriors (neon sign, awning, door) streamed in with the city chunks, and one enterable interior per brand. Interiors are built on demand 3 km under the street the player came from, so the city stays streamed in around them. All themes are data (THEMES) so they port cleanly. |
 | `scripts/business.gd` | Business ownership (Bible section 9): buy nearly any business on the map (the workplaces in source_data/workplaces.json). Simple, passive income: no staff or stock to manage. * Price depends on the kind of business, its size and where it is (downtown costs more) - business.json. * Income accrues every game day; it goes to your phone wallet automatically, or (with auto-deposit off, key N at the sign) piles up at the business for you to collect in person. * Buy / collect with B at the business's sign. Saved as world-state section "business". |
@@ -3714,11 +3714,14 @@ Changes to the development bible made by the project owner. The latest explicit 
 | 2026-11-15 | Payment app name | - | Placeholder "GlassPay" (`economy.json` `app_name`) until the owner picks a name. Missions are not being built yet (owner, 2026-11-15). |
 | 2026-11-15 | Vehicle brands | GTA brand names as placeholders | Original made-up makes and models in `vehicles.json` (Bible: fictional manufacturers, original badges). Owner can rename any. No fuel, no insurance (Bible). |
 
+* 2026-11-30: owner named the Mud Hens parody the Glass City Swamp Rats (was Swamp Hens), Fifth Third Field "Half and Half Field" (like the bank) and Hensville "Ratville".
+
 ## 28. Changelog (full feature history) (`docs/CHANGELOG.md`, inlined)
 
 ### Changelog
 
 #### Photoreal Blender map pilot (2026-11-28)
+* Baseball team renamed Glass City Swamp Rats (owner's pick); ballpark is Half and Half Field (Fifth Third Field), Hensville is Ratville.
 * University Hall (University of Glass City) built by hand with its 206 ft bell tower; the game replica's misplaced tower fixed and the model rebuilt; campuses can replace an older replica.
 * The Glass Bowl (University of Glass City) built: sunken bowl, press tower, east decks, end-zone stands. stadiums.py: end-zone stands (dir), field-level heights (z_ref), press-tower levels. New tools/photoreal/osm_area.py.
 * Woodpecker (Woodward) track is red (owner).
@@ -3835,7 +3838,7 @@ Changes to the development bible made by the project owner. The latest explicit 
   * **GlassPay** balance, cash and recent transactions · **Jobs** apply/quit from the phone · **Messages** - every
     on-screen notice is kept here · **Contacts** - Mike's Towing brings your car to you ($150), boss, landlord, transit,
     Mom · **My Stuff** cars (GPS to them), businesses, home · **News** - the Glass City Gazette, headlines from the
-    weather, Swamp Hens, police and economy · **Profile** - needs, stats, fish log · **Camera** - photo mode: zoom
+    weather, Swamp Rats, police and economy · **Profile** - needs, stats, fish log · **Camera** - photo mode: zoom
     (Z/X or wheel), filters (normal, black & white, warm, vivid), Space saves a PNG to `user://photos` ·
     **Settings** - wallpaper.
 * Saved as section `phone`. 1 new test. Fixed a crash when quitting while far-city meshes were still building.
@@ -3849,7 +3852,7 @@ Changes to the development bible made by the project owner. The latest explicit 
 * **Activities (`scripts/activities.gd`, places in `source_data/activities.json` from `make_activities.py`),
   T at each place:** eat at restaurants and fast food; buy groceries (3 home meals + a snack) and cook at home;
   gyms (17) - an hour's workout; bowling alleys (9) - a 10-frame game with a timing meter (Space); ballparks (42) -
-  watch the Glass City Swamp Hens (minor-league baseball, evenings on game days); cinemas (4) - a movie; fishing
+  watch the Glass City Swamp Rats (minor-league baseball, evenings on game days); cinemas (4) - a movie; fishing
   (20 spots on the river and creeks) - cast, wait for the bite, Space; 7 local species, biggest catches logged,
   fish can be cooked at home.
 * 2 new tests (50 game tests + 9 data tests in all).

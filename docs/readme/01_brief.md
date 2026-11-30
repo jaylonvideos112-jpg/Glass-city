@@ -172,7 +172,7 @@ It is the owner's passion project for his own city.
 - **Schools:** 184 named individually (`source_data/school_names.json`). University of Toledo is **University of Glass City** (teams: Glass City Flight).
 - **Businesses, brands, banks, cars, sports teams, media:** always made-up parody names. **Every real business gets a non-copyrighted variant.** Real names are used only internally, for placement.
   - The owner wants to be **asked** to pick names, given a few options with one marked as recommended.
-  - Examples: the Eastwood Theater is **EASTGATE**; the baseball team is the Glass City Swamp Hens; the payment app is "GlassPay" (placeholder).
+  - Examples: the Eastwood Theater is **EASTGATE**; the baseball team is the Glass City Swamp Rats; the payment app is "GlassPay" (placeholder).
   - Bar brands: Shot Clock, The Salty Hull, Cardboard Club, Easy Pour, Velvet Mile, Erie Tiki, Neon Coyote, Alligator Club, plus cheap dives.
 
 ### Map accuracy campaign (owner's order, 2026-11-20)

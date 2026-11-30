@@ -1,11 +1,11 @@
 extends Node
 ## Activities (Bible section 3/9): eating out, groceries and cooking at home, gyms, bowling, watching the
-## Glass City Swamp Hens, going to the movies, and fishing. T is the activity key at each place's sign.
+## Glass City Swamp Rats, going to the movies, and fishing. T is the activity key at each place's sign.
 ##   * Restaurants / fast food (the workplaces of those kinds): T eats a meal.
 ##   * Grocery / convenience stores: T buys groceries (meals to cook at home) - also snacks.
 ##   * Your home: T cooks a meal from your groceries (or your fish).
 ##   * Gyms: T works out (an hour; fitness up). Bowling alleys: T bowls a game (Space to roll, timing matters).
-##   * Ballparks: T buys a ticket when the Swamp Hens play (evenings), watch the game (3 h).
+##   * Ballparks: T buys a ticket when the Swamp Rats play (evenings), watch the game (3 h).
 ##   * Cinemas: T watches a movie (2 h). Fishing spots: T casts; when the bobber dips, press Space.
 ## Places: source_data/activities.json (make_activities.py). Settings: life.json.
 
@@ -74,7 +74,7 @@ func workout() -> bool:
 	main.hud.flash("Good workout. Fitness %d" % int(main.needs.fitness))
 	return true
 
-## is there a Swamp Hens game on right now (or starting within the hour)?
+## is there a Swamp Rats game on right now (or starting within the hour)?
 func game_on() -> bool:
 	var S: Dictionary = L["sports"]
 	var h: float = fposmod(main.tod.total_hours, 24.0)
@@ -317,7 +317,7 @@ func _update_signs() -> void:
 		root.look_at(root.global_position + face, Vector3.UP)
 		var col: Color = {"gym": Color(0.25, 0.25, 0.3), "bowling": Color(0.55, 0.12, 0.5), "stadium": Color(0.12, 0.45, 0.18), "cinema": Color(0.6, 0.08, 0.08), "fishing": Color(0.1, 0.42, 0.62)}[p["kind"]]
 		var hdr: String = {"gym": "Gym", "bowling": "Bowling", "stadium": "Ballpark", "cinema": "Cinema", "fishing": "Public fishing"}[p["kind"]]
-		var det: String = {"gym": "Day passes  ·  press T", "bowling": "Lanes open  ·  press T", "stadium": "Home of the Swamp Hens  ·  T", "cinema": "Now showing  ·  press T", "fishing": "Cast a line  ·  press T"}[p["kind"]]
+		var det: String = {"gym": "Day passes  ·  press T", "bowling": "Lanes open  ·  press T", "stadium": "Home of the Swamp Rats  ·  T", "cinema": "Now showing  ·  press T", "fishing": "Cast a line  ·  press T"}[p["kind"]]
 		root.add_child(Signs.make(hdr, p["name"], det, col, 2.2))
 		_signs[id] = root
 

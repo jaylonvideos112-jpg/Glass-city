@@ -261,7 +261,7 @@ func t_activities() -> Array:
 	var f0: float = nd.fitness
 	ac.workout()
 	var fitter: bool = nd.fitness > f0
-	# a Swamp Hens game: find a game day evening
+	# a Swamp Rats game: find a game day evening
 	var day := int(floor(tod.total_hours / 24.0)) + 1
 	for i in 7:
 		if ac.L["sports"]["game_days"].has(day % 7): break
@@ -296,7 +296,7 @@ func t_activities() -> Array:
 	if not fish_ok: return [false, "fishing didn't land a fish"]
 	if perfect != 300: return [false, "perfect game scored %d" % perfect]
 	if sc < 150: return [false, "dead-centre bowling only scored %d" % sc]
-	return [true, "ate out, groceries, gym, Swamp Hens game, movie, caught a %s (%.1f kg), bowled %d (perfect = 300)" % [fish["name"], fish["kg"], sc]]
+	return [true, "ate out, groceries, gym, Swamp Rats game, movie, caught a %s (%.1f kg), bowled %d (perfect = 300)" % [fish["name"], fish["kg"], sc]]
 
 func t_roster() -> Array:
 	var tr = main.traffic; var vh = main.vehicles

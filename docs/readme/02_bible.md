@@ -155,7 +155,7 @@
 ### §11 Sports, schools, recreation, entertainment
 - **Pro teams (fictional, original branding):**
   - basketball: Glass City Fishmen (inspired by the Glass City Wranglers);
-  - baseball: Mud Hens-inspired (in game: Glass City Swamp Hens);
+  - baseball: Mud Hens-inspired (in game: Glass City Swamp Rats; ballpark Half and Half Field, after Fifth Third Field; Hensville is Ratville);
   - hockey: Walleye-inspired;
   - college: Glass City Flight (UToledo Rockets-inspired), with a full athletic department.
   - Leagues have schedules, standings, rivalries and playable pro games. College games are events only.

@@ -434,7 +434,7 @@ func _refresh() -> void:
 			_title.text = "Profile"
 			lines.append(main.needs.status())
 			lines.append(main.stats.summary())
-			lines.append("Swamp Hens games: %d · movies: %d · best bowling: %d" % [main.activities.games_seen, main.activities.movies_seen, main.activities.bowling_best])
+			lines.append("Swamp Rats games: %d · movies: %d · best bowling: %d" % [main.activities.games_seen, main.activities.movies_seen, main.activities.bowling_best])
 			lines.append("Times busted: %d · tickets: %d · photos: %d" % [main.stats.times_busted, main.police.tickets, photos])
 			if not main.inventory.fish_log.is_empty():
 				lines.append("Fish: " + ", ".join(main.inventory.fish_log.keys().map(func(k): return "%s %.1f kg" % [k, main.inventory.fish_log[k]])))
@@ -525,8 +525,8 @@ func _headlines() -> Array:
 	var out: Array = []
 	var w = main.weather
 	out.append("WEATHER: %s now. %s" % [w.state.capitalize() if w else "Clear", "Roads are slick - drive carefully." if main.tod.wetness > 0.3 or main.tod.snow_cover > 0.2 else "Good driving conditions."])
-	if main.activities.games_seen > 0: out.append("SPORTS: The Swamp Hens keep fans coming to the ballpark.")
-	else: out.append("SPORTS: Swamp Hens play most evenings - tickets $15.")
+	if main.activities.games_seen > 0: out.append("SPORTS: The Swamp Rats keep fans coming to the ballpark.")
+	else: out.append("SPORTS: Swamp Rats play most evenings - tickets $15.")
 	if main.police.stars > 0: out.append("CRIME: Police are searching for a suspect downtown.")
 	elif main.stats.times_busted > 0: out.append("CRIME: Local resident spends a night in jail after a police pursuit.")
 	else: out.append("CRIME: A quiet week for Glass City police.")
