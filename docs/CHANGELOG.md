@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Saint Brigid (St. Ursula) and Saint James Prep (St. John's Jesuit) campuses by hand.
 * Downtown Catholic (Central Catholic) campus and stadium by hand.
 * Woodpecker (Woodward) campus and stadium by hand; dome roofs.
 * Old West (Scott) campus and stadium by hand; stadiums without a track; no ground gap round hand-built schools.

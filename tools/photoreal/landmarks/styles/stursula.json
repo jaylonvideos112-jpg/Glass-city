@@ -1,0 +1,66 @@
+{
+ "key": "stursula_hs",
+ "name": "St. Ursula Academy, 4025 Indian Rd, Toledo (girls' Catholic high school, founded 1854 by the Ursuline Sisters)",
+ "game_name": "Saint Brigid Academy",
+ "_research": "Plan and heights from 2016 LiDAR (campus_trace.py, lidar mode): classroom wings 6-8 m, gym about 11-12 m, one-storey links 4.2 m; the Ursuline convent's T-plan building north-west of the school is left to the general builder. Turf practice field and softball diamond east of the school from the OSIP aerial.",
+ "centre": [
+  -8560,
+  1990
+ ],
+ "wall": {
+  "tex": "brick_wall_003",
+  "tint": [
+   1.0,
+   0.88,
+   0.74
+  ],
+  "size": 1.4
+ },
+ "base": {
+  "h": 0.8,
+  "wall": {
+   "tex": "concrete_wall_008",
+   "tint": [
+    0.8,
+    0.77,
+    0.7
+   ],
+   "size": 2.5
+  }
+ },
+ "roof_color": "#3d3e40",
+ "fields": [
+  {
+   "kind": "practice",
+   "centre": [
+    -8489,
+    1941.5
+   ],
+   "dir": [
+    1,
+    0
+   ],
+   "len": 100,
+   "wid": 60,
+   "goals": "soccer",
+   "surface": "turf"
+  },
+  {
+   "kind": "softball",
+   "home": [
+    -8384,
+    1944
+   ],
+   "dir": [
+    -1,
+    1
+   ],
+   "base_ft": 60,
+   "mound_ft": 43,
+   "arc_ft": 60,
+   "skinned": true,
+   "foul_ft": 200,
+   "backstop_ft": 25
+  }
+ ]
+}

@@ -31,6 +31,23 @@ def main():
         for k, v in o.items():
             if k != "name": blk[k] = v
         blocks.append(blk)
+    # hand blocks cut their own space out of the LiDAR blocks (a dome or drum replaces whatever the trace put there)
+    from shapely.geometry import Point
+    cut = None
+    for e in S.get("extra_blocks", []):
+        g = Point(*e["circle"][:2]).buffer(e["circle"][2] + 0.3, 48) if "circle" in e else Polygon(e["poly"]).buffer(0.3)
+        cut = g if cut is None else cut.union(g)
+    if cut is not None:
+        kept = []
+        for blk in blocks:
+            p_ = Polygon(blk["poly"], blk.get("holes", [])).buffer(0).difference(cut)
+            for g in (p_.geoms if hasattr(p_, "geoms") else [p_]):
+                if g.geom_type != "Polygon" or g.area < 25: continue
+                nb = dict(blk); nb["poly"] = [[round(x, 1), round(y, 1)] for x, y in list(g.exterior.coords)[:-1]]
+                nb["holes"] = [[[round(x, 1), round(y, 1)] for x, y in list(r.coords)[:-1]] for r in g.interiors]
+                if not nb["holes"]: nb.pop("holes")
+                kept.append(nb)
+        blocks = kept
     blocks += S.get("extra_blocks", [])
     C = {"key": S["key"], "name": S["name"], "game_name": S.get("game_name", ""), "_research": S.get("_research", ""),
          "centre": S["centre"], "replaces_buildings": S.get("replaces_buildings", []), "blocks": blocks,

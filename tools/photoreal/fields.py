@@ -63,6 +63,7 @@ def _f_dugout(MT, x, y, ax, ay, length=10.0):
 
 def build_diamond(MT, F):
     hx, hy = F["home"]; dx, dy = F["dir"]; n = math.hypot(dx, dy); dx, dy = dx / n, dy / n
+    STADIUM_FOOT.append(Point(hx, hy).buffer(F.get("fence_ft", F.get("foul_ft", 300)) * FT * 0.85))
     px_, py_ = -dy, dx
     b = F.get("base_ft", 90) * FT; md = F.get("mound_ft", 60.5) * FT; arc = F.get("arc_ft", 95) * FT
     s2 = math.sqrt(0.5)
@@ -128,6 +129,10 @@ def build_practice(MT, F):
     cx, cy = F["centre"]; dx, dy = F["dir"]; n = math.hypot(dx, dy); dx, dy = dx / n, dy / n; px_, py_ = -dy, dx
     L, Wd = F.get("len", 100.0), F.get("wid", 50.0)
     W = lambda a, c: (cx + dx * a + px_ * c, cy + dy * a + py_ * c)
+    outer = Polygon([W(-L / 2 - 4, -Wd / 2 - 4), W(L / 2 + 4, -Wd / 2 - 4), W(L / 2 + 4, Wd / 2 + 4), W(-L / 2 - 4, Wd / 2 + 4)])
+    STADIUM_FOOT.append(outer)                                           # no LiDAR trees on the pitch (many fields are newer than the survey)
+    if F.get("surface") == "turf":
+        _flat(MAT_TURF, outer, 0.04); NOGRASS.append(outer)
     for ln_ in (LineString([W(-L / 2, -Wd / 2), W(L / 2, -Wd / 2), W(L / 2, Wd / 2), W(-L / 2, Wd / 2), W(-L / 2, -Wd / 2)]),):
         _flat(MT["chalk"], ln_.buffer(0.05), 0.05)
     for sg in (-1, 1):
