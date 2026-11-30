@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Stadium fine details (owner: "go over fine details of stadium"), all placed from the aerial: team-area lines, team benches, finish and 100 m start lines with lane numbers, practice hurdles, landing mats (south D rubber now starts 63 m from midfield), discus cage with see-through netting and shot-put circle with sector lines, shelter at the north end of the home stands and visitor booth moved to their photo positions, shed south of the visitor stands. Field paint layers now sit 1 cm apart (the navy/purple border flickered through the turf at eye level).
 * Gatesboro Geminis logo (`assets/logos/gatesboro_geminis.png`, `tools/photoreal/make_team_logo.py`): purple shield, silver rim, Gemini twins glyph, two stars, GEMINIS banner. Painted at midfield, 12 m across, upright for the home stands.
 * Ken James Field north end (owner): the track is shorter on the GATESBORO end (north curve 5.3 m closer to the field, measured on the aerial) and "the wall", a 1 m concrete wall, curves round it just outside the track with a gate gap; sidewalk beyond; no chain-link fence there.
 * Ken James Field uses the in-game town name: end zones read GATESBORO / GEMINIS (the team is the Gatesboro Geminis in game) and the midfield shield has a G (Northwood is Gatesboro in the game). Team colours purple and silver (owner): dark-purple end zones and border, purple shield, silver soccer lines, goalposts and trim, purple stand facings, press-box trim and scoreboard.

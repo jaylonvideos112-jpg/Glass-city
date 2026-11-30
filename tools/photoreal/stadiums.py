@@ -62,6 +62,7 @@ def build_stadium(S):
     M_STEEL = plain_mat("st_steel", "", (0.45, 0.46, 0.47), 0.4, 0.9, 1.0); M_DARK = plain_mat("st_dark", "", (0.01, 0.01, 0.012), 0.6, 0.2, 1.0)
     M_LAMP = bpy.data.materials.new("st_lamp"); M_LAMP.use_nodes = True
     M_LAMP.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.9, 0.9, 0.86, 1)
+    M_LINEW = plain_mat("st_white", "", (0.85, 0.85, 0.83), 0.5, 0.0, 1.0)
     M_FENCE = plain_mat("st_fence", "", (0.5, 0.52, 0.53), 0.5, 0.8, 1.0)
     fb = M_FENCE.node_tree.nodes["Principled BSDF"]; ck = M_FENCE.node_tree.nodes.new("ShaderNodeTexChecker"); ck.inputs["Scale"].default_value = 60
     M_FENCE.node_tree.links.new(ck.outputs["Fac"], fb.inputs["Alpha"])
@@ -73,22 +74,22 @@ def build_stadium(S):
         bw = S["turf_border"]["width"]; M_BRD = plain_mat("st_border", "", _hexlin(S["turf_border"]["color"]), 0.95, 0.0, 1.0)
         outer = Polygon([P(-L - bw, -W - bw, 0)[:2], P(L + bw, -W - bw, 0)[:2], P(L + bw, W + bw, 0)[:2], P(-L - bw, W + bw, 0)[:2]])
         inner = Polygon([P(-L, -W, 0)[:2], P(L, -W, 0)[:2], P(L, W, 0)[:2], P(-L, W, 0)[:2]])
-        _flat(M_BRD, outer.difference(inner), 0.1305)
+        _flat(M_BRD, outer.difference(inner), 0.14)
     if S.get("endzone_fill"):
         M_EZ = plain_mat("st_endzone", "", _hexlin(S["endzone_fill"]), 0.95, 0.0, 1.0)
         for sg_ in (-1, 1):
             ez = Polygon([P(sg_ * (L - 9.144), -W, 0)[:2], P(sg_ * L, -W, 0)[:2], P(sg_ * L, W, 0)[:2], P(sg_ * (L - 9.144), W, 0)[:2]])
-            _flat(M_EZ, ez, 0.1308)
+            _flat(M_EZ, ez, 0.141)
     if S.get("soccer_lines"):                # soccer markings in gold: centre circle, penalty areas, goal areas
         M_SOC = plain_mat("st_soccer", "", _hexlin(S["soccer_lines"]), 0.8, 0.0, 1.0)
         c0 = Point(*P(0, 0, 0)[:2])
-        _flat(M_SOC, c0.buffer(9.15, 48).exterior.buffer(0.05), 0.1335)
+        _flat(M_SOC, c0.buffer(9.15, 48).exterior.buffer(0.05), 0.143)
         for sg_ in (-1, 1):
             for depth, half in ((16.5, 20.15), (5.5, 9.16)):
                 a0 = sg_ * (L - 9.144); a1 = a0 - sg_ * depth
                 for seg in (((a0, -half), (a1, -half)), ((a1, -half), (a1, half)), ((a1, half), (a0, half))):
-                    _flat(M_SOC, LineString([P(seg[0][0], seg[0][1], 0)[:2], P(seg[1][0], seg[1][1], 0)[:2]]).buffer(0.05), 0.1335)
-    ln = lambda a0, b0, a1, b1, w: _flat(MAT_LINE, LineString([P(a0, b0, 0)[:2], P(a1, b1, 0)[:2]]).buffer(w / 2, cap_style="flat"), 0.135)
+                    _flat(M_SOC, LineString([P(seg[0][0], seg[0][1], 0)[:2], P(seg[1][0], seg[1][1], 0)[:2]]).buffer(0.05), 0.143)
+    ln = lambda a0, b0, a1, b1, w: _flat(MAT_LINE, LineString([P(a0, b0, 0)[:2], P(a1, b1, 0)[:2]]).buffer(w / 2, cap_style="flat"), 0.145)
     for b0 in (-W, W): ln(-L, b0, L, b0, 0.1524)
     for a0 in (-L, L): ln(a0, -W, a0, W, 0.1524)
     for k in range(-10, 11):
@@ -116,7 +117,7 @@ def build_stadium(S):
                 hw, hh = 1.6, 0.91
                 # numbers read from the sideline they sit beside: their "up" points toward the field centre
                 Q = [P(a0 - hw * side, bc + hh * side, 0), P(a0 + hw * side, bc + hh * side, 0), P(a0 + hw * side, bc - hh * side, 0), P(a0 - hw * side, bc - hh * side, 0)]
-                Q = [(x, y, TZ(x, y) + 0.136) for x, y, _ in Q]
+                Q = [(x, y, TZ(x, y) + 0.146) for x, y, _ in Q]
                 _decal(f_, "yard_%d" % yd, Q)
     # end-zone lettering: town in the north end zone, team in the south (in game: GATESBORO / GEMINIS, owner 2026-11-30),
     # white slab-serif letters on navy end zones (as in the 2026 aerial photo), read from midfield; nothing else painted on the field
@@ -134,7 +135,7 @@ def build_stadium(S):
         hl_, hw_ = 21.0, 3.3                 # letters run across the field, 40 m wide, 6.8 m tall
         sg = 1 if a_c > 0 else -1             # read from midfield looking at that end line: letters' tops toward the end line
         Q = [P(a_c - sg * hw_, -sg * hl_, 0), P(a_c - sg * hw_, sg * hl_, 0), P(a_c + sg * hw_, sg * hl_, 0), P(a_c + sg * hw_, -sg * hl_, 0)]
-        Q = [(x, y, TZ(x, y) + 0.137) for x, y, _ in Q]
+        Q = [(x, y, TZ(x, y) + 0.148) for x, y, _ in Q]
         _decal(f_, "endzone_" + word, Q)
     if S.get("midfield_logo"):
         f_ = os.path.join(ND, "midfield_logo_%s_%s.png" % (S.get("logo_letter", "N"), S["colors"]["royal"][1:]))
@@ -154,7 +155,7 @@ def build_stadium(S):
             Q = [P(r_, -r_, 0), P(-r_, -r_, 0), P(-r_, r_, 0), P(r_, r_, 0)] if S["home_stands"]["side"] < 0 else [P(-r_, r_, 0), P(r_, r_, 0), P(r_, -r_, 0), P(-r_, -r_, 0)]
         else:
             Q = [P(-r_, -r_, 0), P(-r_, r_, 0), P(r_, r_, 0), P(r_, -r_, 0)]   # top of the shield toward the north end (real field's aerial)
-        _decal(f_, "midfield_logo", [(x, y, TZ(x, y) + 0.1365) for x, y, _ in Q])
+        _decal(f_, "midfield_logo", [(x, y, TZ(x, y) + 0.149) for x, y, _ in Q])
     # ---- goalposts: high-school gooseneck, 23'4" wide crossbar at 10 ft, uprights to 30 ft, gold
     for a_e in (-L, L):
         sg = 1 if a_e > 0 else -1
@@ -197,9 +198,9 @@ def build_stadium(S):
             if not (wl["from_b"] <= bm <= wl["to_b"]) or any(g0 <= bm <= g1 for g0, g1 in wl.get("gaps", [])): continue
             a0_, b0_ = SgN + Rw * math.cos(t0), Rw * math.sin(t0); a1_, b1_ = SgN + Rw * math.cos(t1), Rw * math.sin(t1)
             x0_, y0_, _ = P(a0_, b0_, 0); x1_, y1_, _ = P(a1_, b1_, 0)
-            ln = math.hypot(x1_ - x0_, y1_ - y0_); dxu, dyu = (x1_ - x0_) / ln, (y1_ - y0_) / ln
+            wln = math.hypot(x1_ - x0_, y1_ - y0_); dxu, dyu = (x1_ - x0_) / wln, (y1_ - y0_) / wln
             zz = TZ((x0_ + x1_) / 2, (y0_ + y1_) / 2)
-            _box(M_WALL, (x0_ + x1_) / 2, (y0_ + y1_) / 2, (dxu, dyu), (-dyu, dxu), ln / 2 + 0.02, wl.get("thick", 0.3) / 2, zz - 0.2, zz + wl.get("h", 1.0))
+            _box(M_WALL, (x0_ + x1_) / 2, (y0_ + y1_) / 2, (dxu, dyu), (-dyu, dxu), wln / 2 + 0.02, wl.get("thick", 0.3) / 2, zz - 0.2, zz + wl.get("h", 1.0))
         NOGRASS.append(oval(Rw + 0.5))
     _flat(M_TRK, tr, 0.13)
     infield = oval(R0).difference(turf)
@@ -214,12 +215,12 @@ def build_stadium(S):
             zz = TZ(x_, y_); _box(plain_mat("st_pad", "", _hexlin("#2f6bd1"), 0.7, 0.0, 1.0), x_, y_, (1, 0), (0, 1), w_ / 2, l_ / 2, zz + 0.13, zz + 0.6)
     _flat(MAT_TURF, infield, 0.124)                       # the synthetic turf runs out to the track kerb
     lane_lines = oval(R0)
-    for k in range(1, nl + 1): _flat(MAT_LINE, oval(R0 + k * lw).exterior.buffer(0.025).intersection(tr.buffer(0.05)), 0.136)
+    for k in range(1, nl + 1): _flat(MAT_LINE, oval(R0 + k * lw).exterior.buffer(0.025).intersection(tr.buffer(0.05)), 0.146)
     if ext:
         for k in range(0, nl + 1):
             bb = ext["side"] * (R0 + k * lw)
             ln_ = LineString([P(SgN, bb, 0)[:2], P(a_end, bb, 0)[:2]]).buffer(0.025)
-            _flat(MAT_LINE, ln_, 0.136)
+            _flat(MAT_LINE, ln_, 0.146)
     _flat(M_STEEL, oval(R0).exterior.buffer(0.06), 0.18)                        # aluminium kerb
     # fence round the outside of the track (chain-link, 1.2 m)
     ring = oval(R0 + nl * lw + 0.6 + T.get("apron", 1.4) + 0.3).exterior
@@ -233,6 +234,64 @@ def build_stadium(S):
         q = ring.interpolate(d)
         if open_n(q.x, q.y): continue
         _cyl(M_STEEL, q.x, q.y, 0.03, TZ(q.x, q.y), TZ(q.x, q.y) + 1.3, 6)
+    # ---- fine details (owner, 2026-11-30: "go over fine details of stadium"), read off the 0.12 m aerial
+    DT = S.get("details", {})
+    if DT.get("team_boxes"):                 # team-area limit lines, 25 yd line to 25 yd line, 6 ft outside each sideline
+        for sd_ in (-1, 1):
+            bb = sd_ * (W + 1.83); ln(-22.86, bb, 22.86, bb, 0.1)
+            for aa in (-22.86, 22.86): ln(aa, sd_ * W, aa, bb, 0.1)
+    for sd_, a0_, a1_ in DT.get("benches", []):   # aluminium team benches between the team box and the track
+        b_ = sd_ * DT.get("bench_b", 28.6)
+        for a_ in np.arange(a0_, a1_, 4.2):
+            x_, y_, _ = P(a_ + 1.8, b_, 0); zz = TZ(x_, y_)
+            _box(M_STEEL, x_, y_, u, v, 1.8, 0.16, zz + 0.42, zz + 0.47)                           # seat plank
+            for e_ in (-1.5, 0, 1.5):
+                xx, yy, _ = P(a_ + 1.8 + e_, b_, 0); _box(M_STEEL, xx, yy, u, v, 0.03, 0.2, zz, zz + 0.42)
+    if DT.get("finish"):                     # finish line at the south end of the home straight, 100 m start line, lane numbers
+        sd_ = S["track"].get("sprint_ext", {}).get("side", -1)
+        for a_ in (-Sg, -Sg + 100.0):
+            b0_, b1_ = sd_ * R0, sd_ * (R0 + nl * lw)
+            _flat(MAT_LINE, LineString([P(a_, b0_, 0)[:2], P(a_, b1_, 0)[:2]]).buffer(0.025 if a_ > 0 else 0.05, cap_style="flat"), 0.147)
+        for k in range(nl):
+            f_ = os.path.join(ND, "lane_%d.png" % (k + 1))
+            if not os.path.exists(f_):
+                im = _I.new("RGBA", (128, 160), (0, 0, 0, 0)); dr = _D.Draw(im)
+                try: fl = _F.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 140)
+                except Exception: fl = _F.load_default()
+                dr.text((64, 80), str(k + 1), font=fl, fill=(240, 240, 238, 255), anchor="mm"); im.save(f_)
+            bm = sd_ * (R0 + (k + 0.5) * lw); hw_, hh_ = 0.3, 0.38
+            for a_, up in ((-Sg - 1.2, -1), (-Sg + 100.0 + 0.9, 1)):    # numbers read by a runner facing the line
+                Q = [P(a_ - up * hh_, bm + sd_ * hw_ * up, 0), P(a_ - up * hh_, bm - sd_ * hw_ * up, 0), P(a_ + up * hh_, bm - sd_ * hw_ * up, 0), P(a_ + up * hh_, bm + sd_ * hw_ * up, 0)]
+                _decal(f_, "lane_%d" % (k + 1), [(x, y, TZ(x, y) + 0.149) for x, y, _ in Q])
+    rnd_ = random.Random(77)
+    for sd_, a0_, a1_, n_ in DT.get("hurdles", []):   # practice hurdles left out in a few lanes (white bars in the aerial)
+        for i_ in range(n_):
+            k = rnd_.randrange(nl); a_ = a0_ + (a1_ - a0_) * (i_ + rnd_.random() * 0.5) / n_; bm = sd_ * (R0 + (k + 0.5) * lw)
+            x_, y_, _ = P(a_, bm, 0); zz = TZ(x_, y_); h_ = rnd_.choice((0.762, 0.838, 0.914))
+            _box(M_LINEW, x_, y_, v, u, 0.6, 0.012, zz + h_ - 0.07, zz + h_)                          # top board
+            for e_ in (-0.58, 0.58):
+                xx, yy, _ = P(a_, bm + e_, 0)
+                _box(M_STEEL, xx, yy, u, v, 0.02, 0.02, zz, zz + h_ - 0.07); _box(M_STEEL, *P(a_ - 0.3, bm + e_, 0)[:2], u, v, 0.32, 0.02, zz, zz + 0.04)
+    for x_, y_, w_, l_ in DT.get("mats", []):        # covered landing mats (high jump / pole vault)
+        zz = TZ(x_, y_); M_MAT = plain_mat("st_pad", "", _hexlin("#2f6bd1"), 0.7, 0.0, 1.0)
+        _box(M_MAT, x_, y_, (1, 0), (0, 1), w_ / 2, l_ / 2, zz, zz + 0.7)
+    for th in DT.get("throws", []):          # discus cage on a concrete pad, shot-put circle with its stop board
+        x_, y_ = th["x"], th["y"]; zz = TZ(x_, y_)
+        _flat(MAT_PLAZA, Point(x_, y_).buffer(th.get("pad", 2.2), 24), 0.06)
+        _flat(MAT_LINE, Point(x_, y_).buffer(th["r"], 32).exterior.buffer(0.03), 0.065)
+        if th["kind"] == "discus":
+            for t_ in np.linspace(math.radians(th["open"] + 25), math.radians(th["open"] + 335), 9):
+                xx, yy = x_ + 3.5 * math.cos(t_), y_ + 3.5 * math.sin(t_); _cyl(M_STEEL, xx, yy, 0.05, zz, zz + 4.0, 6)
+            net = [(x_ + 3.5 * math.cos(t_), y_ + 3.5 * math.sin(t_)) for t_ in np.linspace(math.radians(th["open"] + 25), math.radians(th["open"] + 335), 25)]
+            M_NET = plain_mat("st_net", "", (0.05, 0.05, 0.05), 0.8, 0.0, 1.0); M_NET.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.28   # see-through netting
+            for (ax, ay), (bx2, by2) in zip(net, net[1:]):
+                SP.add(M_NET, [(ax, ay, zz + 0.2), (bx2, by2, zz + 0.2), (bx2, by2, zz + 3.9), (ax, ay, zz + 3.9)], [[0, 1, 2, 3]])
+        else:
+            t_ = math.radians(th["open"]); xx, yy = x_ + (th["r"] + 0.06) * math.cos(t_), y_ + (th["r"] + 0.06) * math.sin(t_)
+            _box(M_LINEW, xx, yy, (-math.sin(t_), math.cos(t_)), (math.cos(t_), math.sin(t_)), 0.6, 0.06, zz, zz + 0.1)
+        for sg_ in (-1, 1):                  # sector lines on the grass
+            t_ = math.radians(th["open"] + sg_ * th.get("sector", 17.46))
+            _flat(MAT_LINE, LineString([(x_ + th["r"] * math.cos(t_), y_ + th["r"] * math.sin(t_)), (x_ + th["len"] * math.cos(t_), y_ + th["len"] * math.sin(t_))]).buffer(0.025), 0.06)
     # ---- grandstands: aluminium planks row by row from the measured front / back edges and heights
     def stands(st, label):
         rows = st["rows"]; xf, xb = st["front"], st["back"]; y0, y1 = st["y0"], st["y1"]

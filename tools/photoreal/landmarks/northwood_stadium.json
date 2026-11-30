@@ -48,19 +48,19 @@
    "color": "#3b2f28",
    "pads": [
     [
-     5177.0,
-     -5655.0,
-     2.2,
-     5.0
+     5196.0,
+     -5634.0,
+     6.0,
+     5.5
     ],
     [
-     5194.0,
-     -5645.0,
-     6.0,
-     2.2
+     5184.5,
+     -5648.0,
+     3.0,
+     8.0
     ]
    ],
-   "from": 70.5
+   "from": 63.0
   }
  },
  "home_stands": {
@@ -95,22 +95,23 @@
   "riser_color": "#26163f"
  },
  "visitor_booth": {
-  "x0": 5226.5,
-  "x1": 5231.5,
-  "y0": -5583.0,
-  "y1": -5575.0,
+  "x0": 5225.0,
+  "x1": 5230.0,
+  "y0": -5579.5,
+  "y1": -5571.0,
   "z1": 6.2
  },
  "buildings": [
   {
-   "name": "ticket / concessions by the home stands",
-   "x0": 5119.0,
-   "x1": 5129.0,
-   "y0": -5537.0,
-   "y1": -5526.0,
-   "h": 3.5,
-   "eave": 2.6,
-   "roof": "#5b4636"
+   "name": "roofed shelter at the north end of the home stands (grey roof)",
+   "x0": 5123.0,
+   "x1": 5133.0,
+   "y0": -5547.0,
+   "y1": -5534.0,
+   "h": 3.6,
+   "eave": 2.8,
+   "roof": "#606266",
+   "walls": "#c9c5bc"
   },
   {
    "name": "field house north of the track (U plan round a concrete court, brown shingle gables; footprint OSM w780593607, eave 2.5 / ridge 4.4 m from LiDAR)",
@@ -176,6 +177,17 @@
      ]
     ]
    ]
+  },
+  {
+   "name": "shed south of the visitor stands",
+   "x0": 5212.5,
+   "x1": 5219.5,
+   "y0": -5618.0,
+   "y1": -5612.5,
+   "h": 3.0,
+   "eave": 2.4,
+   "roof": "#4d4a48",
+   "walls": "#b9b2a6"
   }
  ],
  "light_poles": [
@@ -239,5 +251,65 @@
  "_track_note": "north curve 5.3 m closer to midfield than the south one (aerial: inner edge -5499.5 north vs about -5659 south)",
  "logo": "assets/logos/gatesboro_geminis.png",
  "logo_half": 6.0,
- "logo_faces": "home"
+ "logo_faces": "home",
+ "details": {
+  "team_boxes": true,
+  "benches": [
+   [
+    -1,
+    -9.0,
+    9.0
+   ],
+   [
+    1,
+    -6.0,
+    6.0
+   ]
+  ],
+  "bench_b": 29.0,
+  "finish": true,
+  "hurdles": [
+   [
+    -1,
+    -40.0,
+    40.0,
+    9
+   ],
+   [
+    1,
+    -35.0,
+    35.0,
+    6
+   ]
+  ],
+  "mats": [
+   [
+    5124.0,
+    -5613.5,
+    4.0,
+    9.0
+   ]
+  ],
+  "throws": [
+   {
+    "kind": "discus",
+    "x": 5134.0,
+    "y": -5656.5,
+    "r": 1.25,
+    "open": 200,
+    "len": 40,
+    "pad": 2.4
+   },
+   {
+    "kind": "shot",
+    "x": 5125.5,
+    "y": -5661.5,
+    "r": 1.067,
+    "open": 215,
+    "len": 20,
+    "pad": 1.8
+   }
+  ],
+  "_source": "0.12 m OSIP aerial, 2026-11-30: team-area lines 25-25 yd on both sides, benches, white hurdles in the lanes, blue landing mats (west of the track at the south end, two in the south D), discus cage and shot circle south-west of the track, shelter at the north end of the home stands, shed south of the visitor stands"
+ }
 }
