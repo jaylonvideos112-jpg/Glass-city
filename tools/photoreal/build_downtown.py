@@ -749,7 +749,7 @@ for key, e in EXACT.items():
     foot_all.append(fp); nb += 1
 exact_u = unary_union([wkt.loads(t[2]) for e in EXACT.values() for t in e["tiers"]])
 import glob as _g0
-STADIUM_BLD = {i for _f in _g0.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "landmarks", "*_stadium.json"))
+STADIUM_BLD = {i for _f in _g0.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "landmarks", "*_*.json"))
                for i in json.load(open(_f)).get("replaces_buildings", [])}     # drawn by stadiums.py instead
 for b in D["buildings"]:
     if b["id"] in rep_keys or b["id"] in EXACT or b["id"] in STADIUM_BLD: continue
@@ -854,6 +854,8 @@ def _line(c, u, v, a0, b0, a1, b1, w, dz=0.135):
 
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stadiums.py")).read())     # hand-measured stadiums
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "campus.py")).read())       # hand-built school campuses
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fields.py")).read())       # their diamonds, courts, practice fields
 for a_ in D["areas"]:
     tg = a_["tags"]
     if tg.get("leisure") not in ("pitch", "track"): continue
