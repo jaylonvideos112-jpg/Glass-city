@@ -1,0 +1,9 @@
+{"key":"maumee_hs","name":"Maumee High School, 1147 Saco St, Maumee (county records: built 1955 with later wings)",
+ "game_name":"Fallen Timbers High School",
+ "_research":"Footprint and 1955 date from the Lucas County records; heights from 2016 LiDAR (one-storey wings 3.9-5.7 m, two-storey parts 7-9 m). Stadium north of the school: 400 m track round the field, home and visitor grandstands both about 15 m deep up to 6.5 m, a press box on the west side and four 34 m light towers (LiDAR). Baseball diamond and tennis courts between them (aerial). Real colours purple and gold.",
+ "centre":[-8520,-8420],"replaces_buildings":["w8000028350"],
+ "wall":{"tex":"brick_wall_003","tint":[1.0,0.86,0.7],"size":1.4},
+ "base":{"h":0.8,"wall":{"tex":"concrete_wall_008","tint":[0.8,0.77,0.7],"size":2.5}},
+ "roof_color":"#3b3c3e",
+ "fields":[{"kind":"baseball","home":[-8518,-8209.5],"dir":[0,1],"base_ft":90,"mound_ft":60.5,"arc_ft":95,"foul_ft":330,"backstop_ft":45,"dugouts":[[-8539,-8211,1,0],[-8497,-8211,-1,0]]},
+           {"kind":"tennis","centre":[-8570.5,-8289],"dir":[0,1],"courts":4},{"kind":"tennis","centre":[-8570.5,-8314],"dir":[0,1],"courts":4}]}

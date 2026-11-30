@@ -1,0 +1,111 @@
+{
+ "name": "Maumee stadium (Fallen Timbers High)",
+ "_research": "LiDAR: home stands west from 44 to 59 m off the field centre rising 1 to 6.5 m, press box to 10 m, visitor stands east to 6.2 m, four light towers about 34 m. Track from the aerial (standard 400 m oval, dark surface).",
+ "frame": {
+  "origin": [
+   -8494.07,
+   -8006.19
+  ],
+  "axis": [
+   -0.0,
+   1.0
+  ]
+ },
+ "osm_pitch": [
+  "w301164773"
+ ],
+ "field_centre": [
+  0.0,
+  0.0
+ ],
+ "field_axis": [
+  0.0,
+  1.0
+ ],
+ "track": {
+  "inner_radius": 36.5,
+  "straight": 84.39,
+  "lanes": 8,
+  "lane_w": 1.22,
+  "color": "#323336",
+  "apron": 0.4
+ },
+ "home_stands": {
+  "side": -1,
+  "front": -44.0,
+  "back": -59.0,
+  "y0": -22.0,
+  "y1": 24.0,
+  "front_z": 1.0,
+  "back_z": 6.5,
+  "rows": 18
+ },
+ "press_box": {
+  "x0": -64.0,
+  "x1": -59.0,
+  "y0": -10.0,
+  "y1": 10.0,
+  "z0": 6.5,
+  "z1": 10.0,
+  "roof": "#5c5d60",
+  "walls": "#d9dad6"
+ },
+ "visitor_stands": {
+  "side": 1,
+  "front": 45.0,
+  "back": 59.0,
+  "y0": -22.0,
+  "y1": 24.0,
+  "front_z": 1.2,
+  "back_z": 6.2,
+  "rows": 17
+ },
+ "light_poles": [
+  [
+   -58.0,
+   -27.0,
+   34.0
+  ],
+  [
+   -58.0,
+   26.0,
+   34.0
+  ],
+  [
+   58.8,
+   -27.5,
+   33.9
+  ],
+  [
+   59.0,
+   26.0,
+   34.0
+  ]
+ ],
+ "scoreboard": {
+  "x": 0.0,
+  "y": -80.0,
+  "top": 10.0,
+  "w": 7.3,
+  "h": 3.0,
+  "faces": [
+   0.0,
+   1.0
+  ]
+ },
+ "goal_lines_y": [
+  -45.72,
+  45.72
+ ],
+ "endzones": [
+  "",
+  "FALLEN TIMBERS"
+ ],
+ "midfield_logo": true,
+ "logo_letter": "F",
+ "colors": {
+  "royal": "#4b2a7b",
+  "gold": "#e3b22c",
+  "navy": "#2c1748"
+ }
+}
