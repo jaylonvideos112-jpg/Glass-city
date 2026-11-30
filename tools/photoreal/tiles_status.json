@@ -5166,7 +5166,9 @@
    22250,
    -9800
   ],
-  "state": "running",
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
   "t0": "2026-11-29 20:53",
   "tile": [
    11,
@@ -7659,6 +7661,20 @@
   "tile": [
    6,
    8
+  ]
+ },
+ "T_6_9": {
+  "bbox": [
+   11450,
+   17500,
+   13250,
+   19600
+  ],
+  "state": "running",
+  "t0": "2026-11-29 20:56",
+  "tile": [
+   6,
+   9
   ]
  },
  "T_7_-1": {

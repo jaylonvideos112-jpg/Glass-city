@@ -81,6 +81,21 @@ def build_stadium(S):
                 Q = [P(a0 - hw * side, bc + hh * side, 0), P(a0 + hw * side, bc + hh * side, 0), P(a0 + hw * side, bc - hh * side, 0), P(a0 - hw * side, bc - hh * side, 0)]
                 Q = [(x, y, TZ(x, y) + 0.136) for x, y, _ in Q]
                 _decal(f_, "yard_%d" % yd, Q)
+    # end-zone lettering (owner, 2026-11-29: "Northwood rangers only"): NORTHWOOD in one end zone, RANGERS in the other,
+    # royal blue letters with a gold outline, read from midfield; nothing else painted on the field
+    for a_c, word in zip((-(L - 4.572), L - 4.572), S.get("endzones", ["NORTHWOOD", "RANGERS"])):
+        f_ = os.path.join(ND, "ez_%s.png" % word)
+        if not os.path.exists(f_):
+            im = _I.new("RGBA", (1600, 300), (0, 0, 0, 0)); dr = _D.Draw(im)
+            try: fz = _F.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 230)
+            except Exception: fz = _F.load_default()
+            dr.text((800, 150), word, font=fz, fill=(31, 63, 158, 255), anchor="mm", stroke_width=14, stroke_fill=(242, 181, 28, 255))
+            im.save(f_)
+        hl_, hw_ = 20.0, 3.4                 # letters run across the field, 40 m wide, 6.8 m tall
+        sg = 1 if a_c > 0 else -1             # read from midfield looking at that end line: letters' tops toward the end line
+        Q = [P(a_c - sg * hw_, -sg * hl_, 0), P(a_c - sg * hw_, sg * hl_, 0), P(a_c + sg * hw_, sg * hl_, 0), P(a_c + sg * hw_, -sg * hl_, 0)]
+        Q = [(x, y, TZ(x, y) + 0.137) for x, y, _ in Q]
+        _decal(f_, "endzone_" + word, Q)
     # ---- goalposts: high-school gooseneck, 23'4" wide crossbar at 10 ft, uprights to 30 ft, gold
     for a_e in (-L, L):
         sg = 1 if a_e > 0 else -1

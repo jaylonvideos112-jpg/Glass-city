@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Northwood Stadium end zones: NORTHWOOD and RANGERS in royal blue with a gold outline, read from midfield (owner: "Northwood rangers only").
 * Hand-measured stadiums (`tools/photoreal/stadiums.py`, one JSON per stadium in `tools/photoreal/landmarks/`). First: Northwood Stadium, measured off full-density LiDAR: home stands on the west (15 rows, 1.2 m to 5.8 m, 73 m long) with the press box on top (16 x 6 m, to 9.3 m), visitor stands on the east (9 rows, 47 m), four light towers (24-25 m), scoreboard at the south end (top 7.8 m), goal lines 110 m apart; turf field with high-school markings, hash marks and yard numbers, a 6-lane track, gooseneck goalposts, chain-link fence; school colours royal blue and gold. Turf graphics beyond standard markings are not known yet.
 * Turf and track are matte (sun glare made them pastel), darker turf green.
 * Asphalt patches clipped to the road and draped (no more raised slabs at the curb); no parked cars along arterials outside the core and shop strips.
