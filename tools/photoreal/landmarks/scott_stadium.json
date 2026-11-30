@@ -1,0 +1,88 @@
+{
+ "name": "Scott stadium (Old West High), 2014",
+ "_research": "Built for the 2014 season (Wikipedia). Real end zones SCOTT / BULLDOGS in maroon on turf. Stands and press box on the west side, small visitor stands east (LiDAR).",
+ "frame": {
+  "origin": [
+   -1150.65,
+   1799.75
+  ],
+  "axis": [
+   -0.0243,
+   0.9997
+  ]
+ },
+ "osm_pitch": [
+  "w453631077"
+ ],
+ "field_centre": [
+  0.0,
+  0.0
+ ],
+ "field_axis": [
+  0.0,
+  1.0
+ ],
+ "track": null,
+ "home_stands": {
+  "side": -1,
+  "front": -45.4,
+  "back": -52.4,
+  "y0": -25.0,
+  "y1": 20.0,
+  "front_z": 1.3,
+  "back_z": 3.6,
+  "rows": 9
+ },
+ "press_box": {
+  "x0": -54.6,
+  "x1": -51.4,
+  "y0": -8.0,
+  "y1": 4.0,
+  "z0": 3.6,
+  "z1": 6.6,
+  "roof": "#5c5d60",
+  "walls": "#d9dad6"
+ },
+ "visitor_stands": {
+  "side": 1,
+  "front": 38.6,
+  "back": 44.0,
+  "y0": -15.0,
+  "y1": 15.0,
+  "front_z": 1.4,
+  "back_z": 3.0,
+  "rows": 7
+ },
+ "light_poles": [],
+ "scoreboard": {
+  "x": 3.5,
+  "y": -88.0,
+  "top": 8.0,
+  "w": 7.3,
+  "h": 3.0,
+  "faces": [
+   0.0,
+   1.0
+  ]
+ },
+ "goal_lines_y": [
+  -45.72,
+  45.72
+ ],
+ "endzones": [
+  "",
+  "OLD WEST"
+ ],
+ "endzone_fill": "#5d1a24",
+ "turf_border": {
+  "color": "#5d1a24",
+  "width": 1.6
+ },
+ "midfield_logo": true,
+ "logo_letter": "O",
+ "colors": {
+  "royal": "#6b1f2a",
+  "gold": "#e6e6e6",
+  "navy": "#4a1219"
+ }
+}

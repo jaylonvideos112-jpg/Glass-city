@@ -782,7 +782,7 @@ for b in D["buildings"]:
     foot_all.append(pg); nb += 1
 HB.done("houses", "houses")
 print("buildings", nb, "of them houses / garages", nhouse, "house parts", NPARTS[0])
-foot = unary_union(foot_all + ([_CAMPUS_U.intersection(area.buffer(50))] if not _CAMPUS_U.is_empty else []))   # hand-built schools count as buildings (no trees / clutter inside)
+foot = unary_union(foot_all + ([_CAMPUS_U.buffer(-2.1).intersection(area.buffer(50))] if not _CAMPUS_U.is_empty else []))   # hand-built schools count as buildings (no trees / clutter inside)
 
 # ground layers, cut against each other
 MAT_ASPH = plain_mat("asphalt", "asphalt_02", (0.8, 0.8, 0.8), 0.9, 0.0, 3.0)
