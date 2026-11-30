@@ -1,0 +1,112 @@
+{
+ "name": "Northview stadium (Northpoint High)",
+ "_research": "Home grandstand east of the field (LiDAR: 42 to 53 m off centre, 1 to 5.1 m), visitor stands west (50 to 57 m, to 3.2 m); 400 m track; gold end zones in the aerial.",
+ "frame": {
+  "origin": [
+   -14594.53,
+   6656.18
+  ],
+  "axis": [
+   -0.029,
+   0.9996
+  ]
+ },
+ "osm_pitch": [
+  "w187705856"
+ ],
+ "field_centre": [
+  0.0,
+  0.0
+ ],
+ "field_axis": [
+  0.0,
+  1.0
+ ],
+ "track": {
+  "inner_radius": 36.5,
+  "straight": 84.39,
+  "lanes": 8,
+  "lane_w": 1.22,
+  "color": "#2f3033",
+  "apron": 0.0
+ },
+ "home_stands": {
+  "side": 1,
+  "front": 42.0,
+  "back": 53.0,
+  "y0": -25.0,
+  "y1": 25.0,
+  "front_z": 1.0,
+  "back_z": 5.1,
+  "rows": 14
+ },
+ "press_box": {
+  "x0": 53.0,
+  "x1": 57.0,
+  "y0": -8.0,
+  "y1": 8.0,
+  "z0": 5.1,
+  "z1": 8.6,
+  "roof": "#5c5d60",
+  "walls": "#d9dad6"
+ },
+ "visitor_stands": {
+  "side": -1,
+  "front": -50.0,
+  "back": -57.0,
+  "y0": -22.0,
+  "y1": 22.0,
+  "front_z": 1.2,
+  "back_z": 3.2,
+  "rows": 9
+ },
+ "light_poles": [
+  [
+   -60.0,
+   -30.0,
+   25.0
+  ],
+  [
+   -60.0,
+   30.0,
+   25.0
+  ],
+  [
+   60.0,
+   -30.0,
+   25.0
+  ],
+  [
+   60.0,
+   30.0,
+   25.0
+  ]
+ ],
+ "scoreboard": {
+  "x": -2.5,
+  "y": 56.0,
+  "top": 9.0,
+  "w": 7.3,
+  "h": 3.0,
+  "faces": [
+   0.0,
+   -1.0
+  ]
+ },
+ "goal_lines_y": [
+  -45.72,
+  45.72
+ ],
+ "endzones": [
+  "",
+  "NORTHPOINT"
+ ],
+ "endzone_fill": "#c79a2a",
+ "midfield_logo": true,
+ "logo_letter": "N",
+ "colors": {
+  "royal": "#1f5e2e",
+  "gold": "#d6a520",
+  "navy": "#123d1f"
+ }
+}

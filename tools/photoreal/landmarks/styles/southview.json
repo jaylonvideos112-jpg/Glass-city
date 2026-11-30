@@ -1,0 +1,8 @@
+{"key":"southview_hs","name":"Sylvania Southview High School, 7225 Sylvania Ave, Sylvania",
+ "game_name":"Southpoint High School",
+ "_research":"Plan and heights from 2016 LiDAR (lidar mode): a large one-storey core at 4.5 m, wings at 5.6 m, two-storey blocks and the gym at about 8.7 m; dark membrane roofs with a white-roofed block at the north-east corner (aerial). Tennis courts south of the school.",
+ "centre":[-14850,3870],
+ "wall":{"tex":"red_brick_03","tint":[0.92,0.74,0.62],"size":2.0},
+ "base":{"h":0.8,"wall":{"tex":"concrete_wall_008","tint":[0.8,0.77,0.7],"size":2.5}},
+ "roof_color":"#3b3c3e",
+ "fields":[{"kind":"tennis","centre":[-14830,3755],"dir":[0,1],"courts":5}]}

@@ -1,0 +1,7 @@
+{"key":"northview_hs","name":"Sylvania Northview High School, 5403 Silica Dr, Sylvania",
+ "game_name":"Northpoint High School",
+ "_research":"Plan and heights from 2016 LiDAR (lidar mode): one-storey spine and wings at about 4 m, two-storey classroom blocks and gyms at about 7.6 m, white membrane roofs (aerial). Stadium west of the school: 400 m track, home grandstand on the east side (LiDAR to 5.1 m), visitor stands west, gold end zones (aerial); baseball diamond and tennis courts between the stadium and the school.",
+ "centre":[-14320,6680],
+ "wall":{"tex":"brick_wall_003","tint":[1.0,0.86,0.7],"size":1.4},
+ "base":{"h":0.8,"wall":{"tex":"concrete_wall_008","tint":[0.8,0.77,0.7],"size":2.5}},
+ "roof_color":"#e3e3df"}
