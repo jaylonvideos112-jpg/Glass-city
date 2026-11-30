@@ -73,17 +73,18 @@
   "BRIDGE CITY",
   "TROLLS"
  ],
- "endzone_fill": "#7d8084",
+ "endzone_fill": "#4682b4",
  "turf_border": {
-  "color": "#5a1626",
+  "color": "#264763",
   "width": 3.0
  },
  "midfield_logo": true,
  "logo_letter": "B",
  "colors": {
-  "royal": "#6a1b2c",
-  "gold": "#b6b8bb",
-  "navy": "#4a1220"
+  "royal": "#4682b4",
+  "gold": "#111111",
+  "navy": "#264763",
+  "_note": "in-game team colours (steel blue and black; owner 2026-11-30: no real colours). Real stadium paint seen in the aerial: {\"royal\": \"#6a1b2c\", \"gold\": \"#b6b8bb\", \"navy\": \"#4a1220\"}"
  },
  "team": "Trolls"
 }

@@ -78,19 +78,20 @@
  ],
  "endzones": [
   "WOODPECKER",
-  "GRIZZLIES"
+  "WOLVERINES"
  ],
- "endzone_fill": "#1b2f5c",
+ "endzone_fill": "#c8102e",
  "turf_border": {
-  "color": "#1b2f5c",
+  "color": "#6e0819",
   "width": 1.6
  },
  "midfield_logo": true,
  "logo_letter": "W",
  "colors": {
-  "royal": "#2a5caa",
-  "gold": "#e8e8e8",
-  "navy": "#1b2f5c"
+  "royal": "#c8102e",
+  "gold": "#111111",
+  "navy": "#6e0819",
+  "_note": "in-game team colours (red and black; owner 2026-11-30: no real colours). Real stadium paint seen in the aerial: {\"royal\": \"#2a5caa\", \"gold\": \"#e8e8e8\", \"navy\": \"#1b2f5c\"}"
  },
- "team": "Grizzlies"
+ "team": "Wolverines"
 }

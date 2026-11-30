@@ -104,9 +104,11 @@
  "midfield_logo": true,
  "logo_letter": "F",
  "colors": {
-  "royal": "#4b2a7b",
-  "gold": "#e3b22c",
-  "navy": "#2c1748"
+  "royal": "#1f4d2b",
+  "gold": "#c8102e",
+  "navy": "#112a17",
+  "_note": "in-game team colours (forest green and red; owner 2026-11-30: no real colours). Real stadium paint seen in the aerial: {\"royal\": \"#4b2a7b\", \"gold\": \"#e3b22c\", \"navy\": \"#2c1748\"}"
  },
- "team": "Lumberjacks"
+ "team": "Lumberjacks",
+ "endzone_fill": "#1f4d2b"
 }

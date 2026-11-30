@@ -77,16 +77,17 @@
   45.72
  ],
  "endzones": [
-  "PUMAS",
+  "COYOTES",
   "SOUTHPOINT"
  ],
  "colors": {
-  "royal": "#d4581f",
-  "gold": "#f0f0ee",
-  "navy": "#1f3d2b"
+  "royal": "#6b1f2a",
+  "gold": "#c9a978",
+  "navy": "#3a1117",
+  "_note": "in-game team colours (maroon and tan; owner 2026-11-30: no real colours). Real stadium paint seen in the aerial: {\"royal\": \"#d4581f\", \"gold\": \"#f0f0ee\", \"navy\": \"#1f3d2b\"}"
  },
- "endzone_fill": "#d4581f",
+ "endzone_fill": "#6b1f2a",
  "midfield_logo": true,
  "logo_letter": "S",
- "team": "Pumas"
+ "team": "Coyotes"
 }

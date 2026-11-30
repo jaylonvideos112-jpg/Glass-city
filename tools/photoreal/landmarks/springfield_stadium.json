@@ -73,17 +73,18 @@
   "WINDMILL",
   "WHIRLWINDS"
  ],
- "endzone_fill": "#1b2f5c",
+ "endzone_fill": "#e8641c",
  "turf_border": {
-  "color": "#1b2f5c",
+  "color": "#7f370f",
   "width": 2.0
  },
  "midfield_logo": true,
  "logo_letter": "W",
  "colors": {
-  "royal": "#2a4c8f",
-  "gold": "#e8e8e8",
-  "navy": "#1b2f5c"
+  "royal": "#e8641c",
+  "gold": "#1b2f5c",
+  "navy": "#7f370f",
+  "_note": "in-game team colours (orange and navy; owner 2026-11-30: no real colours). Real stadium paint seen in the aerial: {\"royal\": \"#2a4c8f\", \"gold\": \"#e8e8e8\", \"navy\": \"#1b2f5c\"}"
  },
  "team": "Whirlwinds"
 }

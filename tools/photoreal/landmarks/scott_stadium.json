@@ -73,17 +73,18 @@
   "OUTLAWS",
   "OLD WEST"
  ],
- "endzone_fill": "#5d1a24",
+ "endzone_fill": "#5b3a1e",
  "turf_border": {
-  "color": "#5d1a24",
+  "color": "#321f10",
   "width": 1.6
  },
  "midfield_logo": true,
  "logo_letter": "O",
  "colors": {
-  "royal": "#6b1f2a",
-  "gold": "#e6e6e6",
-  "navy": "#4a1219"
+  "royal": "#5b3a1e",
+  "gold": "#efe3c2",
+  "navy": "#321f10",
+  "_note": "in-game team colours (saddle brown and cream; owner 2026-11-30: no real colours). Real stadium paint seen in the aerial: {\"royal\": \"#6b1f2a\", \"gold\": \"#e6e6e6\", \"navy\": \"#4a1219\"}"
  },
  "team": "Outlaws"
 }

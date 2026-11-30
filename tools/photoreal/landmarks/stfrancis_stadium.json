@@ -99,14 +99,16 @@
  ],
  "endzones": [
   "HOLY CROSS",
-  "KNIGHTS"
+  "WOLVES"
  ],
- "endzone_fill": "#1b2f5c",
+ "endzone_fill": "#141414",
  "midfield_logo": true,
  "logo_letter": "H",
  "colors": {
-  "royal": "#2a4c8f",
-  "gold": "#d6a520",
-  "navy": "#1b2f5c"
- }
+  "royal": "#141414",
+  "gold": "#b9bdc3",
+  "navy": "#0b0b0b",
+  "_note": "in-game team colours (black and silver; owner 2026-11-30: no real colours). Real stadium paint seen in the aerial: {\"royal\": \"#2a4c8f\", \"gold\": \"#d6a520\", \"navy\": \"#1b2f5c\"}"
+ },
+ "team": "Wolves"
 }

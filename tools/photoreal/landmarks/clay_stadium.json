@@ -104,9 +104,11 @@
  "midfield_logo": true,
  "logo_letter": "B",
  "colors": {
-  "royal": "#1f5e2e",
-  "gold": "#d6a520",
-  "navy": "#123d1f"
+  "royal": "#a63a2a",
+  "gold": "#333638",
+  "navy": "#5b1f17",
+  "_note": "in-game team colours (brick red and charcoal; owner 2026-11-30: no real colours). Real stadium paint seen in the aerial: {\"royal\": \"#1f5e2e\", \"gold\": \"#d6a520\", \"navy\": \"#123d1f\"}"
  },
- "team": "Masons"
+ "team": "Masons",
+ "endzone_fill": "#a63a2a"
 }

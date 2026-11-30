@@ -76,15 +76,16 @@
  ],
  "endzones": [
   "OLD MONEY HILLS",
-  "GREENBACKS"
+  "BLUE BLOODS"
  ],
- "endzone_fill": "#1f5e2e",
+ "endzone_fill": "#14244a",
  "midfield_logo": true,
  "logo_letter": "O",
  "colors": {
-  "royal": "#1f5e2e",
-  "gold": "#e8e8e8",
-  "navy": "#123d1f"
+  "royal": "#14244a",
+  "gold": "#c9a227",
+  "navy": "#0b1328",
+  "_note": "in-game team colours (navy and gold; owner 2026-11-30: no real colours). Real stadium paint seen in the aerial: {\"royal\": \"#1f5e2e\", \"gold\": \"#e8e8e8\", \"navy\": \"#123d1f\"}"
  },
- "team": "Greenbacks"
+ "team": "Blue Bloods"
 }
