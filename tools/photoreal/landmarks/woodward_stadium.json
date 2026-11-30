@@ -1,0 +1,95 @@
+{
+ "name": "Woodward stadium (Woodpecker High), 2014",
+ "_research": "New stadium for the 2014 season (Wikipedia). Blue track round the field and navy end zones (real words POLAR BEARS north, WOODWARD south) from the OSIP aerial; small aluminium stands on the east side (LiDAR about 2 m).",
+ "frame": {
+  "origin": [
+   711.8,
+   3007.42
+  ],
+  "axis": [
+   -0.028,
+   0.9996
+  ]
+ },
+ "osm_pitch": [
+  "w359434696"
+ ],
+ "field_centre": [
+  0.0,
+  0.0
+ ],
+ "field_axis": [
+  0.0,
+  1.0
+ ],
+ "track": {
+  "inner_radius": 36.5,
+  "straight": 84.39,
+  "lanes": 8,
+  "lane_w": 1.22,
+  "color": "#3d6fb3",
+  "apron": 2.0
+ },
+ "home_stands": {
+  "side": 1,
+  "front": 52.0,
+  "back": 56.0,
+  "y0": -16.0,
+  "y1": 16.0,
+  "front_z": 0.5,
+  "back_z": 2.2,
+  "rows": 5
+ },
+ "press_box": {
+  "x0": 56.0,
+  "x1": 59.0,
+  "y0": -4.0,
+  "y1": 4.0,
+  "z0": 2.2,
+  "z1": 5.0,
+  "roof": "#5c5d60",
+  "walls": "#d9dad6"
+ },
+ "visitor_stands": {
+  "side": -1,
+  "front": -50.0,
+  "back": -53.5,
+  "y0": -12.0,
+  "y1": 12.0,
+  "front_z": 0.5,
+  "back_z": 1.9,
+  "rows": 4
+ },
+ "light_poles": [],
+ "scoreboard": {
+  "x": -6.0,
+  "y": 96.0,
+  "top": 8.5,
+  "w": 7.3,
+  "h": 3.0,
+  "faces": [
+   0.0,
+   -1.0
+  ]
+ },
+ "goal_lines_y": [
+  -45.72,
+  45.72
+ ],
+ "endzones": [
+  "WOODPECKER",
+  ""
+ ],
+ "endzone_fill": "#1b2f5c",
+ "turf_border": {
+  "color": "#1b2f5c",
+  "width": 1.6
+ },
+ "midfield_logo": true,
+ "logo_letter": "W",
+ "colors": {
+  "royal": "#2a5caa",
+  "gold": "#e8e8e8",
+  "navy": "#1b2f5c"
+ }
+}

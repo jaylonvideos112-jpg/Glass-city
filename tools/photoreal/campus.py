@@ -69,7 +69,11 @@ def build_campus(C):
                 for t in tris(p): B.add(rcol, [(x, y, G + h - 0.05) for x, y in t], [[0, 1, 2]])
             elif rt == "hipgrid":                             # sloped roof of any plan (courtyards too): rises from every eave at "pitch" up to "rise"
                 rise = RF.get("rise", 3.0); pitch = RF.get("pitch", 0.5); bnd = p.boundary; o_ = RF.get("overhang", 0.35)
-                zr = lambda x, y: G + h + min(rise, pitch * bnd.distance(Point(x, y)))
+                if RF.get("profile") == "dome":            # round drums: a dome cap of the drum's radius
+                    rr_ = RF.get("radius", 10.0)
+                    zr = lambda x, y: G + h + rise * math.sqrt(max(0.0, 1 - (1 - min(1.0, bnd.distance(Point(x, y)) / rr_)) ** 2))
+                else:
+                    zr = lambda x, y: G + h + min(rise, pitch * bnd.distance(Point(x, y)))
                 cell = 1.5; x0_, y0_, x1_, y1_ = p.bounds
                 for gx in range(int(math.floor(x0_ / cell)), int(math.ceil(x1_ / cell))):
                     for gy in range(int(math.floor(y0_ / cell)), int(math.ceil(y1_ / cell))):

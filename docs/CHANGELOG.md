@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Woodpecker (Woodward) campus and stadium by hand; dome roofs.
 * Old West (Scott) campus and stadium by hand; stadiums without a track; no ground gap round hand-built schools.
 * Southland (Bowsher) campus by hand; `auto_campus.py` + per-school style files.
 * Start (Kickoff) stadium by hand; stadiums in a field-local frame (any orientation); `stadium_trace.py`; no LiDAR trees on hand-built stadiums.

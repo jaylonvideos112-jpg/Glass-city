@@ -1,0 +1,11 @@
+{"key":"woodward_hs","name":"Calvin M. Woodward High School, 701 E Central Ave, Toledo (TPS); new building dedicated September 2010",
+ "game_name":"Woodpecker High School",
+ "_research":"Woodward dates from 1928; the new building was dedicated in September 2010 (Wikipedia citing Fox Toledo). TPS built a new stadium there for the 2014 season (Wikipedia, Scott High School article). Plan and heights from 2016 LiDAR: two-storey wings at 9.7 m, one-storey parts at 5.5-6.8 m, a gym block at 13.7 m and a round entrance rotunda at the south-east corner whose dome rises from 11 m to 16.7 m (green copper-coloured roof in the aerial).",
+ "centre":[860,3000],"replaces_buildings":["w8000159058"],
+ "wall":{"tex":"red_brick_03","tint":[0.92,0.74,0.62],"size":2.0},
+ "base":{"h":1.0,"wall":{"tex":"brick_wall_003","tint":[1.0,0.92,0.8],"size":1.4}},
+ "roof_color":"#3b3c3e",
+ "override":{"8":{"name":"gym","windows":{"style":"ribbon","v":[0.82,0.94],"gf":10.5,"bay":4.0},"floor":4.0}},
+ "extra_blocks":[{"name":"entrance rotunda with dome","circle":[898.0,2948.0,10.0],"h":11.0,"wall":{"tex":"brick_wall_003","tint":[1.0,0.92,0.8],"size":1.4},"windows":{"style":"curtain","bay":1.4},"floor":5.5,"parapet":0.0,"roof":{"type":"hipgrid","profile":"dome","radius":10.0,"rise":5.7,"color":"#5d8a76","metal":0.5}}],
+ "entrances":[{"x":893.0,"y":2939.5,"dir":[-0.6,-0.8],"w":4.0,"h":2.6,"canopy":0}],
+ "signs":[{"text":"WOODPECKER HIGH SCHOOL","x":850.0,"y":2926.0,"dir":[0,-1],"w":12.0,"z":6.5,"fg":"#e8e8e8"}]}
