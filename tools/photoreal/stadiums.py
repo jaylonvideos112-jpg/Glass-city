@@ -147,8 +147,13 @@ def build_stadium(S):
             except Exception: fN = _F.load_default()
             dr.text((256, 255), S.get("logo_letter", "N"), font=fN, fill=(240, 240, 236, 255), anchor="mm", stroke_width=8, stroke_fill=C_DARK)
             im.save(f_)
-        r_ = 5.0
-        Q = [P(-r_, -r_, 0), P(-r_, r_, 0), P(r_, r_, 0), P(r_, -r_, 0)]   # top of the shield toward the north end (aerial photo)
+        if S.get("logo"):                   # the team's own logo (assets/logos/, made by make_team_logo.py)
+            f_ = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), S["logo"])
+        r_ = S.get("logo_half", 5.0)
+        if S.get("logo_faces") == "home":      # upright for the home stands / press box (the Geminis logo has words on it)
+            Q = [P(r_, -r_, 0), P(-r_, -r_, 0), P(-r_, r_, 0), P(r_, r_, 0)] if S["home_stands"]["side"] < 0 else [P(-r_, r_, 0), P(r_, r_, 0), P(r_, -r_, 0), P(-r_, -r_, 0)]
+        else:
+            Q = [P(-r_, -r_, 0), P(-r_, r_, 0), P(r_, r_, 0), P(r_, -r_, 0)]   # top of the shield toward the north end (real field's aerial)
         _decal(f_, "midfield_logo", [(x, y, TZ(x, y) + 0.1365) for x, y, _ in Q])
     # ---- goalposts: high-school gooseneck, 23'4" wide crossbar at 10 ft, uprights to 30 ft, gold
     for a_e in (-L, L):

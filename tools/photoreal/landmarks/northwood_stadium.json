@@ -236,5 +236,8 @@
  "logo_letter": "G",
  "_ingame": "Northwood is GATESBORO in the game; the team is the Gatesboro Geminis (owner, 2026-11-30), purple and silver. Field shows GATESBORO / GEMINIS and a G shield",
  "team": "Gatesboro Geminis",
- "_track_note": "north curve 5.3 m closer to midfield than the south one (aerial: inner edge -5499.5 north vs about -5659 south)"
+ "_track_note": "north curve 5.3 m closer to midfield than the south one (aerial: inner edge -5499.5 north vs about -5659 south)",
+ "logo": "assets/logos/gatesboro_geminis.png",
+ "logo_half": 6.0,
+ "logo_faces": "home"
 }
