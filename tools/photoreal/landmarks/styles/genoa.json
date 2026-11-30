@@ -1,0 +1,8 @@
+{"key":"genoa_hs","name":"Genoa Area High School and John C. Roberts Middle School, 2980 N Genoa-Clay Center Rd, Genoa",
+ "game_name":"Portage River High School",
+ "_research":"Plan and heights from 2016 LiDAR (lidar mode): one-storey core at 4.2 m, wings at 6.7 m, two-storey classrooms and gym at 9.6 m; white roofs over the north wings (aerial). Softball diamond south-west (aerial).",
+ "centre":[14800,-10480],
+ "wall":{"tex":"brick_wall_001","tint":[0.82,0.64,0.52],"size":2.0},
+ "base":{"h":0.8,"wall":{"tex":"concrete_wall_008","tint":[0.8,0.77,0.7],"size":2.5}},
+ "roof_color":"#3b3c3e",
+ "fields":[{"kind":"softball","home":[14686,-10632],"dir":[0.3,1],"base_ft":60,"mound_ft":43,"arc_ft":60,"skinned":true,"foul_ft":200,"backstop_ft":25}]}

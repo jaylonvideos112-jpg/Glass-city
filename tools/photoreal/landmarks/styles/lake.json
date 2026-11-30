@@ -1,0 +1,7 @@
+{"key":"lake_hs","name":"Lake High School, 28080 Lemoyne Rd, Millbury (Lake Local Schools)",
+ "game_name":"Tornado Alley High School",
+ "_research":"Plan and heights from 2016 LiDAR (lidar mode): the main block at 9.4 m with gyms to 12.8 m (blue roofs over the gyms in the aerial), one-storey wings at 4.1 m. The big white-roofed building west of it is newer than the survey and left to the general builder. Stadium north-east: turf with navy end zones (real words LAKE / FLYERS), west grandstand to 7.1 m with the press box to 11.1 m, east stands to 4.2 m, four 21 m light towers (LiDAR).",
+ "centre":[5600,-10330],
+ "wall":{"tex":"brick_wall_001","tint":[0.82,0.64,0.52],"size":2.0},
+ "base":{"h":0.8,"wall":{"tex":"concrete_wall_008","tint":[0.8,0.77,0.7],"size":2.5}},
+ "roof_color":"#2f3036"}

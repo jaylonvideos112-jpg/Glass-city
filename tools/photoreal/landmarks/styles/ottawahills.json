@@ -1,0 +1,7 @@
+{"key":"ottawahills_hs","name":"Ottawa Hills Junior/Senior High School, 2532 Evergreen Rd, Ottawa Hills",
+ "game_name":"Old Money Hills High",
+ "_research":"Plan and heights from 2016 LiDAR (lidar mode): one-storey wings at 4.3 m, two-storey blocks at 7.6 m, the gym and auditorium at 9.2 m. Stadium east of the school (track with a D, green turf; real end zones OTTAWA HILLS / GREEN BEARS), south grandstand to 6.7 m with press box, north stands to 3.2 m (LiDAR); softball and baseball diamonds south of it (aerial).",
+ "centre":[-7790,1895],
+ "wall":{"tex":"red_brick_03","tint":[0.9,0.72,0.6],"size":2.0},
+ "base":{"h":1.0,"wall":{"tex":"large_sandstone_blocks","tint":[1.0,0.96,0.88],"size":3.0}},
+ "roof_color":"#3b3c3e"}

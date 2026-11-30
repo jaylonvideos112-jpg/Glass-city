@@ -1,0 +1,105 @@
+{
+ "name": "Lake stadium (Tornado Alley High)",
+ "_research": "LiDAR: west grandstand 34 to 49 m off centre rising 1.6 to 7.1 m, press box to 11.1 m; east stands 36 to 47 m to 4.2 m; four light towers about 21 m. Turf and navy end zones from the aerial.",
+ "frame": {
+  "origin": [
+   5693.69,
+   -10245.71
+  ],
+  "axis": [
+   -0.022,
+   0.9998
+  ]
+ },
+ "osm_pitch": [
+  "w110330805"
+ ],
+ "field_centre": [
+  0.0,
+  0.0
+ ],
+ "field_axis": [
+  0.0,
+  1.0
+ ],
+ "track": null,
+ "home_stands": {
+  "side": -1,
+  "front": -34.0,
+  "back": -49.0,
+  "y0": -37.0,
+  "y1": 37.0,
+  "front_z": 1.6,
+  "back_z": 7.1,
+  "rows": 19
+ },
+ "press_box": {
+  "x0": -53.0,
+  "x1": -49.0,
+  "y0": -9.0,
+  "y1": 9.0,
+  "z0": 7.1,
+  "z1": 11.1,
+  "roof": "#5c5d60",
+  "walls": "#d9dad6"
+ },
+ "visitor_stands": {
+  "side": 1,
+  "front": 36.0,
+  "back": 47.0,
+  "y0": -30.0,
+  "y1": 30.0,
+  "front_z": 0.9,
+  "back_z": 4.2,
+  "rows": 14
+ },
+ "light_poles": [
+  [
+   -44.5,
+   -28.0,
+   20.8
+  ],
+  [
+   46.0,
+   -29.5,
+   21.3
+  ],
+  [
+   46.5,
+   26.0,
+   21.3
+  ],
+  [
+   -44.5,
+   26.5,
+   20.6
+  ]
+ ],
+ "scoreboard": {
+  "x": -14.0,
+  "y": 71.5,
+  "top": 7.6,
+  "w": 7.3,
+  "h": 3.0,
+  "faces": [
+   0.0,
+   -1.0
+  ]
+ },
+ "goal_lines_y": [
+  -45.72,
+  45.72
+ ],
+ "endzones": [
+  "",
+  "TORNADO ALLEY"
+ ],
+ "endzone_fill": "#1b2f5c",
+ "midfield_logo": true,
+ "logo_letter": "T",
+ "colors": {
+  "royal": "#2a4c8f",
+  "gold": "#e8e8e8",
+  "navy": "#1b2f5c"
+ }
+}

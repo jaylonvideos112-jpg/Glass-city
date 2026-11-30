@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Tornado Alley (Lake), Portage River (Genoa) and Old Money Hills (Ottawa Hills) by hand.
 * Windmill High (Springfield) campus and stadium by hand.
 * Brick High (Clay) campus and stadium by hand.
 * Whitman Central (Whitmer) campus and stadium by hand; no general buildings on hand-built stadiums.

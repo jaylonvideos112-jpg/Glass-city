@@ -1,0 +1,89 @@
+{
+ "name": "Ottawa Hills stadium (Old Money Hills High)",
+ "_research": "East-west field east of the school (OSIP aerial; not mapped in OSM); LiDAR: south grandstand 36 to 48 m off centre rising 1.2 to 6.7 m with the press box to 9.1 m, north stands 42 to 48 m to 3.2 m.",
+ "frame": {
+  "origin": [
+   -7597.0,
+   1863.5
+  ],
+  "axis": [
+   1.0,
+   0.0
+  ]
+ },
+ "osm_pitch": [],
+ "field_centre": [
+  0.0,
+  0.0
+ ],
+ "field_axis": [
+  0.0,
+  1.0
+ ],
+ "track": {
+  "inner_radius": 28.0,
+  "straight": 84.39,
+  "lanes": 6,
+  "lane_w": 1.22,
+  "color": "#2f3033",
+  "apron": 0.0
+ },
+ "home_stands": {
+  "side": 1,
+  "front": 36.5,
+  "back": 48.0,
+  "y0": -18.0,
+  "y1": 12.0,
+  "front_z": 1.2,
+  "back_z": 6.7,
+  "rows": 15
+ },
+ "press_box": {
+  "x0": 48.0,
+  "x1": 51.0,
+  "y0": -6.0,
+  "y1": 4.0,
+  "z0": 6.7,
+  "z1": 9.1,
+  "roof": "#5c5d60",
+  "walls": "#d9dad6"
+ },
+ "visitor_stands": {
+  "side": -1,
+  "front": -42.0,
+  "back": -48.0,
+  "y0": -12.0,
+  "y1": 12.0,
+  "front_z": 1.1,
+  "back_z": 3.2,
+  "rows": 8
+ },
+ "light_poles": [],
+ "scoreboard": {
+  "x": 0.0,
+  "y": -75.0,
+  "top": 8.0,
+  "w": 7.3,
+  "h": 3.0,
+  "faces": [
+   0.0,
+   1.0
+  ]
+ },
+ "goal_lines_y": [
+  -45.72,
+  45.72
+ ],
+ "endzones": [
+  "OLD MONEY HILLS",
+  ""
+ ],
+ "endzone_fill": "#1f5e2e",
+ "midfield_logo": true,
+ "logo_letter": "O",
+ "colors": {
+  "royal": "#1f5e2e",
+  "gold": "#e8e8e8",
+  "navy": "#123d1f"
+ }
+}
