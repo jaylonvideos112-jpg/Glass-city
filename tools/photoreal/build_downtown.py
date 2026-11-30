@@ -748,8 +748,11 @@ for key, e in EXACT.items():
     building(key, tiers, ground); BLOCKS.append(unary_union([t[2] for t in tiers]))
     foot_all.append(fp); nb += 1
 exact_u = unary_union([wkt.loads(t[2]) for e in EXACT.values() for t in e["tiers"]])
+import glob as _g0
+STADIUM_BLD = {i for _f in _g0.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "landmarks", "*_stadium.json"))
+               for i in json.load(open(_f)).get("replaces_buildings", [])}     # drawn by stadiums.py instead
 for b in D["buildings"]:
-    if b["id"] in rep_keys or b["id"] in EXACT: continue
+    if b["id"] in rep_keys or b["id"] in EXACT or b["id"] in STADIUM_BLD: continue
     pg = Polygon(b["ring"]).buffer(0)
     if pg.is_empty or not area.contains(pg.centroid): continue      # tiles: each building belongs to the tile holding its centre
     if pg.is_empty or not pg.intersects(area) or pg.centroid.within(rep_u) or pg.centroid.within(exact_u): continue
@@ -804,11 +807,11 @@ drape("lots", lot_g, MAT_LOT, "ground", dz=0.02)
 drape("plazas", plaza_g, MAT_PLAZA, "ground", dz=0.12)
 # sports: artificial-turf and grass fields with their lines, a running track round stadium fields, courts, bleachers
 SP = MB(); NOGRASS = []
-MAT_TURF = plain_mat("turf", "", (0.03, 0.12, 0.03), 0.75, 0.0, 1.0)
+MAT_TURF = plain_mat("turf", "", (0.035, 0.062, 0.04), 0.75, 0.0, 1.0)
 _tn = MAT_TURF.node_tree; _tc = _tn.nodes.new("ShaderNodeTexCoord"); _mp = _tn.nodes.new("ShaderNodeMapping"); _mp.inputs["Scale"].default_value = (0.2, 0.2, 0.2)
 _tn.links.new(_tc.outputs["Object"], _mp.inputs["Vector"]); _wv = _tn.nodes.new("ShaderNodeTexWave"); _wv.wave_profile = "SAW"
 _tn.links.new(_mp.outputs["Vector"], _wv.inputs["Vector"]); _wv.inputs["Scale"].default_value = 1.0
-_rp = _tn.nodes.new("ShaderNodeValToRGB"); _rp.color_ramp.elements[0].color = (0.012, 0.06, 0.012, 1); _rp.color_ramp.elements[1].color = (0.022, 0.09, 0.018, 1)
+_rp = _tn.nodes.new("ShaderNodeValToRGB"); _rp.color_ramp.elements[0].color = (0.016, 0.04, 0.019, 1); _rp.color_ramp.elements[1].color = (0.024, 0.054, 0.026, 1)   # darker, greyer: matches the 2026 aerial
 _tn.links.new(_wv.outputs["Fac"], _rp.inputs["Fac"]); _tn.links.new(_rp.outputs["Color"], _tn.nodes["Principled BSDF"].inputs["Base Color"])
 MAT_TRACK = plain_mat("track_rubber", "", (0.16, 0.035, 0.02), 0.95, 0.0, 1.0)
 for _m in (MAT_TURF, MAT_TRACK):          # matte: turf fibres and rubber granules barely reflect (sun glare made them pastel)
@@ -828,9 +831,20 @@ def _rect_frame(pg):
     return (r.centroid.x, r.centroid.y), (e0[0] / l0, e0[1] / l0), (e1[0] / l1, e1[1] / l1), l0 / 2, l1 / 2
 
 
-def _flat(m, geom, dz):
+def _flat(m, geom, dz, cell=4.0):
+    """Drape a flat surface on the terrain. Big pieces are cut on a 4 m grid first: one triangle across a whole field
+    is a plane between its corners, and the turf, lines and paint (each its own plane) then cut through each other."""
     for q in polys(geom):
-        for t in tris(q): SP.add(m, [(x, y, TZ(x, y) + dz) for x, y in t], [[0, 1, 2]])
+        x0_, y0_, x1_, y1_ = q.bounds
+        if max(x1_ - x0_, y1_ - y0_) <= cell: pieces = [q]
+        else:
+            pieces = []
+            for gx in range(int(math.floor(x0_ / cell)), int(math.ceil(x1_ / cell))):
+                for gy in range(int(math.floor(y0_ / cell)), int(math.ceil(y1_ / cell))):
+                    c_ = sbox(gx * cell, gy * cell, (gx + 1) * cell, (gy + 1) * cell)
+                    if c_.intersects(q): pieces += polys(q.intersection(c_))
+        for q_ in pieces:
+            for t in tris(q_): SP.add(m, [(x, y, TZ(x, y) + dz) for x, y in t], [[0, 1, 2]])
 
 
 def _line(c, u, v, a0, b0, a1, b1, w, dz=0.135):

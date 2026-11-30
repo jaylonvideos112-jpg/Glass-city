@@ -1,16 +1,220 @@
 {
- "_about": "Northwood Stadium (Northwood High School, 700 Lemoyne Rd, Northwood OH; Rangers, royal blue and gold; 2,253 seats, artificial turf, track; ohiostadiums.com id 2278). Geometry measured 2026-11-29 from full-density USGS 3DEP LiDAR (USGS_LPC_OH_LowerMaumee_B16_2016, height above ground, 0.5 m grid). Plan metres. Turf graphics beyond standard markings are not known: plain green field, white numbers.",
+ "_about": "Ken James Field at Ranger Stadium (Northwood High School, 700 Lemoyne Rd, Northwood OH; Rangers, royal blue and gold; field named for coach Ken James in Aug 2021; 2,253 seats; artificial turf; track). Researched 2026-11-30: geometry from full-density USGS 3DEP LiDAR (heights) and a 0.12 m Ohio OSIP aerial photo (layout, colours, markings). Plan metres.",
+ "name": "Ken James Field",
  "osm_stadium": "w1084924137",
  "osm_pitch": "w554131980",
- "field_centre": [5174.0, -5575.0],
- "field_axis": [0.0, 1.0],
- "track": {"inner_radius": 36.5, "straight": 84.39, "lanes": 6, "lane_w": 1.22},
- "home_stands": {"side": -1, "front": 5134.0, "back": 5120.0, "y0": -5607.0, "y1": -5534.0, "front_z": 1.2, "back_z": 5.8, "rows": 15},
- "press_box": {"x0": 5119.5, "x1": 5125.5, "y0": -5584.0, "y1": -5568.0, "z0": 5.8, "z1": 9.3},
- "visitor_stands": {"side": 1, "front": 5216.0, "back": 5224.5, "y0": -5599.0, "y1": -5552.0, "front_z": 1.1, "back_z": 3.4, "rows": 9},
- "light_poles": [[5127.0, -5549.0, 25.3], [5127.5, -5604.5, 25.2], [5222.0, -5546.0, 23.9], [5222.0, -5602.0, 24.1]],
- "scoreboard": {"x": 5177.0, "y": -5670.0, "top": 7.8, "w": 7.3, "h": 3.0, "faces": [0.0, 1.0]},
- "goal_lines_y": [-5520.0, -5630.0],
- "endzones": ["NORTHWOOD", "RANGERS"],
- "colors": {"royal": "#1f3f9e", "gold": "#f2b51c"}
+ "field_centre": [
+  5175.5,
+  -5575.0
+ ],
+ "field_axis": [
+  0.0,
+  1.0
+ ],
+ "turf_border": {
+  "color": "#141a3a",
+  "width": 1.6
+ },
+ "track": {
+  "inner_radius": 31.5,
+  "straight": 100.25,
+  "lanes": 8,
+  "lane_w": 1.067,
+  "color": "#26272a",
+  "sprint_ext": {
+   "side": -1,
+   "north": 28.0
+  },
+  "apron": 3.2
+ },
+ "d_zones": {
+  "north": "turf",
+  "south": {
+   "color": "#3b2f28",
+   "pads": [
+    [
+     5177.0,
+     -5655.0,
+     2.2,
+     5.0
+    ],
+    [
+     5194.0,
+     -5645.0,
+     6.0,
+     2.2
+    ]
+   ],
+   "from": 70.5
+  }
+ },
+ "home_stands": {
+  "side": -1,
+  "front": 5134.0,
+  "back": 5120.0,
+  "y0": -5610.5,
+  "y1": -5546.5,
+  "front_z": 1.2,
+  "back_z": 5.8,
+  "rows": 15
+ },
+ "press_box": {
+  "x0": 5119.5,
+  "x1": 5125.5,
+  "y0": -5584.0,
+  "y1": -5568.0,
+  "z0": 5.8,
+  "z1": 9.3,
+  "roof": "#5c5d60",
+  "walls": "#d9dad6"
+ },
+ "visitor_stands": {
+  "side": 1,
+  "front": 5217.0,
+  "back": 5228.5,
+  "y0": -5599.0,
+  "y1": -5552.0,
+  "front_z": 1.1,
+  "back_z": 4.4,
+  "rows": 13,
+  "riser_color": "#1e2a5c"
+ },
+ "visitor_booth": {
+  "x0": 5226.5,
+  "x1": 5231.5,
+  "y0": -5583.0,
+  "y1": -5575.0,
+  "z1": 6.2
+ },
+ "buildings": [
+  {
+   "name": "ticket / concessions by the home stands",
+   "x0": 5119.0,
+   "x1": 5129.0,
+   "y0": -5537.0,
+   "y1": -5526.0,
+   "h": 3.5,
+   "eave": 2.6,
+   "roof": "#5b4636"
+  },
+  {
+   "name": "field house north of the track (U plan round a concrete court, brown shingle gables; footprint OSM w780593607, eave 2.5 / ridge 4.4 m from LiDAR)",
+   "h": 4.4,
+   "eave": 2.5,
+   "roof": "#6a5440",
+   "walls": "#b8ac98",
+   "parts": [
+    {
+     "x0": 5154.3,
+     "x1": 5167.5,
+     "y0": -5483.3,
+     "y1": -5472.5
+    },
+    {
+     "x0": 5167.5,
+     "x1": 5178.8,
+     "y0": -5483.4,
+     "y1": -5478.5
+    },
+    {
+     "x0": 5178.8,
+     "x1": 5191.9,
+     "y0": -5483.5,
+     "y1": -5472.4
+    }
+   ],
+   "pads": [
+    [
+     [
+      5155.5,
+      -5472.5
+     ],
+     [
+      5181,
+      -5472.5
+     ],
+     [
+      5181,
+      -5463
+     ],
+     [
+      5155.5,
+      -5463
+     ]
+    ],
+    [
+     [
+      5130,
+      -5495
+     ],
+     [
+      5200,
+      -5495
+     ],
+     [
+      5200,
+      -5483.5
+     ],
+     [
+      5130,
+      -5483.5
+     ]
+    ]
+   ]
+  }
+ ],
+ "light_poles": [
+  [
+   5127.0,
+   -5549.0,
+   25.3
+  ],
+  [
+   5127.5,
+   -5604.5,
+   25.2
+  ],
+  [
+   5222.0,
+   -5546.0,
+   23.9
+  ],
+  [
+   5222.0,
+   -5602.0,
+   24.1
+  ]
+ ],
+ "scoreboard": {
+  "x": 5177.0,
+  "y": -5670.0,
+  "top": 7.8,
+  "w": 7.3,
+  "h": 3.0,
+  "faces": [
+   0.0,
+   1.0
+  ]
+ },
+ "goal_lines_y": [
+  -5520.0,
+  -5630.0
+ ],
+ "endzones": [
+  "RANGERS",
+  "NORTHWOOD"
+ ],
+ "endzone_fill": "#141a3a",
+ "midfield_logo": true,
+ "soccer_lines": "#c9a227",
+ "colors": {
+  "royal": "#1f3f9e",
+  "gold": "#f2b51c",
+  "navy": "#141a3a"
+ },
+ "_endzones": "listed south end first, north end second (NORTHWOOD is the north end zone in the aerial)",
+ "replaces_buildings": [
+  "w780593607"
+ ],
+ "_measured": "aerial check 2026-11-30: field sideline-to-sideline 414 px = 48.77 m (0.118 m/px), track inner edges 63 m apart (R 31.5), 8 lanes; home bleachers -5546.5..-5610.5"
 }
