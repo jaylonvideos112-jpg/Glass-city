@@ -168,19 +168,34 @@ def build_stadium(S):
     _tb = M_TRK.node_tree.nodes["Principled BSDF"]
     if "Specular IOR Level" in _tb.inputs: _tb.inputs["Specular IOR Level"].default_value = 0.15
 
+    SgN = Sg - T.get("north_short", 0.0)      # the north curve sits closer to the field than the south one (aerial)
     def oval(R):
-        pts = [(Sg + R * math.cos(t), R * math.sin(t)) for t in np.linspace(-math.pi / 2, math.pi / 2, 40)]
+        pts = [(SgN + R * math.cos(t), R * math.sin(t)) for t in np.linspace(-math.pi / 2, math.pi / 2, 40)]
         pts += [(-Sg + R * math.cos(t), R * math.sin(t)) for t in np.linspace(math.pi / 2, 3 * math.pi / 2, 40)]
         return Polygon([P(a, b, 0)[:2] for a, b in pts])
     tr = oval(R0 + nl * lw + 0.6)
     ext = S["track"].get("sprint_ext")
     if ext:                                   # the home straight runs on past the north curve (100 m dash start)
         b_in, b_out = ext["side"] * R0, ext["side"] * (R0 + nl * lw + 0.6)
-        tr = tr.union(Polygon([P(Sg, min(b_in, b_out), 0)[:2], P(Sg + ext["north"], min(b_in, b_out), 0)[:2],
-                               P(Sg + ext["north"], max(b_in, b_out), 0)[:2], P(Sg, max(b_in, b_out), 0)[:2]]))
+        a_end = ext.get("to", SgN + ext.get("north", 0))      # north end of the sprint lanes, metres from midfield
+        tr = tr.union(Polygon([P(SgN, min(b_in, b_out), 0)[:2], P(a_end, min(b_in, b_out), 0)[:2],
+                               P(a_end, max(b_in, b_out), 0)[:2], P(SgN, max(b_in, b_out), 0)[:2]]))
     apron = tr.buffer(T.get("apron", 0)).difference(tr) if T.get("apron") else Polygon()
     _flat(MAT_PLAZA, apron, 0.128); NOGRASS.append(tr.buffer(T.get("apron", 0)))
     tr = tr.difference(oval(R0))
+    wl = T.get("north_wall")
+    if wl:                                     # "the wall" (owner): a low concrete wall curving round the north end
+        Rw = R0 + nl * lw + 0.6 + wl.get("offset", 1.0); M_WALL = plain_mat("st_wall", "concrete_wall_008", (0.78, 0.77, 0.74), 0.85, 0.0, 2.0)
+        ts = np.linspace(-math.pi / 2, math.pi / 2, 181)
+        for t0, t1 in zip(ts[:-1], ts[1:]):
+            tm = (t0 + t1) / 2; bm = Rw * math.sin(tm)
+            if not (wl["from_b"] <= bm <= wl["to_b"]) or any(g0 <= bm <= g1 for g0, g1 in wl.get("gaps", [])): continue
+            a0_, b0_ = SgN + Rw * math.cos(t0), Rw * math.sin(t0); a1_, b1_ = SgN + Rw * math.cos(t1), Rw * math.sin(t1)
+            x0_, y0_, _ = P(a0_, b0_, 0); x1_, y1_, _ = P(a1_, b1_, 0)
+            ln = math.hypot(x1_ - x0_, y1_ - y0_); dxu, dyu = (x1_ - x0_) / ln, (y1_ - y0_) / ln
+            zz = TZ((x0_ + x1_) / 2, (y0_ + y1_) / 2)
+            _box(M_WALL, (x0_ + x1_) / 2, (y0_ + y1_) / 2, (dxu, dyu), (-dyu, dxu), ln / 2 + 0.02, wl.get("thick", 0.3) / 2, zz - 0.2, zz + wl.get("h", 1.0))
+        NOGRASS.append(oval(Rw + 0.5))
     _flat(M_TRK, tr, 0.13)
     infield = oval(R0).difference(turf)
     dz_ = S.get("d_zones", {})
@@ -198,17 +213,21 @@ def build_stadium(S):
     if ext:
         for k in range(0, nl + 1):
             bb = ext["side"] * (R0 + k * lw)
-            ln_ = LineString([P(Sg, bb, 0)[:2], P(Sg + ext["north"], bb, 0)[:2]]).buffer(0.025)
+            ln_ = LineString([P(SgN, bb, 0)[:2], P(a_end, bb, 0)[:2]]).buffer(0.025)
             _flat(MAT_LINE, ln_, 0.136)
     _flat(M_STEEL, oval(R0).exterior.buffer(0.06), 0.18)                        # aluminium kerb
     # fence round the outside of the track (chain-link, 1.2 m)
     ring = oval(R0 + nl * lw + 0.6 + T.get("apron", 1.4) + 0.3).exterior
     cs = list(ring.coords)
+    open_n = lambda x_, y_: wl and (x_ - cx) * u[0] + (y_ - cy) * u[1] > SgN - 2     # no fence where the wall closes the north end
     for (ax, ay), (bx2, by2) in zip(cs, cs[1:]):
+        if open_n(ax, ay) or open_n(bx2, by2): continue
         za, zb2 = TZ(ax, ay), TZ(bx2, by2)
         SP.add(M_FENCE, [(ax, ay, za + 0.1), (bx2, by2, zb2 + 0.1), (bx2, by2, zb2 + 1.25), (ax, ay, za + 1.25)], [[0, 1, 2, 3]])
     for d in np.arange(0, ring.length, 3.0):
-        q = ring.interpolate(d); _cyl(M_STEEL, q.x, q.y, 0.03, TZ(q.x, q.y), TZ(q.x, q.y) + 1.3, 6)
+        q = ring.interpolate(d)
+        if open_n(q.x, q.y): continue
+        _cyl(M_STEEL, q.x, q.y, 0.03, TZ(q.x, q.y), TZ(q.x, q.y) + 1.3, 6)
     # ---- grandstands: aluminium planks row by row from the measured front / back edges and heights
     def stands(st, label):
         rows = st["rows"]; xf, xb = st["front"], st["back"]; y0, y1 = st["y0"], st["y1"]

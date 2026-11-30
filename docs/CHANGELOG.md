@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Ken James Field north end (owner): the track is shorter on the GATESBORO end (north curve 5.3 m closer to the field, measured on the aerial) and "the wall", a 1 m concrete wall, curves round it just outside the track with a gate gap; sidewalk beyond; no chain-link fence there.
 * Ken James Field uses the in-game town name: end zones read GATESBORO / GEMINIS (the team is the Gatesboro Geminis in game) and the midfield shield has a G (Northwood is Gatesboro in the game). Team colours purple and silver (owner): dark-purple end zones and border, purple shield, silver soccer lines, goalposts and trim, purple stand facings, press-box trim and scoreboard.
 * Ken James Field (Northwood's Ranger Stadium) researched and rebuilt from the aerial photo and LiDAR: navy end zones with white serif NORTHWOOD / RANGERS, navy field border, midfield shield logo, gold soccer lines, charcoal 8-lane track with the sprint straight extended north, concrete apron, rubber south D with landing pads, visitor-stand navy risers and booth, the U-shaped field house north of the track, corrected home-stand length, darker greyer turf. Stadium decals and flat surfaces are draped on a grid (they had sunk into the sloped turf, cutting off letters and lines).
 * Northwood Stadium end zones: NORTHWOOD and RANGERS in royal blue with a gold outline, read from midfield (owner: "Northwood rangers only").
