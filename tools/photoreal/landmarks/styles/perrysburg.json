@@ -1,0 +1,11 @@
+{"key":"perrysburg_hs","name":"Perrysburg High School, 13385 Roachton Rd, Perrysburg",
+ "game_name":"",
+ "_research":"Plan and heights from 2016 LiDAR: a cross of two-storey classroom wings under hipped metal roofs (green-grey in the aerial; eaves about 9.2 m, ridges to 13.4 m) with a second hipped bar across the south, flat-roofed gyms and commons (dark brown roofs) south of it at about 13 m, one-storey links at 4.9-6.8 m. Track, baseball and softball diamonds south of the school (aerial). No in-game name yet: signs and end zones left blank.",
+ "centre":[-9590,-14880],
+ "wall":{"tex":"red_brick_03","tint":[0.9,0.72,0.6],"size":2.0},
+ "base":{"h":1.0,"wall":{"tex":"brick_wall_003","tint":[1.0,0.92,0.8],"size":1.4}},
+ "roof_color":"#4a3a32",
+ "extra_blocks":[
+  {"name":"classroom cross (hipped metal roofs)","poly":[[-9644,-14831.5],[-9597,-14831.5],[-9597,-14879],[-9571,-14879],[-9571,-14831.5],[-9523.5,-14831.5],[-9523.5,-14805.5],[-9571,-14805.5],[-9571,-14772],[-9597,-14772],[-9597,-14805.5],[-9644,-14805.5]],"h":9.2,"wall":{"tex":"red_brick_03","tint":[0.9,0.72,0.6],"size":2.0},"base":{"h":1.0,"wall":{"tex":"brick_wall_003","tint":[1.0,0.92,0.8],"size":1.4}},"windows":{"style":"punched","bay":3.3,"u":[0.18,0.82],"v":[0.3,0.78]},"floor":4.6,"parapet":0.0,"roof":{"type":"hipgrid","rise":4.2,"pitch":0.33,"color":"#58776e","metal":0.5}},
+  {"name":"south bar (hipped metal roof)","poly":[[-9654,-14905],[-9505,-14905],[-9505,-14879],[-9654,-14879]],"h":9.2,"wall":{"tex":"red_brick_03","tint":[0.9,0.72,0.6],"size":2.0},"base":{"h":1.0,"wall":{"tex":"brick_wall_003","tint":[1.0,0.92,0.8],"size":1.4}},"windows":{"style":"punched","bay":3.3,"u":[0.18,0.82],"v":[0.3,0.78]},"floor":4.6,"parapet":0.0,"roof":{"type":"hipgrid","rise":4.2,"pitch":0.33,"color":"#58776e","metal":0.5}}],
+ "fields":[]}
