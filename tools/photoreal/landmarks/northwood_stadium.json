@@ -1,5 +1,5 @@
 {
- "_about": "Ken James Field at Ranger Stadium (Northwood High School, 700 Lemoyne Rd, Northwood OH; Rangers, royal blue and gold; field named for coach Ken James in Aug 2021; 2,253 seats; artificial turf; track). Researched 2026-11-30: geometry from full-density USGS 3DEP LiDAR (heights) and a 0.12 m Ohio OSIP aerial photo (layout, colours, markings). Plan metres.",
+ "_about": "Ken James Field at Ranger Stadium (Northwood High School, 700 Lemoyne Rd, Northwood OH; Rangers, real colours royal blue and gold; in game purple and silver; field named for coach Ken James in Aug 2021; 2,253 seats; artificial turf; track). Researched 2026-11-30: geometry from full-density USGS 3DEP LiDAR (heights) and a 0.12 m Ohio OSIP aerial photo (layout, colours, markings). Plan metres.",
  "name": "Ken James Field",
  "osm_stadium": "w1084924137",
  "osm_pitch": "w554131980",
@@ -12,7 +12,7 @@
   1.0
  ],
  "turf_border": {
-  "color": "#141a3a",
+  "color": "#26163f",
   "width": 1.6
  },
  "track": {
@@ -77,7 +77,7 @@
   "front_z": 1.1,
   "back_z": 4.4,
   "rows": 13,
-  "riser_color": "#1e2a5c"
+  "riser_color": "#26163f"
  },
  "visitor_booth": {
   "x0": 5226.5,
@@ -202,19 +202,22 @@
  ],
  "endzones": [
   "RANGERS",
-  "NORTHWOOD"
+  "GATESBORO"
  ],
- "endzone_fill": "#141a3a",
+ "endzone_fill": "#26163f",
  "midfield_logo": true,
- "soccer_lines": "#c9a227",
+ "soccer_lines": "#b9bdc3",
  "colors": {
-  "royal": "#1f3f9e",
-  "gold": "#f2b51c",
-  "navy": "#141a3a"
+  "royal": "#4b2a7b",
+  "gold": "#b9bdc3",
+  "navy": "#26163f",
+  "_note": "in-game team colours purple and silver (owner, 2026-11-30); keys kept as primary=royal, accent=gold, dark=navy"
  },
  "_endzones": "listed south end first, north end second (NORTHWOOD is the north end zone in the aerial)",
  "replaces_buildings": [
   "w780593607"
  ],
- "_measured": "aerial check 2026-11-30: field sideline-to-sideline 414 px = 48.77 m (0.118 m/px), track inner edges 63 m apart (R 31.5), 8 lanes; home bleachers -5546.5..-5610.5"
+ "_measured": "aerial check 2026-11-30: field sideline-to-sideline 414 px = 48.77 m (0.118 m/px), track inner edges 63 m apart (R 31.5), 8 lanes; home bleachers -5546.5..-5610.5",
+ "logo_letter": "G",
+ "_ingame": "Northwood is GATESBORO in the game (README place-name table); the field shows GATESBORO / RANGERS and a G shield"
 }

@@ -53,7 +53,9 @@ def build_stadium(S):
     g = TZ(cx, cy)
     P = lambda a, b, z: (cx + u[0] * a + v[0] * b, cy + u[1] * a + v[1] * b, z)
     royal, gold = _hexlin(S["colors"]["royal"]), _hexlin(S["colors"]["gold"])
-    M_ROY = plain_mat("st_royal", "", royal, 0.5, 0.2, 1.0); M_GOLD = plain_mat("st_gold", "", gold, 0.45, 0.3, 1.0)
+    M_ROY = plain_mat("st_royal", "", royal, 0.5, 0.2, 1.0); M_GOLD = plain_mat("st_gold", "", gold, 0.3, 0.85, 1.0)   # accent: silver in game
+    _rgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
+    C_ACC, C_DARK = _rgb(S["colors"]["gold"]), _rgb(S["colors"]["navy"])
     pb_ = S["press_box"]
     M_PBW = plain_mat("st_pbwall", "", _hexlin(pb_.get("walls", "#d9dad6")), 0.6, 0.0, 1.0)
     M_PBR = plain_mat("st_pbroof", "grey_roof_01", tuple(min(1, v * 2.4) for v in _hexlin(pb_.get("roof", "#5c5d60"))), 0.9, 0.0, 2.0)
@@ -119,7 +121,7 @@ def build_stadium(S):
     # end-zone lettering (owner, 2026-11-29: "Northwood rangers only"): NORTHWOOD in one end zone, RANGERS in the other,
     # white slab-serif letters on navy end zones (as in the 2026 aerial photo), read from midfield; nothing else painted on the field
     for a_c, word in zip((-(L - 4.572), L - 4.572), S.get("endzones", ["NORTHWOOD", "RANGERS"])):
-        f_ = os.path.join(ND, "ez_%s.png" % word)
+        f_ = os.path.join(ND, "ez_%s_%s.png" % (word, S["colors"]["navy"][1:]))
         if not os.path.exists(f_):
             im = _I.new("RGBA", (1600, 300), (0, 0, 0, 0)); dr = _D.Draw(im)
             try: fz = _F.truetype(next((f for f in ("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf") if os.path.exists(f))), 230)
@@ -127,7 +129,7 @@ def build_stadium(S):
             fs_ = 230
             while fs_ > 60 and dr.textlength(word, font=fz) > 1520:
                 fs_ -= 10; fz = fz.font_variant(size=fs_)
-            dr.text((800, 150), word, font=fz, fill=(236, 233, 222, 255), anchor="mm", stroke_width=6, stroke_fill=(20, 26, 60, 255))
+            dr.text((800, 150), word, font=fz, fill=(236, 233, 222, 255), anchor="mm", stroke_width=6, stroke_fill=C_DARK)
             im.save(f_)
         hl_, hw_ = 21.0, 3.3                 # letters run across the field, 40 m wide, 6.8 m tall
         sg = 1 if a_c > 0 else -1             # read from midfield looking at that end line: letters' tops toward the end line
@@ -135,15 +137,15 @@ def build_stadium(S):
         Q = [(x, y, TZ(x, y) + 0.137) for x, y, _ in Q]
         _decal(f_, "endzone_" + word, Q)
     if S.get("midfield_logo"):
-        f_ = os.path.join(ND, "midfield_logo.png")
+        f_ = os.path.join(ND, "midfield_logo_%s_%s.png" % (S.get("logo_letter", "N"), S["colors"]["royal"][1:]))
         if not os.path.exists(f_):
             im = _I.new("RGBA", (512, 512), (0, 0, 0, 0)); dr = _D.Draw(im)
             shield = [(256, 486), (70, 330), (56, 120), (150, 60), (256, 40), (362, 60), (456, 120), (442, 330)]
-            dr.polygon(shield, fill=(242, 181, 28, 255)); inner = [(256 + (x - 256) * 0.88, 270 + (y - 270) * 0.88) for x, y in shield]
-            dr.polygon(inner, fill=(30, 42, 92, 255))
+            dr.polygon(shield, fill=C_ACC); inner = [(256 + (x - 256) * 0.88, 270 + (y - 270) * 0.88) for x, y in shield]
+            dr.polygon(inner, fill=_rgb(S["colors"]["royal"]))
             try: fN = _F.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", 230)
             except Exception: fN = _F.load_default()
-            dr.text((256, 255), "N", font=fN, fill=(240, 240, 236, 255), anchor="mm", stroke_width=8, stroke_fill=(242, 181, 28, 255))
+            dr.text((256, 255), S.get("logo_letter", "N"), font=fN, fill=(240, 240, 236, 255), anchor="mm", stroke_width=8, stroke_fill=C_DARK)
             im.save(f_)
         r_ = 5.0
         Q = [P(-r_, -r_, 0), P(-r_, r_, 0), P(r_, r_, 0), P(r_, -r_, 0)]   # top of the shield toward the north end (aerial photo)
