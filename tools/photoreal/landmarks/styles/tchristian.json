@@ -1,0 +1,50 @@
+{
+ "key": "tchristian_hs",
+ "name": "Toledo Christian Schools, 2303 Brookford Dr, Toledo",
+ "game_name": "Glass City Christian Schools",
+ "_research": "Plan and heights from 2016 LiDAR (lidar mode): the main hall and gym at about 9-10.7 m, classroom wings at 5.6-7.2 m. Baseball diamond east of the school (aerial).",
+ "centre": [
+  -5250,
+  -5850
+ ],
+ "wall": {
+  "tex": "brick_wall_001",
+  "tint": [
+   0.82,
+   0.64,
+   0.52
+  ],
+  "size": 2.0
+ },
+ "base": {
+  "h": 0.8,
+  "wall": {
+   "tex": "concrete_wall_008",
+   "tint": [
+    0.8,
+    0.77,
+    0.7
+   ],
+   "size": 2.5
+  }
+ },
+ "roof_color": "#3b3c3e",
+ "fields": [
+  {
+   "kind": "baseball",
+   "home": [
+    -5176,
+    -5923
+   ],
+   "dir": [
+    0.6,
+    0.8
+   ],
+   "base_ft": 90,
+   "mound_ft": 60.5,
+   "arc_ft": 95,
+   "foul_ft": 320,
+   "backstop_ft": 45
+  }
+ ]
+}

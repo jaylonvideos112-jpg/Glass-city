@@ -1,0 +1,112 @@
+{
+ "name": "St. Francis de Sales stadium (Holy Cross Knights)",
+ "_research": "East-west field east of the school; blue-grey track and navy end zones (aerial); home stands on the south side (LiDAR to 2.6 m) and four light towers at 19.4 m.",
+ "frame": {
+  "origin": [
+   -4870.2,
+   1109.78
+  ],
+  "axis": [
+   1.0,
+   0.0077
+  ]
+ },
+ "osm_pitch": [
+  "w593942482"
+ ],
+ "field_centre": [
+  0.0,
+  0.0
+ ],
+ "field_axis": [
+  0.0,
+  1.0
+ ],
+ "track": {
+  "inner_radius": 36.5,
+  "straight": 84.39,
+  "lanes": 6,
+  "lane_w": 1.22,
+  "color": "#3d5a86",
+  "apron": 0.0
+ },
+ "home_stands": {
+  "side": 1,
+  "front": 42.5,
+  "back": 49.0,
+  "y0": -21.5,
+  "y1": 21.5,
+  "front_z": 1.2,
+  "back_z": 2.8,
+  "rows": 8
+ },
+ "press_box": {
+  "x0": 49.0,
+  "x1": 52.0,
+  "y0": -5.0,
+  "y1": 5.0,
+  "z0": 2.8,
+  "z1": 5.8,
+  "roof": "#5c5d60",
+  "walls": "#d9dad6"
+ },
+ "visitor_stands": {
+  "side": -1,
+  "front": -44.0,
+  "back": -47.0,
+  "y0": -12.0,
+  "y1": 12.0,
+  "front_z": 0.5,
+  "back_z": 1.7,
+  "rows": 4
+ },
+ "light_poles": [
+  [
+   43.5,
+   -40.5,
+   19.4
+  ],
+  [
+   -41.7,
+   -40.0,
+   19.3
+  ],
+  [
+   44.2,
+   41.5,
+   19.4
+  ],
+  [
+   -41.5,
+   42.0,
+   19.3
+  ]
+ ],
+ "scoreboard": {
+  "x": -2.0,
+  "y": 56.0,
+  "top": 9.1,
+  "w": 7.3,
+  "h": 3.0,
+  "faces": [
+   0.0,
+   -1.0
+  ]
+ },
+ "goal_lines_y": [
+  -45.72,
+  45.72
+ ],
+ "endzones": [
+  "HOLY CROSS",
+  "KNIGHTS"
+ ],
+ "endzone_fill": "#1b2f5c",
+ "midfield_logo": true,
+ "logo_letter": "H",
+ "colors": {
+  "royal": "#2a4c8f",
+  "gold": "#d6a520",
+  "navy": "#1b2f5c"
+ }
+}

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Glass City Christian (Toledo Christian) and Holy Cross Knights (St. Francis de Sales) by hand.
 * Northpoint (Northview) campus and stadium, Southpoint (Southview) campus by hand.
 * Perrysburg High campus by hand (hipped metal-roof classroom cross).
 * Fallen Timbers (Maumee) campus, fields and stadium by hand.

@@ -1,0 +1,50 @@
+{
+ "key": "stfrancis_hs",
+ "name": "St. Francis de Sales High School, 2323 W Bancroft St, Toledo (Catholic boys' school)",
+ "game_name": "Holy Cross Knights High",
+ "_research": "Plan and heights from 2016 LiDAR (lidar mode): classroom blocks at about 7.9-9.8 m, gym and chapel parts to 11.2 m, one-storey links. Stadium east of the school with an east-west field, a blue-grey track and navy end zones (aerial), home stands on the south side and four 19.4 m light towers (LiDAR). Baseball diamond south-west.",
+ "centre": [
+  -5060,
+  1060
+ ],
+ "wall": {
+  "tex": "red_brick_03",
+  "tint": [
+   0.9,
+   0.72,
+   0.6
+  ],
+  "size": 2.0
+ },
+ "base": {
+  "h": 1.0,
+  "wall": {
+   "tex": "large_sandstone_blocks",
+   "tint": [
+    1.0,
+    0.96,
+    0.88
+   ],
+   "size": 3.0
+  }
+ },
+ "roof_color": "#d6d6d3",
+ "fields": [
+  {
+   "kind": "baseball",
+   "home": [
+    -5095,
+    835.6
+   ],
+   "dir": [
+    0,
+    1
+   ],
+   "base_ft": 90,
+   "mound_ft": 60.5,
+   "arc_ft": 95,
+   "foul_ft": 320,
+   "backstop_ft": 45
+  }
+ ]
+}
