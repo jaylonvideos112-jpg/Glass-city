@@ -808,9 +808,12 @@ MAT_TURF = plain_mat("turf", "", (0.03, 0.12, 0.03), 0.75, 0.0, 1.0)
 _tn = MAT_TURF.node_tree; _tc = _tn.nodes.new("ShaderNodeTexCoord"); _mp = _tn.nodes.new("ShaderNodeMapping"); _mp.inputs["Scale"].default_value = (0.2, 0.2, 0.2)
 _tn.links.new(_tc.outputs["Object"], _mp.inputs["Vector"]); _wv = _tn.nodes.new("ShaderNodeTexWave"); _wv.wave_profile = "SAW"
 _tn.links.new(_mp.outputs["Vector"], _wv.inputs["Vector"]); _wv.inputs["Scale"].default_value = 1.0
-_rp = _tn.nodes.new("ShaderNodeValToRGB"); _rp.color_ramp.elements[0].color = (0.018, 0.075, 0.016, 1); _rp.color_ramp.elements[1].color = (0.03, 0.11, 0.025, 1)
+_rp = _tn.nodes.new("ShaderNodeValToRGB"); _rp.color_ramp.elements[0].color = (0.012, 0.06, 0.012, 1); _rp.color_ramp.elements[1].color = (0.022, 0.09, 0.018, 1)
 _tn.links.new(_wv.outputs["Fac"], _rp.inputs["Fac"]); _tn.links.new(_rp.outputs["Color"], _tn.nodes["Principled BSDF"].inputs["Base Color"])
-MAT_TRACK = plain_mat("track_rubber", "", (0.2, 0.045, 0.025), 0.9, 0.0, 1.0)
+MAT_TRACK = plain_mat("track_rubber", "", (0.16, 0.035, 0.02), 0.95, 0.0, 1.0)
+for _m in (MAT_TURF, MAT_TRACK):          # matte: turf fibres and rubber granules barely reflect (sun glare made them pastel)
+    _b = _m.node_tree.nodes["Principled BSDF"]; _b.inputs["Roughness"].default_value = 0.97
+    if "Specular IOR Level" in _b.inputs: _b.inputs["Specular IOR Level"].default_value = 0.15
 MAT_COURT = plain_mat("court", "concrete_pavement", (0.6, 0.6, 0.58), 0.8, 0.0, 2.0)
 MAT_LINE = plain_mat("field_line", "", (0.85, 0.85, 0.83), 0.7, 0.0, 1.0)
 MAT_ALU = plain_mat("bleacher_alu", "", (0.6, 0.62, 0.63), 0.35, 0.9, 1.0)

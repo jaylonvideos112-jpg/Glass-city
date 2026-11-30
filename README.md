@@ -3685,6 +3685,7 @@ Changes to the development bible made by the project owner. The latest explicit 
 ### Changelog
 
 #### Photoreal Blender map pilot (2026-11-28)
+* Turf and track are matte (sun glare made them pastel), darker turf green.
 * Asphalt patches clipped to the road and draped (no more raised slabs at the curb); no parked cars along arterials outside the core and shop strips.
 * Tile runner covers the whole game map with TILES_ALL=1 (Toledo grid first, then outward; tiles with no game chunk skipped; rural tiles with roads but few buildings are built, not skipped).
 * Dumpsters only behind non-house buildings (shops, apartments, industry), never beside houses.
