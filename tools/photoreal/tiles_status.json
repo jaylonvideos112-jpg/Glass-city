@@ -233,6 +233,22 @@
    1
   ]
  },
+ "T_-10_10": {
+  "bbox": [
+   -17350,
+   19600,
+   -15550,
+   21700
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:37",
+  "tile": [
+   -10,
+   10
+  ]
+ },
  "T_-10_2": {
   "bbox": [
    -17350,
@@ -357,6 +373,38 @@
   "tile": [
    -10,
    7
+  ]
+ },
+ "T_-10_8": {
+  "bbox": [
+   -17350,
+   15400,
+   -15550,
+   17500
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:20",
+  "tile": [
+   -10,
+   8
+  ]
+ },
+ "T_-10_9": {
+  "bbox": [
+   -17350,
+   17500,
+   -15550,
+   19600
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:29",
+  "tile": [
+   -10,
+   9
   ]
  },
  "T_-11_-1": {
@@ -593,6 +641,22 @@
    1
   ]
  },
+ "T_-11_10": {
+  "bbox": [
+   -19150,
+   19600,
+   -17350,
+   21700
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:40",
+  "tile": [
+   -11,
+   10
+  ]
+ },
  "T_-11_2": {
   "bbox": [
    -19150,
@@ -701,6 +765,54 @@
   "tile": [
    -11,
    6
+  ]
+ },
+ "T_-11_7": {
+  "bbox": [
+   -19150,
+   13300,
+   -17350,
+   15400
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:19",
+  "tile": [
+   -11,
+   7
+  ]
+ },
+ "T_-11_8": {
+  "bbox": [
+   -19150,
+   15400,
+   -17350,
+   17500
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:29",
+  "tile": [
+   -11,
+   8
+  ]
+ },
+ "T_-11_9": {
+  "bbox": [
+   -19150,
+   17500,
+   -17350,
+   19600
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:36",
+  "tile": [
+   -11,
+   9
   ]
  },
  "T_-12_-1": {
@@ -840,11 +952,49 @@
    -19150,
    -11900
   ],
-  "state": "running",
+  "buildings_osm": 395,
+  "cam": "-20087.9,-13104.6,1.7:-20145.8,-13088.8,2.4",
+  "minutes": 1.3,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 0 shelters 0",
+   "buildings": "331 of them houses / garages 283 house parts 343",
+   "lamps": "238 meters 0 parked cars 1405",
+   "landmarks": "0",
+   "litter": "pieces 5892",
+   "trees": "0 grates 0",
+   "wire": "spans 199"
+  },
   "t0": "2026-11-29 21:15",
   "tile": [
    -12,
    -6
+  ]
+ },
+ "T_-12_-7": {
+  "bbox": [
+   -20950,
+   -16100,
+   -19150,
+   -14000
+  ],
+  "buildings_osm": 593,
+  "cam": "-20050.7,-15017.5,1.7:-20110.8,-15016.7,2.4",
+  "minutes": 1.6,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 0 shelters 0",
+   "buildings": "534 of them houses / garages 500 house parts 2522",
+   "lamps": "368 meters 0 parked cars 1847",
+   "landmarks": "0",
+   "litter": "pieces 4645",
+   "trees": "0 grates 0",
+   "wire": "spans 290"
+  },
+  "t0": "2026-11-29 21:23",
+  "tile": [
+   -12,
+   -7
   ]
  },
  "T_-12_0": {
@@ -993,6 +1143,70 @@
    5
   ]
  },
+ "T_-12_6": {
+  "bbox": [
+   -20950,
+   11200,
+   -19150,
+   13300
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:22",
+  "tile": [
+   -12,
+   6
+  ]
+ },
+ "T_-12_7": {
+  "bbox": [
+   -20950,
+   13300,
+   -19150,
+   15400
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:29",
+  "tile": [
+   -12,
+   7
+  ]
+ },
+ "T_-12_8": {
+  "bbox": [
+   -20950,
+   15400,
+   -19150,
+   17500
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:35",
+  "tile": [
+   -12,
+   8
+  ]
+ },
+ "T_-12_9": {
+  "bbox": [
+   -20950,
+   17500,
+   -19150,
+   19600
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:40",
+  "tile": [
+   -12,
+   9
+  ]
+ },
  "T_-13_-1": {
   "bbox": [
    -22750,
@@ -1097,6 +1311,84 @@
    -4
   ]
  },
+ "T_-13_-5": {
+  "bbox": [
+   -22750,
+   -11900,
+   -20950,
+   -9800
+  ],
+  "buildings_osm": 127,
+  "cam": "-21847.8,-11100.2,1.7:-21787.8,-11102.1,2.4",
+  "minutes": 1.1,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 0 shelters 0",
+   "buildings": "119 of them houses / garages 97 house parts 877",
+   "lamps": "146 meters 0 parked cars 935",
+   "landmarks": "0",
+   "litter": "pieces 5399",
+   "trees": "0 grates 0",
+   "wire": "spans 139"
+  },
+  "t0": "2026-11-29 21:20",
+  "tile": [
+   -13,
+   -5
+  ]
+ },
+ "T_-13_-6": {
+  "bbox": [
+   -22750,
+   -14000,
+   -20950,
+   -11900
+  ],
+  "buildings_osm": 316,
+  "cam": "-21877.4,-12813.1,1.7:-21822.1,-12794.8,2.4",
+  "minutes": 1.4,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 0 shelters 0",
+   "buildings": "278 of them houses / garages 261 house parts 1860",
+   "lamps": "274 meters 0 parked cars 1607",
+   "landmarks": "0",
+   "litter": "pieces 8527",
+   "trees": "0 grates 0",
+   "wire": "spans 236"
+  },
+  "t0": "2026-11-29 21:26",
+  "tile": [
+   -13,
+   -6
+  ]
+ },
+ "T_-13_-7": {
+  "bbox": [
+   -22750,
+   -16100,
+   -20950,
+   -14000
+  ],
+  "buildings_osm": 715,
+  "cam": "-21880.1,-15057.4,1.7:-21881.1,-15117.4,2.4",
+  "minutes": 1.9,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 0 shelters 0",
+   "buildings": "682 of them houses / garages 563 house parts 2857",
+   "lamps": "397 meters 0 parked cars 2137",
+   "landmarks": "0",
+   "litter": "pieces 11527",
+   "trees": "0 grates 0",
+   "wire": "spans 321"
+  },
+  "t0": "2026-11-29 21:31",
+  "tile": [
+   -13,
+   -7
+  ]
+ },
  "T_-13_0": {
   "bbox": [
    -22750,
@@ -1199,6 +1491,798 @@
   "tile": [
    -13,
    3
+  ]
+ },
+ "T_-13_4": {
+  "bbox": [
+   -22750,
+   7000,
+   -20950,
+   9100
+  ],
+  "buildings_osm": 21,
+  "cam": "-21983.2,8046.4,1.7:-21984.1,7986.4,2.4",
+  "minutes": 1.1,
+  "state": "done",
+  "stats": {
+   "FARTA": "stops 0 shelters 0",
+   "buildings": "13 of them houses / garages 12 house parts 54",
+   "lamps": "135 meters 0 parked cars 791",
+   "landmarks": "0",
+   "litter": "pieces 5132",
+   "trees": "2308 grates 7",
+   "wire": "spans 127"
+  },
+  "t0": "2026-11-29 21:18",
+  "tile": [
+   -13,
+   4
+  ]
+ },
+ "T_-13_5": {
+  "bbox": [
+   -22750,
+   9100,
+   -20950,
+   11200
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:25",
+  "tile": [
+   -13,
+   5
+  ]
+ },
+ "T_-13_6": {
+  "bbox": [
+   -22750,
+   11200,
+   -20950,
+   13300
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:30",
+  "tile": [
+   -13,
+   6
+  ]
+ },
+ "T_-13_7": {
+  "bbox": [
+   -22750,
+   13300,
+   -20950,
+   15400
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:36",
+  "tile": [
+   -13,
+   7
+  ]
+ },
+ "T_-13_8": {
+  "bbox": [
+   -22750,
+   15400,
+   -20950,
+   17500
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:40",
+  "tile": [
+   -13,
+   8
+  ]
+ },
+ "T_-13_9": {
+  "bbox": [
+   -22750,
+   17500,
+   -20950,
+   19600
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:43",
+  "tile": [
+   -13,
+   9
+  ]
+ },
+ "T_-14_-1": {
+  "bbox": [
+   -24550,
+   -3500,
+   -22750,
+   -1400
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:19",
+  "tile": [
+   -14,
+   -1
+  ]
+ },
+ "T_-14_-2": {
+  "bbox": [
+   -24550,
+   -5600,
+   -22750,
+   -3500
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:21",
+  "tile": [
+   -14,
+   -2
+  ]
+ },
+ "T_-14_-3": {
+  "bbox": [
+   -24550,
+   -7700,
+   -22750,
+   -5600
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:25",
+  "tile": [
+   -14,
+   -3
+  ]
+ },
+ "T_-14_-4": {
+  "bbox": [
+   -24550,
+   -9800,
+   -22750,
+   -7700
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:28",
+  "tile": [
+   -14,
+   -4
+  ]
+ },
+ "T_-14_-5": {
+  "bbox": [
+   -24550,
+   -11900,
+   -22750,
+   -9800
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:30",
+  "tile": [
+   -14,
+   -5
+  ]
+ },
+ "T_-14_-6": {
+  "bbox": [
+   -24550,
+   -14000,
+   -22750,
+   -11900
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:35",
+  "tile": [
+   -14,
+   -6
+  ]
+ },
+ "T_-14_-7": {
+  "bbox": [
+   -24550,
+   -16100,
+   -22750,
+   -14000
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:38",
+  "tile": [
+   -14,
+   -7
+  ]
+ },
+ "T_-14_0": {
+  "bbox": [
+   -24550,
+   -1400,
+   -22750,
+   700
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:19",
+  "tile": [
+   -14,
+   0
+  ]
+ },
+ "T_-14_1": {
+  "bbox": [
+   -24550,
+   700,
+   -22750,
+   2800
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:20",
+  "tile": [
+   -14,
+   1
+  ]
+ },
+ "T_-14_2": {
+  "bbox": [
+   -24550,
+   2800,
+   -22750,
+   4900
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:23",
+  "tile": [
+   -14,
+   2
+  ]
+ },
+ "T_-14_3": {
+  "bbox": [
+   -24550,
+   4900,
+   -22750,
+   7000
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:26",
+  "tile": [
+   -14,
+   3
+  ]
+ },
+ "T_-14_4": {
+  "bbox": [
+   -24550,
+   7000,
+   -22750,
+   9100
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:29",
+  "tile": [
+   -14,
+   4
+  ]
+ },
+ "T_-14_5": {
+  "bbox": [
+   -24550,
+   9100,
+   -22750,
+   11200
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:34",
+  "tile": [
+   -14,
+   5
+  ]
+ },
+ "T_-14_6": {
+  "bbox": [
+   -24550,
+   11200,
+   -22750,
+   13300
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:37",
+  "tile": [
+   -14,
+   6
+  ]
+ },
+ "T_-14_7": {
+  "bbox": [
+   -24550,
+   13300,
+   -22750,
+   15400
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:41",
+  "tile": [
+   -14,
+   7
+  ]
+ },
+ "T_-15_-1": {
+  "bbox": [
+   -26350,
+   -3500,
+   -24550,
+   -1400
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:30",
+  "tile": [
+   -15,
+   -1
+  ]
+ },
+ "T_-15_-2": {
+  "bbox": [
+   -26350,
+   -5600,
+   -24550,
+   -3500
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:31",
+  "tile": [
+   -15,
+   -2
+  ]
+ },
+ "T_-15_-3": {
+  "bbox": [
+   -26350,
+   -7700,
+   -24550,
+   -5600
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:34",
+  "tile": [
+   -15,
+   -3
+  ]
+ },
+ "T_-15_-4": {
+  "bbox": [
+   -26350,
+   -9800,
+   -24550,
+   -7700
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:36",
+  "tile": [
+   -15,
+   -4
+  ]
+ },
+ "T_-15_-5": {
+  "bbox": [
+   -26350,
+   -11900,
+   -24550,
+   -9800
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:37",
+  "tile": [
+   -15,
+   -5
+  ]
+ },
+ "T_-15_-6": {
+  "bbox": [
+   -26350,
+   -14000,
+   -24550,
+   -11900
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:40",
+  "tile": [
+   -15,
+   -6
+  ]
+ },
+ "T_-15_-7": {
+  "bbox": [
+   -26350,
+   -16100,
+   -24550,
+   -14000
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:43",
+  "tile": [
+   -15,
+   -7
+  ]
+ },
+ "T_-15_0": {
+  "bbox": [
+   -26350,
+   -1400,
+   -24550,
+   700
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:30",
+  "tile": [
+   -15,
+   0
+  ]
+ },
+ "T_-15_1": {
+  "bbox": [
+   -26350,
+   700,
+   -24550,
+   2800
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:31",
+  "tile": [
+   -15,
+   1
+  ]
+ },
+ "T_-15_2": {
+  "bbox": [
+   -26350,
+   2800,
+   -24550,
+   4900
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:34",
+  "tile": [
+   -15,
+   2
+  ]
+ },
+ "T_-15_3": {
+  "bbox": [
+   -26350,
+   4900,
+   -24550,
+   7000
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:35",
+  "tile": [
+   -15,
+   3
+  ]
+ },
+ "T_-15_4": {
+  "bbox": [
+   -26350,
+   7000,
+   -24550,
+   9100
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:37",
+  "tile": [
+   -15,
+   4
+  ]
+ },
+ "T_-15_5": {
+  "bbox": [
+   -26350,
+   9100,
+   -24550,
+   11200
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:39",
+  "tile": [
+   -15,
+   5
+  ]
+ },
+ "T_-15_6": {
+  "bbox": [
+   -26350,
+   11200,
+   -24550,
+   13300
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:41",
+  "tile": [
+   -15,
+   6
+  ]
+ },
+ "T_-16_-1": {
+  "bbox": [
+   -28150,
+   -3500,
+   -26350,
+   -1400
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:38",
+  "tile": [
+   -16,
+   -1
+  ]
+ },
+ "T_-16_-2": {
+  "bbox": [
+   -28150,
+   -5600,
+   -26350,
+   -3500
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:39",
+  "tile": [
+   -16,
+   -2
+  ]
+ },
+ "T_-16_-3": {
+  "bbox": [
+   -28150,
+   -7700,
+   -26350,
+   -5600
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:40",
+  "tile": [
+   -16,
+   -3
+  ]
+ },
+ "T_-16_-4": {
+  "bbox": [
+   -28150,
+   -9800,
+   -26350,
+   -7700
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:41",
+  "tile": [
+   -16,
+   -4
+  ]
+ },
+ "T_-16_-5": {
+  "bbox": [
+   -28150,
+   -11900,
+   -26350,
+   -9800
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:42",
+  "tile": [
+   -16,
+   -5
+  ]
+ },
+ "T_-16_0": {
+  "bbox": [
+   -28150,
+   -1400,
+   -26350,
+   700
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:37",
+  "tile": [
+   -16,
+   0
+  ]
+ },
+ "T_-16_1": {
+  "bbox": [
+   -28150,
+   700,
+   -26350,
+   2800
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:38",
+  "tile": [
+   -16,
+   1
+  ]
+ },
+ "T_-16_2": {
+  "bbox": [
+   -28150,
+   2800,
+   -26350,
+   4900
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:39",
+  "tile": [
+   -16,
+   2
+  ]
+ },
+ "T_-16_3": {
+  "bbox": [
+   -28150,
+   4900,
+   -26350,
+   7000
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:41",
+  "tile": [
+   -16,
+   3
+  ]
+ },
+ "T_-16_4": {
+  "bbox": [
+   -28150,
+   7000,
+   -26350,
+   9100
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:41",
+  "tile": [
+   -16,
+   4
+  ]
+ },
+ "T_-17_-1": {
+  "bbox": [
+   -29950,
+   -3500,
+   -28150,
+   -1400
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:43",
+  "tile": [
+   -17,
+   -1
+  ]
+ },
+ "T_-17_-2": {
+  "bbox": [
+   -29950,
+   -5600,
+   -28150,
+   -3500
+  ],
+  "state": "running",
+  "t0": "2026-11-29 21:44",
+  "tile": [
+   -17,
+   -2
+  ]
+ },
+ "T_-17_0": {
+  "bbox": [
+   -29950,
+   -1400,
+   -28150,
+   700
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:43",
+  "tile": [
+   -17,
+   0
+  ]
+ },
+ "T_-17_1": {
+  "bbox": [
+   -29950,
+   700,
+   -28150,
+   2800
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:43",
+  "tile": [
+   -17,
+   1
   ]
  },
  "T_-1_-1": {
@@ -3943,6 +5027,22 @@
    1
   ]
  },
+ "T_-7_10": {
+  "bbox": [
+   -11950,
+   19600,
+   -10150,
+   21700
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:22",
+  "tile": [
+   -7,
+   10
+  ]
+ },
  "T_-7_2": {
   "bbox": [
    -11950,
@@ -4343,6 +5443,22 @@
   "tile": [
    -8,
    1
+  ]
+ },
+ "T_-8_10": {
+  "bbox": [
+   -13750,
+   19600,
+   -11950,
+   21700
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:28",
+  "tile": [
+   -8,
+   10
   ]
  },
  "T_-8_2": {
@@ -4747,6 +5863,22 @@
    1
   ]
  },
+ "T_-9_10": {
+  "bbox": [
+   -15550,
+   19600,
+   -13750,
+   21700
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:33",
+  "tile": [
+   -9,
+   10
+  ]
+ },
  "T_-9_2": {
   "bbox": [
    -15550,
@@ -4887,6 +6019,22 @@
   "tile": [
    -9,
    8
+  ]
+ },
+ "T_-9_9": {
+  "bbox": [
+   -15550,
+   17500,
+   -13750,
+   19600
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:22",
+  "tile": [
+   -9,
+   9
   ]
  },
  "T_0_-1": {
@@ -5491,6 +6639,22 @@
    1
   ]
  },
+ "T_10_10": {
+  "bbox": [
+   18650,
+   19600,
+   20450,
+   21700
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:39",
+  "tile": [
+   10,
+   10
+  ]
+ },
  "T_10_2": {
   "bbox": [
    18650,
@@ -5569,6 +6733,54 @@
   "tile": [
    10,
    6
+  ]
+ },
+ "T_10_7": {
+  "bbox": [
+   18650,
+   13300,
+   20450,
+   15400
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:16",
+  "tile": [
+   10,
+   7
+  ]
+ },
+ "T_10_8": {
+  "bbox": [
+   18650,
+   15400,
+   20450,
+   17500
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:25",
+  "tile": [
+   10,
+   8
+  ]
+ },
+ "T_10_9": {
+  "bbox": [
+   18650,
+   17500,
+   20450,
+   19600
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:35",
+  "tile": [
+   10,
+   9
   ]
  },
  "T_11_-1": {
@@ -5667,6 +6879,22 @@
    -6
   ]
  },
+ "T_11_-7": {
+  "bbox": [
+   20450,
+   -16100,
+   22250,
+   -14000
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:20",
+  "tile": [
+   11,
+   -7
+  ]
+ },
  "T_11_0": {
   "bbox": [
    20450,
@@ -5697,6 +6925,22 @@
   "tile": [
    11,
    1
+  ]
+ },
+ "T_11_10": {
+  "bbox": [
+   20450,
+   19600,
+   22250,
+   21700
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:42",
+  "tile": [
+   11,
+   10
   ]
  },
  "T_11_2": {
@@ -5763,6 +7007,70 @@
    5
   ]
  },
+ "T_11_6": {
+  "bbox": [
+   20450,
+   11200,
+   22250,
+   13300
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:17",
+  "tile": [
+   11,
+   6
+  ]
+ },
+ "T_11_7": {
+  "bbox": [
+   20450,
+   13300,
+   22250,
+   15400
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:26",
+  "tile": [
+   11,
+   7
+  ]
+ },
+ "T_11_8": {
+  "bbox": [
+   20450,
+   15400,
+   22250,
+   17500
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:34",
+  "tile": [
+   11,
+   8
+  ]
+ },
+ "T_11_9": {
+  "bbox": [
+   20450,
+   17500,
+   22250,
+   19600
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:38",
+  "tile": [
+   11,
+   9
+  ]
+ },
  "T_12_-1": {
   "bbox": [
    22250,
@@ -5825,6 +7133,54 @@
   "tile": [
    12,
    -4
+  ]
+ },
+ "T_12_-5": {
+  "bbox": [
+   22250,
+   -11900,
+   24050,
+   -9800
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:16",
+  "tile": [
+   12,
+   -5
+  ]
+ },
+ "T_12_-6": {
+  "bbox": [
+   22250,
+   -14000,
+   24050,
+   -11900
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:23",
+  "tile": [
+   12,
+   -6
+  ]
+ },
+ "T_12_-7": {
+  "bbox": [
+   22250,
+   -16100,
+   24050,
+   -14000
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:29",
+  "tile": [
+   12,
+   -7
   ]
  },
  "T_12_0": {
@@ -5907,6 +7263,86 @@
    4
   ]
  },
+ "T_12_5": {
+  "bbox": [
+   22250,
+   9100,
+   24050,
+   11200
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:22",
+  "tile": [
+   12,
+   5
+  ]
+ },
+ "T_12_6": {
+  "bbox": [
+   22250,
+   11200,
+   24050,
+   13300
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:28",
+  "tile": [
+   12,
+   6
+  ]
+ },
+ "T_12_7": {
+  "bbox": [
+   22250,
+   13300,
+   24050,
+   15400
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:34",
+  "tile": [
+   12,
+   7
+  ]
+ },
+ "T_12_8": {
+  "bbox": [
+   22250,
+   15400,
+   24050,
+   17500
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:38",
+  "tile": [
+   12,
+   8
+  ]
+ },
+ "T_12_9": {
+  "bbox": [
+   22250,
+   17500,
+   24050,
+   19600
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:42",
+  "tile": [
+   12,
+   9
+  ]
+ },
  "T_13_-1": {
   "bbox": [
    24050,
@@ -5923,6 +7359,102 @@
    -1
   ]
  },
+ "T_13_-2": {
+  "bbox": [
+   24050,
+   -5600,
+   25850,
+   -3500
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:17",
+  "tile": [
+   13,
+   -2
+  ]
+ },
+ "T_13_-3": {
+  "bbox": [
+   24050,
+   -7700,
+   25850,
+   -5600
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:19",
+  "tile": [
+   13,
+   -3
+  ]
+ },
+ "T_13_-4": {
+  "bbox": [
+   24050,
+   -9800,
+   25850,
+   -7700
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:23",
+  "tile": [
+   13,
+   -4
+  ]
+ },
+ "T_13_-5": {
+  "bbox": [
+   24050,
+   -11900,
+   25850,
+   -9800
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:28",
+  "tile": [
+   13,
+   -5
+  ]
+ },
+ "T_13_-6": {
+  "bbox": [
+   24050,
+   -14000,
+   25850,
+   -11900
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:33",
+  "tile": [
+   13,
+   -6
+  ]
+ },
+ "T_13_-7": {
+  "bbox": [
+   24050,
+   -16100,
+   25850,
+   -14000
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:36",
+  "tile": [
+   13,
+   -7
+  ]
+ },
  "T_13_0": {
   "bbox": [
    24050,
@@ -5937,6 +7469,134 @@
   "tile": [
    13,
    0
+  ]
+ },
+ "T_13_1": {
+  "bbox": [
+   24050,
+   700,
+   25850,
+   2800
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:16",
+  "tile": [
+   13,
+   1
+  ]
+ },
+ "T_13_2": {
+  "bbox": [
+   24050,
+   2800,
+   25850,
+   4900
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:17",
+  "tile": [
+   13,
+   2
+  ]
+ },
+ "T_13_3": {
+  "bbox": [
+   24050,
+   4900,
+   25850,
+   7000
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:22",
+  "tile": [
+   13,
+   3
+  ]
+ },
+ "T_13_4": {
+  "bbox": [
+   24050,
+   7000,
+   25850,
+   9100
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:26",
+  "tile": [
+   13,
+   4
+  ]
+ },
+ "T_13_5": {
+  "bbox": [
+   24050,
+   9100,
+   25850,
+   11200
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:31",
+  "tile": [
+   13,
+   5
+  ]
+ },
+ "T_13_6": {
+  "bbox": [
+   24050,
+   11200,
+   25850,
+   13300
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:35",
+  "tile": [
+   13,
+   6
+  ]
+ },
+ "T_13_7": {
+  "bbox": [
+   24050,
+   13300,
+   25850,
+   15400
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:39",
+  "tile": [
+   13,
+   7
+  ]
+ },
+ "T_13_8": {
+  "bbox": [
+   24050,
+   15400,
+   25850,
+   17500
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:42",
+  "tile": [
+   13,
+   8
   ]
  },
  "T_1_-1": {
@@ -8193,6 +9853,22 @@
    1
   ]
  },
+ "T_6_10": {
+  "bbox": [
+   11450,
+   19600,
+   13250,
+   21700
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:17",
+  "tile": [
+   6,
+   10
+  ]
+ },
  "T_6_2": {
   "bbox": [
    11450,
@@ -8563,6 +10239,22 @@
   "tile": [
    7,
    1
+  ]
+ },
+ "T_7_10": {
+  "bbox": [
+   13250,
+   19600,
+   15050,
+   21700
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:25",
+  "tile": [
+   7,
+   10
   ]
  },
  "T_7_2": {
@@ -8937,6 +10629,22 @@
    1
   ]
  },
+ "T_8_10": {
+  "bbox": [
+   15050,
+   19600,
+   16850,
+   21700
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:30",
+  "tile": [
+   8,
+   10
+  ]
+ },
  "T_8_2": {
   "bbox": [
    15050,
@@ -9057,6 +10765,22 @@
   "tile": [
    8,
    8
+  ]
+ },
+ "T_8_9": {
+  "bbox": [
+   15050,
+   17500,
+   16850,
+   19600
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:20",
+  "tile": [
+   8,
+   9
   ]
  },
  "T_9_-1": {
@@ -9293,6 +11017,22 @@
    1
   ]
  },
+ "T_9_10": {
+  "bbox": [
+   16850,
+   19600,
+   18650,
+   21700
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:36",
+  "tile": [
+   9,
+   10
+  ]
+ },
  "T_9_2": {
   "bbox": [
    16850,
@@ -9387,6 +11127,38 @@
   "tile": [
    9,
    7
+  ]
+ },
+ "T_9_8": {
+  "bbox": [
+   16850,
+   15400,
+   18650,
+   17500
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:17",
+  "tile": [
+   9,
+   8
+  ]
+ },
+ "T_9_9": {
+  "bbox": [
+   16850,
+   17500,
+   18650,
+   19600
+  ],
+  "buildings_osm": 0,
+  "note": "no buildings or roads (water / open land)",
+  "state": "empty",
+  "t0": "2026-11-29 21:28",
+  "tile": [
+   9,
+   9
   ]
  }
 }
