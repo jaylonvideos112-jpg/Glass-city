@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Ottawa Hills (town) is now Old Money Hills, like its school (was Velvet Ridge): place names, bus route 8, phone map.
 * Toledo Technology Academy is Glass City Tech (Gearheads).
 * Rossford is now Silica Springs (town, was Furnace Hill) and Silica Springs High School (was Bridge City High): place and school names, bus route 6, phone map, campus sign, stadium end zone.
 * Maumee High is Stonebridge High School (Rapids), replacing Fallen Timbers (a real place).

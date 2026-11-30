@@ -157,7 +157,7 @@ It is the owner's passion project for his own city.
 | Northwood | Gatesboro |
 | Rossford | Silica Springs |
 | Holland | Windmill Park |
-| Ottawa Hills | Velvet Ridge |
+| Ottawa Hills | Old Money Hills |
 | Walbridge | Switchyard |
 | Millbury | Harvest Mill |
 | Point Place | Gull Shores |

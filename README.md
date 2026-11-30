@@ -157,7 +157,7 @@ It is the owner's passion project for his own city.
 | Northwood | Gatesboro |
 | Rossford | Silica Springs |
 | Holland | Windmill Park |
-| Ottawa Hills | Velvet Ridge |
+| Ottawa Hills | Old Money Hills |
 | Walbridge | Switchyard |
 | Millbury | Harvest Mill |
 | Point Place | Gull Shores |
@@ -1248,7 +1248,7 @@ made by tools/pipeline/make_bus_routes.py; operator name is a placeholder the ow
 
 Top-level keys: `_doc`, `operator`, `routes`
 
-Operator: Glass City Transit. Routes: 1 Downtown - Pinewick; 2 Downtown - Kingsferry; 3 Downtown - Stonebridge; 4 Downtown - Eastshore; 5 Downtown - Gatesboro; 6 Downtown - Silica Springs; 7 Downtown - Windmill Park; 8 Downtown - Velvet Ridge; 9 Downtown - Gull Shores; 10 Downtown - University of Glass City; 11 Downtown - Westgate; 12 Downtown - Airport Highway
+Operator: Glass City Transit. Routes: 1 Downtown - Pinewick; 2 Downtown - Kingsferry; 3 Downtown - Stonebridge; 4 Downtown - Eastshore; 5 Downtown - Gatesboro; 6 Downtown - Silica Springs; 7 Downtown - Windmill Park; 8 Downtown - Old Money Hills; 9 Downtown - Gull Shores; 10 Downtown - University of Glass City; 11 Downtown - Westgate; 12 Downtown - Airport Highway
 
 ### `business.json` (1 KB)
 Business ownership (scripts/business.gd). price = base x size factor x location factor (downtown_factor at the centre, 1.0 from downtown_falloff_m out); income per game day = price x daily_yield, +/- daily_swing.
@@ -2549,7 +2549,7 @@ Top-level keys: `_note`, `Toledo`, `Sylvania`, `Perrysburg`, `Maumee`, `Oregon`,
  "Northwood": "Gatesboro",
  "Rossford": "Silica Springs",
  "Holland": "Windmill Park",
- "Ottawa Hills": "Velvet Ridge",
+ "Ottawa Hills": "Old Money Hills",
  "Walbridge": "Switchyard",
  "Millbury": "Harvest Mill",
  "Point Place": "Gull Shores",
@@ -3707,7 +3707,7 @@ Changes to the development bible made by the project owner. The latest explicit 
 | 2026-11-15 | Expanded-area schools | | Owner named the high schools, colleges, academies and Catholic schools; Claude named the remaining elementaries (owner: "not close to the original"). 184 schools total. |
 | 2026-11-15 | Map shape | near 1:1 Toledo region | **The map is an island like GTA V**: an organic outline (`source_data/island.json`, ~41 × 24 km, ~880 km² of land) taking in Toledo, Sylvania, Holland, Ottawa Hills, Maumee, Perrysburg, Rossford, Northwood, Walbridge, Oregon to Maumee Bay State Park and Millbury, stopping south of the Michigan line. Lake Erie all around; real rivers and bays inside stay as they are. Roads leaving the island end at the coast. |
 | 2026-11-15 | Island land | (map shape above) | **Made-up countryside surrounds the real area.** The real data box (`island.json` "real") is kept whole; around it 2–6 km of invented land (farms, woodlots, 4 villages: Marsh Landing, Harbor Bend, Heron Point, Walleye Cove) runs out to an organic coast with beaches. Land north of the Michigan line is fictional. Real roads continue to a coastal **Lakeshore Parkway** loop. Maumee Bay opens to the lake through a channel. Island ~1,440 km². Made by `make_island.py` + `make_countryside.py` (seeded). |
-| 2026-11-15 | Town names | real names | Owner picked parody names (`source_data/place_names.json`): Toledo = **Glass City**, Sylvania = Pinewick, Perrysburg = Kingsferry, Maumee = Stonebridge, Oregon = Eastshore, Northwood = Gatesboro, Rossford = Furnace Hill (renamed **Silica Springs** by the owner on 2026-11-30), Holland = Windmill Park, Ottawa Hills = Velvet Ridge, Walbridge = Switchyard, Millbury = Harvest Mill, Point Place = Gull Shores. Applied to place labels and to business/school/park names; rivers keep their names. |
+| 2026-11-15 | Town names | real names | Owner picked parody names (`source_data/place_names.json`): Toledo = **Glass City**, Sylvania = Pinewick, Perrysburg = Kingsferry, Maumee = Stonebridge, Oregon = Eastshore, Northwood = Gatesboro, Rossford = Furnace Hill (renamed **Silica Springs** by the owner on 2026-11-30), Holland = Windmill Park, Ottawa Hills = Velvet Ridge (renamed **Old Money Hills** by the owner on 2026-11-30, matching its school), Walbridge = Switchyard, Millbury = Harvest Mill, Point Place = Gull Shores. Applied to place labels and to business/school/park names; rivers keep their names. |
 | 2026-11-15 | River and lake names | real names | Owner picked: Maumee River = **Stone Ridge River** (Maumee Bay = Stone Ridge Bay), Ottawa River = Northfork River, Swan Creek = Mallard Creek, Lake Erie = **Lake Glassmere**; Claude picked Crane Creek = Egret Creek. Stored under `_water` in `source_data/place_names.json`; also swapped inside park and business names. |
 | 2026-11-15 | Payment app name | - | Placeholder "GlassPay" (`economy.json` `app_name`) until the owner picks a name. Missions are not being built yet (owner, 2026-11-15). |
 | 2026-11-15 | Vehicle brands | GTA brand names as placeholders | Original made-up makes and models in `vehicles.json` (Bible: fictional manufacturers, original badges). Owner can rename any. No fuel, no insurance (Bible). |
@@ -3717,6 +3717,7 @@ Changes to the development bible made by the project owner. The latest explicit 
 ### Changelog
 
 #### Photoreal Blender map pilot (2026-11-28)
+* Ottawa Hills (town) is now Old Money Hills, like its school (was Velvet Ridge): place names, bus route 8, phone map.
 * Toledo Technology Academy is Glass City Tech (Gearheads).
 * Rossford is now Silica Springs (town, was Furnace Hill) and Silica Springs High School (was Bridge City High): place and school names, bus route 6, phone map, campus sign, stadium end zone.
 * Maumee High is Stonebridge High School (Rapids), replacing Fallen Timbers (a real place).

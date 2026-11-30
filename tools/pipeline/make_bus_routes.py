@@ -57,7 +57,7 @@ def stops(nodes, every=350.0):
 # destinations: town centres (lat, lon) with their game names (source_data/place_names.json)
 DEST = [("1", "Pinewick", 41.7189, -83.7130), ("2", "Kingsferry", 41.5570, -83.6272), ("3", "Stonebridge", 41.5628, -83.6538),
         ("4", "Eastshore", 41.6436, -83.4869), ("5", "Gatesboro", 41.6012, -83.4855), ("6", "Silica Springs", 41.6017, -83.5641),
-        ("7", "Windmill Park", 41.6217, -83.7116), ("8", "Velvet Ridge", 41.6639, -83.6430), ("9", "Gull Shores", 41.7130, -83.4920),
+        ("7", "Windmill Park", 41.6217, -83.7116), ("8", "Old Money Hills", 41.6639, -83.6430), ("9", "Gull Shores", 41.7130, -83.4920),
         ("10", "University of Glass City", 41.6575, -83.6145), ("11", "Westgate", 41.6530, -83.6640), ("12", "Airport Highway", 41.6020, -83.6500)]
 hub = nearest(*P(41.6520, -83.5385))
 routes = []
