@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Windmill High (Springfield) campus and stadium by hand.
 * Brick High (Clay) campus and stadium by hand.
 * Whitman Central (Whitmer) campus and stadium by hand; no general buildings on hand-built stadiums.
 * Glass City Christian (Toledo Christian) and Holy Cross Knights (St. Francis de Sales) by hand.

@@ -1,0 +1,7 @@
+{"key":"springfield_hs","name":"Springfield High School, 1470 S McCord Rd, Holland",
+ "game_name":"Windmill High School",
+ "_research":"Plan and heights from 2016 LiDAR (lidar mode) for the school east of the stadium; parts added since 2016 are not in it. The turf stadium north-west of the school (navy end zones, real word SPRINGFIELD) is newer than the 2016 survey, so its stands are sized from the aerial.",
+ "centre":[-13890,-4100],
+ "wall":{"tex":"brick_wall_001","tint":[0.82,0.64,0.52],"size":2.0},
+ "base":{"h":0.8,"wall":{"tex":"concrete_wall_008","tint":[0.8,0.77,0.7],"size":2.5}},
+ "roof_color":"#4a4b4d"}

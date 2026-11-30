@@ -1,0 +1,88 @@
+{
+ "name": "Springfield stadium (Windmill High)",
+ "_research": "Turf field running east-west with navy end zones (aerial, newer than the 2016 LiDAR): home stands on the south side, a smaller stand and a white-roofed building on the north side.",
+ "frame": {
+  "origin": [
+   -14038.0,
+   -4085.0
+  ],
+  "axis": [
+   1.0,
+   0.0
+  ]
+ },
+ "osm_pitch": [
+  "w758314130"
+ ],
+ "field_centre": [
+  0.0,
+  0.0
+ ],
+ "field_axis": [
+  0.0,
+  1.0
+ ],
+ "track": null,
+ "home_stands": {
+  "side": 1,
+  "front": 32.0,
+  "back": 43.0,
+  "y0": -28.0,
+  "y1": 28.0,
+  "front_z": 1.0,
+  "back_z": 4.6,
+  "rows": 14
+ },
+ "press_box": {
+  "x0": 43.0,
+  "x1": 47.0,
+  "y0": -7.0,
+  "y1": 7.0,
+  "z0": 4.6,
+  "z1": 8.0,
+  "roof": "#5c5d60",
+  "walls": "#d9dad6"
+ },
+ "visitor_stands": {
+  "side": -1,
+  "front": -30.0,
+  "back": -31.0,
+  "y0": -6.0,
+  "y1": 6.0,
+  "front_z": 0.4,
+  "back_z": 0.8,
+  "rows": 2
+ },
+ "light_poles": [],
+ "scoreboard": {
+  "x": 0.0,
+  "y": -62.0,
+  "top": 8.0,
+  "w": 7.3,
+  "h": 3.0,
+  "faces": [
+   0.0,
+   1.0
+  ]
+ },
+ "goal_lines_y": [
+  -45.72,
+  45.72
+ ],
+ "endzones": [
+  "WINDMILL",
+  "WINDMILL"
+ ],
+ "endzone_fill": "#1b2f5c",
+ "turf_border": {
+  "color": "#1b2f5c",
+  "width": 2.0
+ },
+ "midfield_logo": true,
+ "logo_letter": "W",
+ "colors": {
+  "royal": "#2a4c8f",
+  "gold": "#e8e8e8",
+  "navy": "#1b2f5c"
+ }
+}
