@@ -1,0 +1,1156 @@
+{
+ "key": "ut_university_hall",
+ "name": "University Hall, University of Toledo (2801 W Bancroft St)",
+ "game_name": "University of Glass City",
+ "_research": "University Hall, University of Toledo (University of Glass City in game): Collegiate Gothic, completed 1931 in 11 months (architects Mills, Rhines, Bellman and Nordhoff), faced in light lannon stone with slate roofs; the building about 63 ft, the bell tower 205 to 206 ft with four gargoyles at its top corners (UToledo, Toledo's Attic). Plan from the OSIP aerial and heights from the 2016 LiDAR: north range with the tower at its centre (eaves 12.7 m, ridge 19.9 m), west wing (ridge 24.8 m), east wing (21.7 m), south ranges (about 23 m), flat courtyard corridors (13 to 16.4 m), the Doermann Theatre block between the two courtyards (18.4 m, stage house 21.4 m), south entrance hall and porch; tower a 13 m square with a flat top at 55.9 m and corner pinnacles to 63 m (LiDAR top 63.0 m = 206.7 ft).",
+ "centre": [
+  -6360.0,
+  1020.0
+ ],
+ "replaces_buildings": [
+  "r8833546",
+  "r8833546_0"
+ ],
+ "site": [
+  [
+   -6420.0,
+   982.0
+  ],
+  [
+   -6298.0,
+   982.0
+  ],
+  [
+   -6298.0,
+   1057.0
+  ],
+  [
+   -6420.0,
+   1057.0
+  ]
+ ],
+ "blocks": [
+  {
+   "name": "north range (main front, steep slate gable)",
+   "poly": [
+    [
+     -6418.5,
+     1044.0
+    ],
+    [
+     -6299.5,
+     1044.0
+    ],
+    [
+     -6299.5,
+     1055.0
+    ],
+    [
+     -6418.5,
+     1055.0
+    ]
+   ],
+   "h": 12.7,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     1.0,
+     0.95,
+     0.86
+    ],
+    "size": 3.0
+   },
+   "base": {
+    "h": 1.2,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.88,
+      0.84,
+      0.76
+     ],
+     "size": 2.4
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.0,
+    "u": [
+     0.3,
+     0.7
+    ],
+    "v": [
+     0.18,
+     0.85
+    ]
+   },
+   "floor": 4.3,
+   "parapet": 0.0,
+   "cap": "#d9d2c2",
+   "roof": {
+    "type": "gable",
+    "rise": 7.2,
+    "axis": [
+     1,
+     0
+    ],
+    "color": "#4a4e54"
+   }
+  },
+  {
+   "name": "north corridor range",
+   "poly": [
+    [
+     -6405.0,
+     1033.0
+    ],
+    [
+     -6313.0,
+     1033.0
+    ],
+    [
+     -6313.0,
+     1044.0
+    ],
+    [
+     -6405.0,
+     1044.0
+    ]
+   ],
+   "h": 16.0,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     1.0,
+     0.95,
+     0.86
+    ],
+    "size": 3.0
+   },
+   "base": {
+    "h": 1.2,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.88,
+      0.84,
+      0.76
+     ],
+     "size": 2.4
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.0,
+    "u": [
+     0.3,
+     0.7
+    ],
+    "v": [
+     0.18,
+     0.85
+    ]
+   },
+   "floor": 4.3,
+   "parapet": 0.8,
+   "cap": "#d9d2c2",
+   "roof": {
+    "type": "flat"
+   }
+  },
+  {
+   "name": "west wing (steep slate gable)",
+   "poly": [
+    [
+     -6417.8,
+     989.5
+    ],
+    [
+     -6405.5,
+     989.5
+    ],
+    [
+     -6405.5,
+     1044.0
+    ],
+    [
+     -6417.8,
+     1044.0
+    ]
+   ],
+   "h": 13.0,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     1.0,
+     0.95,
+     0.86
+    ],
+    "size": 3.0
+   },
+   "base": {
+    "h": 1.2,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.88,
+      0.84,
+      0.76
+     ],
+     "size": 2.4
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.0,
+    "u": [
+     0.3,
+     0.7
+    ],
+    "v": [
+     0.18,
+     0.85
+    ]
+   },
+   "floor": 4.3,
+   "parapet": 0.0,
+   "cap": "#d9d2c2",
+   "roof": {
+    "type": "gable",
+    "rise": 11.8,
+    "axis": [
+     0,
+     1
+    ],
+    "color": "#4a4e54"
+   }
+  },
+  {
+   "name": "west courtyard corridor",
+   "poly": [
+    [
+     -6405.5,
+     1011.0
+    ],
+    [
+     -6402.0,
+     1011.0
+    ],
+    [
+     -6402.0,
+     1033.0
+    ],
+    [
+     -6405.5,
+     1033.0
+    ]
+   ],
+   "h": 16.4,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     1.0,
+     0.95,
+     0.86
+    ],
+    "size": 3.0
+   },
+   "base": {
+    "h": 1.2,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.88,
+      0.84,
+      0.76
+     ],
+     "size": 2.4
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.0,
+    "u": [
+     0.3,
+     0.7
+    ],
+    "v": [
+     0.18,
+     0.85
+    ]
+   },
+   "floor": 4.3,
+   "parapet": 0.6,
+   "cap": "#d9d2c2",
+   "roof": {
+    "type": "flat"
+   }
+  },
+  {
+   "name": "east wing (slate gable)",
+   "poly": [
+    [
+     -6313.0,
+     991.0
+    ],
+    [
+     -6299.2,
+     991.0
+    ],
+    [
+     -6299.2,
+     1044.0
+    ],
+    [
+     -6313.0,
+     1044.0
+    ]
+   ],
+   "h": 14.4,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     1.0,
+     0.95,
+     0.86
+    ],
+    "size": 3.0
+   },
+   "base": {
+    "h": 1.2,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.88,
+      0.84,
+      0.76
+     ],
+     "size": 2.4
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.0,
+    "u": [
+     0.3,
+     0.7
+    ],
+    "v": [
+     0.18,
+     0.85
+    ]
+   },
+   "floor": 4.3,
+   "parapet": 0.0,
+   "cap": "#d9d2c2",
+   "roof": {
+    "type": "gable",
+    "rise": 7.3,
+    "axis": [
+     0,
+     1
+    ],
+    "color": "#4a4e54"
+   }
+  },
+  {
+   "name": "east courtyard corridor",
+   "poly": [
+    [
+     -6317.0,
+     1012.0
+    ],
+    [
+     -6313.0,
+     1012.0
+    ],
+    [
+     -6313.0,
+     1033.0
+    ],
+    [
+     -6317.0,
+     1033.0
+    ]
+   ],
+   "h": 16.0,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     1.0,
+     0.95,
+     0.86
+    ],
+    "size": 3.0
+   },
+   "base": {
+    "h": 1.2,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.88,
+      0.84,
+      0.76
+     ],
+     "size": 2.4
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.0,
+    "u": [
+     0.3,
+     0.7
+    ],
+    "v": [
+     0.18,
+     0.85
+    ]
+   },
+   "floor": 4.3,
+   "parapet": 0.6,
+   "cap": "#d9d2c2",
+   "roof": {
+    "type": "flat"
+   }
+  },
+  {
+   "name": "south-west range (slate gable)",
+   "poly": [
+    [
+     -6417.8,
+     989.5
+    ],
+    [
+     -6371.0,
+     989.5
+    ],
+    [
+     -6371.0,
+     1002.0
+    ],
+    [
+     -6417.8,
+     1002.0
+    ]
+   ],
+   "h": 14.0,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     1.0,
+     0.95,
+     0.86
+    ],
+    "size": 3.0
+   },
+   "base": {
+    "h": 1.2,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.88,
+      0.84,
+      0.76
+     ],
+     "size": 2.4
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.0,
+    "u": [
+     0.3,
+     0.7
+    ],
+    "v": [
+     0.18,
+     0.85
+    ]
+   },
+   "floor": 4.3,
+   "parapet": 0.0,
+   "cap": "#d9d2c2",
+   "roof": {
+    "type": "gable",
+    "rise": 9.2,
+    "axis": [
+     1,
+     0
+    ],
+    "color": "#4a4e54"
+   }
+  },
+  {
+   "name": "south-west courtyard corridor",
+   "poly": [
+    [
+     -6405.0,
+     1002.0
+    ],
+    [
+     -6371.0,
+     1002.0
+    ],
+    [
+     -6371.0,
+     1010.5
+    ],
+    [
+     -6405.0,
+     1010.5
+    ]
+   ],
+   "h": 13.0,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     1.0,
+     0.95,
+     0.86
+    ],
+    "size": 3.0
+   },
+   "base": {
+    "h": 1.2,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.88,
+      0.84,
+      0.76
+     ],
+     "size": 2.4
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.0,
+    "u": [
+     0.3,
+     0.7
+    ],
+    "v": [
+     0.18,
+     0.85
+    ]
+   },
+   "floor": 4.3,
+   "parapet": 0.6,
+   "cap": "#d9d2c2",
+   "roof": {
+    "type": "flat"
+   }
+  },
+  {
+   "name": "south-east range (slate gable)",
+   "poly": [
+    [
+     -6344.2,
+     991.0
+    ],
+    [
+     -6299.2,
+     991.0
+    ],
+    [
+     -6299.2,
+     1003.0
+    ],
+    [
+     -6344.2,
+     1003.0
+    ]
+   ],
+   "h": 15.0,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     1.0,
+     0.95,
+     0.86
+    ],
+    "size": 3.0
+   },
+   "base": {
+    "h": 1.2,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.88,
+      0.84,
+      0.76
+     ],
+     "size": 2.4
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.0,
+    "u": [
+     0.3,
+     0.7
+    ],
+    "v": [
+     0.18,
+     0.85
+    ]
+   },
+   "floor": 4.3,
+   "parapet": 0.0,
+   "cap": "#d9d2c2",
+   "roof": {
+    "type": "gable",
+    "rise": 8.4,
+    "axis": [
+     1,
+     0
+    ],
+    "color": "#4a4e54"
+   }
+  },
+  {
+   "name": "south-east courtyard corridor",
+   "poly": [
+    [
+     -6344.2,
+     1003.0
+    ],
+    [
+     -6313.0,
+     1003.0
+    ],
+    [
+     -6313.0,
+     1012.0
+    ],
+    [
+     -6344.2,
+     1012.0
+    ]
+   ],
+   "h": 15.3,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     1.0,
+     0.95,
+     0.86
+    ],
+    "size": 3.0
+   },
+   "base": {
+    "h": 1.2,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.88,
+      0.84,
+      0.76
+     ],
+     "size": 2.4
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.0,
+    "u": [
+     0.3,
+     0.7
+    ],
+    "v": [
+     0.18,
+     0.85
+    ]
+   },
+   "floor": 4.3,
+   "parapet": 0.6,
+   "cap": "#d9d2c2",
+   "roof": {
+    "type": "flat"
+   }
+  },
+  {
+   "name": "Doermann Theatre (centre block)",
+   "poly": [
+    [
+     -6369.0,
+     1010.5
+    ],
+    [
+     -6347.0,
+     1010.5
+    ],
+    [
+     -6347.0,
+     1042.8
+    ],
+    [
+     -6369.0,
+     1042.8
+    ]
+   ],
+   "h": 18.4,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     1.0,
+     0.95,
+     0.86
+    ],
+    "size": 3.0
+   },
+   "base": {
+    "h": 1.2,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.88,
+      0.84,
+      0.76
+     ],
+     "size": 2.4
+    }
+   },
+   "windows": {
+    "style": "none"
+   },
+   "floor": 4.3,
+   "parapet": 1.0,
+   "cap": "#d9d2c2",
+   "roof": {
+    "type": "flat"
+   }
+  },
+  {
+   "name": "theatre stage house",
+   "poly": [
+    [
+     -6365.0,
+     1018.0
+    ],
+    [
+     -6359.0,
+     1018.0
+    ],
+    [
+     -6359.0,
+     1032.0
+    ],
+    [
+     -6365.0,
+     1032.0
+    ]
+   ],
+   "h": 21.4,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     1.0,
+     0.95,
+     0.86
+    ],
+    "size": 3.0
+   },
+   "base": {
+    "h": 1.2,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.88,
+      0.84,
+      0.76
+     ],
+     "size": 2.4
+    }
+   },
+   "windows": {
+    "style": "none"
+   },
+   "floor": 4.3,
+   "parapet": 0.6,
+   "cap": "#d9d2c2",
+   "roof": {
+    "type": "flat"
+   }
+  },
+  {
+   "name": "south entrance hall",
+   "poly": [
+    [
+     -6369.0,
+     1000.0
+    ],
+    [
+     -6347.0,
+     1000.0
+    ],
+    [
+     -6347.0,
+     1010.5
+    ],
+    [
+     -6369.0,
+     1010.5
+    ]
+   ],
+   "h": 12.0,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     1.0,
+     0.95,
+     0.86
+    ],
+    "size": 3.0
+   },
+   "base": {
+    "h": 1.2,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.88,
+      0.84,
+      0.76
+     ],
+     "size": 2.4
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.0,
+    "u": [
+     0.3,
+     0.7
+    ],
+    "v": [
+     0.18,
+     0.85
+    ]
+   },
+   "floor": 4.3,
+   "parapet": 1.2,
+   "cap": "#d9d2c2",
+   "roof": {
+    "type": "flat"
+   }
+  },
+  {
+   "name": "south porch (slate gable)",
+   "poly": [
+    [
+     -6384.7,
+     983.5
+    ],
+    [
+     -6372.0,
+     983.5
+    ],
+    [
+     -6372.0,
+     990.0
+    ],
+    [
+     -6384.7,
+     990.0
+    ]
+   ],
+   "h": 8.0,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     1.0,
+     0.95,
+     0.86
+    ],
+    "size": 3.0
+   },
+   "base": {
+    "h": 1.2,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.88,
+      0.84,
+      0.76
+     ],
+     "size": 2.4
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.0,
+    "u": [
+     0.3,
+     0.7
+    ],
+    "v": [
+     0.18,
+     0.85
+    ]
+   },
+   "floor": 4.3,
+   "parapet": 0.0,
+   "cap": "#d9d2c2",
+   "roof": {
+    "type": "gable",
+    "rise": 4.0,
+    "axis": [
+     0,
+     1
+    ],
+    "color": "#4a4e54"
+   }
+  },
+  {
+   "name": "bell tower (205 ft)",
+   "poly": [
+    [
+     -6366.0,
+     1042.0
+    ],
+    [
+     -6353.0,
+     1042.0
+    ],
+    [
+     -6353.0,
+     1055.0
+    ],
+    [
+     -6366.0,
+     1055.0
+    ]
+   ],
+   "h": 55.9,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     1.0,
+     0.95,
+     0.86
+    ],
+    "size": 3.0
+   },
+   "base": {
+    "h": 1.2,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.88,
+      0.84,
+      0.76
+     ],
+     "size": 2.4
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.2,
+    "u": [
+     0.32,
+     0.68
+    ],
+    "v": [
+     0.12,
+     0.9
+    ]
+   },
+   "floor": 7.0,
+   "parapet": 1.4,
+   "cap": "#d9d2c2",
+   "roof": {
+    "type": "flat"
+   }
+  },
+  {
+   "name": "tower corner buttress and pinnacle 1 (gargoyle corner)",
+   "poly": [
+    [
+     -6366.35,
+     1041.65
+    ],
+    [
+     -6364.15,
+     1041.65
+    ],
+    [
+     -6364.15,
+     1043.85
+    ],
+    [
+     -6366.35,
+     1043.85
+    ]
+   ],
+   "h": 63.0,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     1.0,
+     0.95,
+     0.86
+    ],
+    "size": 3.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "floor": 10,
+   "parapet": 0.0,
+   "cap": "#d9d2c2",
+   "roof": {
+    "type": "flat"
+   }
+  },
+  {
+   "name": "tower corner buttress and pinnacle 2 (gargoyle corner)",
+   "poly": [
+    [
+     -6354.85,
+     1041.65
+    ],
+    [
+     -6352.65,
+     1041.65
+    ],
+    [
+     -6352.65,
+     1043.85
+    ],
+    [
+     -6354.85,
+     1043.85
+    ]
+   ],
+   "h": 63.0,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     1.0,
+     0.95,
+     0.86
+    ],
+    "size": 3.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "floor": 10,
+   "parapet": 0.0,
+   "cap": "#d9d2c2",
+   "roof": {
+    "type": "flat"
+   }
+  },
+  {
+   "name": "tower corner buttress and pinnacle 3 (gargoyle corner)",
+   "poly": [
+    [
+     -6366.35,
+     1053.15
+    ],
+    [
+     -6364.15,
+     1053.15
+    ],
+    [
+     -6364.15,
+     1055.35
+    ],
+    [
+     -6366.35,
+     1055.35
+    ]
+   ],
+   "h": 63.0,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     1.0,
+     0.95,
+     0.86
+    ],
+    "size": 3.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "floor": 10,
+   "parapet": 0.0,
+   "cap": "#d9d2c2",
+   "roof": {
+    "type": "flat"
+   }
+  },
+  {
+   "name": "tower corner buttress and pinnacle 4 (gargoyle corner)",
+   "poly": [
+    [
+     -6354.85,
+     1053.15
+    ],
+    [
+     -6352.65,
+     1053.15
+    ],
+    [
+     -6352.65,
+     1055.35
+    ],
+    [
+     -6354.85,
+     1055.35
+    ]
+   ],
+   "h": 63.0,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     1.0,
+     0.95,
+     0.86
+    ],
+    "size": 3.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "floor": 10,
+   "parapet": 0.0,
+   "cap": "#d9d2c2",
+   "roof": {
+    "type": "flat"
+   }
+  }
+ ],
+ "entrances": [
+  {
+   "x": -6359.0,
+   "y": 1055.2,
+   "dir": [
+    0,
+    1
+   ],
+   "w": 4.0,
+   "h": 4.5,
+   "canopy": 0
+  },
+  {
+   "x": -6358.0,
+   "y": 999.8,
+   "dir": [
+    0,
+    -1
+   ],
+   "w": 4.0,
+   "h": 4.0,
+   "canopy": 0
+  }
+ ],
+ "signs": [],
+ "flagpoles": [],
+ "replaces_replicas": [
+  "r8833546"
+ ]
+}

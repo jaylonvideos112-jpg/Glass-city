@@ -449,6 +449,10 @@ plaza = unary_union([Polygon(a["ring"]).buffer(0) for a in D["areas"] if a["tags
 
 # buildings first (their footprints are cut out of the ground)
 REPL = json.load(open(os.path.join(REPO, "data", "replicas.json")))["replicas"]
+import glob as _gr
+_REPL_SKIP = {k for _f in _gr.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "landmarks", "*_campus.json"))
+              for k in json.load(open(_f)).get("replaces_replicas", [])}       # hand-built campuses that stand in for an older replica
+REPL = [r for r in REPL if r["key"] not in _REPL_SKIP]
 EXACT = pickle.load(open(os.path.join(WORK, "lidar", "downtown_exact.pkl"), "rb"))
 foot_all = []
 rep_here = []

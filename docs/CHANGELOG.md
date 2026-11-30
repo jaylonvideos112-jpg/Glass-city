@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* University Hall (University of Glass City) built by hand with its 206 ft bell tower; the game replica's misplaced tower fixed and the model rebuilt; campuses can replace an older replica.
 * The Glass Bowl (University of Glass City) built: sunken bowl, press tower, east decks, end-zone stands. stadiums.py: end-zone stands (dir), field-level heights (z_ref), press-tower levels. New tools/photoreal/osm_area.py.
 * Woodpecker (Woodward) track is red (owner).
 * Stadium pass finished: light towers de-duplicated or measured (Southland, South Glass, Saint James, Brick, Hold On, Northpoint), stands fixed (Southland, South Glass home side west, Kickoff, Hold On no east stand, Holy Cross no west stand, Northpoint and Saint James rebuilt stands from the aerial).
