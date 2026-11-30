@@ -1,6 +1,6 @@
 {
  "name": "Maumee stadium (Stonebridge High)",
- "_research": "LiDAR: home stands west from 44 to 59 m off the field centre rising 1 to 6.5 m, press box to 10 m, visitor stands east to 6.2 m, four light towers about 34 m. Track from the aerial (standard 400 m oval, dark surface).",
+ "_research": "LiDAR: home stands west from 44 to 59 m off the field centre rising 1 to 6.5 m, press box to 10 m, visitor stands east to 6.2 m, four light towers about 34 m. Track from the aerial (standard 400 m oval, dark surface). Accuracy pass 2026-11-30: four 34 m light towers re-checked on the 2016 LiDAR, unchanged.",
  "frame": {
   "origin": [
    -8494.07,

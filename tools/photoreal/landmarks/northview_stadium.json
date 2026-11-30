@@ -1,6 +1,6 @@
 {
  "name": "Northview stadium (Northpoint High)",
- "_research": "Home grandstand east of the field (LiDAR: 42 to 53 m off centre, 1 to 5.1 m), visitor stands west (50 to 57 m, to 3.2 m); 400 m track; gold end zones in the aerial.",
+ "_research": "Home grandstand east of the field (LiDAR: 42 to 53 m off centre, 1 to 5.1 m), visitor stands west (50 to 57 m, to 3.2 m); 400 m track; gold end zones in the aerial. Accuracy pass 2026-11-30: the four light towers are measured on the 2016 LiDAR (24.5 to 24.9 m; they had been placed by symmetry). The east home grandstand in the current aerial is far bigger than in the 2016 LiDAR (rebuilt since): 47.5 to 66.5 m off centre, 81 m long, with the press box at the back; its heights are estimated. West visitor stand from the LiDAR: 47 to 57 m, 54 m long, to 3.3 m.",
  "frame": {
   "origin": [
    -14594.53,
@@ -32,54 +32,54 @@
  },
  "home_stands": {
   "side": 1,
-  "front": 42.0,
-  "back": 53.0,
-  "y0": -25.0,
-  "y1": 25.0,
-  "front_z": 1.0,
-  "back_z": 5.1,
-  "rows": 14
+  "front": 47.5,
+  "back": 66.5,
+  "y0": -43.5,
+  "y1": 37.5,
+  "front_z": 1.5,
+  "back_z": 9.0,
+  "rows": 22
  },
  "press_box": {
-  "x0": 53.0,
-  "x1": 57.0,
-  "y0": -8.0,
-  "y1": 8.0,
-  "z0": 5.1,
-  "z1": 8.6,
+  "x0": 62.0,
+  "x1": 66.5,
+  "y0": -12.5,
+  "y1": 11.0,
+  "z0": 9.0,
+  "z1": 12.5,
   "roof": "#5c5d60",
   "walls": "#d9dad6"
  },
  "visitor_stands": {
   "side": -1,
-  "front": -50.0,
+  "front": -47.0,
   "back": -57.0,
-  "y0": -22.0,
-  "y1": 22.0,
-  "front_z": 1.2,
-  "back_z": 3.2,
-  "rows": 9
+  "y0": -26.4,
+  "y1": 27.6,
+  "front_z": 1.0,
+  "back_z": 3.3,
+  "rows": 10
  },
  "light_poles": [
   [
-   -60.0,
-   -30.0,
-   25.0
+   -54.2,
+   -35.8,
+   24.6
   ],
   [
-   -60.0,
-   30.0,
-   25.0
+   -53.2,
+   38.3,
+   24.9
   ],
   [
-   60.0,
-   -30.0,
-   25.0
+   51.2,
+   -47.3,
+   24.5
   ],
   [
-   60.0,
-   30.0,
-   25.0
+   52.8,
+   45.5,
+   24.5
   ]
  ],
  "scoreboard": {

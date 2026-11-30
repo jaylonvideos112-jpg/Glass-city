@@ -1,6 +1,6 @@
 {
  "name": "Whitmer stadium (Whitman Central High)",
- "_research": "LiDAR: west grandstand 37 to 51 m off centre rising 2.2 to 6.8 m with the press box to 11.5 m, east stands 37 to 51 m to 5 m, eight 24.6 m light towers at the corners and two 32 m towers at midfield. Blue-grey track and black end zones from the aerial.",
+ "_research": "LiDAR: west grandstand 37 to 51 m off centre rising 2.2 to 6.8 m with the press box to 11.5 m, east stands 37 to 51 m to 5 m, four 24.7 m light towers at the corners and two at midfield (30.7 m east, 33.0 m west). Blue-grey track and black end zones from the aerial. Accuracy pass 2026-11-30: light towers re-checked on the 2016 LiDAR: six in all (the note had said eight at the corners).",
  "frame": {
   "origin": [
    -6232.01,

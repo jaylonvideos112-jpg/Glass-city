@@ -1,6 +1,6 @@
 {
  "name": "St. Francis de Sales stadium (Holy Cross Knights)",
- "_research": "East-west field east of the school; blue-grey track and navy end zones (aerial); home stands on the south side (LiDAR to 2.6 m) and four light towers at 19.4 m.",
+ "_research": "East-west field east of the school; blue-grey track and navy end zones (aerial); home stands on the south side (LiDAR to 2.6 m) and four light towers at 19.4 m. Accuracy pass 2026-11-30: four light towers re-checked on the 2016 LiDAR (19.3 to 19.5 m), unchanged. Accuracy pass 2026-11-30: one grandstand only, on the east side (42 to 52 m off centre, 47 m long, 1.2 to 4.2 m) with a roofed press box behind it to 8.3 m (LiDAR + aerial); no stand on the west, where trees line the road.",
  "frame": {
   "origin": [
    -4870.2,
@@ -32,33 +32,23 @@
  },
  "home_stands": {
   "side": 1,
-  "front": 42.5,
-  "back": 49.0,
+  "front": 42.0,
+  "back": 52.0,
   "y0": -21.5,
-  "y1": 21.5,
+  "y1": 25.7,
   "front_z": 1.2,
-  "back_z": 2.8,
-  "rows": 8
+  "back_z": 4.2,
+  "rows": 12
  },
  "press_box": {
-  "x0": 49.0,
-  "x1": 52.0,
-  "y0": -5.0,
-  "y1": 5.0,
-  "z0": 2.8,
-  "z1": 5.8,
+  "x0": 52.0,
+  "x1": 55.5,
+  "y0": -10.7,
+  "y1": 8.0,
+  "z0": 4.2,
+  "z1": 8.3,
   "roof": "#5c5d60",
   "walls": "#d9dad6"
- },
- "visitor_stands": {
-  "side": -1,
-  "front": -44.0,
-  "back": -47.0,
-  "y0": -12.0,
-  "y1": 12.0,
-  "front_z": 0.5,
-  "back_z": 1.7,
-  "rows": 4
  },
  "light_poles": [
   [

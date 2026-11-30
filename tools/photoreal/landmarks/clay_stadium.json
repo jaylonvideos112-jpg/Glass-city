@@ -1,6 +1,6 @@
 {
  "name": "Clay stadium (Brick High)",
- "_research": "LiDAR: west grandstand 34 to 49 m off centre rising 1.5 to 7.4 m, east stands 40 to 53 m to 6.2 m; light towers about 25 m; track and end zones from the aerial.",
+ "_research": "LiDAR: west grandstand 34 to 49 m off centre rising 1.5 to 7.4 m, east stands 40 to 53 m to 6.2 m; light towers about 25 m; track and end zones from the aerial. Accuracy pass 2026-11-30: six light towers in the 2016 LiDAR (three each side, 24.4 to 24.8 m), not four; the two north ones had been placed by symmetry where there are none.",
  "frame": {
   "origin": [
    10321.93,
@@ -62,24 +62,34 @@
  },
  "light_poles": [
   [
-   -51.0,
-   -48.5,
+   -49.3,
+   -50.2,
    24.7
   ],
   [
-   -51.0,
-   48.0,
-   24.7
+   -49.8,
+   -2.7,
+   24.8
   ],
   [
-   55.0,
-   -48.5,
-   24.7
+   -50.4,
+   39.3,
+   24.4
   ],
   [
-   55.0,
-   48.0,
-   24.7
+   54.3,
+   -44.3,
+   24.8
+  ],
+  [
+   56.6,
+   -4.6,
+   24.8
+  ],
+  [
+   54.5,
+   39.2,
+   24.6
   ]
  ],
  "scoreboard": {

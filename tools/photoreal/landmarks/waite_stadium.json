@@ -1,6 +1,6 @@
 {
  "name": "Mollenkopf Stadium, Waite (Hold On)",
- "_research": "Turf field with no track (aerial); frame, stands and lights from the OSM pitch and 2016 LiDAR; purple end zones.",
+ "_research": "Turf field with no track (aerial); frame, stands and lights from the OSM pitch and 2016 LiDAR; purple end zones. Accuracy pass 2026-11-30: light towers re-read on the 2016 LiDAR: three each side (22.6 to 24.2 m); the south-east one had been counted twice and the north-east one was missing. Accuracy pass 2026-11-30: the west grandstand is two tiers, 29 to 45.5 m off centre and 102 m long, rising 1.0 to 6.2 m (2016 LiDAR), with the press box on the upper tier to 11 m; there is no east stand in the current aerial (the long east stand was removed).",
  "frame": {
   "origin": [
    1906.2,
@@ -26,63 +26,52 @@
  "home_stands": {
   "side": -1,
   "front": -29.0,
-  "back": -38.5,
-  "y0": -49.0,
-  "y1": 49.5,
-  "front_z": 1.1,
-  "back_z": 2.8,
-  "rows": 12,
+  "back": -45.5,
+  "y0": -51.0,
+  "y1": 51.0,
+  "front_z": 1.0,
+  "back_z": 6.2,
+  "rows": 20,
   "coverage": 0.3
  },
  "press_box": {
-  "x0": -38.5,
-  "x1": -37.0,
-  "y0": -9.5,
-  "y1": -4.0,
-  "z0": 2.8,
-  "z1": 5.0
- },
- "visitor_stands": {
-  "side": 1,
-  "front": 31.5,
-  "back": 43.0,
-  "y0": -96.0,
-  "y1": 28.5,
-  "front_z": 0.9,
-  "back_z": 4.4,
-  "rows": 15,
-  "coverage": 0.22
+  "x0": -45.0,
+  "x1": -41.0,
+  "y0": -4.0,
+  "y1": 7.0,
+  "z0": 6.2,
+  "z1": 11.0
  },
  "light_poles": [
   [
    -46.5,
-   -47.5,
+   -46.0,
    22.6
   ],
   [
-   47.5,
-   -47.5,
-   24.2
-  ],
-  [
-   47.5,
-   -43.5,
-   24.2
-  ],
-  [
-   -45.5,
-   -2.0,
+   -45.8,
+   -0.3,
    22.6
   ],
   [
-   48.5,
-   -1.5,
-   24.1
-  ],
-  [
-   -46.5,
-   44.0,
+   -46.2,
+   44.8,
    23.2
+  ],
+  [
+   47.8,
+   -46.0,
+   24.2
+  ],
+  [
+   47.8,
+   0.3,
+   24.2
+  ],
+  [
+   47.8,
+   46.1,
+   24.1
   ]
  ],
  "scoreboard": {

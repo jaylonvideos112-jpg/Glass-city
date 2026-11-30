@@ -1,6 +1,6 @@
 {
  "name": "Lyden Field, St. John's Jesuit (Saint James Prep)",
- "_research": "Frame, stands, press box and lights from the OSM pitch and 2016 LiDAR; blue track and big west home stand from the aerial.",
+ "_research": "Frame, stands, press box and lights from the OSM pitch and 2016 LiDAR; blue track and big west home stand from the aerial. Accuracy pass 2026-11-30: the eight light poles were four 24.7 to 24.8 m towers whose lamp heads (about 3.5 m long) had been counted twice. Lyden Field was rebuilt in 2024 with new home and visitor stands, new lights and a new track (Toledo Blade), so the 2016 LiDAR is out of date here: stands re-measured on the current OSIP aerial (home west 42 to 56 m off centre, 77 m long, press box at the back; visitor east 50 to 60.4 m, 67 m long; heights estimated from the rows). The four light towers stand where the aerial shows their shadows.",
  "frame": {
   "origin": [
    -11823.92,
@@ -32,74 +32,54 @@
  },
  "home_stands": {
   "side": -1,
-  "front": -48.0,
-  "back": -62.0,
-  "y0": -40.0,
-  "y1": 40.0,
-  "front_z": 1.6,
+  "front": -42.0,
+  "back": -56.0,
+  "y0": -37.0,
+  "y1": 40.4,
+  "front_z": 1.4,
   "back_z": 7.0,
-  "rows": 18,
+  "rows": 17,
   "coverage": 0.25
  },
  "press_box": {
-  "x0": -65.2,
-  "x1": -62.0,
-  "y0": -8.0,
-  "y1": 8.0,
+  "x0": -57.5,
+  "x1": -53.2,
+  "y0": -4.0,
+  "y1": 8.6,
   "z0": 7.0,
-  "z1": 10.0
+  "z1": 10.5
  },
  "visitor_stands": {
   "side": 1,
-  "front": 48.5,
-  "back": 54.5,
-  "y0": -31.5,
-  "y1": 36.0,
+  "front": 50.2,
+  "back": 60.4,
+  "y0": -31.6,
+  "y1": 35.6,
   "front_z": 1.2,
-  "back_z": 3.0,
-  "rows": 6,
+  "back_z": 5.0,
+  "rows": 12,
   "coverage": 0.2
  },
  "light_poles": [
   [
-   55.0,
-   -48.5,
-   24.7
-  ],
-  [
    -47.0,
-   -48.0,
-   24.8
-  ],
-  [
-   55.0,
-   -44.5,
-   24.5
-  ],
-  [
-   -47.5,
-   -44.0,
-   24.7
-  ],
-  [
-   55.5,
-   45.0,
-   24.8
-  ],
-  [
    -46.5,
-   45.5,
+   24.8
+  ],
+  [
+   54.9,
+   -46.4,
+   24.7
+  ],
+  [
+   -46.7,
+   47.2,
    24.7
   ],
   [
    55.5,
-   49.0,
+   47.0,
    24.8
-  ],
-  [
-   -47.0,
-   49.5,
-   24.7
   ]
  ],
  "scoreboard": {

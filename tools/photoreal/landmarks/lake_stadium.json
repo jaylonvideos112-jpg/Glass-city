@@ -1,6 +1,6 @@
 {
  "name": "Lake stadium (Tornado Alley High)",
- "_research": "LiDAR: west grandstand 34 to 49 m off centre rising 1.6 to 7.1 m, press box to 11.1 m; east stands 36 to 47 m to 4.2 m; four light towers about 21 m. Turf and navy end zones from the aerial.",
+ "_research": "LiDAR: west grandstand 34 to 49 m off centre rising 1.6 to 7.1 m, press box to 11.1 m; east stands 36 to 47 m to 4.2 m; four light towers about 21 m. Turf and navy end zones from the aerial. Accuracy pass 2026-11-30: four light towers re-checked on the 2016 LiDAR (20.6 to 21.3 m), unchanged.",
  "frame": {
   "origin": [
    5693.69,
