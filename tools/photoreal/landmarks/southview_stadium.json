@@ -1,6 +1,6 @@
 {
  "name": "Mel Nusbaum Stadium, Sylvania Southview (Southpoint)",
- "_research": "Frame, stands and lights from the OSM pitch and 2016 LiDAR; orange end zones and dark track from the aerial. LiDAR tall points west of the field are the tree line, so no light poles.",
+ "_research": "Mel Nusbaum Stadium opened 2014 (Toledo Blade, WTOL); turf and the Jim Mayzes Field name added in 2024 (Blade/WTOL; in game the field keeps no real person's name). Contract (School Construction News): the old home bleachers became the visitors' side, 1,040 seats; the east side became the home grandstand, 2,780 seats, with a press box; new scoreboard. Measured on the 2016 LiDAR and the OSIP aerial: home grandstand east of the track, 82 m long (local y -43 to 39), seats rising 1.6 to 8.1 m from 44.5 to 56.5 m off centre, press box 17 x 4.7 m on top to 12.5 m; visitor aluminium stand west, 57 m long, 1.1 to 3.7 m; two 28 m light towers behind the home stand at y -33 and +32 (no matching tower heads in the 28 m tree line on the west); scoreboard about 9 m tall north of the field; orange end zones and a dark 8-lane track in the aerial.",
  "frame": {
   "origin": [
    -14915.07,
@@ -31,36 +31,47 @@
   "apron": 0.4
  },
  "home_stands": {
-  "side": -1,
-  "front": -48.0,
-  "back": -55.0,
-  "y0": -35.0,
-  "y1": 35.0,
-  "front_z": 1.2,
-  "back_z": 3.6,
-  "rows": 10,
+  "side": 1,
+  "front": 44.5,
+  "back": 56.5,
+  "y0": -43.0,
+  "y1": 39.0,
+  "front_z": 1.6,
+  "back_z": 8.1,
+  "rows": 15,
   "coverage": 0.18
  },
  "press_box": {
-  "x0": -58.2,
-  "x1": -55.0,
-  "y0": -8.0,
-  "y1": 8.0,
-  "z0": 3.6,
-  "z1": 6.6
+  "x0": 56.5,
+  "x1": 61.2,
+  "y0": -10.4,
+  "y1": 6.6,
+  "z0": 8.1,
+  "z1": 12.5
  },
  "visitor_stands": {
-  "side": 1,
-  "front": 48.0,
-  "back": 53.0,
-  "y0": -41.0,
-  "y1": 34.0,
-  "front_z": 1.0,
-  "back_z": 2.7,
-  "rows": 7,
+  "side": -1,
+  "front": -44.0,
+  "back": -53.5,
+  "y0": -33.5,
+  "y1": 23.5,
+  "front_z": 1.1,
+  "back_z": 3.7,
+  "rows": 10,
   "coverage": 0.26
  },
- "light_poles": [],
+ "light_poles": [
+  [
+   73.6,
+   -33.0,
+   28.0
+  ],
+  [
+   73.6,
+   32.2,
+   28.0
+  ]
+ ],
  "scoreboard": {
   "x": -19.5,
   "y": 88.0,

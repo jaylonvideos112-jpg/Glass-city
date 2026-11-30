@@ -401,10 +401,11 @@ def build_stadium(S):
     # ---- press box on top of the home stands (measured: 16 x 6 m, 5.8 -> 9.3 m), glass toward the field, school colours
     pb = S["press_box"]; gz = TZ((pb["x0"] + pb["x1"]) / 2, (pb["y0"] + pb["y1"]) / 2)
     pcx, pcy = (pb["x0"] + pb["x1"]) / 2, (pb["y0"] + pb["y1"]) / 2; phx, phy = (pb["x1"] - pb["x0"]) / 2, (pb["y1"] - pb["y0"]) / 2
+    fs = 1 if pcx < cx else -1              # the glass faces the field: +x for a west press box, -x for an east one
     _box(M_PBW, pcx, pcy, (1, 0), (0, 1), phx, phy, gz + pb["z0"], gz + pb["z1"] - 0.35)
-    _box(M_DARK, pcx + phx + 0.01, pcy, (1, 0), (0, 1), 0.02, phy - 0.4, gz + pb["z0"] + 1.0, gz + pb["z1"] - 0.75)   # window band
-    _box(M_PBR, pcx + 0.15, pcy, (1, 0), (0, 1), phx + 0.45, phy + 0.3, gz + pb["z1"] - 0.35, gz + pb["z1"])          # roof
-    _box(M_GOLD, pcx + phx + 0.03, pcy, (1, 0), (0, 1), 0.02, phy, gz + pb["z1"] - 0.7, gz + pb["z1"] - 0.4)        # gold fascia band
+    _box(M_DARK, pcx + fs * (phx + 0.01), pcy, (1, 0), (0, 1), 0.02, phy - 0.4, gz + pb["z0"] + 1.0, gz + pb["z1"] - 0.75)   # window band
+    _box(M_PBR, pcx + fs * 0.15, pcy, (1, 0), (0, 1), phx + 0.45, phy + 0.3, gz + pb["z1"] - 0.35, gz + pb["z1"])          # roof
+    _box(M_GOLD, pcx + fs * (phx + 0.03), pcy, (1, 0), (0, 1), 0.02, phy, gz + pb["z1"] - 0.7, gz + pb["z1"] - 0.4)        # gold fascia band
     # ---- light towers: steel pole to the measured height, a crossarm head of lamps aimed at the field
     for x, y, h in S["light_poles"]:
         zg = TZ(x, y); _cyl(M_STEEL, x, y, 0.28, zg, zg + h - 1.5, 12)
