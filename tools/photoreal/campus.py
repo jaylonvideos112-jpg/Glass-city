@@ -26,7 +26,7 @@ def _c_wall_mat(spec, key):
 def _c_poly(b):
     if "circle" in b:
         cx_, cy_, r_ = b["circle"]; return Point(cx_, cy_).buffer(r_, 32)
-    return Polygon(b["poly"]).buffer(0)
+    return Polygon(b["poly"], b.get("holes", [])).buffer(0)
 
 
 def _c_box(B, m, cx_, cy_, u, hu, hv, z0, z1):
@@ -67,6 +67,23 @@ def build_campus(C):
             pp = b.get("parapet", 0.6 if rt == "flat" else 0.0)
             if rt == "flat":
                 for t in tris(p): B.add(rcol, [(x, y, G + h - 0.05) for x, y in t], [[0, 1, 2]])
+            elif rt == "hipgrid":                             # sloped roof of any plan (courtyards too): rises from every eave at "pitch" up to "rise"
+                rise = RF.get("rise", 3.0); pitch = RF.get("pitch", 0.5); bnd = p.boundary; o_ = RF.get("overhang", 0.35)
+                zr = lambda x, y: G + h + min(rise, pitch * bnd.distance(Point(x, y)))
+                cell = 1.5; x0_, y0_, x1_, y1_ = p.bounds
+                for gx in range(int(math.floor(x0_ / cell)), int(math.ceil(x1_ / cell))):
+                    for gy in range(int(math.floor(y0_ / cell)), int(math.ceil(y1_ / cell))):
+                        c_ = sbox(gx * cell, gy * cell, (gx + 1) * cell, (gy + 1) * cell)
+                        if not c_.intersects(p): continue
+                        for q_ in polys(p.intersection(c_)):
+                            for t in tris(q_): B.add(rcol, [(x, y, zr(x, y)) for x, y in t], [[0, 1, 2]])
+                for ring in [p.exterior] + list(p.interiors):      # eaves: a short overhang skirt
+                    cs = list(ring.coords)
+                    for (ax_, ay_), (bx_, by_) in zip(cs, cs[1:]):
+                        L_ = math.hypot(bx_ - ax_, by_ - ay_)
+                        if L_ < 0.05: continue
+                        nx_, ny_ = (by_ - ay_) / L_, -(bx_ - ax_) / L_
+                        B.add(rcol, [(ax_, ay_, G + h), (bx_, by_, G + h), (bx_ + nx_ * o_, by_ + ny_ * o_, G + h - pitch * o_), (ax_ + nx_ * o_, ay_ + ny_ * o_, G + h - pitch * o_)], [[0, 1, 2, 3], [3, 2, 1, 0]])
             elif rt in ("barrel", "gable", "shed", "hip"):
                 ax = RF.get("axis", (1, 0)); n_ = math.hypot(*ax); ax = (ax[0] / n_, ax[1] / n_); nv = (-ax[1], ax[0])
                 c_ = p.centroid; pts = list(p.exterior.coords)

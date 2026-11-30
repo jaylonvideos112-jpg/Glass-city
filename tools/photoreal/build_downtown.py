@@ -751,8 +751,12 @@ exact_u = unary_union([wkt.loads(t[2]) for e in EXACT.values() for t in e["tiers
 import glob as _g0
 STADIUM_BLD = {i for _f in _g0.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "landmarks", "*_*.json"))
                for i in json.load(open(_f)).get("replaces_buildings", [])}     # drawn by stadiums.py instead
+_CAMPUS_U = unary_union([Polygon(bb_["poly"], bb_.get("holes", [])).buffer(2.0) if "poly" in bb_ else Point(*bb_["circle"][:2]).buffer(bb_["circle"][2] + 2)
+                         for _f in _g0.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "landmarks", "*_campus.json"))
+                         for bb_ in json.load(open(_f))["blocks"]])          # anything under a hand-built school is replaced by it
 for b in D["buildings"]:
     if b["id"] in rep_keys or b["id"] in EXACT or b["id"] in STADIUM_BLD: continue
+    if not _CAMPUS_U.is_empty and Polygon(b["ring"]).buffer(0).centroid.within(_CAMPUS_U): continue
     pg = Polygon(b["ring"]).buffer(0)
     if pg.is_empty or not area.contains(pg.centroid): continue      # tiles: each building belongs to the tile holding its centre
     if pg.is_empty or not pg.intersects(area) or pg.centroid.within(rep_u) or pg.centroid.within(exact_u): continue
@@ -778,7 +782,7 @@ for b in D["buildings"]:
     foot_all.append(pg); nb += 1
 HB.done("houses", "houses")
 print("buildings", nb, "of them houses / garages", nhouse, "house parts", NPARTS[0])
-foot = unary_union(foot_all)
+foot = unary_union(foot_all + ([_CAMPUS_U.intersection(area.buffer(50))] if not _CAMPUS_U.is_empty else []))   # hand-built schools count as buildings (no trees / clutter inside)
 
 # ground layers, cut against each other
 MAT_ASPH = plain_mat("asphalt", "asphalt_02", (0.8, 0.8, 0.8), 0.9, 0.0, 3.0)
