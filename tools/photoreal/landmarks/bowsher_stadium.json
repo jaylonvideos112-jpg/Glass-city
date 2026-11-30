@@ -1,0 +1,132 @@
+{
+ "name": "Charles W. Matthews Stadium, Bowsher (Southland)",
+ "_research": "Frame, lights and scoreboard from the OSM pitch and 2016 LiDAR; red end zones, dark track, big south home stand with press box from the aerial.",
+ "frame": {
+  "origin": [
+   -5912.16,
+   -5430.93
+  ],
+  "axis": [
+   0.9645,
+   0.2642
+  ]
+ },
+ "osm_pitch": [
+  "w1167432322"
+ ],
+ "field_centre": [
+  0.0,
+  0.0
+ ],
+ "field_axis": [
+  0.0,
+  1.0
+ ],
+ "track": {
+  "inner_radius": 36.5,
+  "straight": 84.39,
+  "lanes": 6,
+  "lane_w": 1.22,
+  "color": "#2f3033",
+  "apron": 0.4
+ },
+ "home_stands": {
+  "side": 1,
+  "front": 48.0,
+  "back": 56.0,
+  "y0": -30.0,
+  "y1": 28.0,
+  "front_z": 1.2,
+  "back_z": 4.0,
+  "rows": 10,
+  "coverage": 0.18
+ },
+ "press_box": {
+  "x0": 56.0,
+  "x1": 59.2,
+  "y0": -8.0,
+  "y1": 8.0,
+  "z0": 4.0,
+  "z1": 7.0
+ },
+ "visitor_stands": {
+  "side": -1,
+  "front": -48.0,
+  "back": -52.5,
+  "y0": -21.5,
+  "y1": 25.5,
+  "front_z": 1.4,
+  "back_z": 2.9,
+  "rows": 6,
+  "coverage": 0.17
+ },
+ "light_poles": [
+  [
+   -43.0,
+   -29.5,
+   24.4
+  ],
+  [
+   50.0,
+   -29.5,
+   24.1
+  ],
+  [
+   -43.5,
+   -25.5,
+   24.0
+  ],
+  [
+   49.5,
+   -25.5,
+   24.0
+  ],
+  [
+   -42.5,
+   28.5,
+   24.7
+  ],
+  [
+   49.0,
+   29.5,
+   24.4
+  ],
+  [
+   -42.5,
+   32.5,
+   24.4
+  ],
+  [
+   49.0,
+   33.5,
+   24.1
+  ]
+ ],
+ "scoreboard": {
+  "x": -17.5,
+  "y": 69.5,
+  "top": 11.8,
+  "w": 7.3,
+  "h": 3.0,
+  "faces": [
+   0.0,
+   -1.0
+  ]
+ },
+ "goal_lines_y": [
+  -45.72,
+  45.72
+ ],
+ "endzones": [
+  "",
+  "SOUTHLAND"
+ ],
+ "colors": {
+  "royal": "#b3262c",
+  "gold": "#f0f0ee",
+  "navy": "#1d2f6b"
+ },
+ "endzone_fill": "#b3262c",
+ "midfield_logo": true,
+ "logo_letter": "S"
+}
