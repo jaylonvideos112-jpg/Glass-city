@@ -756,9 +756,22 @@ _CAMPUS_U = unary_union([Polygon(bb_["poly"], bb_.get("holes", [])).buffer(2.0) 
                          for bb_ in json.load(open(_f))["blocks"]]
                         + [Polygon(json.load(open(_f))["site"]) for _f in _g0.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "landmarks", "*_campus.json"))
                            if json.load(open(_f)).get("site")])          # anything under a hand-built school (or on its cleared site) is replaced by it
+def _stadium_outline0(S):            # footprint of a hand-built stadium (general buildings on its stands are skipped)
+    T = S.get("track") or {}; R = T.get("inner_radius", 27) + T.get("lanes", 6) * T.get("lane_w", 1.22) + 3
+    ya = T.get("straight", 100) / 2 + R
+    ks = [S[k][e] for k in ("home_stands", "visitor_stands") if S.get(k) for e in ("front", "back")] + ([S["press_box"]["x0"], S["press_box"]["x1"]] if S.get("press_box") else [])
+    if "frame" in S:
+        o = S["frame"]["origin"]; u = S["frame"]["axis"]; n = math.hypot(*u); u = (u[0] / n, u[1] / n); r = (u[1], -u[0])
+        xs_ = [-R, R] + ks; q = [(min(xs_) - 1, -ya), (max(xs_) + 1, -ya), (max(xs_) + 1, ya), (min(xs_) - 1, ya)]
+        return Polygon([(o[0] + x * r[0] + y * u[0], o[1] + x * r[1] + y * u[1]) for x, y in q])
+    cx_, cy_ = S["field_centre"]; xs_ = [cx_ - R, cx_ + R] + ks
+    return sbox(min(xs_) - 1, cy_ - ya, max(xs_) + 1, cy_ + ya)
+_STAD_U = unary_union([_stadium_outline0(json.load(open(_f))) for _f in _g0.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "landmarks", "*_stadium.json"))])
 for b in D["buildings"]:
     if b["id"] in rep_keys or b["id"] in EXACT or b["id"] in STADIUM_BLD: continue
-    if not _CAMPUS_U.is_empty and Polygon(b["ring"]).buffer(0).centroid.within(_CAMPUS_U): continue
+    _c0 = Polygon(b["ring"]).buffer(0).centroid
+    if not _CAMPUS_U.is_empty and _c0.within(_CAMPUS_U): continue
+    if not _STAD_U.is_empty and _c0.within(_STAD_U): continue
     pg = Polygon(b["ring"]).buffer(0)
     if pg.is_empty or not area.contains(pg.centroid): continue      # tiles: each building belongs to the tile holding its centre
     if pg.is_empty or not pg.intersects(area) or pg.centroid.within(rep_u) or pg.centroid.within(exact_u): continue

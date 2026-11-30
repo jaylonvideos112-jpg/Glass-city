@@ -1,0 +1,9 @@
+{"key":"whitmer_hs","name":"Whitmer High School, 5601 Clegg Dr, Toledo (Washington Local Schools; opened 1960)",
+ "game_name":"Whitman Central High",
+ "_research":"The Whitmer building opened in 1960 (Wikipedia). Plan and heights from 2016 LiDAR (lidar mode): one-storey wings at 4.5 m round courtyards, two-storey blocks at 7.7 m, gyms at 11 m and the auditorium stage house at about 12 m; mixed white and dark roofs (aerial). Stadium west of the school: blue-grey track, black end zones (real words WHITMER / PANTHERS) with a big panther at midfield; big west grandstand with press box (LiDAR to 6.8 m and 11.5 m), east stands to 5 m, eight 24.6 m and two 32 m light towers.",
+ "centre":[-6090,7320],
+ "wall":{"tex":"brick_wall_003","tint":[1.0,0.86,0.7],"size":1.4},
+ "base":{"h":0.8,"wall":{"tex":"concrete_wall_008","tint":[0.8,0.77,0.7],"size":2.5}},
+ "roof_color":"#4a4b4d",
+ "fields":[{"kind":"tennis","centre":[-6041,7462],"dir":[0,1],"courts":4},{"kind":"tennis","centre":[-6025,7420],"dir":[0,1],"courts":2},
+           {"kind":"baseball","home":[-6100,7062],"dir":[-0.3,1],"base_ft":90,"mound_ft":60.5,"arc_ft":95,"foul_ft":320,"backstop_ft":45}]}

@@ -1,0 +1,122 @@
+{
+ "name": "Whitmer stadium (Whitman Central High)",
+ "_research": "LiDAR: west grandstand 37 to 51 m off centre rising 2.2 to 6.8 m with the press box to 11.5 m, east stands 37 to 51 m to 5 m, eight 24.6 m light towers at the corners and two 32 m towers at midfield. Blue-grey track and black end zones from the aerial.",
+ "frame": {
+  "origin": [
+   -6232.01,
+   7306.5
+  ],
+  "axis": [
+   -0.035,
+   0.9994
+  ]
+ },
+ "osm_pitch": [
+  "w196412727"
+ ],
+ "field_centre": [
+  0.0,
+  0.0
+ ],
+ "field_axis": [
+  0.0,
+  1.0
+ ],
+ "track": {
+  "inner_radius": 27.5,
+  "straight": 100.0,
+  "lanes": 6,
+  "lane_w": 1.22,
+  "color": "#3e5672",
+  "apron": 0.0
+ },
+ "home_stands": {
+  "side": -1,
+  "front": -37.5,
+  "back": -51.0,
+  "y0": -52.0,
+  "y1": 52.0,
+  "front_z": 2.2,
+  "back_z": 6.8,
+  "rows": 17
+ },
+ "press_box": {
+  "x0": -56.0,
+  "x1": -51.0,
+  "y0": 22.0,
+  "y1": 44.0,
+  "z0": 6.8,
+  "z1": 11.5,
+  "roof": "#5c5d60",
+  "walls": "#d9dad6"
+ },
+ "visitor_stands": {
+  "side": 1,
+  "front": 37.5,
+  "back": 51.0,
+  "y0": -45.0,
+  "y1": 45.0,
+  "front_z": 1.1,
+  "back_z": 5.0,
+  "rows": 17
+ },
+ "light_poles": [
+  [
+   -37.5,
+   -57.5,
+   24.7
+  ],
+  [
+   37.5,
+   -57.5,
+   24.6
+  ],
+  [
+   -38.0,
+   57.5,
+   24.7
+  ],
+  [
+   37.5,
+   54.0,
+   24.8
+  ],
+  [
+   57.3,
+   -2.0,
+   30.6
+  ],
+  [
+   -60.5,
+   -1.0,
+   32.9
+  ]
+ ],
+ "scoreboard": {
+  "x": 12.5,
+  "y": -109.0,
+  "top": 10.3,
+  "w": 7.3,
+  "h": 3.0,
+  "faces": [
+   0.0,
+   1.0
+  ]
+ },
+ "goal_lines_y": [
+  -45.72,
+  45.72
+ ],
+ "endzones": [
+  "",
+  "WHITMAN"
+ ],
+ "endzone_fill": "#151515",
+ "midfield_logo": true,
+ "logo_letter": "W",
+ "colors": {
+  "royal": "#1b1b1b",
+  "gold": "#e3b22c",
+  "navy": "#101010"
+ }
+}
