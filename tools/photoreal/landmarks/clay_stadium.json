@@ -1,0 +1,111 @@
+{
+ "name": "Clay stadium (Brick High)",
+ "_research": "LiDAR: west grandstand 34 to 49 m off centre rising 1.5 to 7.4 m, east stands 40 to 53 m to 6.2 m; light towers about 25 m; track and end zones from the aerial.",
+ "frame": {
+  "origin": [
+   10321.93,
+   278.76
+  ],
+  "axis": [
+   -0.0155,
+   0.9999
+  ]
+ },
+ "osm_pitch": [
+  "w351231893"
+ ],
+ "field_centre": [
+  0.0,
+  0.0
+ ],
+ "field_axis": [
+  0.0,
+  1.0
+ ],
+ "track": {
+  "inner_radius": 27.0,
+  "straight": 100.0,
+  "lanes": 6,
+  "lane_w": 1.22,
+  "color": "#2f3033",
+  "apron": 0.0
+ },
+ "home_stands": {
+  "side": -1,
+  "front": -34.0,
+  "back": -49.0,
+  "y0": -42.0,
+  "y1": 34.0,
+  "front_z": 1.5,
+  "back_z": 7.4,
+  "rows": 19
+ },
+ "press_box": {
+  "x0": -53.0,
+  "x1": -49.0,
+  "y0": -8.0,
+  "y1": 8.0,
+  "z0": 7.4,
+  "z1": 11.0,
+  "roof": "#5c5d60",
+  "walls": "#d9dad6"
+ },
+ "visitor_stands": {
+  "side": 1,
+  "front": 40.0,
+  "back": 53.0,
+  "y0": -42.0,
+  "y1": 35.0,
+  "front_z": 1.6,
+  "back_z": 6.2,
+  "rows": 16
+ },
+ "light_poles": [
+  [
+   -51.0,
+   -48.5,
+   24.7
+  ],
+  [
+   -51.0,
+   48.0,
+   24.7
+  ],
+  [
+   55.0,
+   -48.5,
+   24.7
+  ],
+  [
+   55.0,
+   48.0,
+   24.7
+  ]
+ ],
+ "scoreboard": {
+  "x": 10.5,
+  "y": 110.0,
+  "top": 10.2,
+  "w": 7.3,
+  "h": 3.0,
+  "faces": [
+   0.0,
+   -1.0
+  ]
+ },
+ "goal_lines_y": [
+  -45.72,
+  45.72
+ ],
+ "endzones": [
+  "",
+  "BRICK"
+ ],
+ "midfield_logo": true,
+ "logo_letter": "B",
+ "colors": {
+  "royal": "#1f5e2e",
+  "gold": "#d6a520",
+  "navy": "#123d1f"
+ }
+}

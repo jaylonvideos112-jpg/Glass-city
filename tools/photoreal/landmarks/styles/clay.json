@@ -1,0 +1,264 @@
+{
+ "key": "clay_hs",
+ "name": "Clay High School, 5665 Seaman Rd, Oregon",
+ "game_name": "Brick High School",
+ "_research": "Plan and heights from 2016 LiDAR (lidar mode): the south front is a chevron of two wings under pitched shingle roofs (eaves about 7.5 m, ridges to 11.2 m), the core behind it has one-storey wings at 4.7 m, two-storey blocks at 9.1 m and gyms to 11.2 m. Stadium north-west of the school: west grandstand (LiDAR 1.5 to 7.4 m), east stands (to 6.2 m), track; real end zones CLAY / EAGLES (aerial).",
+ "centre": [
+  10430,
+  130
+ ],
+ "wall": {
+  "tex": "red_brick_03",
+  "tint": [
+   0.9,
+   0.72,
+   0.6
+  ],
+  "size": 2.0
+ },
+ "base": {
+  "h": 0.9,
+  "wall": {
+   "tex": "concrete_wall_008",
+   "tint": [
+    0.8,
+    0.77,
+    0.7
+   ],
+   "size": 2.5
+  }
+ },
+ "roof_color": "#3b3c3e",
+ "drop": [
+  10,
+  11,
+  12,
+  15
+ ],
+ "extra_blocks": [
+  {
+   "name": "south chevron (pitched shingle roofs)",
+   "poly": [
+    [
+     10352.4,
+     18.5
+    ],
+    [
+     10358.8,
+     23.2
+    ],
+    [
+     10361.5,
+     23.7
+    ],
+    [
+     10361.1,
+     30.1
+    ],
+    [
+     10359.1,
+     30.7
+    ],
+    [
+     10359.0,
+     33.2
+    ],
+    [
+     10364.9,
+     37.8
+    ],
+    [
+     10368.0,
+     38.5
+    ],
+    [
+     10397.4,
+     56.4
+    ],
+    [
+     10400.9,
+     62.6
+    ],
+    [
+     10405.1,
+     62.8
+    ],
+    [
+     10405.8,
+     66.7
+    ],
+    [
+     10409.3,
+     68.3
+    ],
+    [
+     10410.9,
+     64.0
+    ],
+    [
+     10415.4,
+     62.9
+    ],
+    [
+     10415.9,
+     60.4
+    ],
+    [
+     10419.1,
+     56.5
+    ],
+    [
+     10483.8,
+     22.4
+    ],
+    [
+     10484.4,
+     18.9
+    ],
+    [
+     10482.9,
+     16.4
+    ],
+    [
+     10478.5,
+     15.3
+    ],
+    [
+     10476.3,
+     18.0
+    ],
+    [
+     10461.2,
+     18.9
+    ],
+    [
+     10459.4,
+     17.4
+    ],
+    [
+     10456.2,
+     16.7
+    ],
+    [
+     10456.0,
+     14.3
+    ],
+    [
+     10450.0,
+     15.2
+    ],
+    [
+     10445.3,
+     18.6
+    ],
+    [
+     10424.8,
+     29.0
+    ],
+    [
+     10422.0,
+     29.1
+    ],
+    [
+     10416.3,
+     22.4
+    ],
+    [
+     10412.3,
+     20.8
+    ],
+    [
+     10402.8,
+     21.6
+    ],
+    [
+     10398.2,
+     25.0
+    ],
+    [
+     10396.6,
+     28.0
+    ],
+    [
+     10392.0,
+     28.8
+    ],
+    [
+     10368.5,
+     13.4
+    ],
+    [
+     10362.5,
+     11.7
+    ],
+    [
+     10362.7,
+     14.3
+    ],
+    [
+     10359.1,
+     15.0
+    ],
+    [
+     10358.3,
+     14.5
+    ],
+    [
+     10358.5,
+     13.1
+    ],
+    [
+     10354.5,
+     12.6
+    ],
+    [
+     10353.0,
+     14.0
+    ]
+   ],
+   "h": 7.5,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.9,
+     0.72,
+     0.6
+    ],
+    "size": 2.0
+   },
+   "base": {
+    "h": 0.9,
+    "wall": {
+     "tex": "concrete_wall_008",
+     "tint": [
+      0.8,
+      0.77,
+      0.7
+     ],
+     "size": 2.5
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.3,
+    "u": [
+     0.18,
+     0.82
+    ],
+    "v": [
+     0.3,
+     0.78
+    ]
+   },
+   "floor": 3.75,
+   "parapet": 0.0,
+   "roof": {
+    "type": "hipgrid",
+    "rise": 3.7,
+    "pitch": 0.45,
+    "color": "#4b4642",
+    "tex": "grey_roof_01"
+   }
+  }
+ ]
+}
