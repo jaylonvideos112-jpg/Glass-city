@@ -7,8 +7,54 @@ light towers with lamp banks, a scoreboard in school colours, gooseneck goalpost
 import glob as _glob
 STADIUMS = {}
 for _f in _glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "landmarks", "*_stadium.json")):
-    _s = json.load(open(_f)); STADIUMS[_s["osm_stadium"]] = _s
-SKIP_PITCH = {s["osm_pitch"] for s in STADIUMS.values()}
+    _s = json.load(open(_f)); STADIUMS[_s.get("osm_stadium") or os.path.basename(_f)] = _s
+SKIP_PITCH = {p_ for s in STADIUMS.values() for p_ in ([s["osm_pitch"]] if isinstance(s.get("osm_pitch"), str) else s.get("osm_pitch", []))}
+
+
+def _st_world(S):
+    """centre of a stadium's field in plan metres (a "frame" stadium is written in field-local metres: x across, y along)"""
+    if "frame" in S: return tuple(S["frame"]["origin"])
+    return tuple(S["field_centre"])
+
+
+class _XF:
+    """geometry sink that turns field-local coordinates into plan metres (for stadiums written in a local frame)"""
+    def __init__(self, base, o, ax):
+        self.base, self.o = base, o; n = math.hypot(*ax); self.u = (ax[0] / n, ax[1] / n); self.r = (self.u[1], -self.u[0])
+    def w(self, x, y): return (self.o[0] + x * self.r[0] + y * self.u[0], self.o[1] + x * self.r[1] + y * self.u[1])
+    def add(self, m, V, F, UV=None):
+        V2 = [(*self.w(v[0], v[1]), v[2]) for v in V]
+        return self.base.add(m, V2, F, UV) if UV is not None else self.base.add(m, V2, F)
+    def __getattr__(self, k): return getattr(self.base, k)
+
+
+STADIUM_FOOT = []          # plan-metre outlines of the hand-built stadiums (no LiDAR trees on stands or track)
+
+
+def _st_outline(S):
+    T = S.get("track") or {}; R = T.get("inner_radius", 27) + T.get("lanes", 6) * T.get("lane_w", 1.22) + 3
+    ya = T.get("straight", 100) / 2 + R
+    cx_, cy_ = (0.0, 0.0) if "frame" in S else tuple(S["field_centre"])
+    xs_ = [cx_ - R, cx_ + R] + [S[k][e] for k in ("home_stands", "visitor_stands") if S.get(k) for e in ("front", "back")] + ([S["press_box"]["x0"], S["press_box"]["x1"]] if S.get("press_box") else [])
+    q = sbox(min(xs_) - 1, cy_ - ya, max(xs_) + 1, cy_ + ya)
+    if "frame" in S:
+        xf = _XF(None, S["frame"]["origin"], S["frame"]["axis"]); return Polygon([xf.w(x, y) for x, y in q.exterior.coords])
+    return q
+
+
+def build_stadium_any(S):
+    global SP, TZ
+    STADIUM_FOOT.append(_st_outline(S))
+    if "frame" not in S: build_stadium(S); return
+    xf = _XF(SP, S["frame"]["origin"], S["frame"]["axis"]); sp0, tz0, ng0 = SP, TZ, len(NOGRASS)
+    SP = xf; TZ = lambda x, y: tz0(*xf.w(x, y))
+    try: build_stadium(S)
+    finally:
+        SP, TZ = sp0, tz0
+        from shapely import affinity as _aff
+        a_ = math.degrees(math.atan2(xf.r[1], xf.r[0]))
+        for i in range(ng0, len(NOGRASS)):
+            NOGRASS[i] = _aff.translate(_aff.rotate(NOGRASS[i], a_, origin=(0, 0)), *xf.o)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fieldhouse.py")).read())   # restrooms + concession stand
 
 
@@ -123,6 +169,7 @@ def build_stadium(S):
     # end-zone lettering: town in the north end zone, team in the south (in game: GATESBORO / GEMINIS, owner 2026-11-30),
     # white slab-serif letters on navy end zones (as in the 2026 aerial photo), read from midfield; nothing else painted on the field
     for a_c, word in zip((-(L - 4.572), L - 4.572), S.get("endzones", ["NORTHWOOD", "RANGERS"])):
+        if not word: continue                 # no in-game word for that end zone yet
         f_ = os.path.join(ND, "ez_%s_%s.png" % (word, S["colors"]["navy"][1:]))
         if not os.path.exists(f_):
             im = _I.new("RGBA", (1600, 300), (0, 0, 0, 0)); dr = _D.Draw(im)
@@ -391,6 +438,6 @@ def build_stadium(S):
 
 
 DONE_STADIUMS = set()
-for a_ in D["areas"]:
-    if a_["id"] in STADIUMS and a_["id"] not in DONE_STADIUMS and area.contains(Point(*STADIUMS[a_["id"]]["field_centre"])):
-        build_stadium(STADIUMS[a_["id"]]); DONE_STADIUMS.add(a_["id"])
+for k_, S_ in STADIUMS.items():
+    if area.contains(Point(*_st_world(S_))):
+        build_stadium_any(S_); DONE_STADIUMS.add(k_); print("stadium", S_.get("name", k_))

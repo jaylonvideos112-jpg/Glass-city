@@ -1366,6 +1366,7 @@ nt = ng = 0
 for x, y, h, d in TT:
     if not (X0 <= x <= X1 and Y0 <= y <= Y1): continue
     if FOOT_P.contains(Point(x, y)) or WATER_P.contains(Point(x, y)) or ROADS_P.contains(Point(x, y)): continue
+    if any(sf_.contains(Point(x, y)) for sf_ in STADIUM_FOOT): continue          # LiDAR "trees" on stands / light towers
     c, th = species[shash((round(x), round(y))) % len(species)]
     s = max(0.35, min(2.8, h / th))
     if not clear_of_cams(x, y, 3.5): continue

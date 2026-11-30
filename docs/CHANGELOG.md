@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Start (Kickoff) stadium by hand; stadiums in a field-local frame (any orientation); `stadium_trace.py`; no LiDAR trees on hand-built stadiums.
 * Kickoff High (Start) campus by hand from LiDAR + aerial; `campus_trace.py` (LiDAR block drafts), `hipgrid` roofs, campuses keep general buildings and trees out.
 * High schools by hand: campus builder (`tools/photoreal/campus.py`), sports-field kit (`tools/photoreal/fields.py`), aerial and LiDAR research tools (`aerial_ref.py`, `lidar_hag.py`). First school: Gatesboro (Northwood) PreK-12 campus with both buildings, the ball diamonds and the stadium.
 * Field house = restrooms + concession stand (`tools/photoreal/fieldhouse.py`, spec under "fieldhouse" in the stadium JSON): hollow walls with real doorways and serving windows, MEN / WOMEN restrooms with stalls, urinals, sinks and mirrors, a concession stand with counter, popcorn machine, fryer, fridge, menu board and awning, ceiling lights, drinking fountain, bins. Practice hurdles removed (owner).

@@ -1,0 +1,111 @@
+{
+ "name": "Start Spartans stadium (Kickoff High)",
+ "_research": "Field, stands, press box and light towers from 2016 LiDAR (stadium_trace.py + spot measures); track measured on the OSIP aerial (not mapped in OSM): outer edge 83 m across, south apex 89 m from midfield, 8 lanes, dark grey. Real colours green and gold; the real end zones say START and SPARTANS on green turf with a big S at midfield.",
+ "frame": {
+  "origin": [
+   -4466.07,
+   5342.19
+  ],
+  "axis": [
+   -0.0091,
+   1.0
+  ]
+ },
+ "osm_pitch": [
+  "w632498848"
+ ],
+ "field_centre": [
+  0.0,
+  0.0
+ ],
+ "field_axis": [
+  0.0,
+  1.0
+ ],
+ "track": {
+  "inner_radius": 31.1,
+  "straight": 95.0,
+  "lanes": 8,
+  "lane_w": 1.22,
+  "color": "#3a3d42",
+  "apron": 2.5
+ },
+ "home_stands": {
+  "side": -1,
+  "front": -42.0,
+  "back": -51.0,
+  "y0": -42.0,
+  "y1": 40.0,
+  "front_z": 1.3,
+  "back_z": 6.0,
+  "rows": 12
+ },
+ "press_box": {
+  "x0": -59.0,
+  "x1": -52.0,
+  "y0": -7.0,
+  "y1": 13.0,
+  "z0": 6.0,
+  "z1": 11.5,
+  "roof": "#5c5d60",
+  "walls": "#d9dad6"
+ },
+ "visitor_stands": {
+  "side": 1,
+  "front": 44.0,
+  "back": 52.0,
+  "y0": -32.0,
+  "y1": 33.0,
+  "front_z": 1.5,
+  "back_z": 3.5,
+  "rows": 9
+ },
+ "light_poles": [
+  [
+   -50.5,
+   -30.0,
+   29.1
+  ],
+  [
+   -50.3,
+   26.5,
+   28.7
+  ],
+  [
+   52.0,
+   27.0,
+   28.7
+  ],
+  [
+   52.0,
+   -30.0,
+   28.5
+  ]
+ ],
+ "scoreboard": {
+  "x": 0.0,
+  "y": 101.0,
+  "top": 7.5,
+  "w": 7.3,
+  "h": 3.0,
+  "faces": [
+   0.0,
+   -1.0
+  ]
+ },
+ "goal_lines_y": [
+  -45.72,
+  45.72
+ ],
+ "endzones": [
+  "",
+  "KICKOFF"
+ ],
+ "midfield_logo": true,
+ "logo_letter": "K",
+ "colors": {
+  "royal": "#1f5e2e",
+  "gold": "#d6a520",
+  "navy": "#123d1f"
+ }
+}
