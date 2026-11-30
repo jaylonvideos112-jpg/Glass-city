@@ -1,5 +1,5 @@
 {"key":"maumee_hs","name":"Maumee High School, 1147 Saco St, Maumee (county records: built 1955 with later wings)",
- "game_name":"Fallen Timbers High School",
+ "game_name":"Stonebridge High School",
  "_research":"Footprint and 1955 date from the Lucas County records; heights from 2016 LiDAR (one-storey wings 3.9-5.7 m, two-storey parts 7-9 m). Stadium north of the school: 400 m track round the field, home and visitor grandstands both about 15 m deep up to 6.5 m, a press box on the west side and four 34 m light towers (LiDAR). Baseball diamond and tennis courts between them (aerial). Real colours purple and gold.",
  "centre":[-8520,-8420],"replaces_buildings":["w8000028350"],
  "wall":{"tex":"brick_wall_003","tint":[1.0,0.86,0.7],"size":1.4},

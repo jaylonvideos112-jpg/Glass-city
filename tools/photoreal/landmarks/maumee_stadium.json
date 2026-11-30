@@ -1,5 +1,5 @@
 {
- "name": "Maumee stadium (Fallen Timbers High)",
+ "name": "Maumee stadium (Stonebridge High)",
  "_research": "LiDAR: home stands west from 44 to 59 m off the field centre rising 1 to 6.5 m, press box to 10 m, visitor stands east to 6.2 m, four light towers about 34 m. Track from the aerial (standard 400 m oval, dark surface).",
  "frame": {
   "origin": [
@@ -98,17 +98,17 @@
   45.72
  ],
  "endzones": [
-  "LUMBERJACKS",
-  "FALLEN TIMBERS"
+  "RAPIDS",
+  "STONEBRIDGE"
  ],
  "midfield_logo": true,
- "logo_letter": "F",
+ "logo_letter": "S",
  "colors": {
   "royal": "#1f4d2b",
   "gold": "#c8102e",
   "navy": "#112a17",
   "_note": "in-game team colours (forest green and red; owner 2026-11-30: no real colours). Real stadium paint seen in the aerial: {\"royal\": \"#4b2a7b\", \"gold\": \"#e3b22c\", \"navy\": \"#2c1748\"}"
  },
- "team": "Lumberjacks",
+ "team": "Rapids",
  "endzone_fill": "#1f4d2b"
 }
