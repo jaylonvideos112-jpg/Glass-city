@@ -1,0 +1,129 @@
+{
+ "name": "Central Catholic stadium (Downtown Catholic)",
+ "_research": "Stands, press box, east booth and six light towers from 2016 LiDAR; dark 8-lane track and red end zones from the aerial.",
+ "frame": {
+  "origin": [
+   -416.78,
+   2180.18
+  ],
+  "axis": [
+   -0.0095,
+   1.0
+  ]
+ },
+ "osm_pitch": [
+  "w186581157"
+ ],
+ "field_centre": [
+  0.0,
+  0.0
+ ],
+ "field_axis": [
+  0.0,
+  1.0
+ ],
+ "track": {
+  "inner_radius": 32.6,
+  "straight": 87.0,
+  "lanes": 8,
+  "lane_w": 1.22,
+  "color": "#2f3033",
+  "apron": 0.5
+ },
+ "home_stands": {
+  "side": -1,
+  "front": -44.0,
+  "back": -57.0,
+  "y0": -46.0,
+  "y1": 40.0,
+  "front_z": 0.5,
+  "back_z": 7.3,
+  "rows": 16
+ },
+ "press_box": {
+  "x0": -62.0,
+  "x1": -57.0,
+  "y0": -12.0,
+  "y1": 5.0,
+  "z0": 7.3,
+  "z1": 14.0,
+  "roof": "#5c5d60",
+  "walls": "#d9dad6"
+ },
+ "visitor_stands": {
+  "side": 1,
+  "front": 43.0,
+  "back": 54.5,
+  "y0": -40.0,
+  "y1": 37.0,
+  "front_z": 1.1,
+  "back_z": 6.7,
+  "rows": 14
+ },
+ "visitor_booth": {
+  "x0": 57.5,
+  "x1": 60.5,
+  "y0": -3.0,
+  "y1": 3.0,
+  "z1": 9.2
+ },
+ "light_poles": [
+  [
+   -49.5,
+   -64.5,
+   31.9
+  ],
+  [
+   -62.5,
+   -2.5,
+   32.7
+  ],
+  [
+   -48.5,
+   67.0,
+   25.0
+  ],
+  [
+   42.5,
+   -64.5,
+   25.2
+  ],
+  [
+   41.8,
+   -2.0,
+   24.6
+  ],
+  [
+   40.5,
+   65.0,
+   24.5
+  ]
+ ],
+ "scoreboard": {
+  "x": 0.0,
+  "y": 100.0,
+  "top": 8.0,
+  "w": 7.3,
+  "h": 3.0,
+  "faces": [
+   0.0,
+   -1.0
+  ]
+ },
+ "goal_lines_y": [
+  -45.72,
+  45.72
+ ],
+ "endzones": [
+  "CATHOLIC",
+  "DOWNTOWN"
+ ],
+ "endzone_fill": "#b11d24",
+ "midfield_logo": true,
+ "logo_letter": "D",
+ "colors": {
+  "royal": "#b11d24",
+  "gold": "#efefef",
+  "navy": "#6e1216"
+ }
+}
