@@ -1,0 +1,139 @@
+{
+ "key": "bowsher_hs",
+ "name": "E. L. Bowsher High School, 2200 Arlington Ave, Toledo (TPS); new building opened 2009 at Arlington and Detroit",
+ "game_name": "Southland High School",
+ "_research": "The 1962 school stood at 3548 S. Detroit Ave; the replacement (TPS Building for Success) opened in 2009 at Arlington and Detroit, about 1.5 miles north; the athletic stadium stayed at the old site (Wikipedia). Plan and heights from 2016 full-density LiDAR (campus_trace.py): two-storey classroom wings at 9.6 m, one-storey ring and links at 5.7 m, the gym at about 10 m and the auditorium stage house at 13.5 m; softball diamond north of the school from the OSIP aerial.",
+ "centre": [
+  -5050,
+  -3170
+ ],
+ "wall": {
+  "tex": "red_brick_03",
+  "tint": [
+   0.95,
+   0.78,
+   0.66
+  ],
+  "size": 2.0
+ },
+ "base": {
+  "h": 1.0,
+  "wall": {
+   "tex": "brick_wall_003",
+   "tint": [
+    1.0,
+    0.92,
+    0.8
+   ],
+   "size": 1.4
+  }
+ },
+ "extra_blocks": [
+  {
+   "name": "auditorium stage house",
+   "poly": [
+    [
+     -5110,
+     -3168
+    ],
+    [
+     -5094,
+     -3168
+    ],
+    [
+     -5094,
+     -3145
+    ],
+    [
+     -5110,
+     -3145
+    ]
+   ],
+   "h": 13.6,
+   "wall": {
+    "tex": "brick_wall_003",
+    "tint": [
+     1.0,
+     0.92,
+     0.8
+    ],
+    "size": 1.4
+   },
+   "windows": {
+    "style": "none"
+   },
+   "roof": {
+    "type": "flat",
+    "color": "#3b3c3e"
+   }
+  },
+  {
+   "name": "gym",
+   "poly": [
+    [
+     -5095,
+     -3170
+    ],
+    [
+     -5060,
+     -3170
+    ],
+    [
+     -5060,
+     -3112
+    ],
+    [
+     -5095,
+     -3112
+    ]
+   ],
+   "h": 10.2,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.95,
+     0.78,
+     0.66
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "ribbon",
+    "v": [
+     0.8,
+     0.93
+    ],
+    "gf": 7.6,
+    "bay": 4.0
+   },
+   "floor": 4.0,
+   "roof": {
+    "type": "flat",
+    "rtu": 3,
+    "color": "#3b3c3e"
+   }
+  }
+ ],
+ "signs": [],
+ "fields": [
+  {
+   "kind": "softball",
+   "home": [
+    -5017,
+    -3067
+   ],
+   "dir": [
+    1,
+    1
+   ],
+   "base_ft": 60,
+   "mound_ft": 43,
+   "arc_ft": 60,
+   "skinned": true,
+   "foul_ft": 200,
+   "fence_ft": 200,
+   "backstop_ft": 25
+  }
+ ],
+ "roof_color": "#3b3c3e"
+}
