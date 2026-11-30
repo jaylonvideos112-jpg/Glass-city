@@ -1,6 +1,6 @@
 {
  "name": "Woodward stadium (Woodpecker High), 2014",
- "_research": "New stadium for the 2014 season (Wikipedia). Blue track round the field and navy end zones (real words POLAR BEARS north, WOODWARD south) from the OSIP aerial; small aluminium stands on the east side (LiDAR about 2 m). Accuracy pass 2026-11-30 (2016 LiDAR + newer OSIP aerial): east home stand 51.5 to 55.5 m off centre, about 22 m long, to 2.2 m plus rail; its press box (4 x 11.6 m) is newer than the LiDAR, so its 5 m height is estimated; small west visitor stand 49.5 to 53 m. No light towers in the LiDAR or the aerial: the stadium really has none.",
+ "_research": "New stadium for the 2014 season (Wikipedia). Blue track round the field and navy end zones (real words POLAR BEARS north, WOODWARD south) from the OSIP aerial; small aluminium stands on the east side (LiDAR about 2 m). Accuracy pass 2026-11-30 (2016 LiDAR + newer OSIP aerial): east home stand 51.5 to 55.5 m off centre, about 22 m long, to 2.2 m plus rail; its press box (4 x 11.6 m) is newer than the LiDAR, so its 5 m height is estimated; small west visitor stand 49.5 to 53 m. No light towers in the LiDAR or the aerial: the stadium really has none. Track colour: red in game (owner, 2026-11-30: \"Make woodpecker track red\"); the real track is blue.",
  "frame": {
   "origin": [
    711.8,
@@ -27,7 +27,7 @@
   "straight": 84.39,
   "lanes": 8,
   "lane_w": 1.22,
-  "color": "#3d6fb3",
+  "color": "#a33a2c",
   "apron": 2.0
  },
  "home_stands": {
