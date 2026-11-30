@@ -1,0 +1,110 @@
+{
+ "name": "Kingsferry Monarchs stadium (Steinecker Stadium, Perrysburg)",
+ "osm_stadium": "w372655452",
+ "osm_pitch": [
+  "w38423461"
+ ],
+ "_research": "Perrysburg's varsity football stadium: Steinecker Stadium, 550 E South Boundary St beside I-75 (MileSplit venue; sent-trib.com 2009: synthetic turf, restrooms; Toledo Blade: busy concession stand). In game the Kingsferry Monarchs play here; the turf's real donor name is left off. Field frame measured on the OSIP aerial: centre (-5940.7, -11879.3), axis 39 deg east of north, end lines 110 m apart and 49.8 m wide. Track narrower than a standard oval: inner edge 34 m off centre, outer about 43.5 m, 8 lanes, near-black surface. Home grandstand on the south-east side (built after the 2016 LiDAR, measured on the aerial): 80 m long, seats from 45 to 61.5 m off centre, about 19 rows, press box 17.5 m long on top at the back; the midfield logo is upright for this side. The older north-west stand (2016 LiDAR: 60 m long, 1.0 to 7.0 m, with its own press box to 12.6 m) is now the visitors' side. Four light towers 26.6 to 26.9 m tall (LiDAR). No scoreboard found in the aerial or the LiDAR. Real end zones read PERRYSBURG (south-west) and JACKETS (north-east) on black; in game KINGSFERRY / MONARCHS.",
+ "frame": {
+  "origin": [
+   -5940.7,
+   -11879.3
+  ],
+  "axis": [
+   0.6331,
+   0.7741
+  ]
+ },
+ "field_centre": [
+  0.0,
+  0.0
+ ],
+ "field_axis": [
+  0.0,
+  1.0
+ ],
+ "track": {
+  "inner_radius": 34.0,
+  "straight": 92.2,
+  "lanes": 8,
+  "lane_w": 1.15,
+  "color": "#2a2a2c",
+  "apron": 0.4
+ },
+ "home_stands": {
+  "side": 1,
+  "front": 45.0,
+  "back": 61.5,
+  "y0": -42.0,
+  "y1": 38.5,
+  "front_z": 1.2,
+  "back_z": 8.2,
+  "rows": 19
+ },
+ "press_box": {
+  "x0": 57.5,
+  "x1": 61.5,
+  "y0": -9.5,
+  "y1": 8.0,
+  "z0": 8.2,
+  "z1": 11.6
+ },
+ "visitor_stands": {
+  "side": -1,
+  "front": -45.5,
+  "back": -60.5,
+  "y0": -30.0,
+  "y1": 30.0,
+  "front_z": 1.0,
+  "back_z": 7.0,
+  "rows": 20
+ },
+ "visitor_press_box": {
+  "x0": -64.0,
+  "x1": -60.5,
+  "y0": -8.0,
+  "y1": 7.0,
+  "z0": 7.0,
+  "z1": 12.6
+ },
+ "light_poles": [
+  [
+   -49.4,
+   -29.4,
+   26.6
+  ],
+  [
+   -48.7,
+   28.0,
+   26.9
+  ],
+  [
+   50.1,
+   -30.2,
+   26.8
+  ],
+  [
+   49.2,
+   28.4,
+   26.9
+  ]
+ ],
+ "goal_lines_y": [
+  -45.72,
+  45.72
+ ],
+ "endzones": [
+  "KINGSFERRY",
+  "MONARCHS"
+ ],
+ "colors": {
+  "royal": "#9e1b32",
+  "gold": "#ffffff",
+  "navy": "#560e1b",
+  "_note": "in-game team colours (crimson and white; owner 2026-11-30: no real colours). Real paint in the aerial: black end zones with gold letters, black-and-gold bee at midfield."
+ },
+ "endzone_fill": "#9e1b32",
+ "midfield_logo": true,
+ "logo_letter": "K",
+ "team": "Monarchs"
+}

@@ -1,7 +1,8 @@
 """Hand-measured stadiums for the photoreal map (owner, 2026-11-29: "Study the real arena and make it accurate").
 Executed inside build_downtown.py's sports section. One JSON per stadium in tools/photoreal/landmarks/ holds what was
 measured off full-density LiDAR (stands, press box, light poles, scoreboard, goal lines) and known facts (colours,
-surface). Builds: turf field with standard high-school markings and yard numbers, a lane-counted track with its kerb,
+surface). Optional keys: "football": false (track / practice field, no football paint), "surface": "grass",
+visitor_stands, visitor_press_box (a second press box), scoreboard. Builds: turf field with standard high-school markings and yard numbers, a lane-counted track with its kerb,
 aluminium bleachers row by row with risers, aisles and rails on their real footprints and heights, the press box,
 light towers with lamp banks, a scoreboard in school colours, gooseneck goalposts, a chain-link fence."""
 import glob as _glob
@@ -116,13 +117,14 @@ def build_stadium(S):
     # ---- field: turf, then lines (sidelines, end lines, goal lines, every 5 yd, 1 yd ticks, hash marks), numbers
     L, W = 54.86, 24.38                       # 120 yd x 53.3 yd incl. end zones
     turf = Polygon([P(-L - 3, -W - 4, 0)[:2], P(L + 3, -W - 4, 0)[:2], P(L + 3, W + 4, 0)[:2], P(-L - 3, W + 4, 0)[:2]])
-    _flat(MAT_TURF, turf, 0.125); NOGRASS.append(turf)
+    M_FIELD = MAT_TURF if S.get("surface", "turf") == "turf" else MAT_GRASS   # "surface": "grass" for a natural-grass field
+    _flat(M_FIELD, turf, 0.125); NOGRASS.append(turf)
     if S.get("turf_border"):                 # coloured border round the playing field (team areas, behind the end lines)
         bw = S["turf_border"]["width"]; M_BRD = plain_mat("st_border", "", _hexlin(S["turf_border"]["color"]), 0.95, 0.0, 1.0)
         outer = Polygon([P(-L - bw, -W - bw, 0)[:2], P(L + bw, -W - bw, 0)[:2], P(L + bw, W + bw, 0)[:2], P(-L - bw, W + bw, 0)[:2]])
         inner = Polygon([P(-L, -W, 0)[:2], P(L, -W, 0)[:2], P(L, W, 0)[:2], P(-L, W, 0)[:2]])
         _flat(M_BRD, outer.difference(inner), 0.14)
-    if S.get("endzone_fill"):
+    if S.get("endzone_fill") and S.get("football", True):
         M_EZ = plain_mat("st_endzone", "", _hexlin(S["endzone_fill"]), 0.95, 0.0, 1.0)
         for sg_ in (-1, 1):
             ez = Polygon([P(sg_ * (L - 9.144), -W, 0)[:2], P(sg_ * L, -W, 0)[:2], P(sg_ * L, W, 0)[:2], P(sg_ * (L - 9.144), W, 0)[:2]])
@@ -136,86 +138,87 @@ def build_stadium(S):
                 a0 = sg_ * (L - 9.144); a1 = a0 - sg_ * depth
                 for seg in (((a0, -half), (a1, -half)), ((a1, -half), (a1, half)), ((a1, half), (a0, half))):
                     _flat(M_SOC, LineString([P(seg[0][0], seg[0][1], 0)[:2], P(seg[1][0], seg[1][1], 0)[:2]]).buffer(0.05), 0.143)
-    ln = lambda a0, b0, a1, b1, w: _flat(MAT_LINE, LineString([P(a0, b0, 0)[:2], P(a1, b1, 0)[:2]]).buffer(w / 2, cap_style="flat"), 0.145)
-    for b0 in (-W, W): ln(-L, b0, L, b0, 0.1524)
-    for a0 in (-L, L): ln(a0, -W, a0, W, 0.1524)
-    for k in range(-10, 11):
-        a0 = k * 4.572
-        ln(a0, -W, a0, W, 0.1016 if k not in (-10, 10) else 0.2032)
-    for k in range(-50, 51):
-        a0 = k * 0.9144
-        if k % 5 == 0: continue
-        for b0 in (-W + 0.3, -W + 16.0 - 0.3, W - 16.0 + 0.3, W - 0.3):     # sideline ticks and HS hash marks (53'4" in)
-            ln(a0, b0 - 0.3, a0, b0 + 0.3, 0.1016)
-    # yard numbers (white, 6 ft tall, tops 9 yd in from the sidelines)
-    from PIL import Image as _I, ImageDraw as _D, ImageFont as _F
-    ND = os.path.join(WORK, "photoreal", "assets", "field_numbers"); os.makedirs(ND, exist_ok=True)
-    try: fnt = _F.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 230)
-    except Exception: fnt = _F.load_default()
-    for yd in (10, 20, 30, 40, 50):
-        f_ = os.path.join(ND, "n%d.png" % yd)
-        if not os.path.exists(f_):
-            im = _I.new("RGBA", (400, 256), (0, 0, 0, 0)); dr = _D.Draw(im)
-            dr.text((200, 128), str(yd), font=fnt, fill=(240, 240, 236, 255), anchor="mm"); im.save(f_)
-        for sgn in ((-1, 1) if yd != 50 else (1,)):
-            a0 = sgn * (50 - yd) * 0.9144
-            for side in (-1, 1):
-                bc = side * (W - 8.23 - 0.9)            # number centre across the field
-                hw, hh = 1.6, 0.91
-                # numbers read from the sideline they sit beside: their "up" points toward the field centre
-                Q = [P(a0 - hw * side, bc + hh * side, 0), P(a0 + hw * side, bc + hh * side, 0), P(a0 + hw * side, bc - hh * side, 0), P(a0 - hw * side, bc - hh * side, 0)]
-                Q = [(x, y, TZ(x, y) + 0.146) for x, y, _ in Q]
-                _decal(f_, "yard_%d" % yd, Q)
-    # end-zone lettering: town in the north end zone, team in the south (in game: GATESBORO / GEMINIS, owner 2026-11-30),
-    # white slab-serif letters on navy end zones (as in the 2026 aerial photo), read from midfield; nothing else painted on the field
-    for a_c, word in zip((-(L - 4.572), L - 4.572), S.get("endzones", ["NORTHWOOD", "RANGERS"])):
-        if not word: continue                 # no in-game word for that end zone yet
-        f_ = os.path.join(ND, "ez_%s_%s.png" % (word, S["colors"]["navy"][1:]))
-        if not os.path.exists(f_):
-            im = _I.new("RGBA", (1600, 300), (0, 0, 0, 0)); dr = _D.Draw(im)
-            try: fz = _F.truetype(next((f for f in ("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf") if os.path.exists(f))), 230)
-            except Exception: fz = _F.load_default()
-            fs_ = 230
-            while fs_ > 60 and dr.textlength(word, font=fz) > 1520:
-                fs_ -= 10; fz = fz.font_variant(size=fs_)
-            dr.text((800, 150), word, font=fz, fill=(236, 233, 222, 255), anchor="mm", stroke_width=6, stroke_fill=C_DARK)
-            im.save(f_)
-        hl_, hw_ = 21.0, 3.3                 # letters run across the field, 40 m wide, 6.8 m tall
-        sg = 1 if a_c > 0 else -1             # read from midfield looking at that end line: letters' tops toward the end line
-        Q = [P(a_c - sg * hw_, -sg * hl_, 0), P(a_c - sg * hw_, sg * hl_, 0), P(a_c + sg * hw_, sg * hl_, 0), P(a_c + sg * hw_, -sg * hl_, 0)]
-        Q = [(x, y, TZ(x, y) + 0.148) for x, y, _ in Q]
-        _decal(f_, "endzone_" + word, Q)
-    if S.get("midfield_logo"):
-        f_ = os.path.join(ND, "midfield_logo_%s_%s.png" % (S.get("logo_letter", "N"), S["colors"]["royal"][1:]))
-        if not os.path.exists(f_):
-            im = _I.new("RGBA", (512, 512), (0, 0, 0, 0)); dr = _D.Draw(im)
-            shield = [(256, 486), (70, 330), (56, 120), (150, 60), (256, 40), (362, 60), (456, 120), (442, 330)]
-            dr.polygon(shield, fill=C_ACC); inner = [(256 + (x - 256) * 0.88, 270 + (y - 270) * 0.88) for x, y in shield]
-            dr.polygon(inner, fill=_rgb(S["colors"]["royal"]))
-            try: fN = _F.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", 230)
-            except Exception: fN = _F.load_default()
-            dr.text((256, 255), S.get("logo_letter", "N"), font=fN, fill=(240, 240, 236, 255), anchor="mm", stroke_width=8, stroke_fill=C_DARK)
-            im.save(f_)
-        if S.get("logo"):                   # the team's own logo (assets/logos/, made by make_team_logo.py)
-            f_ = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), S["logo"])
-        r_ = S.get("logo_half", 5.0)
-        if S.get("logo_faces") == "home":      # upright for the home stands / press box (the Geminis logo has words on it)
-            Q = [P(r_, -r_, 0), P(-r_, -r_, 0), P(-r_, r_, 0), P(r_, r_, 0)] if S["home_stands"]["side"] < 0 else [P(-r_, r_, 0), P(r_, r_, 0), P(r_, -r_, 0), P(-r_, -r_, 0)]
-        else:
-            Q = [P(-r_, -r_, 0), P(-r_, r_, 0), P(r_, r_, 0), P(r_, -r_, 0)]   # top of the shield toward the north end (real field's aerial)
-        _decal(f_, "midfield_logo", [(x, y, TZ(x, y) + 0.149) for x, y, _ in Q])
-    # ---- goalposts: high-school gooseneck, 23'4" wide crossbar at 10 ft, uprights to 30 ft, gold
-    for a_e in (-L, L):
-        sg = 1 if a_e > 0 else -1
-        bx, by, _ = P(a_e + sg * 1.8, 0, 0); zb = TZ(bx, by)
-        _cyl(M_GOLD, bx, by, 0.11, zb, zb + 2.6)
-        gx, gy, _ = P(a_e, 0, 0)
-        _box(M_GOLD, (bx + gx) / 2, (by + gy) / 2, u, v, 0.9, 0.07, zb + 2.55, zb + 2.75)
-        _cyl(M_GOLD, gx, gy, 0.07, zb + 2.6, zb + 3.05)
-        _box(M_GOLD, gx, gy, v, u, 3.56, 0.06, zb + 3.0, zb + 3.12)
-        for s_ in (-1, 1):
-            ux_, uy_, _ = P(a_e, s_ * 3.56, 0); _cyl(M_GOLD, ux_, uy_, 0.05, zb + 3.05, zb + 9.14, 8)
-        _box(M_ROY, bx, by, u, v, 0.25, 0.25, zb, zb + 1.9)          # padding on the base post
+    if S.get("football", True):              # football paint, numbers, end-zone words, logo, goalposts ("football": false for a track / practice field)
+        ln = lambda a0, b0, a1, b1, w: _flat(MAT_LINE, LineString([P(a0, b0, 0)[:2], P(a1, b1, 0)[:2]]).buffer(w / 2, cap_style="flat"), 0.145)
+        for b0 in (-W, W): ln(-L, b0, L, b0, 0.1524)
+        for a0 in (-L, L): ln(a0, -W, a0, W, 0.1524)
+        for k in range(-10, 11):
+            a0 = k * 4.572
+            ln(a0, -W, a0, W, 0.1016 if k not in (-10, 10) else 0.2032)
+        for k in range(-50, 51):
+            a0 = k * 0.9144
+            if k % 5 == 0: continue
+            for b0 in (-W + 0.3, -W + 16.0 - 0.3, W - 16.0 + 0.3, W - 0.3):     # sideline ticks and HS hash marks (53'4" in)
+                ln(a0, b0 - 0.3, a0, b0 + 0.3, 0.1016)
+        # yard numbers (white, 6 ft tall, tops 9 yd in from the sidelines)
+        from PIL import Image as _I, ImageDraw as _D, ImageFont as _F
+        ND = os.path.join(WORK, "photoreal", "assets", "field_numbers"); os.makedirs(ND, exist_ok=True)
+        try: fnt = _F.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 230)
+        except Exception: fnt = _F.load_default()
+        for yd in (10, 20, 30, 40, 50):
+            f_ = os.path.join(ND, "n%d.png" % yd)
+            if not os.path.exists(f_):
+                im = _I.new("RGBA", (400, 256), (0, 0, 0, 0)); dr = _D.Draw(im)
+                dr.text((200, 128), str(yd), font=fnt, fill=(240, 240, 236, 255), anchor="mm"); im.save(f_)
+            for sgn in ((-1, 1) if yd != 50 else (1,)):
+                a0 = sgn * (50 - yd) * 0.9144
+                for side in (-1, 1):
+                    bc = side * (W - 8.23 - 0.9)            # number centre across the field
+                    hw, hh = 1.6, 0.91
+                    # numbers read from the sideline they sit beside: their "up" points toward the field centre
+                    Q = [P(a0 - hw * side, bc + hh * side, 0), P(a0 + hw * side, bc + hh * side, 0), P(a0 + hw * side, bc - hh * side, 0), P(a0 - hw * side, bc - hh * side, 0)]
+                    Q = [(x, y, TZ(x, y) + 0.146) for x, y, _ in Q]
+                    _decal(f_, "yard_%d" % yd, Q)
+        # end-zone lettering: town in the north end zone, team in the south (in game: GATESBORO / GEMINIS, owner 2026-11-30),
+        # white slab-serif letters on navy end zones (as in the 2026 aerial photo), read from midfield; nothing else painted on the field
+        for a_c, word in zip((-(L - 4.572), L - 4.572), S.get("endzones", ["NORTHWOOD", "RANGERS"])):
+            if not word: continue                 # no in-game word for that end zone yet
+            f_ = os.path.join(ND, "ez_%s_%s.png" % (word, S["colors"]["navy"][1:]))
+            if not os.path.exists(f_):
+                im = _I.new("RGBA", (1600, 300), (0, 0, 0, 0)); dr = _D.Draw(im)
+                try: fz = _F.truetype(next((f for f in ("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf") if os.path.exists(f))), 230)
+                except Exception: fz = _F.load_default()
+                fs_ = 230
+                while fs_ > 60 and dr.textlength(word, font=fz) > 1520:
+                    fs_ -= 10; fz = fz.font_variant(size=fs_)
+                dr.text((800, 150), word, font=fz, fill=(236, 233, 222, 255), anchor="mm", stroke_width=6, stroke_fill=C_DARK)
+                im.save(f_)
+            hl_, hw_ = 21.0, 3.3                 # letters run across the field, 40 m wide, 6.8 m tall
+            sg = 1 if a_c > 0 else -1             # read from midfield looking at that end line: letters' tops toward the end line
+            Q = [P(a_c - sg * hw_, -sg * hl_, 0), P(a_c - sg * hw_, sg * hl_, 0), P(a_c + sg * hw_, sg * hl_, 0), P(a_c + sg * hw_, -sg * hl_, 0)]
+            Q = [(x, y, TZ(x, y) + 0.148) for x, y, _ in Q]
+            _decal(f_, "endzone_" + word, Q)
+        if S.get("midfield_logo"):
+            f_ = os.path.join(ND, "midfield_logo_%s_%s.png" % (S.get("logo_letter", "N"), S["colors"]["royal"][1:]))
+            if not os.path.exists(f_):
+                im = _I.new("RGBA", (512, 512), (0, 0, 0, 0)); dr = _D.Draw(im)
+                shield = [(256, 486), (70, 330), (56, 120), (150, 60), (256, 40), (362, 60), (456, 120), (442, 330)]
+                dr.polygon(shield, fill=C_ACC); inner = [(256 + (x - 256) * 0.88, 270 + (y - 270) * 0.88) for x, y in shield]
+                dr.polygon(inner, fill=_rgb(S["colors"]["royal"]))
+                try: fN = _F.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", 230)
+                except Exception: fN = _F.load_default()
+                dr.text((256, 255), S.get("logo_letter", "N"), font=fN, fill=(240, 240, 236, 255), anchor="mm", stroke_width=8, stroke_fill=C_DARK)
+                im.save(f_)
+            if S.get("logo"):                   # the team's own logo (assets/logos/, made by make_team_logo.py)
+                f_ = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), S["logo"])
+            r_ = S.get("logo_half", 5.0)
+            if S.get("logo_faces") == "home":      # upright for the home stands / press box (the Geminis logo has words on it)
+                Q = [P(r_, -r_, 0), P(-r_, -r_, 0), P(-r_, r_, 0), P(r_, r_, 0)] if S["home_stands"]["side"] < 0 else [P(-r_, r_, 0), P(r_, r_, 0), P(r_, -r_, 0), P(-r_, -r_, 0)]
+            else:
+                Q = [P(-r_, -r_, 0), P(-r_, r_, 0), P(r_, r_, 0), P(r_, -r_, 0)]   # top of the shield toward the north end (real field's aerial)
+            _decal(f_, "midfield_logo", [(x, y, TZ(x, y) + 0.149) for x, y, _ in Q])
+        # ---- goalposts: high-school gooseneck, 23'4" wide crossbar at 10 ft, uprights to 30 ft, gold
+        for a_e in (-L, L):
+            sg = 1 if a_e > 0 else -1
+            bx, by, _ = P(a_e + sg * 1.8, 0, 0); zb = TZ(bx, by)
+            _cyl(M_GOLD, bx, by, 0.11, zb, zb + 2.6)
+            gx, gy, _ = P(a_e, 0, 0)
+            _box(M_GOLD, (bx + gx) / 2, (by + gy) / 2, u, v, 0.9, 0.07, zb + 2.55, zb + 2.75)
+            _cyl(M_GOLD, gx, gy, 0.07, zb + 2.6, zb + 3.05)
+            _box(M_GOLD, gx, gy, v, u, 3.56, 0.06, zb + 3.0, zb + 3.12)
+            for s_ in (-1, 1):
+                ux_, uy_, _ = P(a_e, s_ * 3.56, 0); _cyl(M_GOLD, ux_, uy_, 0.05, zb + 3.05, zb + 9.14, 8)
+            _box(M_ROY, bx, by, u, v, 0.25, 0.25, zb, zb + 1.9)          # padding on the base post
     if S.get("track"):                        # schools without a track: turf only
         # ---- track: lanes, kerb, white lane lines, around the field
         T = S["track"]; R0 = T["inner_radius"]; Sg = T["straight"] / 2; nl = T["lanes"]; lw = T["lane_w"]
@@ -262,7 +265,7 @@ def build_stadium(S):
             infield = infield.difference(sd)
             for x_, y_, w_, l_ in south.get("pads", []):
                 zz = TZ(x_, y_); _box(plain_mat("st_pad", "", _hexlin("#2f6bd1"), 0.7, 0.0, 1.0), x_, y_, (1, 0), (0, 1), w_ / 2, l_ / 2, zz + 0.13, zz + 0.6)
-        _flat(MAT_TURF, infield, 0.124)                       # the synthetic turf runs out to the track kerb
+        _flat(M_FIELD, infield, 0.124)                        # the field surface runs out to the track kerb
         lane_lines = oval(R0)
         for k in range(1, nl + 1): _flat(MAT_LINE, oval(R0 + k * lw).exterior.buffer(0.025).intersection(tr.buffer(0.05)), 0.146)
         if ext:
@@ -369,7 +372,8 @@ def build_stadium(S):
         _box(M_STEEL, xb + dx * 0.02, ym, (1, 0), (0, 1), 0.03, hl, zt, zt + 1.07)
         for yy in (y0, y1):
             SP.add(M_STEEL, [(xf, yy, gz + zf + 1.0), (xb, yy, zt + 1.07), (xb, yy, zt + 1.0), (xf, yy, gz + zf + 0.93)], [[0, 1, 2, 3]])
-    stands(S["home_stands"], "home"); stands(S["visitor_stands"], "visitor")
+    stands(S["home_stands"], "home")
+    if S.get("visitor_stands"): stands(S["visitor_stands"], "visitor")   # some fields have one stand only
     vb = S.get("visitor_booth")
     if vb:                                     # small booth at the back of the visitor stands
         gz_ = TZ((vb["x0"] + vb["x1"]) / 2, (vb["y0"] + vb["y1"]) / 2)
@@ -399,13 +403,14 @@ def build_stadium(S):
             _flat(MAT_PLAZA, Polygon(pd), 0.12)
     if S.get("fieldhouse"): build_fieldhouse(S["fieldhouse"], S["colors"])
     # ---- press box on top of the home stands (measured: 16 x 6 m, 5.8 -> 9.3 m), glass toward the field, school colours
-    pb = S["press_box"]; gz = TZ((pb["x0"] + pb["x1"]) / 2, (pb["y0"] + pb["y1"]) / 2)
-    pcx, pcy = (pb["x0"] + pb["x1"]) / 2, (pb["y0"] + pb["y1"]) / 2; phx, phy = (pb["x1"] - pb["x0"]) / 2, (pb["y1"] - pb["y0"]) / 2
-    fs = 1 if pcx < cx else -1              # the glass faces the field: +x for a west press box, -x for an east one
-    _box(M_PBW, pcx, pcy, (1, 0), (0, 1), phx, phy, gz + pb["z0"], gz + pb["z1"] - 0.35)
-    _box(M_DARK, pcx + fs * (phx + 0.01), pcy, (1, 0), (0, 1), 0.02, phy - 0.4, gz + pb["z0"] + 1.0, gz + pb["z1"] - 0.75)   # window band
-    _box(M_PBR, pcx + fs * 0.15, pcy, (1, 0), (0, 1), phx + 0.45, phy + 0.3, gz + pb["z1"] - 0.35, gz + pb["z1"])          # roof
-    _box(M_GOLD, pcx + fs * (phx + 0.03), pcy, (1, 0), (0, 1), 0.02, phy, gz + pb["z1"] - 0.7, gz + pb["z1"] - 0.4)        # gold fascia band
+    for pb in [S["press_box"]] + ([S["visitor_press_box"]] if S.get("visitor_press_box") else []):   # an older second press box on the visitors' side
+        gz = TZ((pb["x0"] + pb["x1"]) / 2, (pb["y0"] + pb["y1"]) / 2)
+        pcx, pcy = (pb["x0"] + pb["x1"]) / 2, (pb["y0"] + pb["y1"]) / 2; phx, phy = (pb["x1"] - pb["x0"]) / 2, (pb["y1"] - pb["y0"]) / 2
+        fs = 1 if pcx < cx else -1              # the glass faces the field: +x for a west press box, -x for an east one
+        _box(M_PBW, pcx, pcy, (1, 0), (0, 1), phx, phy, gz + pb["z0"], gz + pb["z1"] - 0.35)
+        _box(M_DARK, pcx + fs * (phx + 0.01), pcy, (1, 0), (0, 1), 0.02, phy - 0.4, gz + pb["z0"] + 1.0, gz + pb["z1"] - 0.75)   # window band
+        _box(M_PBR, pcx + fs * 0.15, pcy, (1, 0), (0, 1), phx + 0.45, phy + 0.3, gz + pb["z1"] - 0.35, gz + pb["z1"])          # roof
+        _box(M_GOLD, pcx + fs * (phx + 0.03), pcy, (1, 0), (0, 1), 0.02, phy, gz + pb["z1"] - 0.7, gz + pb["z1"] - 0.4)        # gold fascia band
     # ---- light towers: steel pole to the measured height, a crossarm head of lamps aimed at the field
     for x, y, h in S["light_poles"]:
         zg = TZ(x, y); _cyl(M_STEEL, x, y, 0.28, zg, zg + h - 1.5, 12)
@@ -418,25 +423,26 @@ def build_stadium(S):
                 _box(M_DARK, lx, ly, (tx, ty), (fx, fy), 0.2, 0.18, zg + zz, zg + zz + 0.5)
                 _box(M_LAMP, lx + fx * 0.19, ly + fy * 0.19, (tx, ty), (fx, fy), 0.17, 0.005, zg + zz + 0.04, zg + zz + 0.46)
     # ---- scoreboard: two posts, royal cabinet with a gold band, black LED faces (HOME / GUESTS / clock)
-    sb = S["scoreboard"]; zg = TZ(sb["x"], sb["y"]); fx_, fy_ = sb["faces"]
-    tx, ty = -fy_, fx_
-    for s_ in (-1, 1): _cyl(M_STEEL, sb["x"] + tx * s_ * sb["w"] * 0.3, sb["y"] + ty * s_ * sb["w"] * 0.3, 0.15, zg, zg + sb["top"] - sb["h"] + 0.2)
-    _box(M_ROY, sb["x"], sb["y"], (tx, ty), (fx_, fy_), sb["w"] / 2, 0.35, zg + sb["top"] - sb["h"], zg + sb["top"])
-    _box(M_GOLD, sb["x"], sb["y"], (tx, ty), (fx_, fy_), sb["w"] / 2 + 0.02, 0.36, zg + sb["top"] - 0.45, zg + sb["top"] - 0.2)
-    SBD = os.path.join(WORK, "photoreal", "assets", "field_numbers", "scoreboard.png")
-    if not os.path.exists(SBD):
-        im = _I.new("RGBA", (730, 230), (8, 8, 10, 255)); dr = _D.Draw(im)
-        try: f1 = _F.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 34); f2 = _F.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf", 70)
-        except Exception: f1 = f2 = _F.load_default()
-        dr.text((130, 30), "HOME", font=f1, fill=(240, 240, 235, 255), anchor="mm"); dr.text((600, 30), "GUESTS", font=f1, fill=(240, 240, 235, 255), anchor="mm")
-        dr.text((130, 100), "00", font=f2, fill=(255, 60, 40, 255), anchor="mm"); dr.text((600, 100), "00", font=f2, fill=(255, 60, 40, 255), anchor="mm")
-        dr.text((365, 75), "12:00", font=f2, fill=(255, 190, 40, 255), anchor="mm")
-        for k, t_ in enumerate(("DOWN 1", "TO GO 10", "QTR 1", "BALL ON 35")):
-            dr.text((95 + k * 180, 185), t_, font=f1, fill=(255, 190, 40, 255), anchor="mm")
-        im.save(SBD)
-    zb0 = zg + sb["top"] - sb["h"] + 0.25; zb1 = zg + sb["top"] - 0.5; hw_ = sb["w"] / 2 - 0.25
-    ox, oy = sb["x"] + fx_ * 0.36, sb["y"] + fy_ * 0.36
-    _decal(SBD, "scoreboard_face", [(ox - tx * hw_, oy - ty * hw_, zb0), (ox + tx * hw_, oy + ty * hw_, zb0), (ox + tx * hw_, oy + ty * hw_, zb1), (ox - tx * hw_, oy - ty * hw_, zb1)])
+    if S.get("scoreboard"):                  # fields without one leave it out
+        sb = S["scoreboard"]; zg = TZ(sb["x"], sb["y"]); fx_, fy_ = sb["faces"]
+        tx, ty = -fy_, fx_
+        for s_ in (-1, 1): _cyl(M_STEEL, sb["x"] + tx * s_ * sb["w"] * 0.3, sb["y"] + ty * s_ * sb["w"] * 0.3, 0.15, zg, zg + sb["top"] - sb["h"] + 0.2)
+        _box(M_ROY, sb["x"], sb["y"], (tx, ty), (fx_, fy_), sb["w"] / 2, 0.35, zg + sb["top"] - sb["h"], zg + sb["top"])
+        _box(M_GOLD, sb["x"], sb["y"], (tx, ty), (fx_, fy_), sb["w"] / 2 + 0.02, 0.36, zg + sb["top"] - 0.45, zg + sb["top"] - 0.2)
+        SBD = os.path.join(WORK, "photoreal", "assets", "field_numbers", "scoreboard.png")
+        if not os.path.exists(SBD):
+            im = _I.new("RGBA", (730, 230), (8, 8, 10, 255)); dr = _D.Draw(im)
+            try: f1 = _F.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 34); f2 = _F.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf", 70)
+            except Exception: f1 = f2 = _F.load_default()
+            dr.text((130, 30), "HOME", font=f1, fill=(240, 240, 235, 255), anchor="mm"); dr.text((600, 30), "GUESTS", font=f1, fill=(240, 240, 235, 255), anchor="mm")
+            dr.text((130, 100), "00", font=f2, fill=(255, 60, 40, 255), anchor="mm"); dr.text((600, 100), "00", font=f2, fill=(255, 60, 40, 255), anchor="mm")
+            dr.text((365, 75), "12:00", font=f2, fill=(255, 190, 40, 255), anchor="mm")
+            for k, t_ in enumerate(("DOWN 1", "TO GO 10", "QTR 1", "BALL ON 35")):
+                dr.text((95 + k * 180, 185), t_, font=f1, fill=(255, 190, 40, 255), anchor="mm")
+            im.save(SBD)
+        zb0 = zg + sb["top"] - sb["h"] + 0.25; zb1 = zg + sb["top"] - 0.5; hw_ = sb["w"] / 2 - 0.25
+        ox, oy = sb["x"] + fx_ * 0.36, sb["y"] + fy_ * 0.36
+        _decal(SBD, "scoreboard_face", [(ox - tx * hw_, oy - ty * hw_, zb0), (ox + tx * hw_, oy + ty * hw_, zb0), (ox + tx * hw_, oy + ty * hw_, zb1), (ox - tx * hw_, oy - ty * hw_, zb1)])
 
 
 DONE_STADIUMS = set()

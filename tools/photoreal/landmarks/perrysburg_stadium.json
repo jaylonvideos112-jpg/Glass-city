@@ -1,6 +1,6 @@
 {
- "name": "Perrysburg stadium (Kingsferry High)",
- "_research": "No OSM pitch: frame from the OSM track way (w753590010) centre, axis north from the aerial; small west bleachers and press box from the aerial. South end zone says MONARCHS (team); KINGSFERRY in the north one (the school is named after the town).",
+ "name": "Kingsferry High track and practice field (Perrysburg HS, Roachton Rd)",
+ "_research": "Perrysburg's varsity football does NOT play here: it plays at Steinecker Stadium, 550 E South Boundary St (sent-trib.com, MileSplit), built in game as landmarks/steinecker_stadium.json. This field at the high school (opened on Roachton Rd in 2001) is the track and practice field: natural grass with no football paint, a dark 8-lane track (OSIP aerial), one aluminium stand on the west side (2016 LiDAR: 49 m long, 1.0 to about 3.4 m plus rail) with a small press box to 6.6 m, no lights and no scoreboard. Frame from the OSM track way (w753590010) centre, axis north.",
  "frame": {
   "origin": [
    -9454.0,
@@ -29,52 +29,23 @@
  },
  "home_stands": {
   "side": -1,
-  "front": -45.4,
-  "back": -51.0,
-  "y0": -25.0,
+  "front": -47.0,
+  "back": -55.5,
+  "y0": -24.5,
   "y1": 25.0,
-  "front_z": 1.2,
-  "back_z": 3.2,
-  "rows": 8
+  "front_z": 1.0,
+  "back_z": 3.4,
+  "rows": 10
  },
  "press_box": {
-  "x0": -52.6,
-  "x1": -50.0,
-  "y0": -6.0,
-  "y1": 6.0,
-  "z0": 3.2,
-  "z1": 5.8
- },
- "visitor_stands": {
-  "side": 1,
-  "front": 44.0,
-  "back": 47.5,
-  "y0": -12.0,
-  "y1": 12.0,
-  "front_z": 0.6,
-  "back_z": 1.8,
-  "rows": 5
+  "x0": -57.2,
+  "x1": -53.8,
+  "y0": -3.8,
+  "y1": 4.8,
+  "z0": 3.4,
+  "z1": 6.6
  },
  "light_poles": [],
- "scoreboard": {
-  "x": 0.0,
-  "y": -92.0,
-  "top": 7.5,
-  "w": 7.3,
-  "h": 3.0,
-  "faces": [
-   0.0,
-   1.0
-  ]
- },
- "goal_lines_y": [
-  -45.72,
-  45.72
- ],
- "endzones": [
-  "MONARCHS",
-  "KINGSFERRY"
- ],
  "colors": {
   "royal": "#9e1b32",
   "gold": "#ffffff",
@@ -82,7 +53,6 @@
   "_note": "in-game team colours (crimson and white; owner 2026-11-30: no real colours). Real stadium paint seen in the aerial: {\"royal\": \"#141414\", \"gold\": \"#c9a227\", \"navy\": \"#0b0b0b\"}"
  },
  "team": "Monarchs",
- "endzone_fill": "#9e1b32",
- "logo_letter": "K",
- "midfield_logo": true
+ "football": false,
+ "surface": "grass"
 }
