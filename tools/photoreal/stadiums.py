@@ -2,7 +2,7 @@
 Executed inside build_downtown.py's sports section. One JSON per stadium in tools/photoreal/landmarks/ holds what was
 measured off full-density LiDAR (stands, press box, light poles, scoreboard, goal lines) and known facts (colours,
 surface). Optional keys: "football": false (track / practice field, no football paint), "surface": "grass",
-visitor_stands, visitor_press_box (a second press box), scoreboard. Builds: turf field with standard high-school markings and yard numbers, a lane-counted track with its kerb,
+visitor_stands, extra_stands (wings), visitor_press_box (a second press box), scoreboard. Builds: turf field with standard high-school markings and yard numbers, a lane-counted track with its kerb,
 aluminium bleachers row by row with risers, aisles and rails on their real footprints and heights, the press box,
 light towers with lamp banks, a scoreboard in school colours, gooseneck goalposts, a chain-link fence."""
 import glob as _glob
@@ -374,6 +374,7 @@ def build_stadium(S):
             SP.add(M_STEEL, [(xf, yy, gz + zf + 1.0), (xb, yy, zt + 1.07), (xb, yy, zt + 1.0), (xf, yy, gz + zf + 0.93)], [[0, 1, 2, 3]])
     stands(S["home_stands"], "home")
     if S.get("visitor_stands"): stands(S["visitor_stands"], "visitor")   # some fields have one stand only
+    for i_, st_ in enumerate(S.get("extra_stands", [])): stands(st_, "extra%d" % i_)   # wings / extra sections of a grandstand
     vb = S.get("visitor_booth")
     if vb:                                     # small booth at the back of the visitor stands
         gz_ = TZ((vb["x0"] + vb["x1"]) / 2, (vb["y0"] + vb["y1"]) / 2)

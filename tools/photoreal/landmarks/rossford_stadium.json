@@ -1,6 +1,6 @@
 {
  "name": "Rossford stadium (Silica Springs High)",
- "_research": "Turf field with grey end zones patterned with maroon diamonds and a maroon border (OSIP aerial); big aluminium home grandstand with a press box on the north-west side (built after the 2016 LiDAR, so its size is measured from the aerial).",
+ "_research": "Turf field with grey end zones patterned with maroon diamonds and a maroon border (OSIP aerial); big aluminium home grandstand with a press box on the north-west side (built after the 2016 LiDAR, so its size is measured from the aerial). Accuracy pass 2026-11-30: the stadium (Jackson Ferguson Stadium, opened 2020 with lights, WTOL) is newer than the 2016 LiDAR, so everything is measured on the OSIP aerial and heights are estimated from the row count. West grandstand: main section 42 to 60 m off centre, 45 m long, about 20 rows (to about 8 m) with a maroon chair-back block in the middle, and two narrower wings 41.5 to 48 m out running to y +36 and -34; the press box sits just behind the top row (to about 12 m, estimated) in front of a low white building. No east stand: a creek runs along that side. Four light towers seen from above (lamp-head crosses at x +31, y +30 / -35) and by their shadows (x -40, y +34 / -33.5); 24 m is an estimate. A small aluminium bleacher behind the north end zone is not modelled.",
  "frame": {
   "origin": [
    -1757.67,
@@ -25,35 +25,46 @@
  "track": null,
  "home_stands": {
   "side": -1,
-  "front": -35.0,
-  "back": -51.0,
-  "y0": -30.0,
-  "y1": 26.0,
-  "front_z": 1.0,
-  "back_z": 7.0,
-  "rows": 18
+  "front": -42.0,
+  "back": -60.0,
+  "y0": -22.5,
+  "y1": 22.5,
+  "front_z": 1.2,
+  "back_z": 8.0,
+  "rows": 20
  },
  "press_box": {
-  "x0": -57.0,
-  "x1": -50.5,
-  "y0": -16.0,
-  "y1": -4.0,
-  "z0": 7.0,
-  "z1": 11.0,
+  "x0": -67.5,
+  "x1": -60.5,
+  "y0": -9.0,
+  "y1": 7.0,
+  "z0": 8.0,
+  "z1": 12.0,
   "roof": "#d9d9d6",
   "walls": "#d9dad6"
  },
- "visitor_stands": {
-  "side": 1,
-  "front": 34.0,
-  "back": 38.0,
-  "y0": -12.0,
-  "y1": 12.0,
-  "front_z": 0.5,
-  "back_z": 2.0,
-  "rows": 5
- },
- "light_poles": [],
+ "light_poles": [
+  [
+   -40.0,
+   34.0,
+   24.0
+  ],
+  [
+   -39.5,
+   -33.5,
+   24.0
+  ],
+  [
+   31.0,
+   30.0,
+   24.0
+  ],
+  [
+   31.0,
+   -35.0,
+   24.0
+  ]
+ ],
  "scoreboard": {
   "x": 0.0,
   "y": -62.0,
@@ -79,12 +90,34 @@
   "width": 3.0
  },
  "midfield_logo": true,
- "logo_letter": "B",
+ "logo_letter": "S",
  "colors": {
   "royal": "#4682b4",
   "gold": "#111111",
   "navy": "#264763",
   "_note": "in-game team colours (steel blue and black; owner 2026-11-30: no real colours). Real stadium paint seen in the aerial: {\"royal\": \"#6a1b2c\", \"gold\": \"#b6b8bb\", \"navy\": \"#4a1220\"}"
  },
- "team": "Trolls"
+ "team": "Trolls",
+ "extra_stands": [
+  {
+   "side": -1,
+   "front": -41.5,
+   "back": -48.0,
+   "y0": 22.5,
+   "y1": 36.0,
+   "front_z": 1.2,
+   "back_z": 3.4,
+   "rows": 7
+  },
+  {
+   "side": -1,
+   "front": -41.5,
+   "back": -48.0,
+   "y0": -34.0,
+   "y1": -22.5,
+   "front_z": 1.2,
+   "back_z": 3.4,
+   "rows": 7
+  }
+ ]
 }
