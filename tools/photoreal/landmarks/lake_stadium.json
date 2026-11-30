@@ -91,7 +91,7 @@
   45.72
  ],
  "endzones": [
-  "",
+  "TWISTERS",
   "TORNADO ALLEY"
  ],
  "endzone_fill": "#1b2f5c",
@@ -101,5 +101,6 @@
   "royal": "#2a4c8f",
   "gold": "#e8e8e8",
   "navy": "#1b2f5c"
- }
+ },
+ "team": "Twisters"
 }

@@ -77,7 +77,7 @@
   45.72
  ],
  "endzones": [
-  "",
+  "PUMAS",
   "SOUTHPOINT"
  ],
  "colors": {
@@ -87,5 +87,6 @@
  },
  "endzone_fill": "#d4581f",
  "midfield_logo": true,
- "logo_letter": "S"
+ "logo_letter": "S",
+ "team": "Pumas"
 }

@@ -108,7 +108,7 @@
   45.72
  ],
  "endzones": [
-  "",
+  "JAGUARS",
   "WHITMAN"
  ],
  "endzone_fill": "#151515",
@@ -118,5 +118,6 @@
   "royal": "#1b1b1b",
   "gold": "#e3b22c",
   "navy": "#101010"
- }
+ },
+ "team": "Jaguars"
 }

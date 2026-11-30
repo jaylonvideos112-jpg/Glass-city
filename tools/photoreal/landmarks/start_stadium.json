@@ -98,7 +98,7 @@
   45.72
  ],
  "endzones": [
-  "",
+  "GLADIATORS",
   "KICKOFF"
  ],
  "midfield_logo": true,
@@ -107,5 +107,6 @@
   "royal": "#1f5e2e",
   "gold": "#d6a520",
   "navy": "#123d1f"
- }
+ },
+ "team": "Gladiators"
 }

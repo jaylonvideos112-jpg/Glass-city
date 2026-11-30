@@ -98,7 +98,7 @@
   45.72
  ],
  "endzones": [
-  "",
+  "BOBCATS",
   "NORTHPOINT"
  ],
  "endzone_fill": "#c79a2a",
@@ -108,5 +108,6 @@
   "royal": "#1f5e2e",
   "gold": "#d6a520",
   "navy": "#123d1f"
- }
+ },
+ "team": "Bobcats"
 }

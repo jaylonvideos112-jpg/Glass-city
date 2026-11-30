@@ -98,7 +98,7 @@
   45.72
  ],
  "endzones": [
-  "",
+  "LUMBERJACKS",
   "FALLEN TIMBERS"
  ],
  "midfield_logo": true,
@@ -107,5 +107,6 @@
   "royal": "#4b2a7b",
   "gold": "#e3b22c",
   "navy": "#2c1748"
- }
+ },
+ "team": "Lumberjacks"
 }

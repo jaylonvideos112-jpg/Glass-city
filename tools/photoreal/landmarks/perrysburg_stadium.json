@@ -1,6 +1,6 @@
 {
  "name": "Perrysburg stadium (in-game name not chosen yet)",
- "_research": "No OSM pitch: frame from the OSM track way (w753590010) centre, axis north from the aerial; small west bleachers and press box from the aerial. End zones left blank until the school gets a game name.",
+ "_research": "No OSM pitch: frame from the OSM track way (w753590010) centre, axis north from the aerial; small west bleachers and press box from the aerial. South end zone says YELLOW JACKETS (team); the north one waits for the school's in-game name.",
  "frame": {
   "origin": [
    -9454.0,
@@ -73,11 +73,13 @@
  ],
  "endzones": [
   "",
-  ""
+  "YELLOW JACKETS"
  ],
  "colors": {
-  "royal": "#6e1b2b",
-  "gold": "#e8b923",
-  "navy": "#3d0f18"
- }
+  "royal": "#141414",
+  "gold": "#c9a227",
+  "navy": "#0b0b0b",
+  "_note": "real school colours black and old gold (Wikipedia, Northern Lakes League); the earlier maroon was a placeholder"
+ },
+ "team": "Yellow Jackets"
 }

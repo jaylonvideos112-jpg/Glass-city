@@ -115,7 +115,7 @@
   45.72
  ],
  "endzones": [
-  "CATHOLIC",
+  "SHAMROCKS",
   "DOWNTOWN"
  ],
  "endzone_fill": "#b11d24",
@@ -125,5 +125,6 @@
   "royal": "#b11d24",
   "gold": "#efefef",
   "navy": "#6e1216"
- }
+ },
+ "team": "Shamrocks"
 }

@@ -118,7 +118,7 @@
   45.72
  ],
  "endzones": [
-  "",
+  "BIGHORNS",
   "SOUTH GLASS"
  ],
  "colors": {
@@ -128,5 +128,6 @@
  },
  "endzone_fill": "#b3202a",
  "midfield_logo": true,
- "logo_letter": "S"
+ "logo_letter": "S",
+ "team": "Bighorns"
 }

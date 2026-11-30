@@ -70,7 +70,7 @@
   45.72
  ],
  "endzones": [
-  "",
+  "OUTLAWS",
   "OLD WEST"
  ],
  "endzone_fill": "#5d1a24",
@@ -84,5 +84,6 @@
   "royal": "#6b1f2a",
   "gold": "#e6e6e6",
   "navy": "#4a1219"
- }
+ },
+ "team": "Outlaws"
 }

@@ -76,7 +76,7 @@
  ],
  "endzones": [
   "OLD MONEY HILLS",
-  ""
+  "GREENBACKS"
  ],
  "endzone_fill": "#1f5e2e",
  "midfield_logo": true,
@@ -85,5 +85,6 @@
   "royal": "#1f5e2e",
   "gold": "#e8e8e8",
   "navy": "#123d1f"
- }
+ },
+ "team": "Greenbacks"
 }

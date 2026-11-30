@@ -71,7 +71,7 @@
  ],
  "endzones": [
   "BRIDGE CITY",
-  ""
+  "TROLLS"
  ],
  "endzone_fill": "#7d8084",
  "turf_border": {
@@ -84,5 +84,6 @@
   "royal": "#6a1b2c",
   "gold": "#b6b8bb",
   "navy": "#4a1220"
- }
+ },
+ "team": "Trolls"
 }

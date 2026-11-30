@@ -101,7 +101,7 @@
   45.72
  ],
  "endzones": [
-  "",
+  "THUNDERHAWKS",
   "HOLD ON"
  ],
  "colors": {
@@ -111,5 +111,6 @@
  },
  "endzone_fill": "#4b2a7b",
  "midfield_logo": true,
- "logo_letter": "H"
+ "logo_letter": "H",
+ "team": "Thunderhawks"
 }

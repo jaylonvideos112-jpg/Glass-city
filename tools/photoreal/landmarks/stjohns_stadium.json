@@ -118,7 +118,7 @@
   45.72
  ],
  "endzones": [
-  "",
+  "GIANTS",
   "SAINT JAMES"
  ],
  "colors": {
@@ -128,5 +128,6 @@
  },
  "endzone_fill": "#1d3f8f",
  "midfield_logo": true,
- "logo_letter": "J"
+ "logo_letter": "J",
+ "team": "Giants"
 }

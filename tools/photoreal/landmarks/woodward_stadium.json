@@ -78,7 +78,7 @@
  ],
  "endzones": [
   "WOODPECKER",
-  ""
+  "GRIZZLIES"
  ],
  "endzone_fill": "#1b2f5c",
  "turf_border": {
@@ -91,5 +91,6 @@
   "royal": "#2a5caa",
   "gold": "#e8e8e8",
   "navy": "#1b2f5c"
- }
+ },
+ "team": "Grizzlies"
 }
