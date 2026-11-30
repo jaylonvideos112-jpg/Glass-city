@@ -1,0 +1,88 @@
+{
+ "name": "Rossford stadium (Bridge City High)",
+ "_research": "Turf field with grey end zones patterned with maroon diamonds and a maroon border (OSIP aerial); big aluminium home grandstand with a press box on the north-west side (built after the 2016 LiDAR, so its size is measured from the aerial).",
+ "frame": {
+  "origin": [
+   -1757.67,
+   -5017.66
+  ],
+  "axis": [
+   0.8245,
+   0.5658
+  ]
+ },
+ "osm_pitch": [
+  "w754343820"
+ ],
+ "field_centre": [
+  0.0,
+  0.0
+ ],
+ "field_axis": [
+  0.0,
+  1.0
+ ],
+ "track": null,
+ "home_stands": {
+  "side": -1,
+  "front": -35.0,
+  "back": -51.0,
+  "y0": -30.0,
+  "y1": 26.0,
+  "front_z": 1.0,
+  "back_z": 7.0,
+  "rows": 18
+ },
+ "press_box": {
+  "x0": -57.0,
+  "x1": -50.5,
+  "y0": -16.0,
+  "y1": -4.0,
+  "z0": 7.0,
+  "z1": 11.0,
+  "roof": "#d9d9d6",
+  "walls": "#d9dad6"
+ },
+ "visitor_stands": {
+  "side": 1,
+  "front": 34.0,
+  "back": 38.0,
+  "y0": -12.0,
+  "y1": 12.0,
+  "front_z": 0.5,
+  "back_z": 2.0,
+  "rows": 5
+ },
+ "light_poles": [],
+ "scoreboard": {
+  "x": 0.0,
+  "y": -62.0,
+  "top": 8.0,
+  "w": 7.3,
+  "h": 3.0,
+  "faces": [
+   0.0,
+   1.0
+  ]
+ },
+ "goal_lines_y": [
+  -45.72,
+  45.72
+ ],
+ "endzones": [
+  "BRIDGE CITY",
+  ""
+ ],
+ "endzone_fill": "#7d8084",
+ "turf_border": {
+  "color": "#5a1626",
+  "width": 3.0
+ },
+ "midfield_logo": true,
+ "logo_letter": "B",
+ "colors": {
+  "royal": "#6a1b2c",
+  "gold": "#b6b8bb",
+  "navy": "#4a1220"
+ }
+}

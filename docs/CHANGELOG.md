@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Bridge City (Rossford) campus and stadium by hand; campus "site" clears demolished footprints.
 * Saint Brigid (St. Ursula) and Saint James Prep (St. John's Jesuit) campuses by hand.
 * Downtown Catholic (Central Catholic) campus and stadium by hand.
 * Woodpecker (Woodward) campus and stadium by hand; dome roofs.
