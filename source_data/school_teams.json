@@ -29,7 +29,7 @@
   "River Valley Country Day": {"real": "Maumee Valley Country Day School", "team": "Foxes", "end_zone": "FOXES", "colours": [["red", "#c8102e"], ["grey", "#9a9da1"]], "real_mascot": "Hawks", "real_colours": "navy, white"},
   "Five County Career Center": {"real": "Penta Career Center", "team": "Forge", "end_zone": "FORGE", "colours": [["steel grey", "#5a6068"], ["safety orange", "#ff6a13"]], "real_mascot": "none of its own (students play for their home schools)", "real_colours": "none found"},
   "Glass City School for the Arts": {"real": "Toledo School For the Arts", "team": "Muses", "end_zone": "MUSES", "colours": [["black", "#111111"], ["teal", "#1f8a8a"]], "real_mascot": "Flying Pig", "real_colours": "not found"},
-  "Toledo Technology Academy": {"real": "Toledo Technology Academy", "team": "Gearheads", "end_zone": "GEARHEADS", "colours": [["gunmetal", "#2c3539"], ["electric blue", "#2f8fff"]], "real_mascot": "Tigers", "real_colours": "not found", "_note": "School's in-game name still to come from the owner."}
+  "Glass City Tech": {"real": "Toledo Technology Academy", "team": "Gearheads", "end_zone": "GEARHEADS", "colours": [["gunmetal", "#2c3539"], ["electric blue", "#2f8fff"]], "real_mascot": "Tigers", "real_colours": "not found", "_note": "In-game name Glass City Tech (owner, 2026-11-30)."}
  },
  "no_team": {
   "Glass City Early College": "inside a University of Glass City building; students play for their home schools",
