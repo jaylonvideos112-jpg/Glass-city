@@ -123,7 +123,7 @@
     {
      "x0": 5154.3,
      "x1": 5167.5,
-     "y0": -5483.3,
+     "y0": -5483.4,
      "y1": -5472.5
     },
     {
@@ -135,7 +135,7 @@
     {
      "x0": 5178.8,
      "x1": 5191.9,
-     "y0": -5483.5,
+     "y0": -5483.4,
      "y1": -5472.4
     }
    ],
@@ -176,7 +176,8 @@
       -5483.5
      ]
     ]
-   ]
+   ],
+   "hollow": true
   },
   {
    "name": "shed south of the visitor stands",
@@ -268,20 +269,7 @@
   ],
   "bench_b": 29.0,
   "finish": true,
-  "hurdles": [
-   [
-    -1,
-    -40.0,
-    40.0,
-    9
-   ],
-   [
-    1,
-    -35.0,
-    35.0,
-    6
-   ]
-  ],
+  "hurdles": [],
   "mats": [
    [
     5124.0,
@@ -311,5 +299,181 @@
    }
   ],
   "_source": "0.12 m OSIP aerial, 2026-11-30: team-area lines 25-25 yd on both sides, benches, white hurdles in the lanes, blue landing mats (west of the track at the south end, two in the south D), discus cage and shot circle south-west of the track, shelter at the north end of the home stands, shed south of the visitor stands"
+ },
+ "fieldhouse": {
+  "_note": "owner 2026-11-30: 'work on bathrooms and concession stand'. Which rooms are where inside the real field house is not public; laid out the common way: restrooms in the wings, concession stand in the middle facing the track",
+  "south_y": -5483.4,
+  "eave": 2.5,
+  "wall_t": 0.25,
+  "walls": "#b8ac98",
+  "light": 5.0,
+  "parts": [
+   {
+    "x0": 5154.3,
+    "x1": 5167.5,
+    "y0": -5483.4,
+    "y1": -5472.5,
+    "south_holes": [
+     [
+      5155.2,
+      5156.2,
+      0.0,
+      2.15
+     ]
+    ]
+   },
+   {
+    "x0": 5167.5,
+    "x1": 5178.8,
+    "y0": -5483.4,
+    "y1": -5478.5,
+    "open_w": true,
+    "open_e": true,
+    "south_holes": [
+     [
+      5169.2,
+      5171.2,
+      1.0,
+      2.2
+     ],
+     [
+      5175.1,
+      5177.1,
+      1.0,
+      2.2
+     ]
+    ],
+    "north_holes": [
+     [
+      5172.7,
+      5173.7,
+      0.0,
+      2.1
+     ]
+    ]
+   },
+   {
+    "x0": 5178.8,
+    "x1": 5191.9,
+    "y0": -5483.4,
+    "y1": -5472.4,
+    "south_holes": [
+     [
+      5190.4,
+      5191.4,
+      0.0,
+      2.15
+     ]
+    ]
+   }
+  ],
+  "restrooms": [
+   {
+    "sign": "MEN",
+    "x0": 5154.55,
+    "x1": 5167.25,
+    "y0": -5483.4,
+    "y1": -5478.0,
+    "door": [
+     5155.2,
+     5156.2
+    ],
+    "hinge": "w",
+    "screen_x": 5156.9,
+    "stall_x": 5163.9,
+    "stalls": 3,
+    "urinals": [
+     5158.4,
+     5159.3,
+     5160.2
+    ],
+    "sinks_x": [
+     5157.6,
+     5160.6
+    ]
+   },
+   {
+    "sign": "WOMEN",
+    "x0": 5179.05,
+    "x1": 5191.65,
+    "y0": -5483.4,
+    "y1": -5478.0,
+    "door": [
+     5190.4,
+     5191.4
+    ],
+    "hinge": "e",
+    "screen_x": 5189.8,
+    "stall_x": 5179.4,
+    "stalls": 5,
+    "urinals": [],
+    "sinks_x": [
+     5185.2,
+     5188.2
+    ]
+   }
+  ],
+  "concession": {
+   "windows": [
+    [
+     5169.2,
+     5171.2
+    ],
+    [
+     5175.1,
+     5177.1
+    ]
+   ],
+   "x0": 5167.75,
+   "x1": 5178.55,
+   "back_y": -5478.75,
+   "popcorn_x": 5172.0,
+   "menu_x": 5173.15,
+   "menu": [
+    [
+     "HOT DOG",
+     "$2.50"
+    ],
+    [
+     "NACHOS & CHEESE",
+     "$3.00"
+    ],
+    [
+     "PRETZEL",
+     "$2.50"
+    ],
+    [
+     "POPCORN",
+     "$1.50"
+    ],
+    [
+     "PIZZA SLICE",
+     "$2.50"
+    ],
+    [
+     "CANDY",
+     "$1.50"
+    ],
+    [
+     "POP",
+     "$1.50"
+    ],
+    [
+     "WATER",
+     "$1.00"
+    ],
+    [
+     "COFFEE / COCOA",
+     "$1.00"
+    ]
+   ]
+  },
+  "fountains": [
+   5166.6
+  ],
+  "bins": [
+   5165.2,
+   5180.0
+  ]
  }
 }

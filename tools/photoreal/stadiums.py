@@ -9,6 +9,7 @@ STADIUMS = {}
 for _f in _glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "landmarks", "*_stadium.json")):
     _s = json.load(open(_f)); STADIUMS[_s["osm_stadium"]] = _s
 SKIP_PITCH = {s["osm_pitch"] for s in STADIUMS.values()}
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fieldhouse.py")).read())   # restrooms + concession stand
 
 
 def _hexlin(h):
@@ -335,7 +336,8 @@ def build_stadium(S):
         for pt in bd.get("parts", [bd]):
             cxb, cyb = (pt["x0"] + pt["x1"]) / 2, (pt["y0"] + pt["y1"]) / 2
             gz_ = TZ(cxb, cyb); eave = bd.get("eave", bd["h"] - 0.9)
-            _box(M_BW, cxb, cyb, (1, 0), (0, 1), (pt["x1"] - pt["x0"]) / 2, (pt["y1"] - pt["y0"]) / 2, gz_ - 0.3, gz_ + eave)
+            if not bd.get("hollow"):              # hollow buildings get real walls, rooms and fittings from fieldhouse.py
+                _box(M_BW, cxb, cyb, (1, 0), (0, 1), (pt["x1"] - pt["x0"]) / 2, (pt["y1"] - pt["y0"]) / 2, gz_ - 0.3, gz_ + eave)
             hxb, hyb = (pt["x1"] - pt["x0"]) / 2, (pt["y1"] - pt["y0"]) / 2
             z0b, z1b = gz_ + eave, gz_ + bd["h"]
             for sgx in (-1, 1):                                   # gable-end triangles
@@ -347,6 +349,7 @@ def build_stadium(S):
                    [[0, 1, 2, 3], [3, 2, 5, 4]])
         for pd in bd.get("pads", []):
             _flat(MAT_PLAZA, Polygon(pd), 0.12)
+    if S.get("fieldhouse"): build_fieldhouse(S["fieldhouse"], S["colors"])
     # ---- press box on top of the home stands (measured: 16 x 6 m, 5.8 -> 9.3 m), glass toward the field, school colours
     pb = S["press_box"]; gz = TZ((pb["x0"] + pb["x1"]) / 2, (pb["y0"] + pb["y1"]) / 2)
     pcx, pcy = (pb["x0"] + pb["x1"]) / 2, (pb["y0"] + pb["y1"]) / 2; phx, phy = (pb["x1"] - pb["x0"]) / 2, (pb["y1"] - pb["y0"]) / 2
