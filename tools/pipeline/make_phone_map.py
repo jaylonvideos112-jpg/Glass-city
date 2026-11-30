@@ -101,7 +101,7 @@ dr.line([(X(b),Y(a)) for a,b in ring+[ring[0]]],fill=(110,130,140),width=2)
 if rl: dr.rectangle([X(rl[1]),Y(rl[2]),X(rl[3]),Y(rl[0])],outline=(170,120,120),width=1)
 f=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",20)
 towns={"GLASS CITY":(41.6528,-83.5379),"PINEWICK":(41.7187,-83.7130),"WINDMILL PARK":(41.6217,-83.7116),"VELVET RIDGE":(41.6642,-83.6430),"STONEBRIDGE":(41.5628,-83.6538),
-"KINGSFERRY":(41.5570,-83.6272),"FURNACE HILL":(41.6098,-83.5644),"GATESBORO":(41.6056,-83.4838),"EASTSHORE":(41.6437,-83.4869),"SWITCHYARD":(41.5878,-83.4930),
+"KINGSFERRY":(41.5570,-83.6272),"SILICA SPRINGS":(41.6098,-83.5644),"GATESBORO":(41.6056,-83.4838),"EASTSHORE":(41.6437,-83.4869),"SWITCHYARD":(41.5878,-83.4930),
 "GULL SHORES":(41.7120,-83.4880),"HARVEST MILL":(41.5662,-83.4277)}
 for n,(la,lo) in towns.items():
     tw=dr.textlength(n,font=f); dr.text((X(lo)-tw/2,Y(la)-10),n,fill=(60,60,70),font=f,stroke_width=3,stroke_fill=(250,250,245))

@@ -1,7 +1,7 @@
 {
  "key": "rossford_hs",
  "name": "Rossford High School (Junior-Senior High), 701 Superior St, Rossford; current building opened 2020 around the 1922 school",
- "game_name": "Bridge City High School",
+ "game_name": "Silica Springs High School",
  "_research": "The current building opened in 2020 (Wikipedia, district article); the 1922 Collegiate Gothic original was kept and refurbished with new gyms for the high school and middle school (Wikipedia; TMP Architecture project page mentions the new Bulldog Concourse joining old and new). Colours maroon and gray. The 1922 block and its tower have 2016 LiDAR heights (11 m and about 21.5 m); the 2020 parts are traced from the OSIP aerial roofs (moved back for camera lean) at storey heights.",
  "centre": [
   -1740,
@@ -954,7 +954,7 @@
  "entrances": [],
  "signs": [
   {
-   "text": "BRIDGE CITY HIGH SCHOOL",
+   "text": "SILICA SPRINGS HIGH SCHOOL",
    "x": -1775,
    "y": -4841.8,
    "dir": [

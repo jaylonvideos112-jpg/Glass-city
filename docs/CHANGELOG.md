@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Rossford is now Silica Springs (town, was Furnace Hill) and Silica Springs High School (was Bridge City High): place and school names, bus route 6, phone map, campus sign, stadium end zone.
 * Maumee High is Stonebridge High School (Rapids), replacing Fallen Timbers (a real place).
 * Perrysburg High is Kingsferry High School (named after the town): school names, campus sign, stadium end zones.
 * School teams: an off-brand mascot and new colours for every high school, none matching the real school; real mascot and colours listed beside each (`source_data/school_teams.json`). Stadium end zones, trim and borders in the team colours, with the team word in an end zone. Hold On is the Ironmen (maroon and grey) to match the story canon.

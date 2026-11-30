@@ -1,5 +1,5 @@
 {
- "name": "Rossford stadium (Bridge City High)",
+ "name": "Rossford stadium (Silica Springs High)",
  "_research": "Turf field with grey end zones patterned with maroon diamonds and a maroon border (OSIP aerial); big aluminium home grandstand with a press box on the north-west side (built after the 2016 LiDAR, so its size is measured from the aerial).",
  "frame": {
   "origin": [
@@ -70,7 +70,7 @@
   45.72
  ],
  "endzones": [
-  "BRIDGE CITY",
+  "SILICA SPRINGS",
   "TROLLS"
  ],
  "endzone_fill": "#4682b4",
