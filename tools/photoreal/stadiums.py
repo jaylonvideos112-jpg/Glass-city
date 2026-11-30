@@ -118,7 +118,7 @@ def build_stadium(S):
                 Q = [P(a0 - hw * side, bc + hh * side, 0), P(a0 + hw * side, bc + hh * side, 0), P(a0 + hw * side, bc - hh * side, 0), P(a0 - hw * side, bc - hh * side, 0)]
                 Q = [(x, y, TZ(x, y) + 0.136) for x, y, _ in Q]
                 _decal(f_, "yard_%d" % yd, Q)
-    # end-zone lettering (owner, 2026-11-29: "Northwood rangers only"): NORTHWOOD in one end zone, RANGERS in the other,
+    # end-zone lettering: town in the north end zone, team in the south (in game: GATESBORO / GEMINIS, owner 2026-11-30),
     # white slab-serif letters on navy end zones (as in the 2026 aerial photo), read from midfield; nothing else painted on the field
     for a_c, word in zip((-(L - 4.572), L - 4.572), S.get("endzones", ["NORTHWOOD", "RANGERS"])):
         f_ = os.path.join(ND, "ez_%s_%s.png" % (word, S["colors"]["navy"][1:]))

@@ -201,7 +201,7 @@
   -5630.0
  ],
  "endzones": [
-  "RANGERS",
+  "GEMINIS",
   "GATESBORO"
  ],
  "endzone_fill": "#26163f",
@@ -219,5 +219,6 @@
  ],
  "_measured": "aerial check 2026-11-30: field sideline-to-sideline 414 px = 48.77 m (0.118 m/px), track inner edges 63 m apart (R 31.5), 8 lanes; home bleachers -5546.5..-5610.5",
  "logo_letter": "G",
- "_ingame": "Northwood is GATESBORO in the game (README place-name table); the field shows GATESBORO / RANGERS and a G shield"
+ "_ingame": "Northwood is GATESBORO in the game; the team is the Gatesboro Geminis (owner, 2026-11-30), purple and silver. Field shows GATESBORO / GEMINIS and a G shield",
+ "team": "Gatesboro Geminis"
 }
