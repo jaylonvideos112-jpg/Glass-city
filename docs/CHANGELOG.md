@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Cornerstone Christian (Emmanuel Christian) built by hand; every high school is now hand-built.
 * Glass City Early College (Driscoll Center) built by hand.
 * Glass City School for the Arts (TSA) built by hand: the Willys-Overland finishing plant.
 * Glass City Tech (DeVilbiss / TTA) built by hand: Colonial brick, portico (campus `porticos`), cupola.
