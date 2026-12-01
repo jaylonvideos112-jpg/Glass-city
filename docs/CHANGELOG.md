@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Axton Wayne (Anthony Wayne) suspension bridge built by hand: `landmarks/awb_bridge.json` + generic `build_suspension()` in bridges.py (LiDAR deck profile, tower positions and cable sag; sky-blue towers with arched lattice struts, paired suspenders, through plate girders, Warren deck trusses, girder approaches, anchorage houses); painted steel gets rust streaks.
 * Heron Memorial Glass City Skyway built by hand: new `tools/photoreal/bridges.py` + `landmarks/skyway_bridge.json` (LiDAR deck profile, twin box girders, barriers and rails, light poles, octagonal piers, glass-striped pylon with pyramid top, 20 stays through pylon cradles, delta frames); bridge concrete gets the dirt pass.
 * Cars #13 and #14 built: Bulward Haul 1500 (2002-08 style) and Corvane Drifter (2011-16 compact sedan style).
 * Cars #11 and #12 built: Overmark Grand Ridgeback 2011-21 and 2005-10 styles (fleet_cars.py `overmark_ridgeback`, `overmark_ridgeback_05`).

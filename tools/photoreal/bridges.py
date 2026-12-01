@@ -243,12 +243,213 @@ def _build_pylon(B, S, L, Z, pc, pu, zdeck):
                 _b_cyl(B, MAT_BCON, (A3[0], A3[1], zd - 0.5), edge, 0.25, 6)
 
 
+def _sus_cable_z(S, s, Z):
+    """main cable height at chainage s (main span parabola, straight-ish side spans down to the anchorage houses)"""
+    t1, t2 = S["towers"]; sm = (t1 + t2) / 2; h = (t2 - t1) / 2
+    if t1 <= s <= t2:
+        return S["cable_mid_z"] + (S["saddle_z"] - S["cable_mid_z"]) * ((s - sm) / h) ** 2
+    if s < t1: a, f = t1 - S["side_span"], (s - (t1 - S["side_span"])) / S["side_span"]
+    else: a, f = t2 + S["side_span"], ((t2 + S["side_span"]) - s) / S["side_span"]
+    za = Z(a) + 6.0
+    return za + (S["saddle_z"] - za) * f - 1.6 * 4 * f * (1 - f)
+
+
+def build_suspension(S):
+    keep = area.buffer(S.get("margin", 200))
+    L = LineString(S["pts"]); step = S["step"]
+    Z = lambda s: _b_prof(S["profile"], step, s)
+    t1, t2 = S["towers"]; a1, a2 = t1 - S["side_span"], t2 + S["side_span"]
+    RH, CH, WH = S["road_half"], S["cable_half"], S["walk_half"]
+    B = MB()
+    MAT_AWB = S.get("_mat")
+
+    def P(s, t, dz):
+        c, u = _b_frame(L, s); return (c[0] - u[1] * t, c[1] + u[0] * t, Z(s) + dz)
+    ss = [i * 3.0 for i in range(int(L.length // 3.0) + 1)] + [L.length]
+    ss = [s for s in ss if keep.contains(Point(P(s, 0, 0)[:2]))]
+    if len(ss) < 2: return
+
+    def runs(lo, hi, st=3.0):
+        r = [s for s in ss if lo <= s <= hi]
+        return r if len(r) > 1 else []
+
+    def sweep(m, ring, r):
+        if len(r) > 1: _b_loft(B, m, [[P(s, t, dz) for t, dz in ring] for s in r])
+    # ---------------------------------------------------------------- deck, sidewalks, paint, railings
+    sweep(MAT_BCON, [(-RH, 0), (RH, 0), (RH, -0.45), (-RH, -0.45)], ss)
+    for sg in (-1, 1):
+        sweep(MAT_SIDE, [(sg * (CH + 0.45), 0.2), (sg * WH, 0.2), (sg * WH, -0.3), (sg * (CH + 0.45), -0.3)], ss)
+        sweep(MAT_BCON, [(sg * RH, 0.0), (sg * (RH + 0.25), 0.0), (sg * (RH + 0.25), 0.22), (sg * RH, 0.15)], ss)   # curb
+        sweep(MAT_BCON, [(sg * (RH + 0.25), -0.45), (sg * (CH + 0.45), -0.45), (sg * (CH + 0.45), 0.0), (sg * (RH + 0.25), 0.0)], ss)
+        # outer railing: top rail, bottom rail, pickets every 0.3 m, posts every 2.4 m
+        for hz in (0.32, 1.12):
+            sweep(MAT_AWB, [(sg * (WH - 0.1) + dt, hz + dz) for dt, dz in ((-0.04, -0.04), (0.04, -0.04), (0.04, 0.04), (-0.04, 0.04))], ss)
+        s = ss[0]
+        while s < ss[-1]:
+            c = P(s, sg * (WH - 0.1), 0.2); _, u = _b_frame(L, s)
+            if abs((s / 2.4) - round(s / 2.4)) < 0.07: _b_box(B, MAT_AWB, c[:2], u, 0.07, 0.07, c[2], c[2] + 1.0)
+            else: _b_box(B, MAT_AWB, c[:2], u, 0.012, 0.012, c[2] + 0.12, c[2] + 0.92)
+            s += 0.3
+        # light poles every 40 m on the girder line (sidewalk side)
+        s = math.ceil(ss[0] / 40.0) * 40.0
+        while s < ss[-1]:
+            b0 = P(s, sg * (CH + 0.7), 0.2); b1 = P(s, sg * (CH + 0.7), 9.0); a_ = P(s, sg * (CH - 1.6), 9.3)
+            _b_cyl(B, MAT_AWB, b0, b1, 0.1, 8); _b_cyl(B, MAT_AWB, (b1[0], b1[1], b1[2] - 0.2), a_, 0.05, 6)
+            _, u = _b_frame(L, s); acr = (-u[1], u[0])
+            _b_box(B, MAT_POLEB, a_[:2], acr, 0.4, 0.16, a_[2] - 0.12, a_[2] + 0.02)
+            _b_box(B, MAT_BLED, a_[:2], acr, 0.32, 0.1, a_[2] - 0.13, a_[2] - 0.12)
+            s += 40.0
+    V, F = [], []
+    for s in ss:
+        o = len(V); V += [P(s, -RH + 0.05, 0.02), P(s, RH - 0.05, 0.02)]
+        if o: F.append([o - 2, o - 1, o + 1, o])
+    B.add(MAT_ASPH, V, F)
+    for t0, mt, dash in ((-0.12, MAT_BPAINT_Y, False), (0.12, MAT_BPAINT_Y, False), (-4.1, MAT_BPAINT_W, True), (4.1, MAT_BPAINT_W, True),
+                         (-RH + 0.35, MAT_BPAINT_W, False), (RH - 0.35, MAT_BPAINT_W, False)):
+        V, F = [], []
+        for a_, b_ in zip(ss, ss[1:]):
+            if dash and (a_ % 12.0) >= 3.0: continue
+            o = len(V); V += [P(a_, t0 - 0.06, 0.035), P(a_, t0 + 0.06, 0.035), P(b_, t0 + 0.06, 0.035), P(b_, t0 - 0.06, 0.035)]
+            F.append([o, o + 1, o + 2, o + 3])
+        if V: B.add(mt, V, F)
+    # ---------------------------------------------------------------- suspended spans: through plate girders, floor beams
+    sus = runs(a1, a2)
+    for sg in (-1, 1):
+        sweep(MAT_AWB, [(sg * CH - 0.2, -1.7), (sg * CH + 0.2, -1.7), (sg * CH + 0.2, 2.1), (sg * CH - 0.2, 2.1)], sus)
+        sweep(MAT_AWB, [(sg * CH - 0.45, 2.1), (sg * CH + 0.45, 2.1), (sg * CH + 0.45, 2.3), (sg * CH - 0.45, 2.3)], sus)
+        sweep(MAT_AWB, [(sg * CH - 0.45, -1.9), (sg * CH + 0.45, -1.9), (sg * CH + 0.45, -1.7), (sg * CH - 0.45, -1.7)], sus)
+    if sus:
+        s = sus[0]
+        while s < sus[-1]:
+            _, u = _b_frame(L, s)
+            for sg in (-1, 1):
+                for side in (-1, 1):        # web stiffeners, both faces
+                    c = P(s, sg * CH + side * 0.26, 0)
+                    _b_box(B, MAT_AWB, c[:2], u, 0.1, 0.06, c[2] - 1.7, c[2] + 2.1)
+            if abs((s - a1) / S["hanger_step"] - round((s - a1) / S["hanger_step"])) < 0.13:
+                c = P(s, 0, 0); _b_box(B, MAT_AWB, c[:2], (-u[1], u[0]), WH - 0.3, 0.25, c[2] - 1.6, c[2] - 0.45)   # floor beam
+            s += 1.5
+    # ---------------------------------------------------------------- approaches: deck plate girders / Warren deck trusses + bents
+    tr = S["truss_spans"] * S["truss_len"]
+    for lo, hi, nsp in ((0, a1 - tr, S["west_spans"]), (a2 + tr, L.length, S["east_spans"])):
+        r = runs(lo, hi)
+        for tg in (-7.5, -2.5, 2.5, 7.5):
+            sweep(MAT_AWB, [(tg - 0.25, -0.45), (tg + 0.25, -0.45), (tg + 0.25, -2.7), (tg - 0.25, -2.7)], r)
+            sweep(MAT_AWB, [(tg - 0.35, -2.9), (tg + 0.35, -2.9), (tg + 0.35, -2.7), (tg - 0.35, -2.7)], r)
+        for i in range(1, nsp):
+            s = lo + (hi - lo) * i / nsp
+            if not keep.contains(Point(P(s, 0, 0)[:2])): continue
+            c, u = _b_frame(L, s); g = TZ(*c); zc = Z(s) - 2.9
+            if zc - g < 3.0: continue
+            for tc in (-6.0, 6.0):
+                q = P(s, tc, 0); _b_box(B, MAT_BPIER, q[:2], u, 0.8, 0.8, g - 0.5, zc - 1.5)
+            _b_box(B, MAT_BPIER, c, (-u[1], u[0]), 10.0, 0.9, zc - 1.5, zc)
+    for lo, hi in ((a1 - tr, a1), (a2, a2 + tr)):
+        r = runs(lo, hi)
+        for tg in (-7.0, 7.0):
+            sweep(MAT_AWB, [(tg - 0.35, -0.5), (tg + 0.35, -0.5), (tg + 0.35, -1.1), (tg - 0.35, -1.1)], r)      # top chord
+            sweep(MAT_AWB, [(tg - 0.35, -6.0), (tg + 0.35, -6.0), (tg + 0.35, -6.6), (tg - 0.35, -6.6)], r)      # bottom chord
+            k, s = 0, lo
+            while s < hi - 0.1:                                                                             # Warren diagonals
+                s1 = min(hi, s + 5.0)
+                if keep.contains(Point(P(s, 0, 0)[:2])):
+                    A_ = P(s, tg, -0.8 if k % 2 == 0 else -6.3); B_ = P(s1, tg, -6.3 if k % 2 == 0 else -0.8)
+                    _b_cyl(B, MAT_AWB, A_, B_, 0.22, 4)
+                k += 1; s = s1
+        for s in (lo, lo + S["truss_len"], hi):
+            if not keep.contains(Point(P(s, 0, 0)[:2])): continue
+            c, u = _b_frame(L, s); g = TZ(*c)
+            if Z(s) - 6.6 - g > 1.0: _b_box(B, MAT_BPIER, c, u, 1.6, 9.5, g - 0.5, Z(s) - 6.6)
+    # ---------------------------------------------------------------- anchorage houses
+    for sa, sgn in ((a1, -1), (a2, 1)):
+        c, u = _b_frame(L, sa)
+        if not keep.contains(Point(c)): continue
+        g = TZ(*c); z = Z(sa)
+        _b_loft(B, MAT_BPIER, [_b_place(c, u, _b_chamf(9.0, WH + 1.0, 1.0), g - 1.0), _b_place(c, u, _b_chamf(9.0, WH + 1.0, 1.0), z - 0.5)])
+        for sg in (-1, 1):
+            q = P(sa + sgn * 2.0, sg * CH, 0)
+            _b_loft(B, MAT_BPIER, [_b_place(q[:2], u, _b_chamf(6.0, 0.75, 0.2), z), _b_place(q[:2], u, _b_chamf(6.0, 0.75, 0.2), z + 6.5),
+                                   _b_place(q[:2], u, _b_chamf(4.5, 0.6, 0.2), z + 8.0)])
+    # ---------------------------------------------------------------- towers (sky-blue riveted steel, lattice struts)
+    for st in (t1, t2):
+        c, u = _b_frame(L, st)
+        if not area.buffer(S.get("tower_margin", 700)).contains(Point(c)): continue
+        g = TZ(*c); zt = S["tower_top_z"]; zd = Z(st)
+        _b_loft(B, MAT_BPIER, [_b_place(c, u, _b_chamf(4.5, 14.0, 2.5), g - 2.0), _b_place(c, u, _b_chamf(4.5, 14.0, 2.5), 3.5),
+                               _b_place(c, u, _b_chamf(3.6, 13.0, 1.5), 4.5)])
+        legs = []
+        for sg in (-1, 1):
+            q = P(st, sg * CH, 0)[:2]
+            secs = [_b_place(q, u, _b_chamf(1.7, 1.25, 0.25), 4.5), _b_place(q, u, _b_chamf(1.25, 0.95, 0.2), zt - 2.0)]
+            _b_loft(B, MAT_AWB, secs)
+            for zb in range(6, int(zt - 3), 4):                                  # riveted splice bands
+                f_ = (zb - 4.5) / (zt - 6.5)
+                _b_loft(B, MAT_AWB, [_b_place(q, u, _b_chamf(1.7 - 0.45 * f_ + 0.06, 1.25 - 0.3 * f_ + 0.06, 0.25), zb),
+                                     _b_place(q, u, _b_chamf(1.7 - 0.45 * f_ + 0.06, 1.25 - 0.3 * f_ + 0.06, 0.25), zb + 0.35)])
+            _b_loft(B, MAT_AWB, [_b_place(q, u, _b_chamf(1.6, 1.2, 0.2), zt - 2.0), _b_place(q, u, _b_chamf(1.6, 1.2, 0.2), zt - 0.6),
+                                 _b_place(q, u, _b_chamf(0.9, 0.7, 0.1), zt)])  # saddle house
+            legs.append(q)
+        acr = (-u[1], u[0])
+
+        def strut(z0, z1, rise):
+            """latticed strut between the legs: arched top and bottom chords, X lattice between"""
+            n = 12; pts = []
+            for i in range(n + 1):
+                f = i / n; t = -CH + 1.0 + (2 * CH - 2.0) * f; a = rise * 4 * f * (1 - f)
+                pts.append((t, z0 + a, z1 + a))
+            for i in range(n):
+                (ta, b0, t0_), (tb, b1, t1_) = pts[i], pts[i + 1]
+                for zz0, zz1 in ((b0, b1), (t0_, t1_)):
+                    for du in (-0.55, 0.55):
+                        A_ = (c[0] + acr[0] * ta + u[0] * du, c[1] + acr[1] * ta + u[1] * du, zz0)
+                        B_ = (c[0] + acr[0] * tb + u[0] * du, c[1] + acr[1] * tb + u[1] * du, zz1)
+                        _b_cyl(B, MAT_AWB, A_, B_, 0.2, 4)
+                for du in (-0.55, 0.55):
+                    for (za, zb_) in ((b0 + 0.2, t1_ - 0.2), (t0_ - 0.2, b1 + 0.2)):
+                        A_ = (c[0] + acr[0] * ta + u[0] * du, c[1] + acr[1] * ta + u[1] * du, za)
+                        B_ = (c[0] + acr[0] * tb + u[0] * du, c[1] + acr[1] * tb + u[1] * du, zb_)
+                        _b_cyl(B, MAT_AWB, A_, B_, 0.07, 4)
+        strut(zd + 6.8, zd + 9.6, 0.9)
+        strut(zt - 8.5, zt - 4.0, 0.9)
+        strut(zd - 9.0, zd - 3.0, 0.0)
+    # ---------------------------------------------------------------- main cables + paired suspenders
+    lo_, hi_ = max(a1, ss[0]), min(a2, ss[-1])
+    if hi_ > lo_:
+        for sg in (-1, 1):
+            s = lo_; prev = None
+            while True:
+                q = P(s, sg * CH, 0); p3 = (q[0], q[1], _sus_cable_z(S, s, Z))
+                if prev: _b_cyl(B, MAT_AWB, prev, p3, 0.2, 10)
+                prev = p3
+                if s >= hi_: break
+                s = min(hi_, s + 2.0)
+        k0 = math.ceil((lo_ - a1) / S["hanger_step"])
+        s = a1 + k0 * S["hanger_step"]
+        while s <= hi_:
+            if min(abs(s - t1), abs(s - t2), abs(s - a1), abs(s - a2)) > 2.0:
+                for sg in (-1, 1):
+                    zc = _sus_cable_z(S, s, Z) - 0.2
+                    for du in (-0.22, 0.22):
+                        q = P(s + du, sg * CH, 2.3)
+                        if zc - q[2] > 0.3: _b_cyl(B, MAT_HANGER, q, (q[0], q[1], zc), 0.03, 5)
+            s += S["hanger_step"]
+    B.done(S["key"], "bridge")
+
+
 _BR_DONE = []
+MAT_HANGER = plain_mat("hanger_rope", "", (0.12, 0.13, 0.13), 0.5, 0.8, 1.0)
+MAT_POLEB = plain_mat("bridge_pole_head", "", (0.05, 0.05, 0.055), 0.5, 0.6, 1.0)
 for _f in sorted(_bglob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "landmarks", "*_bridge.json"))):
     _S = _bj.load(open(_f))
-    _cov = unary_union([LineString(_S[k]["pts"]).buffer(5) for k in ("nb", "sb")])
+    _lines = [LineString(_S[k]["pts"]) for k in ("nb", "sb") if k in _S] or [LineString(_S["pts"])]
+    _cov = unary_union([l_.buffer(_S.get("cover_buf", 5)) for l_ in _lines])
     if not _cov.intersects(area.buffer(_S.get("pylon_margin", 700))): continue
     bridges[:] = [b_ for b_ in bridges if not _cov.contains(b_[0])]
     if _S["key"] == "skyway": build_skyway(_S)
+    elif _S.get("kind") == "suspension":
+        if "MAT_AWB" not in globals():
+            MAT_AWB = plain_mat("awb_skyblue", "", tuple(_S.get("paint", (0.3, 0.5, 0.62))), 0.55, 0.4, 1.0)
+        _S["_mat"] = MAT_AWB
+        build_suspension(_S)
     _BR_DONE.append(_S["key"])
 print("photoreal bridges:", _BR_DONE)
