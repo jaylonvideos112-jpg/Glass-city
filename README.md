@@ -3761,6 +3761,8 @@ Changes to the development bible made by the project owner. The latest explicit 
 
 - 2026-12-01: Freight-car graffiti is generated, never sourced: invented syllable words (block-listed), letter styles from plain bold fonts bent by code, so no real writer's name, crew or piece is copied (owner's rule against copying art).
 
+- 2026-12-01 (owner): "I want map finished before I bring it into godot": the photoreal map is finished in Blender area by area first; the Godot conversion waits until the whole map is done.
+
 ## 28. Changelog (full feature history) (`docs/CHANGELOG.md`, inlined)
 
 ### Changelog

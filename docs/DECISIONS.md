@@ -37,3 +37,5 @@ Changes to the development bible made by the project owner. The latest explicit 
 - 2026-12-01: Weiler Homes rows in the photoreal tile builder reuse the hand-matched `weiler_row` typology from the old pilot (copied into `weiler.py`) instead of the generic building; buff brick is Poly Haven `yellow_brick` lightly warmed, because `brick_wall_07` with the pilot tint renders orange under build_downtown materials.
 
 - 2026-12-01: Freight-car graffiti is generated, never sourced: invented syllable words (block-listed), letter styles from plain bold fonts bent by code, so no real writer's name, crew or piece is copied (owner's rule against copying art).
+
+- 2026-12-01 (owner): "I want map finished before I bring it into godot": the photoreal map is finished in Blender area by area first; the Godot conversion waits until the whole map is done.
