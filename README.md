@@ -501,6 +501,7 @@ The owner moved to a new Claude account. Everything below is the state at handof
      - #3 Halden Workhorse 150 (2009–14 style: three-bar grille, running boards), #4 Halden Workhorse 150 (2004–08 style: egg-crate grille, bonnet set between the fenders, tube steps), #5 Corvane Stockman 1500 (1999–2006 style: softer, split lamps, body-colour grille bar, smooth arches); ~12k tris each;
      - #6 Overmark Trailhand (2007–18 4-door off-roader style: hardtop, round lamps in an original slotted panel, flat flares, spare on the tailgate), #7 Swerve Grand Convoy (2008–20 minivan style: sliding-door track, tall hatch lamps, roof rails);
      - #8 Bulward Haul 1500 (2009–18 full-size crew-cab style: the tallest bonnet with a raised centre dome, a big chrome grille of slim bars and a centre bar with an original chevron badge (no crosshair), square lamp pods with twin projectors, two-tier chrome bumper, running boards), ~13.7k tris;
+     - #9 Halden Fairway (2006–12 mid-size sedan style: wedgy three-box, the Halden three-bar chrome grille in a black frame, swept headlamps, black lower intake with round fogs, tall wraparound taillamps, chrome deck strip), ~26k tris;
    - pickups share one builder, `pickup(P, front_fn, rear_fn)` with `PICKUP` defaults (size, axle, belt, cowl, cab, rake, bonnet dome, flare shape, steps, taillamps); each model only writes its front end;
    - how it plugs in: `fleet_cars.py` writes `assets/models/fleet/fleet_models.json` (glb, size, axle, wheel radius, ranks covered). `traffic.gd` `fleet_types()` turns each into a roster entry whose share = its ranks' `toledo_fleet.json` weight; the generic roster shrinks by the same total. Wheels use the model's own axle and radius (`wheel_r`, `axle_f`). Test: `toledo_fleet_models_load`;
    - lofted bodies (sedans, SUVs…) reuse `cars.py`'s loft (`build_body`, now importable, with a per-model `axle`), then `conform()` lays lamps, grilles, badges and glass as patches projected onto the curved surface (clean outlines, no stair-stepped glass);
@@ -3746,6 +3747,7 @@ Changes to the development bible made by the project owner. The latest explicit 
 ### Changelog
 
 #### Photoreal Blender map pilot (2026-11-28)
+* Car #9 built: Halden Fairway (2006-12 mid-size sedan style), fleet_cars.py `halden_fairway`.
 * Car #8 built: Bulward Haul 1500 (2009-18 style), in traffic and parked at its real share (fleet_cars.py `bulward_haul`).
 * Cornerstone Christian (Emmanuel Christian) built by hand; every high school is now hand-built.
 * Glass City Early College (Driscoll Center) built by hand.

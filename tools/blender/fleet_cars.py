@@ -892,6 +892,48 @@ def corvane_dutchess():
     return dict(L=L, W=W, H=H, axles=(L * p["axle"], -L * p["axle"]), wr=p["wr"], wz=p["wr"], tyre_w=0.23)
 
 
+def halden_fairway():
+    """Halden Fairway, 2006-12 mid-size front-drive sedan style (fleet rank 9): a crisp, wedgy three-box with a
+    short overhang, the Halden three-bar chrome grille in a body-colour frame, swept angular headlamps that run back
+    into the fenders, a black lower intake with round fogs, a short high deck and tall wraparound taillamps."""
+    L, W, H = 4.83, 1.83, 1.45
+    p = dict(size=(L, W, H), belt=0.64, sill=0.31, tum=0.15, wr=0.33, axle=0.282, pillars=[-0.06],
+             top=[(0.5, 0.55), (0.47, 0.61), (0.32, 0.665), (0.2, 0.685), (0.04, 1.0), (-0.2, 0.99), (-0.33, 0.745),
+                  (-0.46, 0.735), (-0.5, 0.65)])
+    REF[:] = [0.0, 0.0, 1.0]
+    lofted("car_body", p)
+    glasshouse(p, [-0.06], ws_w=(0.72, 0.6), rw_w=(0.66, 0.56))
+    head = poly_round([(0.42, 0.76), (0.78, 0.725), (0.84, 0.77), (0.82, 0.83), (0.44, 0.86)], 0.025)
+    both(lambda q: conform("headlamp", q, "front", "head", 0.008, 0.02), head)
+    both(lambda q: conform("lamp_bezel", q, "front", "trim", 0.004, 0.02), poly_round([(0.405, 0.75), (0.79, 0.713), (0.855, 0.765),
+                                                                                    (0.835, 0.84), (0.425, 0.872)], 0.03))
+    both(lambda q: conform("lamp_inner", q, "front", "chrome", 0.012, 0.01), rrect(0.5, 0.775, 0.64, 0.83, 0.025))
+    conform("grille_frame", rrect(-0.38, 0.7, 0.38, 0.87, 0.03), "front", "trim", 0.008, 0.02)
+    for z in (0.725, 0.78, 0.835):                         # the three Halden bars
+        conform("grille_bar", rrect(-0.36, z - 0.016, 0.36, z + 0.016, 0.012), "front", "chrome", 0.014, 0.01, 0.03)
+    conform("badge", [(0.055 * math.cos(math.radians(a)) * 1.7, 0.78 + 0.055 * math.sin(math.radians(a)) * 0.6) for a in range(0, 360, 30)],
+            "front", "chrome", 0.02, 0.006, 0.02)
+    conform("intake", poly_round([(-0.55, 0.40), (0.55, 0.40), (0.48, 0.6), (-0.48, 0.6)], 0.04), "front", "trim", 0.006, 0.03)
+    for z in (0.46, 0.53):
+        conform("intake_bar", [(-0.5, z), (0.5, z), (0.5, z + 0.012), (-0.5, z + 0.012)], "front", "trim", 0.011, 0.004, 0.04)
+    both(lambda q: conform("fog", q, "front", "head", 0.008, 0.02),
+         [(0.7 + 0.045 * math.cos(math.radians(a)), 0.48 + 0.045 * math.sin(math.radians(a))) for a in range(0, 360, 30)])
+    conform("chin", rrect(-0.75, 0.31, 0.75, 0.37, 0.02), "front", "trim", 0.006, 0.02)
+    both(lambda q: conform("taillamp", q, "rear", "tail", 0.008, 0.02), poly_round([(0.55, 0.79), (0.83, 0.8), (0.84, 0.97), (0.6, 0.975)], 0.03))
+    both(lambda q: conform("tail_inner", q, "rear", "chrome", 0.012, 0.006), rrect(0.62, 0.84, 0.76, 0.86, 0.008))
+    both(lambda q: conform("reverse", q, "rear", "head", 0.012, 0.01), rrect(0.62, 0.89, 0.7, 0.94, 0.01))
+    conform("deck_strip", rrect(-0.5, 0.93, 0.5, 0.95, 0.008), "rear", "chrome", 0.008, 0.015)
+    conform("badge_r", [(0.045 * math.cos(math.radians(a)) * 1.7, 0.985 + 0.045 * math.sin(math.radians(a)) * 0.6) for a in range(0, 360, 30)],
+            "rear", "chrome", 0.012, 0.006, 0.02)
+    conform("valance", rrect(-0.8, 0.31, 0.8, 0.39, 0.02), "rear", "trim", 0.006, 0.02)
+    plates(p, 0.0, 0.6, front=False)
+    cyl("exhaust", 0.03, 0.14, (0.5, -L / 2 + 0.09, 0.32), (math.pi / 2, 0, 0), "chrome", 14)
+    side_basics(p, door_seams=[0.8, -0.14, -0.92], handles=[-0.03, -0.8], mirror_y=0.86, mirror_z=0.98)
+    for sx, side in ((1, "right"), (-1, "left")):
+        conform("rub", rrect(-1.4, 0.5, 1.5, 0.535, 0.015), side, "trim", 0.006, 0.01, 0.05)
+    return dict(L=L, W=W, H=H, axles=(L * p["axle"], -L * p["axle"]), wr=p["wr"], wz=p["wr"], tyre_w=0.22)
+
+
 def haul_front(c):
     """Bulward Haul 1500 (2009-18 style): the 'big-rig' look: a tall, wide chrome grille stepped forward of the nose,
     split by four slim horizontal bars and one centre bar carrying a chevron badge (an original design: no crosshair),
@@ -946,9 +988,9 @@ def bulward_haul():
                        tail=(0.16, 0.80)), haul_front, haul_rear)
 
 
-MODELS = {"corvane_stockman": corvane_stockman, "corvane_dutchess": corvane_dutchess, "halden_workhorse": halden_workhorse, "halden_workhorse_04": halden_workhorse_04, "corvane_stockman_99": corvane_stockman_99, "overmark_trailhand": overmark_trailhand, "swerve_grand_convoy": swerve_grand_convoy, "bulward_haul": bulward_haul}
+MODELS = {"corvane_stockman": corvane_stockman, "corvane_dutchess": corvane_dutchess, "halden_workhorse": halden_workhorse, "halden_workhorse_04": halden_workhorse_04, "corvane_stockman_99": corvane_stockman_99, "overmark_trailhand": overmark_trailhand, "swerve_grand_convoy": swerve_grand_convoy, "bulward_haul": bulward_haul, "halden_fairway": halden_fairway}
 # which toledo_fleet.json ranks each model stands in for (same make/model/generation)
-RANKS = {"corvane_stockman": [1], "corvane_dutchess": [2], "halden_workhorse": [3], "halden_workhorse_04": [4], "corvane_stockman_99": [5], "overmark_trailhand": [6], "swerve_grand_convoy": [7], "bulward_haul": [8]}
+RANKS = {"corvane_stockman": [1], "corvane_dutchess": [2], "halden_workhorse": [3], "halden_workhorse_04": [4], "corvane_stockman_99": [5], "overmark_trailhand": [6], "swerve_grand_convoy": [7], "bulward_haul": [8], "halden_fairway": [9]}
 
 
 def write_manifest(info):

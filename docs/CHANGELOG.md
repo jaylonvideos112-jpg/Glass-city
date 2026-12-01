@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Car #9 built: Halden Fairway (2006-12 mid-size sedan style), fleet_cars.py `halden_fairway`.
 * Car #8 built: Bulward Haul 1500 (2009-18 style), in traffic and parked at its real share (fleet_cars.py `bulward_haul`).
 * Cornerstone Christian (Emmanuel Christian) built by hand; every high school is now hand-built.
 * Glass City Early College (Driscoll Center) built by hand.
