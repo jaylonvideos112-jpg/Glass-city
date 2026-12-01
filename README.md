@@ -3732,6 +3732,7 @@ Changes to the development bible made by the project owner. The latest explicit 
 ### Changelog
 
 #### Photoreal Blender map pilot (2026-11-28)
+* Zoo: quatrefoil medallions above the arches (arcade `quatrefoil`), smoother hip roofs (`cell` 0.75), aquarium sign shifted 7 m along its face.
 * Campus builder `arcade` (arched dark openings with pale trim along long walls); zoo's big stucco buildings use it.
 * Zoo amphitheatre tiers now render blue (roof colour, no parapet).
 * Zoo fifth pass: clerestories on the large red-roof buildings; irregular footprints use `hipgrid` roofs, fixing the oversized Carnivore Cafe roof. Rule: statues and art pieces are never copied (owner).

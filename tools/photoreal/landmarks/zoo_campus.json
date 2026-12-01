@@ -114,7 +114,8 @@
     "rise": 3.2,
     "color": "#8a3b2a",
     "pitch": 0.55,
-    "overhang": 0.4
+    "overhang": 0.4,
+    "cell": 0.75
    },
    "clerestory": true
   },
@@ -3149,7 +3150,8 @@
     "rise": 3.6,
     "color": "#4f8f86",
     "pitch": 0.55,
-    "overhang": 0.4
+    "overhang": 0.4,
+    "cell": 0.75
    }
   },
   {
@@ -3206,7 +3208,8 @@
     "rise": 3.0,
     "color": "#4f8f86",
     "pitch": 0.55,
-    "overhang": 0.4
+    "overhang": 0.4,
+    "cell": 0.75
    }
   },
   {
@@ -3263,7 +3266,8 @@
     "rise": 3.0,
     "color": "#4f8f86",
     "pitch": 0.55,
-    "overhang": 0.4
+    "overhang": 0.4,
+    "cell": 0.75
    }
   },
   {
@@ -5370,7 +5374,8 @@
     "rise": 1.4,
     "color": "#8a3b2a",
     "pitch": 0.55,
-    "overhang": 0.4
+    "overhang": 0.4,
+    "cell": 0.75
    }
   },
   {
@@ -5465,8 +5470,8 @@
  "signs": [
   {
    "text": "GLASS CITY ZOO & AQUARIUM",
-   "x": -3540.8,
-   "y": -3887.8,
+   "x": -3536.1380000000004,
+   "y": -3893.0220000000004,
    "dir": [
     -0.746,
     -0.666

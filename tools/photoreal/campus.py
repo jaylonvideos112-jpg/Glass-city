@@ -63,6 +63,14 @@ def build_campus(C):
                     pts = [(-w_ / 2, 0.0)] + [(-w_ / 2, h_ - w_ / 2)] + [(math.cos(math.pi - math.pi * k / 8) * w_ / 2, h_ - w_ / 2 + math.sin(math.pi * k / 8) * w_ / 2) for k in range(1, 8)] + [(w_ / 2, h_ - w_ / 2), (w_ / 2, 0.0)]
                     P3 = [(cx + ux * a + nx * off, cy + uy * a + ny * off, G + 0.15 + z) for a, z in pts]
                     for k in range(1, len(P3) - 1): B.add(m_, [P3[0], P3[k], P3[k + 1]], [[0, 1, 2]])
+                def _quatre(m_, cx, cy, nx, ny, ux, uy, zc, off):      # four-lobed (quatrefoil) medallion
+                    for da, dz in ((0.34, 0), (-0.34, 0), (0, 0.34), (0, -0.34)):
+                        for k in range(10):
+                            a0, a1 = 2 * math.pi * k / 10, 2 * math.pi * (k + 1) / 10; r_ = 0.36
+                            P3 = [(cx + ux * (da + r_ * math.cos(a)) + nx * off, cy + uy * (da + r_ * math.cos(a)) + ny * off, G + zc + dz + r_ * math.sin(a)) for a in (None,)] if False else None
+                            c3 = (cx + ux * da + nx * off, cy + uy * da + ny * off, G + zc + dz)
+                            pa = (c3[0] + ux * r_ * math.cos(a0), c3[1] + uy * r_ * math.cos(a0), c3[2] + r_ * math.sin(a0)); pb = (c3[0] + ux * r_ * math.cos(a1), c3[1] + uy * r_ * math.cos(a1), c3[2] + r_ * math.sin(a1))
+                            B.add(m_, [c3, pa, pb], [[0, 1, 2]])
                 for ring in [pg.exterior]:
                     cs = list(ring.coords)
                     for (ax_, ay_), (bx_, by_) in zip(cs, cs[1:]):
@@ -74,6 +82,7 @@ def build_campus(C):
                             t_ = (L_ - (nb - 1) * asp) / 2 + k * asp
                             _arch(sm_, ax_ + ux * t_, ay_ + uy * t_, ux, uy, nx, ny, aw + 0.7, ah + 0.35, 0.04)
                             _arch(am_, ax_ + ux * t_, ay_ + uy * t_, ux, uy, nx, ny, aw, ah, 0.07)
+                            if AR.get("quatrefoil", True) and h - (ah + 0.15) >= 1.9: _quatre(am_, ax_ + ux * t_, ay_ + uy * t_, nx, ny, ux, uy, 0.15 + ah + (h - ah - 0.15) / 2, 0.07)
             bs = b.get("base")
             if bs:                                   # proud plinth (split-face block / limestone)
                 bt, bti, bsz = _c_wall_mat(bs.get("wall", "precast"), key); bm_ = plain_mat("cp_base_%s_%d" % (key, i), bt, bti, 0.9, 0.0, bsz)
@@ -94,7 +103,7 @@ def build_campus(C):
                     zr = lambda x, y: G + h + rise * math.sqrt(max(0.0, 1 - (1 - min(1.0, bnd.distance(Point(x, y)) / rr_)) ** 2))
                 else:
                     zr = lambda x, y: G + h + min(rise, pitch * bnd.distance(Point(x, y)))
-                cell = 1.5; x0_, y0_, x1_, y1_ = p.bounds
+                cell = RF.get("cell", 1.5); x0_, y0_, x1_, y1_ = p.bounds
                 for gx in range(int(math.floor(x0_ / cell)), int(math.ceil(x1_ / cell))):
                     for gy in range(int(math.floor(y0_ / cell)), int(math.ceil(y1_ / cell))):
                         c_ = sbox(gx * cell, gy * cell, (gx + 1) * cell, (gy + 1) * cell)
