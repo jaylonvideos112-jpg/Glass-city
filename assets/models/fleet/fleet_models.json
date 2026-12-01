@@ -162,6 +162,24 @@
    ],
    "axle": 0.282,
    "wr": 0.33
+  },
+  {
+   "id": "overmark_freedom",
+   "glb": "fleet/car_overmark_freedom",
+   "make": "Overmark",
+   "model": "Freedom",
+   "family": "suv_box",
+   "years": "2002-2012",
+   "ranks": [
+    10
+   ],
+   "size": [
+    4.5,
+    1.82,
+    1.82
+   ],
+   "axle": 0.296,
+   "wr": 0.36
   }
  ]
 }

@@ -934,6 +934,42 @@ def halden_fairway():
     return dict(L=L, W=W, H=H, axles=(L * p["axle"], -L * p["axle"]), wr=p["wr"], wz=p["wr"], tyre_w=0.22)
 
 
+def overmark_freedom():
+    """Overmark Freedom, 2002-12 compact SUV style (fleet rank 10): a short, tall, upright box: short bonnet, steep
+    windscreen, long flat roof with rails, near-vertical tail with a swing-out gate carrying the spare. Overmark family
+    face: round lamps in the original slotted body-colour panel (no seven-slot grille). Black lower cladding."""
+    L, W, H = 4.5, 1.82, 1.82
+    p = dict(size=(L, W, H), belt=0.66, sill=0.36, tum=0.1, wr=0.36, axle=0.296, pillars=[-0.02, -0.3],
+             top=[(0.5, 0.5), (0.47, 0.6), (0.3, 0.645), (0.2, 0.67), (0.07, 0.985), (-0.44, 1.0), (-0.485, 0.96), (-0.5, 0.6)])
+    REF[:] = [0.0, 0.0, 1.2]
+    lofted("car_body", p)
+    glasshouse(p, [-0.02, -0.3], ws_w=(0.74, 0.66), rw_w=(0.66, 0.6))
+    for sx in (-1, 1):                                       # round lamps in chrome rings
+        conform("lamp_ring", [(sx * 0.5 + 0.105 * math.cos(math.radians(a)), 0.78 + 0.105 * math.sin(math.radians(a))) for a in range(0, 360, 20)],
+                "front", "chrome", 0.008, 0.02)
+        conform("lamp", [(sx * 0.5 + 0.085 * math.cos(math.radians(a)), 0.78 + 0.085 * math.sin(math.radians(a))) for a in range(0, 360, 20)],
+                "front", "head", 0.014, 0.012)
+        conform("park", rrect(sx * 0.5 - 0.06, 0.62, sx * 0.5 + 0.06, 0.66, 0.015), "front", "tail", 0.01, 0.01)
+    for i in range(5):                                       # the original Overmark slots
+        z = 0.64 + i * 0.05
+        conform("slot", rrect(-0.3, z, 0.3, z + 0.028, 0.012), "front", "trim", 0.008, 0.01, 0.03)
+    conform("badge", rrect(-0.06, 0.92, 0.06, 0.95, 0.01), "front", "chrome", 0.01, 0.01)
+    conform("bumper_f", rrect(-0.88, 0.34, 0.88, 0.56, 0.04), "front", "trim", 0.01, 0.03)
+    both(lambda q: conform("fog", q, "front", "head", 0.012, 0.01), [(0.68 + 0.04 * math.cos(math.radians(a)), 0.44 + 0.04 * math.sin(math.radians(a))) for a in range(0, 360, 30)])
+    both(lambda q: conform("taillamp", q, "rear", "tail", 0.008, 0.02), rrect(0.68, 0.7, 0.84, 1.05, 0.03))
+    conform("bumper_r", rrect(-0.88, 0.34, 0.88, 0.55, 0.04), "rear", "trim", 0.01, 0.03)
+    conform("gate_handle", rrect(-0.12, 0.93, 0.12, 0.96, 0.01), "rear", "chrome", 0.01, 0.01)
+    plates(p, 0.0, 0.6, front=False)
+    yr = -L / 2
+    cyl("spare", 0.34, 0.24, (0.0, yr - 0.1, 1.08), (math.pi / 2, 0, 0), "trim", 32, 0.04)      # spare on the swing gate
+    cyl("spare_cover", 0.3, 0.03, (0.0, yr - 0.225, 1.08), (math.pi / 2, 0, 0), "trim", 32, 0.01)
+    side_basics(p, door_seams=[0.62, -0.05, -0.82], handles=[0.0, -0.78], mirror_y=0.62, mirror_z=1.12)
+    for sx, side in ((1, "right"), (-1, "left")):
+        conform("cladding", rrect(-2.0, 0.36, 2.0, 0.5, 0.02), side, "trim", 0.008, 0.02, 0.05)
+        box("roof_rail", min(sx * 0.66, sx * 0.72), max(sx * 0.66, sx * 0.72), -L / 2 + 0.35, 0.55, H - 0.01, H + 0.05, "trim", 0.015)
+    return dict(L=L, W=W, H=H, axles=(L * p["axle"], -L * p["axle"]), wr=p["wr"], wz=p["wr"], tyre_w=0.24)
+
+
 def haul_front(c):
     """Bulward Haul 1500 (2009-18 style): the 'big-rig' look: a tall, wide chrome grille stepped forward of the nose,
     split by four slim horizontal bars and one centre bar carrying a chevron badge (an original design: no crosshair),
@@ -988,9 +1024,9 @@ def bulward_haul():
                        tail=(0.16, 0.80)), haul_front, haul_rear)
 
 
-MODELS = {"corvane_stockman": corvane_stockman, "corvane_dutchess": corvane_dutchess, "halden_workhorse": halden_workhorse, "halden_workhorse_04": halden_workhorse_04, "corvane_stockman_99": corvane_stockman_99, "overmark_trailhand": overmark_trailhand, "swerve_grand_convoy": swerve_grand_convoy, "bulward_haul": bulward_haul, "halden_fairway": halden_fairway}
+MODELS = {"corvane_stockman": corvane_stockman, "corvane_dutchess": corvane_dutchess, "halden_workhorse": halden_workhorse, "halden_workhorse_04": halden_workhorse_04, "corvane_stockman_99": corvane_stockman_99, "overmark_trailhand": overmark_trailhand, "swerve_grand_convoy": swerve_grand_convoy, "bulward_haul": bulward_haul, "halden_fairway": halden_fairway, "overmark_freedom": overmark_freedom}
 # which toledo_fleet.json ranks each model stands in for (same make/model/generation)
-RANKS = {"corvane_stockman": [1], "corvane_dutchess": [2], "halden_workhorse": [3], "halden_workhorse_04": [4], "corvane_stockman_99": [5], "overmark_trailhand": [6], "swerve_grand_convoy": [7], "bulward_haul": [8], "halden_fairway": [9]}
+RANKS = {"corvane_stockman": [1], "corvane_dutchess": [2], "halden_workhorse": [3], "halden_workhorse_04": [4], "corvane_stockman_99": [5], "overmark_trailhand": [6], "swerve_grand_convoy": [7], "bulward_haul": [8], "halden_fairway": [9], "overmark_freedom": [10]}
 
 
 def write_manifest(info):
