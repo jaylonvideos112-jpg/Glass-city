@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Craig Memorial bascule bridge built by hand: `landmarks/craig_bridge.json` + `build_girder_bascule()` (deck-girder approaches on wall piers and bents, trunnion piers with platforms and houses, open-grid leaves).
 * Martin Luther King Jr. (Cherry St) Bridge built by hand: `landmarks/mlk_bridge.json` + `build_arch_bascule()` (elliptical concrete arches, bascule piers, rolling double-leaf bascule, balustrade and lanterns, octagonal control houses); bridge JSONs can list `replaces_buildings`.
 * Axton Wayne (Anthony Wayne) suspension bridge built by hand: `landmarks/awb_bridge.json` + generic `build_suspension()` in bridges.py (LiDAR deck profile, tower positions and cable sag; sky-blue towers with arched lattice struts, paired suspenders, through plate girders, Warren deck trusses, girder approaches, anchorage houses); painted steel gets rust streaks.
 * Heron Memorial Glass City Skyway built by hand: new `tools/photoreal/bridges.py` + `landmarks/skyway_bridge.json` (LiDAR deck profile, twin box girders, barriers and rails, light poles, octagonal piers, glass-striped pylon with pyramid top, 20 stays through pylon cradles, delta frames); bridge concrete gets the dirt pass.

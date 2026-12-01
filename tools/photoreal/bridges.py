@@ -617,6 +617,153 @@ def build_arch_bascule(S):
     B.done(S["key"], "bridge")
 
 
+def build_girder_bascule(S):
+    """steel deck-girder approaches (wall piers in the river, column bents on land), two trunnion piers with pointed
+    platforms and machinery / control houses, double-leaf trunnion bascule with an open grid deck"""
+    keep = area.buffer(S.get("margin", 200))
+    L = LineString(S["pts"]); step = S["step"]
+    if not keep.intersects(L): return
+    Z = lambda s: _b_prof(S["profile"], step, s)
+    WZ = S["water_z"]; E0, E1 = S["edge"]; R0, R1 = S["road"]
+    MS = MAT_CRAIG
+    B = MB()
+
+    def P(s, t, dz, absz=None):
+        c, u = _b_frame(L, s); return (c[0] - u[1] * t, c[1] + u[0] * t, (Z(s) + dz) if absz is None else absz)
+
+    def seq(a, b, st=2.0):
+        n = max(1, int(math.ceil((b - a) / st))); return [a + (b - a) * i / n for i in range(n + 1)]
+
+    def sweep(m, ring, r):
+        if len(r) > 1: _b_loft(B, m, [[P(s, t, dz) for t, dz in ring] for s in r])
+
+    def strip(m, t0, t1, r, dz):
+        V, F = [], []
+        for i, s_ in enumerate(r):
+            o = len(V); V += [P(s_, t0, dz), P(s_, t1, dz)]
+            if i: F.append([o - 2, o - 1, o + 1, o])
+        B.add(m, V, F)
+    spans = S["spans"]
+    for sp in spans:
+        kind, s0, s1 = sp[0], sp[1], sp[2]
+        r = seq(s0, s1, 2.0)
+        grid = kind == "bascule"
+        if grid:
+            sm = (s0 + s1) / 2
+            parts = [(s0, sm - 0.05), (sm + 0.05, s1)]
+        else:
+            parts = [(s0, s1)]
+        for a, b in parts:
+            rr = seq(a, b, 2.0)
+            # deck: slab (or grid), road surface, walks, barriers, railings
+            if grid:
+                strip(MAT_GRID, R0, R1, rr, 0.0)
+                sweep(MS, [(E0 + 0.3, -0.05), (E1 - 0.3, -0.05), (E1 - 0.3, -0.3), (E0 + 0.3, -0.3)], rr)
+                for w0, w1 in S["walks"]: strip(MAT_GRID, w0, w1, rr, 0.12)
+            else:
+                sweep(MAT_BCON, [(E0, -0.2), (E1, -0.2), (E1, -0.45), (E0, -0.45)], rr)
+                strip(MAT_ASPH, R0, R1, rr, 0.0)
+                for w0, w1 in S["walks"]: sweep(MAT_SIDE, [(w0, 0.18), (w1, 0.18), (w1, -0.2), (w0, -0.2)], rr)
+            for tb, sg in ((R0, -1), (R1, 1)):      # concrete barrier between road and walk
+                sweep(MAT_BCON, [(tb, 0.0), (tb + sg * 0.4, 0.0), (tb + sg * 0.25, 0.85), (tb, 0.85)], rr)
+            for te, sg in ((E0, -1), (E1, 1)):      # outer steel railing
+                for hz in (0.5, 1.05):
+                    sweep(MS, [(te - sg * 0.15 + dt, hz + dz) for dt, dz in ((-0.05, -0.05), (0.05, -0.05), (0.05, 0.05), (-0.05, 0.05))], rr)
+                for s_ in rr:
+                    q = P(s_, te - sg * 0.15, 0.15); _, u = _b_frame(L, s_)
+                    _b_box(B, MS, q[:2], u, 0.06, 0.06, q[2], q[2] + 1.05)
+                sweep(MAT_BCON, [(te, -0.45), (te - sg * 0.3, -0.45), (te - sg * 0.3, 0.2), (te, 0.2)], rr)
+            if grid:                               # four tapering leaf girders each leaf
+                for tg in (-8.0, -3.0, 2.0, 7.0):
+                    secs = []
+                    for s_ in rr:
+                        f_ = abs(s_ - (s0 if a == s0 else s1)) / (sm - s0)
+                        dp = 3.0 - 1.7 * f_
+                        secs.append([P(s_, tg + dt, dz) for dt, dz in ((-0.35, -0.3), (0.35, -0.3), (0.35, -0.3 - dp), (-0.35, -0.3 - dp))])
+                    _b_loft(B, MS, secs)
+        if kind == "girders":
+            n, style = sp[3], sp[4]; dp = 2.4 if (s1 - s0) / n < 45 else 3.4
+            for tg in (-8.5, 8.5):                 # two main deck girders + flanges
+                sweep(MS, [(tg - 0.25, -0.45), (tg + 0.25, -0.45), (tg + 0.25, -0.45 - dp), (tg - 0.25, -0.45 - dp)], r)
+                sweep(MS, [(tg - 0.45, -0.45 - dp), (tg + 0.45, -0.45 - dp), (tg + 0.45, -0.65 - dp), (tg - 0.45, -0.65 - dp)], r)
+            s_ = s0 + 3.0
+            while s_ < s1 - 1:                     # floorbeams with brackets out to the deck edges, stringers
+                c, u = _b_frame(L, s_)
+                if keep.contains(Point(c)):
+                    q = P(s_, (E0 + E1) / 2, 0); acr = (-u[1], u[0])
+                    _b_box(B, MS, q[:2], acr, (E1 - E0) / 2 - 0.4, 0.2, q[2] - 1.45, q[2] - 0.45)
+                    for tg in (-8.5, 8.5):
+                        qq = P(s_, tg, 0); _b_box(B, MS, qq[:2], u, 0.06, 0.3, qq[2] - 0.45 - dp, qq[2] - 0.45)
+                s_ += 6.0
+            for ts in (-5.0, -1.5, 2.0, 5.5):
+                sweep(MS, [(ts - 0.15, -0.45), (ts + 0.15, -0.45), (ts + 0.15, -1.3), (ts - 0.15, -1.3)], r)
+            for i in range(1, n + (0 if s1 >= L.length - 1 else 1)):
+                sp_ = s0 + (s1 - s0) * i / n
+                if sp_ >= s1 - 0.5 and any(x[0] == "tpier" and abs(x[1] - s1) < 1 for x in spans): continue
+                c, u = _b_frame(L, sp_)
+                if not keep.contains(Point(c)): continue
+                g = TZ(*c); zt = Z(sp_) - 0.65 - dp
+                if zt - g < 1.5: continue
+                wet = style == "walls" or g < WZ + 1.5
+                if wet:
+                    prof_ = [(1.3, -11.0), (1.3, 11.0), (0, 12.8), (-1.3, 11.0), (-1.3, -11.0), (0, -12.8)]
+                    _b_loft(B, MAT_BPIER, [_b_place(c, u, prof_, min(g, WZ) - 2.0), _b_place(c, u, prof_, zt - 1.2)])
+                    _b_box(B, MAT_BPIER, c, u, 1.6, 11.5, zt - 1.2, zt)
+                else:
+                    for tc in (-8.5, 0.0, 8.5):
+                        q = P(sp_, tc, 0); _b_cyl(B, MAT_BPIER, (q[0], q[1], g - 0.5), (q[0], q[1], zt - 1.3), 0.6, 10)
+                    _b_box(B, MAT_BPIER, c, u, 0.9, 11.0, zt - 1.3, zt)
+        if kind == "tpier":
+            c, u = _b_frame(L, (s0 + s1) / 2); hl = (s1 - s0) / 2; zd = Z((s0 + s1) / 2)
+            prof_ = [(hl, E0 - 2.0), (hl, E1 + 2.0), (hl - 4.0, E1 + 6.0), (-hl + 4.0, E1 + 6.0), (-hl, E1 + 2.0), (-hl, E0 - 2.0),
+                     (-hl + 4.0, E0 - 6.0), (hl - 4.0, E0 - 6.0)]
+            _b_loft(B, MAT_BPIER, [_b_place(c, u, prof_, WZ - 2.0), _b_place(c, u, prof_, zd - 0.5)])
+            outer = Polygon(prof_).difference(sbox(-hl - 1, E0, hl + 1, E1))
+            for pg in polys(outer):
+                for tr in tris(pg): B.add(MAT_BCON, _b_place(c, u, tr, zd + 0.15), [[0, 1, 2]])
+            for pg in polys(outer):                # pipe rail round the platforms
+                cs = list(pg.exterior.coords)
+                for (ax, ay), (bx, by) in zip(cs, cs[1:]):
+                    if min(abs(ay - E0), abs(ay - E1)) < 0.05 and min(abs(by - E0), abs(by - E1)) < 0.05: continue
+                    A3 = _b_place(c, u, [(ax, ay)], zd + 1.2)[0]; B3 = _b_place(c, u, [(bx, by)], zd + 1.2)[0]
+                    _b_cyl(B, MS, A3, B3, 0.04, 6)
+    # ---------------------------------------------------------------- machinery / control houses on the trunnion piers
+    for sh, th, hlen, hw, hh in S["houses"]:
+        c, u = _b_frame(L, sh); q = P(sh, th, 0); zd = Z(sh) + 0.15
+        rect = [(hlen / 2, -hw / 2), (hlen / 2, hw / 2), (-hlen / 2, hw / 2), (-hlen / 2, -hw / 2)]
+        _b_loft(B, MAT_CHOUSE, [_b_place(q[:2], u, rect, zd), _b_place(q[:2], u, rect, zd + hh)])
+        ov = [(x * 1.06 + (0.3 if x > 0 else -0.3), y * 1.08) for x, y in rect]
+        _b_loft(B, MAT_BCON, [_b_place(q[:2], u, ov, zd + hh), _b_place(q[:2], u, ov, zd + hh + 0.35)])
+        if hh > 3.0:                               # window band facing the channel and the road
+            for side in (1, -1):
+                w = [(side * (hlen / 2 + 0.02), -hw / 2 + 0.6), (side * (hlen / 2 + 0.02), hw / 2 - 0.6)]
+                V = _b_place(q[:2], u, w, zd + 1.4) + _b_place(q[:2], u, w[::-1], zd + hh - 0.6)
+                B.add(MAT_HGLASS2, V, [[0, 1, 2, 3]])
+            w = [(-hlen / 2 + 0.8, -math.copysign(hw / 2 + 0.02, th)), (hlen / 2 - 0.8, -math.copysign(hw / 2 + 0.02, th))]
+            V = _b_place(q[:2], u, w, zd + 1.4) + _b_place(q[:2], u, w[::-1], zd + hh - 0.6)
+            B.add(MAT_HGLASS2, V, [[0, 1, 2, 3]])
+    # ---------------------------------------------------------------- cobra-head lights on the east barrier every 40 m
+    s_ = 20.0
+    while s_ < L.length:
+        if keep.contains(Point(P(s_, 0, 0)[:2])):
+            b0 = P(s_, R1 + 0.2, 0.85); b1 = P(s_, R1 + 0.2, 10.0); a_ = P(s_, R1 - 2.3, 10.3)
+            _b_cyl(B, MS, b0, b1, 0.1, 8); _b_cyl(B, MS, (b1[0], b1[1], b1[2] - 0.2), a_, 0.05, 6)
+            _, u = _b_frame(L, s_); acr = (-u[1], u[0])
+            _b_box(B, MAT_POLEB, a_[:2], acr, 0.4, 0.16, a_[2] - 0.12, a_[2] + 0.02)
+            _b_box(B, MAT_BLED, a_[:2], acr, 0.32, 0.1, a_[2] - 0.13, a_[2] - 0.12)
+        s_ += 40.0
+    # paint
+    allr = seq(0, L.length, 3.0)
+    for t0, col in S["lane_lines"] + [[R0 + 0.3, "e"], [R1 - 0.3, "e"]]:
+        V, F = [], []
+        for a_, b_ in zip(allr, allr[1:]):
+            if col == "w" and (a_ % 12.0) >= 3.0: continue
+            o = len(V); V += [P(a_, t0 - 0.06, 0.03), P(a_, t0 + 0.06, 0.03), P(b_, t0 + 0.06, 0.03), P(b_, t0 - 0.06, 0.03)]
+            F.append([o, o + 1, o + 2, o + 3])
+        if V: B.add(MAT_BPAINT_Y if col == "y" else MAT_BPAINT_W, V, F)
+    B.done(S["key"], "bridge")
+
+
 _BR_DONE = []
 MAT_HANGER = plain_mat("hanger_rope", "", (0.12, 0.13, 0.13), 0.5, 0.8, 1.0)
 MAT_POLEB = plain_mat("bridge_pole_head", "", (0.05, 0.05, 0.055), 0.5, 0.6, 1.0)
@@ -638,6 +785,11 @@ for _f in sorted(_bglob.glob(os.path.join(os.path.dirname(os.path.abspath(__file
             MAT_HGLASS = glass("house_glass", (0.04, 0.05, 0.06))
             MAT_HROOF = plain_mat("house_roof", "", (0.12, 0.25, 0.38), 0.4, 0.6, 1.0)
         build_arch_bascule(_S)
+    elif _S.get("kind") == "girder_bascule":
+        for _n, _a in (("MAT_GRID", ("grid_deck", "", (0.09, 0.09, 0.09), 0.6, 0.7, 1.0)), ("MAT_HGLASS2", None), ("MAT_CHOUSE", ("craig_house", "concrete_wall_008", (0.8, 0.78, 0.72), 0.85, 0.0, 2.0))):
+            if _n not in globals(): globals()[_n] = plain_mat(*_a) if _a else glass("ctl_glass", (0.04, 0.05, 0.06))
+        MAT_CRAIG = plain_mat("craig_steel", "", tuple(_S.get("paint", (0.34, 0.37, 0.37))), 0.55, 0.45, 1.0)
+        build_girder_bascule(_S)
     elif _S.get("kind") == "suspension":
         if "MAT_AWB" not in globals():
             MAT_AWB = plain_mat("awb_skyblue", "", tuple(_S.get("paint", (0.3, 0.5, 0.62))), 0.55, 0.4, 1.0)
