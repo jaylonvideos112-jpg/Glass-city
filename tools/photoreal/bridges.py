@@ -304,7 +304,8 @@ def build_suspension(S):
         o = len(V); V += [P(s, -RH + 0.05, 0.02), P(s, RH - 0.05, 0.02)]
         if o: F.append([o - 2, o - 1, o + 1, o])
     B.add(MAT_ASPH, V, F)
-    for t0, mt, dash in ((-0.12, MAT_BPAINT_Y, False), (0.12, MAT_BPAINT_Y, False), (-4.1, MAT_BPAINT_W, True), (4.1, MAT_BPAINT_W, True),
+    sweep(MAT_BCON, [(-0.3, 0.0), (0.3, 0.0), (0.12, 0.85), (-0.12, 0.85)], ss)          # concrete median barrier
+    for t0, mt, dash in ((-0.55, MAT_BPAINT_Y, False), (0.55, MAT_BPAINT_Y, False), (-4.4, MAT_BPAINT_W, True), (4.4, MAT_BPAINT_W, True),
                          (-RH + 0.35, MAT_BPAINT_W, False), (RH - 0.35, MAT_BPAINT_W, False)):
         V, F = [], []
         for a_, b_ in zip(ss, ss[1:]):
@@ -329,8 +330,17 @@ def build_suspension(S):
             if abs((s - a1) / S["hanger_step"] - round((s - a1) / S["hanger_step"])) < 0.13:
                 c = P(s, 0, 0); _b_box(B, MAT_AWB, c[:2], (-u[1], u[0]), WH - 0.3, 0.25, c[2] - 1.6, c[2] - 0.45)   # floor beam
             s += 1.5
-    # ---------------------------------------------------------------- approaches: deck plate girders / Warren deck trusses + bents
+    # ---------------------------------------------------------------- approaches: deck plate girders on bents; the old Warren deck-truss
+    # spans next to the anchorages were replaced (2010s rehab) by two-span multi-girder units on steel bents atop Piers B and E
     tr = S["truss_spans"] * S["truss_len"]
+    for sg in (-1, 1):                       # curb-top metal railing between road and walk outside the suspended spans
+        for lo, hi in ((0, a1), (a2, L.length)):
+            r = runs(lo, hi)
+            for hz in (0.55, 1.05):
+                sweep(MAT_AWB, [(sg * (RH + 0.15) + dt, hz + dz) for dt, dz in ((-0.04, -0.04), (0.04, -0.04), (0.04, 0.04), (-0.04, 0.04))], r)
+            for s in r[::1]:
+                q = P(s, sg * (RH + 0.15), 0.22); _, u = _b_frame(L, s)
+                _b_box(B, MAT_AWB, q[:2], u, 0.05, 0.05, q[2], q[2] + 0.85)
     for lo, hi, nsp in ((0, a1 - tr, S["west_spans"]), (a2 + tr, L.length, S["east_spans"])):
         r = runs(lo, hi)
         for tg in (-7.5, -2.5, 2.5, 7.5):
@@ -346,20 +356,18 @@ def build_suspension(S):
             _b_box(B, MAT_BPIER, c, (-u[1], u[0]), 10.0, 0.9, zc - 1.5, zc)
     for lo, hi in ((a1 - tr, a1), (a2, a2 + tr)):
         r = runs(lo, hi)
-        for tg in (-7.0, 7.0):
-            sweep(MAT_AWB, [(tg - 0.35, -0.5), (tg + 0.35, -0.5), (tg + 0.35, -1.1), (tg - 0.35, -1.1)], r)      # top chord
-            sweep(MAT_AWB, [(tg - 0.35, -6.0), (tg + 0.35, -6.0), (tg + 0.35, -6.6), (tg - 0.35, -6.6)], r)      # bottom chord
-            k, s = 0, lo
-            while s < hi - 0.1:                                                                             # Warren diagonals
-                s1 = min(hi, s + 5.0)
-                if keep.contains(Point(P(s, 0, 0)[:2])):
-                    A_ = P(s, tg, -0.8 if k % 2 == 0 else -6.3); B_ = P(s1, tg, -6.3 if k % 2 == 0 else -0.8)
-                    _b_cyl(B, MAT_AWB, A_, B_, 0.22, 4)
-                k += 1; s = s1
-        for s in (lo, lo + S["truss_len"], hi):
+        for tg in (-9.0, -6.75, -4.5, -2.25, 0.0, 2.25, 4.5, 6.75, 9.0):           # multi-girder (rolled beams) unit
+            sweep(MAT_AWB, [(tg - 0.12, -0.45), (tg + 0.12, -0.45), (tg + 0.12, -2.4), (tg - 0.12, -2.4)], r)
+            sweep(MAT_AWB, [(tg - 0.25, -2.55), (tg + 0.25, -2.55), (tg + 0.25, -2.4), (tg - 0.25, -2.4)], r)
+        for s in (lo, (lo + hi) / 2, hi):
             if not keep.contains(Point(P(s, 0, 0)[:2])): continue
-            c, u = _b_frame(L, s); g = TZ(*c)
-            if Z(s) - 6.6 - g > 1.0: _b_box(B, MAT_BPIER, c, u, 1.6, 9.5, g - 0.5, Z(s) - 6.6)
+            c, u = _b_frame(L, s); g = TZ(*c); zb = Z(s) - 2.55
+            if zb - g < 1.5: continue
+            zp = min(zb - 1.2, max(g + 2.0, zb - 9.0))                # concrete pier, steel bent on top
+            _b_box(B, MAT_BPIER, c, u, 1.6, 9.5, g - 0.5, zp)
+            for tc in (-7.5, 0.0, 7.5):
+                q = P(s, tc, 0); _b_box(B, MAT_AWB, q[:2], u, 0.45, 0.45, zp, zb - 1.0)
+            _b_box(B, MAT_AWB, c, (-u[1], u[0]), 10.5, 0.55, zb - 1.0, zb)
     # ---------------------------------------------------------------- anchorage houses
     for sa, sgn in ((a1, -1), (a2, 1)):
         c, u = _b_frame(L, sa)
