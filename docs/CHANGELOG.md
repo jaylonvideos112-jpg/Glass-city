@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Cars #11 and #12 built: Overmark Grand Ridgeback 2011-21 and 2005-10 styles (fleet_cars.py `overmark_ridgeback`, `overmark_ridgeback_05`).
 * Car #10 built: Overmark Freedom (2002-12 compact SUV style), fleet_cars.py `overmark_freedom`.
 * Car #9 built: Halden Fairway (2006-12 mid-size sedan style), fleet_cars.py `halden_fairway`.
 * Car #8 built: Bulward Haul 1500 (2009-18 style), in traffic and parked at its real share (fleet_cars.py `bulward_haul`).

@@ -180,6 +180,42 @@
    ],
    "axle": 0.296,
    "wr": 0.36
+  },
+  {
+   "id": "overmark_ridgeback",
+   "glb": "fleet/car_overmark_ridgeback",
+   "make": "Overmark",
+   "model": "Grand Ridgeback",
+   "family": "suv_m",
+   "years": "2011-2021",
+   "ranks": [
+    11
+   ],
+   "size": [
+    4.83,
+    1.94,
+    1.78
+   ],
+   "axle": 0.302,
+   "wr": 0.37
+  },
+  {
+   "id": "overmark_ridgeback_05",
+   "glb": "fleet/car_overmark_ridgeback_05",
+   "make": "Overmark",
+   "model": "Grand Ridgeback",
+   "family": "suv_m",
+   "years": "2005-2010",
+   "ranks": [
+    12
+   ],
+   "size": [
+    4.75,
+    1.86,
+    1.74
+   ],
+   "axle": 0.302,
+   "wr": 0.37
   }
  ]
 }

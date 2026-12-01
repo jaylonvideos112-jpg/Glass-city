@@ -970,6 +970,56 @@ def overmark_freedom():
     return dict(L=L, W=W, H=H, axles=(L * p["axle"], -L * p["axle"]), wr=p["wr"], wz=p["wr"], tyre_w=0.24)
 
 
+def overmark_ridgeback(years="11"):
+    """Overmark Grand Ridgeback, mid-size SUV style (fleet ranks 11: 2011-21 and 12: 2005-10). 2011-21: smooth and
+    wide, a raked tail and gently falling roof, slim squared lamps flanking the Overmark slotted panel in chrome,
+    chrome window line. 2005-10: boxier, a near-vertical tail, upright squared lamps with round projectors, a taller
+    body-colour slotted panel, black lower cladding. Both: the Overmark panel of horizontal slots (no vertical-slot grille)."""
+    new = years == "11"
+    L, W, H = (4.83, 1.94, 1.78) if new else (4.75, 1.86, 1.74)
+    top = ([(0.5, 0.52), (0.47, 0.62), (0.3, 0.665), (0.18, 0.7), (0.05, 0.98), (-0.3, 0.985), (-0.44, 0.93), (-0.49, 0.8), (-0.5, 0.6)] if new else
+           [(0.5, 0.52), (0.47, 0.62), (0.3, 0.66), (0.2, 0.69), (0.08, 0.985), (-0.42, 1.0), (-0.48, 0.95), (-0.5, 0.6)])
+    p = dict(size=(L, W, H), belt=0.66, sill=0.34, tum=0.14 if new else 0.1, wr=0.37, axle=0.302, pillars=[-0.03, -0.3], top=top)
+    REF[:] = [0.0, 0.0, 1.2]
+    lofted("car_body", p)
+    glasshouse(p, [-0.03, -0.3], ws_w=(0.74, 0.64), rw_w=(0.64 if new else 0.68, 0.58))
+    if new:
+        both(lambda q: conform("headlamp", q, "front", "head", 0.008, 0.02), poly_round([(0.42, 0.76), (0.82, 0.75), (0.84, 0.83), (0.43, 0.84)], 0.02))
+        both(lambda q: conform("lamp_bezel", q, "front", "chrome", 0.004, 0.02), poly_round([(0.40, 0.745), (0.835, 0.737), (0.855, 0.843), (0.41, 0.852)], 0.025))
+        conform("panel_frame", rrect(-0.36, 0.66, 0.36, 0.86, 0.03), "front", "chrome", 0.008, 0.02)
+        for i in range(4):                                   # horizontal slots: the Overmark family panel (never vertical slots)
+            z = 0.685 + i * 0.042
+            conform("slot", rrect(-0.32, z, 0.32, z + 0.026, 0.012), "front", "trim", 0.012, 0.01)
+        conform("intake", poly_round([(-0.6, 0.4), (0.6, 0.4), (0.55, 0.58), (-0.55, 0.58)], 0.04), "front", "trim", 0.006, 0.03)
+        both(lambda q: conform("taillamp", q, "rear", "tail", 0.008, 0.02), poly_round([(0.5, 0.84), (0.84, 0.82), (0.85, 0.93), (0.52, 0.95)], 0.025))
+        for sx, side in ((1, "right"), (-1, "left")):
+            conform("dlo_chrome", rrect(-1.6, 0.995, 1.2, 1.01, 0.005), side, "chrome", 0.008, 0.01, 0.05)
+    else:
+        for sx in (-1, 1):
+            conform("lamp_bezel", rrect(sx * 0.62 - 0.17, 0.7, sx * 0.62 + 0.17, 0.88, 0.03), "front", "chrome", 0.006, 0.02)
+            conform("lamp", rrect(sx * 0.62 - 0.15, 0.715, sx * 0.62 + 0.15, 0.865, 0.025), "front", "head", 0.01, 0.015)
+            for k in (-0.07, 0.07):
+                conform("proj", [(sx * 0.62 + k + 0.04 * math.cos(math.radians(a)), 0.79 + 0.04 * math.sin(math.radians(a))) for a in range(0, 360, 30)],
+                        "front", "chrome", 0.016, 0.008)
+        for i in range(5):
+            z = 0.67 + i * 0.042
+            conform("slot", rrect(-0.3, z, 0.3, z + 0.026, 0.012), "front", "trim", 0.01, 0.01)
+        conform("bumper_f", rrect(-0.9, 0.34, 0.9, 0.56, 0.04), "front", "trim", 0.008, 0.03)
+        both(lambda q: conform("taillamp", q, "rear", "tail", 0.008, 0.02), rrect(0.66, 0.72, 0.84, 1.0, 0.03))
+        conform("bumper_r", rrect(-0.9, 0.34, 0.9, 0.55, 0.04), "rear", "trim", 0.008, 0.03)
+        for sx, side in ((1, "right"), (-1, "left")):
+            conform("cladding", rrect(-2.0, 0.34, 2.0, 0.48, 0.02), side, "trim", 0.008, 0.02, 0.05)
+    both(lambda q: conform("fog", q, "front", "head", 0.012, 0.01), [(0.7 + 0.04 * math.cos(math.radians(a)), 0.46 + 0.04 * math.sin(math.radians(a))) for a in range(0, 360, 30)])
+    conform("badge", rrect(-0.06, 0.9, 0.06, 0.925, 0.01), "front", "chrome", 0.01, 0.01)
+    conform("gate_chrome", rrect(-0.35, 0.86, 0.35, 0.88, 0.008), "rear", "chrome", 0.008, 0.015)
+    plates(p, 0.0, 0.62, front=False)
+    cyl("exhaust", 0.035, 0.14, (0.55, -L / 2 + 0.08, 0.34), (math.pi / 2, 0, 0), "chrome", 14)
+    side_basics(p, door_seams=[0.68, -0.08, -0.86], handles=[-0.02, -0.82], mirror_y=0.66, mirror_z=1.12)
+    for sx in (-1, 1):
+        box("roof_rail", min(sx * 0.7, sx * 0.76), max(sx * 0.7, sx * 0.76), -L / 2 + 0.55, 0.45, H - 0.02, H + 0.04, "trim" if not new else "chrome", 0.015)
+    return dict(L=L, W=W, H=H, axles=(L * p["axle"], -L * p["axle"]), wr=p["wr"], wz=p["wr"], tyre_w=0.25)
+
+
 def haul_front(c):
     """Bulward Haul 1500 (2009-18 style): the 'big-rig' look: a tall, wide chrome grille stepped forward of the nose,
     split by four slim horizontal bars and one centre bar carrying a chevron badge (an original design: no crosshair),
@@ -1024,9 +1074,9 @@ def bulward_haul():
                        tail=(0.16, 0.80)), haul_front, haul_rear)
 
 
-MODELS = {"corvane_stockman": corvane_stockman, "corvane_dutchess": corvane_dutchess, "halden_workhorse": halden_workhorse, "halden_workhorse_04": halden_workhorse_04, "corvane_stockman_99": corvane_stockman_99, "overmark_trailhand": overmark_trailhand, "swerve_grand_convoy": swerve_grand_convoy, "bulward_haul": bulward_haul, "halden_fairway": halden_fairway, "overmark_freedom": overmark_freedom}
+MODELS = {"corvane_stockman": corvane_stockman, "corvane_dutchess": corvane_dutchess, "halden_workhorse": halden_workhorse, "halden_workhorse_04": halden_workhorse_04, "corvane_stockman_99": corvane_stockman_99, "overmark_trailhand": overmark_trailhand, "swerve_grand_convoy": swerve_grand_convoy, "bulward_haul": bulward_haul, "halden_fairway": halden_fairway, "overmark_freedom": overmark_freedom, "overmark_ridgeback": overmark_ridgeback, "overmark_ridgeback_05": lambda: overmark_ridgeback("05")}
 # which toledo_fleet.json ranks each model stands in for (same make/model/generation)
-RANKS = {"corvane_stockman": [1], "corvane_dutchess": [2], "halden_workhorse": [3], "halden_workhorse_04": [4], "corvane_stockman_99": [5], "overmark_trailhand": [6], "swerve_grand_convoy": [7], "bulward_haul": [8], "halden_fairway": [9], "overmark_freedom": [10]}
+RANKS = {"corvane_stockman": [1], "corvane_dutchess": [2], "halden_workhorse": [3], "halden_workhorse_04": [4], "corvane_stockman_99": [5], "overmark_trailhand": [6], "swerve_grand_convoy": [7], "bulward_haul": [8], "halden_fairway": [9], "overmark_freedom": [10], "overmark_ridgeback": [11], "overmark_ridgeback_05": [12]}
 
 
 def write_manifest(info):

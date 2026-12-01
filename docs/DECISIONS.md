@@ -27,3 +27,5 @@ Changes to the development bible made by the project owner. The latest explicit 
 - 2026-11-30 (owner): research each place from ground-level and inside descriptions too, not only the aerial.
 
 - 2026-12-01 (owner): the Jeep Toledo Assembly Complex is Overmark Glass City Assembly (Jeep is Overmark in the game).
+
+- 2026-12-01: Overmark (the Jeep parody) grilles are always a panel of horizontal slots, never vertical slots, to stay clear of the real seven-slot trademark.
