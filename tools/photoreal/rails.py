@@ -33,13 +33,26 @@ MAT_XBLACK = plain_mat("crossing_black", "", (0.02, 0.02, 0.02), 0.5, 0.0, 1.0)
 
 RAIL_KINDS = ("rail", "disused", "light_rail")
 _tracks = []
+RAIL_CARS_SRC = []       # (OSM line, LiDAR car runs, tags)
+RAIL_CARS = []           # queued for trains.py: (kind, x, y, z, heading, seed)
 _RD = RAIL_DECKS if "RAIL_DECKS" in globals() else []
 _RDU = unary_union([c_ for c_, z_ in _RD]) if _RD else Polygon()
 _RGU = unary_union(RAIL_GAPS) if "RAIL_GAPS" in globals() and RAIL_GAPS else Polygon()
 for l_ in D.get("lines", []):
     t_ = l_["tags"]
     if t_.get("railway") not in RAIL_KINDS or t_.get("tunnel"): continue
-    ls0_ = LineString(l_["pts"]).intersection(area.buffer(30))
+    _full = LineString(l_["pts"])
+    if l_.get("cars"): RAIL_CARS_SRC.append((_full, l_["cars"], t_))
+    elif t_.get("service") in ("yard", "siding", "spur") and t_.get("railway") == "rail" and _full.length > 60:
+        # lived-in yards: tracks the LiDAR caught empty still get a cut or two of cars (stable per track)
+        _h = shash(l_["id"]); _runs = []; _s = 15.0 + (_h % 40)
+        while _s < _full.length - 25:
+            _ln = 40.0 + (_h >> 3) % 160; _e = min(_full.length - 10, _s + _ln)
+            if (_h >> (int(_s) % 13)) % 3: _runs.append([_s, _e, [4.8, 4.2, 3.4, 4.9][(_h >> 5) % 4]])
+            _s = _e + 30 + (_h >> 7) % 90
+            _h = shash((_h, _s))
+        if _runs: RAIL_CARS_SRC.append((_full, _runs, t_))
+    ls0_ = _full.intersection(area.buffer(30))
     if not _RGU.is_empty: ls0_ = ls0_.difference(_RGU)
     for part_, deck_ in ((ls0_.difference(_RDU), None), (ls0_.intersection(_RDU), True)) if not _RDU.is_empty else ((ls0_, None),):
         for g_ in getattr(part_, "geoms", [part_]):
@@ -222,6 +235,113 @@ for ls, tg in _tracks:
                     pa = (ax + (tip[0] - ax) * f0, ay + (tip[1] - ay) * f0, g + 1.5 + (tip[2] - g - 1.5) * f0)
                     pb = (ax + (tip[0] - ax) * f1, ay + (tip[1] - ay) * f1, g + 1.5 + (tip[2] - g - 1.5) * f1)
                     _b_cyl(RB, MAT_XRED, pa, pb, 0.065, 6)
+# ---------------------------------------------------------------- parked trains where the LiDAR caught cars standing
+_ALL_T = [(ls, tg) for ls, tg in _tracks]
+
+
+def _rail_z_at(x, y):
+    """rail-top height of the nearest track piece at (x, y)"""
+    best = None
+    for ls, tg in _ALL_T:
+        d = ls.distance(Point(x, y))
+        if best is None or d < best[0]: best = (d, ls, tg)
+    if best is None: return TZ(x, y) + 0.4
+    d, ls, tg = best
+    return tg["_deck_z"] if tg.get("bridge") == "hand" else None
+
+
+for full, runs, tg in RAIL_CARS_SRC:
+    for s0, s1, h in runs:
+        if h >= 5.6: kind, clen = "autorack", 27.4
+        elif h >= 4.55: kind, clen = ("boxcar", 17.6) if shash((round(s0), round(full.length))) % 3 else ("hopper", 18.0)
+        elif h >= 3.6: kind, clen = ("tank", 18.0) if shash((round(s0), 7)) % 2 else ("hopper", 16.2)
+        else: kind, clen = ("coal", 16.0) if shash((round(s0), 3)) % 2 else ("gondola", 16.8)
+        n = max(1, int(round((s1 - s0 + 0.9) / (clen + 0.9))))
+        step = (s1 - s0) / n
+        for k in range(n):
+            sc = s0 + step * (k + 0.5)
+            p = full.interpolate(sc); a = full.interpolate(max(0, sc - 2)); b = full.interpolate(min(full.length, sc + 2))
+            if not area.contains(p): continue
+            hd = math.atan2(b.y - a.y, b.x - a.x)
+            z = _rail_z_at(p.x, p.y)
+            if z is None:                                   # ground track: smoothed profile height + rail top
+                z = TZ(p.x, p.y) + 0.05 + RAIL_TOP
+            seed = shash((round(p.x), round(p.y)))
+            kk = kind if not (kind in ("hopper", "boxcar") and step > 22) else kind
+            RAIL_CARS.append((kk, p.x, p.y, z, hd, seed, step - 0.9))
+print("rail cars queued", len(RAIL_CARS))
+
+# ---------------------------------------------------------------- switch stands at turnouts
+_ends = []
+for ls, tg in _tracks:
+    if tg.get("bridge"): continue
+    for e in (ls.coords[0], ls.coords[-1]):
+        _ends.append((e, ls))
+_sw_done = []
+for (ex, ey), ls in _ends:
+    for ls2, tg2 in _tracks:
+        if ls2 is ls or tg2.get("bridge"): continue
+        if ls2.distance(Point(ex, ey)) > 0.5: continue
+        s2 = ls2.project(Point(ex, ey))
+        if s2 < 3 or s2 > ls2.length - 3: continue           # end to end: not a turnout
+        if any(math.hypot(ex - a, ey - b) < 4 for a, b in _sw_done): break
+        _sw_done.append((ex, ey))
+        c, u = _frame(ls2, s2)
+        # which side does the diverging track leave to? put the stand on the other side, 2.4 m out
+        q = ls.interpolate(8.0 if Point(ls.coords[0]).distance(Point(ex, ey)) < 1 else ls.length - 8.0)
+        side = 1 if (q.x - c[0]) * -u[1] + (q.y - c[1]) * u[0] > 0 else -1
+        px_, py_ = c[0] + u[1] * side * 2.4, c[1] - u[0] * side * 2.4
+        z = TZ(px_, py_) + 0.05
+        _b_box(RB, MAT_XPOLE, (px_, py_), u, 0.35, 0.25, z, z + 0.35)                       # stand base
+        _b_cyl(RB, MAT_XPOLE, (px_, py_, z + 0.35), (px_, py_, z + 1.3), 0.03, 6)           # spindle
+        _b_box(RB, MAT_XRED, (px_, py_), u, 0.02, 0.22, z + 1.15, z + 1.45)                 # target
+        _b_cyl(RB, MAT_XBLACK, (px_, py_, z + 0.42), (px_ + u[0] * 0.6, py_ + u[1] * 0.6, z + 0.5), 0.025, 4)   # throw lever
+        # switch points: two short tapered rails at the frog side (suggestion only)
+        break
+print("switch stands", len(_sw_done))
+
+# ---------------------------------------------------------------- signals (OSM railway=signal nodes) and yard light towers
+_nsig = 0
+for pt in D.get("points", []):
+    tg = pt["tags"]
+    if tg.get("railway") != "signal": continue
+    x, y = pt["p"]
+    if not area.contains(Point(x, y)) or not _tracks: continue
+    ls = min(_tracks, key=lambda lt: lt[0].distance(Point(x, y)))[0]
+    s = ls.project(Point(x, y)); c, u = _frame(ls, s)
+    side = 1 if tg.get("railway:signal:position", "right") != "left" else -1
+    if tg.get("railway:signal:direction") == "backward": u = (-u[0], -u[1])
+    px_, py_ = c[0] + u[1] * side * 3.2, c[1] - u[0] * side * 3.2
+    z = TZ(px_, py_)
+    _b_cyl(RB, MAT_XPOLE, (px_, py_, z), (px_, py_, z + 6.0), 0.1, 8)
+    _b_box(RB, MAT_XBLACK, (px_, py_), u, 0.2, 0.25, z + 4.6, z + 6.1)              # signal head (three lamps)
+    for k, mt in enumerate((MAT_XRED, MAT_XBLACK, MAT_XBLACK)):
+        zz = z + 5.75 - k * 0.45
+        _b_cyl(RB, mt, (px_ - u[0] * 0.2, py_ - u[1] * 0.2, zz), (px_ - u[0] * 0.24, py_ - u[1] * 0.24, zz), 0.12, 10)
+    _b_cyl(RB, MAT_XPOLE, (px_ - u[1] * side * 0.4, py_ + u[0] * side * 0.4, z + 0.1), (px_ - u[1] * side * 0.4, py_ + u[0] * side * 0.4, z + 4.0), 0.02, 4)  # ladder rail
+    _nsig += 1
+_nlt = 0
+for a_ in D.get("areas", []):
+    if a_["tags"].get("landuse") != "railway": continue
+    pg = Polygon(a_["ring"]).buffer(0).intersection(area)
+    if pg.is_empty or pg.area < 8000: continue
+    trk = unary_union([ls.buffer(4.5) for ls, tg in _tracks]) if _tracks else Polygon()
+    x0, y0, x1, y1 = pg.bounds
+    gx = x0 + 60
+    while gx < x1:
+        gy = y0 + 60
+        while gy < y1:
+            if pg.contains(Point(gx, gy)) and not trk.contains(Point(gx, gy)):
+                z = TZ(gx, gy)
+                _b_cyl(RB, MAT_XPOLE, (gx, gy, z), (gx, gy, z + 30.0), 0.35, 10)
+                _b_cyl(RB, MAT_XPOLE, (gx - 1.6, gy, z + 29.4), (gx + 1.6, gy, z + 29.4), 0.12, 6)
+                for dx in (-1.3, -0.45, 0.45, 1.3):
+                    _b_box(RB, MAT_XBLACK, (gx + dx, gy), (1, 0), 0.32, 0.3, z + 29.0, z + 29.5)
+                    _b_box(RB, MAT_BLED if "MAT_BLED" in globals() else MAT_XSIGN, (gx + dx, gy), (1, 0), 0.26, 0.24, z + 28.99, z + 29.0)
+                _nlt += 1
+            gy += 150
+        gx += 150
+print("signals", _nsig, "yard light towers", _nlt)
 RB.done("railways", "rail")
 if _row:
     _rowg = unary_union(_row).intersection(area).difference(roads)

@@ -1244,6 +1244,7 @@ def on_walk(x, y):
     return SIDE_P.contains(q) and not FOOT_P.contains(q) and not ROADS_P.contains(q)
 
 
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "trains.py")).read())        # parked freight cars on the tracks
 # campus path furniture queued by campus.py ("props"): low park lamps, benches, bins along paved walks
 if globals().get("CAMPUS_PROPS"):
     park_lamp = src_coll("park_lamp")

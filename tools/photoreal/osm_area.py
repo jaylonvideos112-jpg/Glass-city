@@ -31,7 +31,7 @@ pts = []
 for nd in root.iter("node"):
     lat, lon = float(nd.get("lat")), float(nd.get("lon")); nodes[nd.get("id")] = P(lat, lon)
     tg = {t.get("k"): t.get("v") for t in nd.iter("tag")}
-    if tg and any(k in tg for k in ("natural", "highway", "amenity", "emergency", "leisure", "man_made", "power")):
+    if tg and any(k in tg for k in ("natural", "highway", "amenity", "emergency", "leisure", "man_made", "power", "railway")):
         x, y = nodes[nd.get("id")]; pts.append({"id": "n" + nd.get("id"), "p": [round(x, 2), round(y, 2)], "tags": tg})
 for wy in root.iter("way"):
     ref = [nodes[r.get("ref")] for r in wy.iter("nd") if r.get("ref") in nodes]
@@ -82,6 +82,30 @@ if HAG:
         inside = vectorized.contains(pg, hx0 + (xs + 0.5) * c, hy0 + (ys + 0.5) * c)
         v = H[i0:i1, j0:j1][inside]
         if v.size >= 4: b["lidar"] = {"h": round(float(np.percentile(v, 90)), 2), "n": int(v.size)}
+    # rail cars standing on the tracks when the LiDAR was flown: runs of 2.2-6.8 m returns along each track, at least
+    # 8 m long -> "cars": [[s0, s1, height], ...] in metres along the way (rails.py turns them into parked trains)
+    from shapely.geometry import LineString as _LS
+    for l_ in out["lines"]:
+        if l_["tags"].get("railway") not in ("rail", "disused"): continue
+        ls_ = _LS(l_["pts"]); runs_ = []; cur_ = None
+        for k_ in range(int(ls_.length) + 1):
+            p_ = ls_.interpolate(float(k_)); q_ = ls_.interpolate(min(ls_.length, k_ + 0.5)); r_ = ls_.interpolate(max(0.0, k_ - 0.5))
+            dx_, dy_ = q_.x - r_.x, q_.y - r_.y; dl_ = math.hypot(dx_, dy_) or 1.0
+            vs_ = []
+            for o_ in (-1.2, 0.0, 1.2):                    # OSM centre lines sit a metre or so off the real track
+                xx_, yy_ = p_.x - dy_ / dl_ * o_, p_.y + dx_ / dl_ * o_
+                i_ = int((yy_ - hy0) / c); j_ = int((xx_ - hx0) / c)
+                if 0 <= i_ < H.shape[0] and 0 <= j_ < H.shape[1]: vs_.append(float(H[i_, j_]))
+            v_ = sorted(vs_)[len(vs_) // 2] if vs_ else 0.0
+            if 2.2 <= v_ <= 6.8:
+                if cur_ is None: cur_ = [k_, k_, [v_]]
+                else: cur_[1] = k_; cur_[2].append(v_)
+            elif cur_ is not None:
+                if k_ - cur_[1] > 1:                        # tolerate a 1 m dropout between returns
+                    if cur_[1] - cur_[0] >= 8: runs_.append([cur_[0], cur_[1] + 1, round(float(np.median(cur_[2])), 2)])
+                    cur_ = None
+        if cur_ is not None and cur_[1] - cur_[0] >= 8: runs_.append([cur_[0], cur_[1] + 1, round(float(np.median(cur_[2])), 2)])
+        if runs_: l_["cars"] = runs_
 json.dump(out, open(OUT, "w"))
 print("buildings", len(out["buildings"]), "with LiDAR", sum("lidar" in b for b in out["buildings"]), "roads", len(out["roads"]),
       "areas", len(out["areas"]), "lines", len(out["lines"]), "points", len(out["points"]))
