@@ -1451,6 +1451,10 @@ if "MAT_BCON" in globals():                                                     
         dirt(mm, 1.0, 0.5, 0.68, 0.45, (0.2, 0.18, 0.15), stretch=(14, 14, 0.2))
         dirt(mm, 0.5, 0.4, 0.7, 0.4, (0.25, 0.23, 0.2))
     dirt(MAT_BPAINT_W, 0.9, 0.4, 0.7, 0.75, (0.12, 0.12, 0.11)); dirt(MAT_BPAINT_Y, 0.9, 0.45, 0.7, 0.6, (0.12, 0.11, 0.09))
+if "MAT_ARCH" in globals():                                                        # old concrete arches: streaks, river grime
+    dirt(MAT_ARCH, 1.0, 0.5, 0.68, 0.5, (0.2, 0.18, 0.15), stretch=(14, 14, 0.2))
+    dirt(MAT_ARCH, 0.5, 0.4, 0.7, 0.45, (0.24, 0.22, 0.18))
+    dirt(MAT_BSTEEL, 1.2, 0.5, 0.68, 0.4, (0.2, 0.11, 0.05), stretch=(10, 10, 0.25))
 if "MAT_AWB" in globals():                                                         # old painted steel: rust streaks, grime
     dirt(MAT_AWB, 1.2, 0.5, 0.68, 0.5, (0.22, 0.12, 0.06), stretch=(10, 10, 0.25))
     dirt(MAT_AWB, 0.7, 0.45, 0.7, 0.35, (0.16, 0.15, 0.13))

@@ -436,6 +436,187 @@ def build_suspension(S):
     B.done(S["key"], "bridge")
 
 
+def build_arch_bascule(S):
+    """closed-spandrel concrete arch approaches + steel double-leaf bascule on two piers with octagonal control houses"""
+    keep = area.buffer(S.get("margin", 200))
+    L = LineString(S["pts"]); step = S["step"]
+    Z = lambda s: _b_prof(S["profile"], step, s)
+    H, RH, WK, WZ = S["half"], S["road_half"], S["walk"], S["water_z"]
+    B = MB()
+
+    def P(s, t, dz, absz=None):
+        c, u = _b_frame(L, s); return (c[0] - u[1] * t, c[1] + u[0] * t, (Z(s) + dz) if absz is None else absz)
+
+    def seq(a, b, st=2.0):
+        n = max(1, int(math.ceil((b - a) / st)))
+        return [a + (b - a) * i / n for i in range(n + 1)]
+
+    def sweep(m, ring, r):
+        if len(r) > 1: _b_loft(B, m, [[P(s, t, dz) for t, dz in ring] for s in r])
+    if not keep.intersects(L): return
+    spans = S["spans"]
+    fixed = [sp for sp in spans if sp[0] != "bascule"]
+    # ---------------------------------------------------------------- deck slab, sidewalks, curbs, road + paint (the whole length)
+    allr = seq(0, L.length, 3.0)
+    for sp in fixed:
+        r = seq(sp[1], sp[2], 3.0)
+        sweep(MAT_ARCH, [(-H, -0.25), (H, -0.25), (H, -0.9), (-H, -0.9)], r)
+    for sg in (-1, 1):
+        for sp in fixed:
+            r = seq(sp[1], sp[2], 3.0)
+            sweep(MAT_SIDE, [(sg * (H - 0.35 - WK), 0.18), (sg * (H - 0.35), 0.18), (sg * (H - 0.35), -0.25), (sg * (H - 0.35 - WK), -0.25)], r)
+            sweep(MAT_BCON, [(sg * RH, 0.0), (sg * (H - 0.35 - WK), 0.0), (sg * (H - 0.35 - WK), 0.2), (sg * RH, 0.2)], r)
+    V, F = [], []
+    for sp in fixed:
+        for i, s in enumerate(seq(sp[1], sp[2], 3.0)):
+            o = len(V); V += [P(s, -RH, 0.0), P(s, RH, 0.0)]
+            if i: F.append([o - 2, o - 1, o + 1, o])
+    B.add(MAT_ASPH, V, F)
+    for t0, mt, dash in ((-1.9, MAT_BPAINT_Y, False), (-1.65, MAT_BPAINT_Y, True), (1.65, MAT_BPAINT_Y, True), (1.9, MAT_BPAINT_Y, False),
+                         (-5.6, MAT_BPAINT_W, True), (5.6, MAT_BPAINT_W, True), (-RH + 0.3, MAT_BPAINT_W, False), (RH - 0.3, MAT_BPAINT_W, False)):
+        V, F = [], []
+        for a_, b_ in zip(allr, allr[1:]):
+            if dash and (a_ % 12.0) >= 3.0: continue
+            o = len(V); V += [P(a_, t0 - 0.06, 0.03), P(a_, t0 + 0.06, 0.03), P(b_, t0 + 0.06, 0.03), P(b_, t0 - 0.06, 0.03)]
+            F.append([o, o + 1, o + 2, o + 3])
+        if V: B.add(mt, V, F)
+    # ---------------------------------------------------------------- arches: spandrel walls with elliptical openings, vaults, piers with cutwaters
+    for sp in spans:
+        kind, s0, s1 = sp[0], sp[1], sp[2]
+        if kind == "arches":
+            n = sp[3]; pw = 3.4; span = (s1 - s0) / n
+            top = [(s, Z(s) - 0.9) for s in seq(s0, s1, 2.0)]
+            wall = Polygon([(s0, WZ - 0.5)] + top + [(s1, WZ - 0.5)])
+            holes = []
+            for k in range(n):
+                a = s0 + k * span + (pw / 2 if k else 0.0); b = s0 + (k + 1) * span - (pw / 2 if k < n - 1 else 0.0)
+                zs = WZ + 0.8; rise = min(Z((a + b) / 2) - 2.2 - zs, (b - a) * 0.32)
+                arc = [((a + b) / 2 + (b - a) / 2 * math.cos(math.pi * i / 24), zs + rise * math.sin(math.pi * i / 24)) for i in range(25)]
+                holes.append(Polygon(arc + [(b, WZ - 0.6), (a, WZ - 0.6)][::-1]))
+                for sg in (-1, 1):     # vault soffit
+                    pass
+                Vv = []; Fv = []
+                for i, (ss_, zz) in enumerate(arc):
+                    o = len(Vv); Vv += [P(ss_, -H + 0.2, 0, zz), P(ss_, H - 0.2, 0, zz)]
+                    if i: Fv.append([o - 2, o - 1, o + 1, o])
+                B.add(MAT_ARCH, Vv, Fv)
+                if k:                  # pier with pointed cutwaters both faces
+                    pc = s0 + k * span
+                    c, u = _b_frame(L, pc)
+                    prof_ = [(pw / 2, -H), (pw / 2, H), (0, H + 2.6), (-pw / 2, H), (-pw / 2, -H), (0, -H - 2.6)]
+                    _b_loft(B, MAT_ARCH, [_b_place(c, u, prof_, WZ - 2.0), _b_place(c, u, prof_, zs + 0.6),
+                                          _b_place(c, u, [(pw / 2 - 0.15, -H + 0.2), (pw / 2 - 0.15, H - 0.2), (0, H + 0.4), (-pw / 2 + 0.15, H - 0.2),
+                                                          (-pw / 2 + 0.15, -H + 0.2), (0, -H - 0.4)], zs + 1.8)])
+            wall = wall.difference(unary_union(holes))
+            for sg in (-1, 1):
+                for tr in tris(wall):
+                    B.add(MAT_ARCH, [P(x, sg * H, 0, z) for x, z in tr], [[0, 1, 2]])
+                # cornice band + belt course
+                sweep(MAT_ARCH, [(sg * (H + 0.25), -0.25), (sg * (H - 0.1), -0.25), (sg * (H - 0.1), -1.1), (sg * (H + 0.25), -1.1)], seq(s0, s1, 2.0))
+        elif kind == "beam":
+            r = seq(s0, s1, 2.0)
+            for sg in (-1, 1):
+                sweep(MAT_ARCH, [(sg * (H - 0.6), -0.9), (sg * H, -0.9), (sg * H, -2.0), (sg * (H - 0.6), -2.0)], r)
+            for s_ in (s0 + 0.8, s1 - 0.8):
+                c, u = _b_frame(L, s_); _b_box(B, MAT_ARCH, c, u, 0.8, H, WZ - 1.0, Z(s_) - 0.9)
+        elif kind == "pier":
+            c, u = _b_frame(L, (s0 + s1) / 2); hl = (s1 - s0) / 2
+            prof_ = [(hl, -H - 3.0), (hl, H + 3.0), (hl - 3, H + 5.5), (-hl + 3, H + 5.5), (-hl, H + 3.0), (-hl, -H - 3.0), (-hl + 3, -H - 5.5), (hl - 3, -H - 5.5)]
+            zd = Z((s0 + s1) / 2)
+            _b_loft(B, MAT_ARCH, [_b_place(c, u, prof_, WZ - 2.0), _b_place(c, u, prof_, zd - 0.25)])
+            # pier deck (concrete) across the full width + balustrade around the overhangs comes with the railing pass
+            Vp = _b_place(c, u, prof_, zd + 0.02)
+            B.add(MAT_BCON, Vp, [list(range(len(prof_)))])
+    # ---------------------------------------------------------------- bascule: two rolling leaves, 4 girders each, steel grid deck
+    for sp in spans:
+        if sp[0] != "bascule": continue
+        s0, s1 = sp[1], sp[2]; sm = (s0 + s1) / 2
+        for a, b in ((s0, sm - 0.05), (sm + 0.05, s1)):
+            r = seq(a, b, 2.0)
+            V, F = [], []
+            for i, s_ in enumerate(r):
+                o = len(V); V += [P(s_, -RH, 0.0), P(s_, RH, 0.0)]
+                if i: F.append([o - 2, o - 1, o + 1, o])
+            B.add(MAT_GRID, V, F)
+            sweep(MAT_BSTEEL, [(-H + 0.3, -0.05), (H - 0.3, -0.05), (H - 0.3, -0.35), (-H + 0.3, -0.35)], r)
+            for tg in (-9.0, -3.0, 3.0, 9.0):
+                secs = []
+                for s_ in r:
+                    f = abs(s_ - (s0 if a == s0 else s1)) / (sm - s0)       # 0 at the pier, 1 at the tip
+                    dpt = 2.8 - 1.6 * f
+                    secs.append([P(s_, tg + dt, dz) for dt, dz in ((-0.3, -0.35), (0.3, -0.35), (0.3, -0.35 - dpt), (-0.3, -0.35 - dpt))])
+                _b_loft(B, MAT_BSTEEL, secs)
+            for sg in (-1, 1):         # crash barrier road | walk, steel walk plate, pipe handrail
+                sweep(MAT_BCON, [(sg * RH, 0.0), (sg * (RH + 0.45), 0.0), (sg * (RH + 0.32), 0.82), (sg * RH, 0.82)], r)
+                V, F = [], []
+                for i, s_ in enumerate(r):
+                    o = len(V); V += [P(s_, sg * (RH + 0.45), 0.05), P(s_, sg * (H - 0.35), 0.05)]
+                    if i: F.append([o - 2, o - 1, o + 1, o])
+                B.add(MAT_GRID, V, F)
+                for hz in (0.55, 1.1):
+                    sweep(MAT_BSTEEL, [(sg * (H - 0.35) + dt, hz + dz) for dt, dz in ((-0.04, -0.04), (0.04, -0.04), (0.04, 0.04), (-0.04, 0.04))], r)
+                for s_ in r[::1]:
+                    q = P(s_, sg * (H - 0.35), 0.05); _, u = _b_frame(L, s_)
+                    _b_box(B, MAT_BSTEEL, q[:2], u, 0.05, 0.05, q[2], q[2] + 1.1)
+    # ---------------------------------------------------------------- balustrade on the fixed spans (pedestals, balusters, cap), ornamental lamps
+    def _bal(sg, a0, a1):
+        r = seq(a0, a1, 2.0)
+        sweep(MAT_ARCH, [(sg * (H - 0.35), 0.18), (sg * H, 0.18), (sg * H, 0.35), (sg * (H - 0.35), 0.35)], r)            # plinth
+        sweep(MAT_ARCH, [(sg * (H - 0.4), 0.95), (sg * (H + 0.05), 0.95), (sg * (H + 0.05), 1.12), (sg * (H - 0.4), 1.12)], r)   # cap
+        s_ = a0 + 0.2; k = 0
+        while s_ < a1:
+            q = P(s_, sg * (H - 0.17), 0.35); _, u = _b_frame(L, s_)
+            if k % 9 == 0:
+                _b_box(B, MAT_ARCH, q[:2], u, 0.28, 0.28, q[2] - 0.17, q[2] + 0.85)
+                if k % 36 == 0:   # lamp standard on every fourth pedestal
+                    _b_cyl(B, MAT_IRONB, (q[0], q[1], q[2] + 0.85), (q[0], q[1], q[2] + 5.0), 0.08, 8)
+                    _b_box(B, MAT_IRONB, q[:2], u, 0.22, 0.22, q[2] + 5.0, q[2] + 5.15)
+                    _b_box(B, MAT_LANTERN, q[:2], u, 0.18, 0.18, q[2] + 5.15, q[2] + 5.75)
+                    _b_box(B, MAT_IRONB, q[:2], u, 0.24, 0.24, q[2] + 5.75, q[2] + 5.9)
+            else:
+                _b_loft(B, MAT_ARCH, [_b_place(q[:2], u, _b_chamf(0.07, 0.07, 0.02), q[2] + 0.0), _b_place(q[:2], u, _b_chamf(0.1, 0.1, 0.03), q[2] + 0.25),
+                                      _b_place(q[:2], u, _b_chamf(0.06, 0.06, 0.02), q[2] + 0.45), _b_place(q[:2], u, _b_chamf(0.07, 0.07, 0.02), q[2] + 0.6)])
+            s_ += 0.33; k += 1
+    for sg in (-1, 1):
+        gaps = [sh for sh, th in S["houses"] + S.get("platforms", []) if th * sg > 0]
+        for sp in fixed:
+            pieces = [(sp[1], sp[2])]
+            if sp[0] == "pier":
+                g_ = [x for x in gaps if sp[1] < x < sp[2]]
+                if g_: pieces = [(sp[1], g_[0] - 3.6), (g_[0] + 3.6, sp[2])]
+            for p0, p1 in pieces:
+                _bal(sg, p0, p1)
+
+    # ---------------------------------------------------------------- octagonal control houses on the pier corners
+    for sh, th in S["houses"]:
+        c, u = _b_frame(L, sh); q = P(sh, th, 0); zd = Z(sh)
+        oc = [(3.3 * math.cos(math.pi / 8 + i * math.pi / 4), 3.3 * math.sin(math.pi / 8 + i * math.pi / 4)) for i in range(8)]
+        oc2 = [(x * 1.08, y * 1.08) for x, y in oc]
+        _b_loft(B, MAT_ARCH, [_b_place(q[:2], u, oc2, WZ - 2.0), _b_place(q[:2], u, oc2, zd + 0.05)])
+        _b_loft(B, MAT_HOUSE, [_b_place(q[:2], u, oc, zd + 0.05), _b_place(q[:2], u, oc, zd + 4.2)])
+        for i in range(8):            # window in every face
+            a_, b_ = oc[i], oc[(i + 1) % 8]
+            w = [(a_[0] * 0.25 + b_[0] * 0.75, a_[1] * 0.25 + b_[1] * 0.75), (a_[0] * 0.75 + b_[0] * 0.25, a_[1] * 0.75 + b_[1] * 0.25)]
+            w = [(x * 1.01, y * 1.01) for x, y in w]
+            Vw = _b_place(q[:2], u, w, zd + 1.5) + _b_place(q[:2], u, w[::-1], zd + 3.4)
+            B.add(MAT_HGLASS, Vw, [[0, 1, 2, 3]])
+        eave = [(x * 1.22, y * 1.22) for x, y in oc]
+        _b_loft(B, MAT_HROOF, [_b_place(q[:2], u, eave, zd + 4.2), _b_place(q[:2], u, eave, zd + 4.45)])
+        Vr = _b_place(q[:2], u, eave, zd + 4.45) + [(q[0], q[1], zd + 7.3)]
+        B.add(MAT_HROOF, Vr, [[i, (i + 1) % 8, 8] for i in range(8)])
+        _b_cyl(B, MAT_IRONB, (q[0], q[1], zd + 7.2), (q[0], q[1], zd + 8.3), 0.05, 6)
+    for sh, th in S.get("platforms", []):      # octagonal overlooks on the other two pier corners
+        c, u = _b_frame(L, sh); q = P(sh, th, 0); zd = Z(sh)
+        oc = [(3.5 * math.cos(math.pi / 8 + i * math.pi / 4), 3.5 * math.sin(math.pi / 8 + i * math.pi / 4)) for i in range(8)]
+        _b_loft(B, MAT_ARCH, [_b_place(q[:2], u, oc, WZ - 2.0), _b_place(q[:2], u, oc, zd + 0.05)])
+        for i in range(8):
+            a_, b_ = oc[i], oc[(i + 1) % 8]
+            if abs(math.atan2((a_[1] + b_[1]) / 2, (a_[0] + b_[0]) / 2) - math.atan2(-th, 0)) < 0.5: continue   # open toward the deck
+            A3 = _b_place(q[:2], u, [a_], zd + 1.05)[0]; B3 = _b_place(q[:2], u, [b_], zd + 1.05)[0]
+            _b_cyl(B, MAT_BSTEEL, A3, B3, 0.04, 6); _b_cyl(B, MAT_BSTEEL, (A3[0], A3[1], zd + 0.05), A3, 0.04, 6)
+    B.done(S["key"], "bridge")
+
+
 _BR_DONE = []
 MAT_HANGER = plain_mat("hanger_rope", "", (0.12, 0.13, 0.13), 0.5, 0.8, 1.0)
 MAT_POLEB = plain_mat("bridge_pole_head", "", (0.05, 0.05, 0.055), 0.5, 0.6, 1.0)
@@ -446,6 +627,17 @@ for _f in sorted(_bglob.glob(os.path.join(os.path.dirname(os.path.abspath(__file
     if not _cov.intersects(area.buffer(_S.get("pylon_margin", 700))): continue
     bridges[:] = [b_ for b_ in bridges if not _cov.contains(b_[0])]
     if _S["key"] == "skyway": build_skyway(_S)
+    elif _S.get("kind") == "arch_bascule":
+        if "MAT_ARCH" not in globals():
+            MAT_ARCH = plain_mat("arch_concrete", "concrete_wall_008", (0.86, 0.83, 0.77), 0.85, 0.0, 3.0)
+            MAT_BSTEEL = plain_mat("bascule_steel", "", (0.16, 0.2, 0.22), 0.5, 0.5, 1.0)
+            MAT_GRID = plain_mat("grid_deck", "", (0.09, 0.09, 0.09), 0.6, 0.7, 1.0)
+            MAT_IRONB = plain_mat("bridge_iron", "", (0.02, 0.022, 0.025), 0.45, 0.7, 1.0)
+            MAT_LANTERN = glass("bridge_lantern", (0.75, 0.72, 0.6), 0.2)
+            MAT_HOUSE = plain_mat("house_panels", "concrete_wall_008", (0.88, 0.84, 0.76), 0.8, 0.0, 2.0)
+            MAT_HGLASS = glass("house_glass", (0.04, 0.05, 0.06))
+            MAT_HROOF = plain_mat("house_roof", "", (0.12, 0.25, 0.38), 0.4, 0.6, 1.0)
+        build_arch_bascule(_S)
     elif _S.get("kind") == "suspension":
         if "MAT_AWB" not in globals():
             MAT_AWB = plain_mat("awb_skyblue", "", tuple(_S.get("paint", (0.3, 0.5, 0.62))), 0.55, 0.4, 1.0)
