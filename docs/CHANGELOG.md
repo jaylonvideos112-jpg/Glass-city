@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Half and Half Field (Fifth Third Field) built by hand with the Ratville stage and lawn; new `ballpark.py` kit and `*_ballpark.json` landmarks.
 * Baseball team renamed Glass City Swamp Rats (owner's pick); ballpark is Half and Half Field (Fifth Third Field), Hensville is Ratville.
 * University Hall (University of Glass City) built by hand with its 206 ft bell tower; the game replica's misplaced tower fixed and the model rebuilt; campuses can replace an older replica.
 * The Glass Bowl (University of Glass City) built: sunken bowl, press tower, east decks, end-zone stands. stadiums.py: end-zone stands (dir), field-level heights (z_ref), press-tower levels. New tools/photoreal/osm_area.py.
