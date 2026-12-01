@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Zoo eighth pass: amphitheatre rebuilt as 46 bench rows in six blocks with aisle steps and a stone stage with Moorish arches; Kingdom of Apes (green standing-seam hall, brick pavilions with glass pyramid skylights, mesh-roofed ape yard with climbing timbers; campus `netyards`); aquarium sign moved clear of the wall with an entrance and canopy under it; arches on the aquarium's shorter wall runs; stucco re-textured with weathering.
 * Zoo seventh pass: north side (Africa!) buildings in ochre stucco with red tile copings and stone bases, mock rock round the big north building, thatched village huts and a timber overlook, warmer stucco, solid-colour boulders.
 * Zoo sixth pass (research from zoo, HMDB and WPA sources): Ziems Conservatory rebuilt as a white-framed curved glass house with the greenhouse range; WPA buildings (aquarium, museum, reptile house, aviary) in salvaged brick with limestone arches and medallions, the aviary's arches filled with glass block; Carnivora and other red-tile buildings in stucco; Pheasantry wire aviary; Africa! savanna dirt with boulders; exhibit pools, ponds, the reflecting pool; blue compass plaza; brick walks; generic stone animals (original forms). Campus builder: `grounds`, `rocks`, `pools`, `cages`, `statues`, coloured `paving`, arcade `fill`.
 * Zoo: quatrefoil medallions above the arches (arcade `quatrefoil`), smoother hip roofs (`cell` 0.75), aquarium sign shifted 7 m along its face.

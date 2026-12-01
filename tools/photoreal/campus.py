@@ -7,7 +7,7 @@ Block keys: poly (plan metres) or circle [cx, cy, r]; h (wall top above ground);
 WALLS' names or {"tex", "tint", "size"}); windows {"style": punched | ribbon | curtain | none, "bay", "u", "v", Block option "arcade" {w,h,spacing,trim,minlen}: arched openings on long walls.
 "gf"}; base {"h", "wall"} (a proud split-face / stone plinth); parapet (m) and cap colour; roof {"type": flat |
 barrel | gable | hip | shed, "rise", "axis": [ux, uy], "rtu": count, "color"}.
-"per_block_ground": true puts each block on its own ground (big sites); "paving": [plan polygons or {"poly", "color"}]; "grounds": [{"poly", "kind": dirt|mulch|gravel}]; "rocks": [{"poly", "n", "size", "seed"}]; "pools": [{"poly"|"ellipse", "rim", "drop"}]; "cages": [{"centre", "r_out", "r_in", "sides", "h_out", "h_in"}]; "statues": [{"x", "y", "dir", "kind": cat|bear, "scale"}] (original generic forms only); "fences": [{"kind": fence|wall|hedge, "pts", "h"}]; "site": optional plan polygon of the school's cleared grounds (general buildings inside are skipped); "replaces_replicas": older hand-made replica keys this campus stands in for (photoreal build only). Other keys: entrances [{"x", "y", "dir": [nx, ny] (outward), "w", "h", "canopy": depth}], signs [{"text", "x", "y",
+"per_block_ground": true puts each block on its own ground (big sites); "paving": [plan polygons or {"poly", "color"}]; "grounds": [{"poly", "kind": dirt|mulch|gravel}]; "rocks": [{"poly", "n", "size", "seed"}]; "pools": [{"poly"|"ellipse", "rim", "drop"}]; "cages": [{"centre", "r_out", "r_in", "sides", "h_out", "h_in"}]; "netyards": [{"poly", "h", "poles", "seed"}]; "statues": [{"x", "y", "dir", "kind": cat|bear, "scale"}] (original generic forms only); "fences": [{"kind": fence|wall|hedge, "pts", "h"}]; "site": optional plan polygon of the school's cleared grounds (general buildings inside are skipped); "replaces_replicas": older hand-made replica keys this campus stands in for (photoreal build only). Other keys: entrances [{"x", "y", "dir": [nx, ny] (outward), "w", "h", "canopy": depth}], signs [{"text", "x", "y",
 "dir", "w", "h", "fg", "bg"}], flagpoles [[x, y]], bike_racks, lots handled by the general builder."""
 from PIL import Image as _CI, ImageDraw as _CD, ImageFont as _CF
 
@@ -271,6 +271,27 @@ def build_campus(C):
                 rx_, ry_ = a_[0] + (ia[0] - a_[0]) * t_, a_[1] + (ia[1] - a_[1]) * t_
         _flat(MAT_PLAZA, Point(cx_, cy_).buffer(ri - 0.1, 24), 0.12); _flat(plain_mat("cp_gnd_mulch", "coast_sand_01", (0.32, 0.2, 0.12), 0.95, 0.0, 1.5), Point(cx_, cy_).buffer(ro).difference(Point(cx_, cy_).buffer(ri)), 0.1)
         NOGRASS.append(Point(cx_, cy_).buffer(ro + 0.3))
+    for ny_ in C.get("netyards", []):                       # mesh-roofed outdoor yards (ape yards): {"poly", "h", "poles": n, "seed"}
+        _np = Polygon(ny_["poly"]).buffer(0); hh_ = ny_.get("h", 8.0); cs = list(_np.exterior.coords); zmax = max(TZ(x, y) for x, y in cs) + hh_
+        mesh_ = plain_mat("cp_cagemesh", "", (0.12, 0.13, 0.12), 0.9, 0.3, 1.0); mesh_.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.3
+        for (ax_, ay_), (bx_, by_) in zip(cs, cs[1:]):
+            L_ = math.hypot(bx_ - ax_, by_ - ay_); nseg = max(1, int(L_ / 4))
+            for k in range(nseg):
+                x0_, y0_ = ax_ + (bx_ - ax_) * k / nseg, ay_ + (by_ - ay_) * k / nseg; x1_, y1_ = ax_ + (bx_ - ax_) * (k + 1) / nseg, ay_ + (by_ - ay_) * (k + 1) / nseg
+                B.add(mesh_, [(x0_, y0_, TZ(x0_, y0_)), (x1_, y1_, TZ(x1_, y1_)), (x1_, y1_, zmax), (x0_, y0_, zmax)], [[0, 1, 2, 3], [3, 2, 1, 0]])
+                _cyl(M_METAL, x0_, y0_, 0.1, TZ(x0_, y0_), zmax + 0.1, 6)
+        for t in tris(_np): B.add(mesh_, [(x, y, zmax) for x, y in t], [[0, 1, 2], [2, 1, 0]])
+        rng_ = random.Random(ny_.get("seed", 4)); x0_, y0_, x1_, y1_ = _np.bounds
+        mtim = plain_mat("cp_timber", "", (0.36, 0.28, 0.2), 0.9, 0.0, 1.0)
+        for _ in range(ny_.get("poles", 8)):                 # climbing timbers, some leaning
+            for _t in range(30):
+                px_, py_ = rng_.uniform(x0_, x1_), rng_.uniform(y0_, y1_)
+                if _np.buffer(-1.0).contains(Point(px_, py_)): break
+            z0_ = TZ(px_, py_); top = z0_ + rng_.uniform(3.5, hh_ - 1); dx_, dy_ = rng_.uniform(-2.5, 2.5), rng_.uniform(-2.5, 2.5)
+            r_ = 0.15; ux_, uy_ = -dy_, dx_; n_ = math.hypot(ux_, uy_) or 1; ux_, uy_ = ux_ / n_ * r_, uy_ / n_ * r_
+            B.add(mtim, [(px_ - ux_, py_ - uy_, z0_), (px_ + ux_, py_ + uy_, z0_), (px_ + dx_ + ux_, py_ + dy_ + uy_, top), (px_ + dx_ - ux_, py_ + dy_ - uy_, top)], [[0, 1, 2, 3], [3, 2, 1, 0]])
+            B.add(mtim, [(px_, py_ - r_, z0_), (px_, py_ + r_, z0_), (px_ + dx_, py_ + dy_ + r_, top), (px_ + dx_, py_ + dy_ - r_, top)], [[0, 1, 2, 3], [3, 2, 1, 0]])
+        _flat(plain_mat("cp_gnd_mulch", "coast_sand_01", (0.32, 0.2, 0.12), 0.95, 0.0, 1.5), _np, 0.1); NOGRASS.append(_np)
     for stt in C.get("statues", []):                        # carved stone animals on plinths: original, generic forms (never copies of real artworks)
         sx, sy = stt["x"], stt["y"]; dx_, dy_ = stt.get("dir", [1, 0]); a_ = math.atan2(dy_, dx_); sc = stt.get("scale", 1.0); zs = TZ(sx, sy); rng_ = random.Random(int(abs(sx * sy)) % 9999)
         mst = plain_mat("cp_statue", "large_sandstone_blocks", (0.86, 0.82, 0.74), 0.85, 0.0, 0.6)
