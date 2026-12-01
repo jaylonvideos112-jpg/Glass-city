@@ -7,7 +7,7 @@ Block keys: poly (plan metres) or circle [cx, cy, r]; h (wall top above ground);
 WALLS' names or {"tex", "tint", "size"}); windows {"style": punched | ribbon | curtain | none, "bay", "u", "v", Block option "arcade" {w,h,spacing,trim,minlen}: arched openings on long walls.
 "gf"}; base {"h", "wall"} (a proud split-face / stone plinth); parapet (m) and cap colour; roof {"type": flat |
 barrel | gable | hip | shed, "rise", "axis": [ux, uy], "rtu": count, "color"}.
-"per_block_ground": true puts each block on its own ground (big sites); "paving": [plan polygons or {"poly", "color"}]; "grounds": [{"poly", "kind": dirt|mulch|gravel}]; "rocks": [{"poly", "n", "size", "seed"}]; "pools": [{"poly"|"ellipse", "rim", "drop"}]; "cages": [{"centre", "r_out", "r_in", "sides", "h_out", "h_in"}]; "netyards": [{"poly", "h", "poles", "seed"}]; "gateways": [{"a", "b", "h"}]; "props": {"lamp", "bench", "can": spacing m} along paved walks; "statues": [{"x", "y", "dir", "kind": cat|bear, "scale"}] (original generic forms only); "fences": [{"kind": fence|wall|hedge, "pts", "h"}]; "site": optional plan polygon of the school's cleared grounds (general buildings inside are skipped); "replaces_replicas": older hand-made replica keys this campus stands in for (photoreal build only). Other keys: entrances [{"x", "y", "dir": [nx, ny] (outward), "w", "h", "canopy": depth}], signs [{"text", "x", "y",
+"per_block_ground": true puts each block on its own ground (big sites); "paving": [plan polygons or {"poly", "color"}]; "grounds": [{"poly", "kind": dirt|mulch|gravel}]; "rocks": [{"poly", "n", "size", "seed"}]; "pools": [{"poly"|"ellipse", "rim", "drop"}]; "cages": [{"centre", "r_out", "r_in", "sides", "h_out", "h_in"}]; "netyards": [{"poly", "h", "poles", "seed"}]; "gateways": [{"a", "b", "h"}]; "props": {"lamp", "bench", "can": spacing m} along paved walks; block "bands": [z, ...] limestone belt courses (negative = down from the top); roof "glazed": true, "ribs": spacing (glasshouse); "statues": [{"x", "y", "dir", "kind": cat|bear, "scale"}] (original generic forms only); "fences": [{"kind": fence|wall|hedge, "pts", "h"}]; "site": optional plan polygon of the school's cleared grounds (general buildings inside are skipped); "replaces_replicas": older hand-made replica keys this campus stands in for (photoreal build only). Other keys: entrances [{"x", "y", "dir": [nx, ny] (outward), "w", "h", "canopy": depth}], signs [{"text", "x", "y",
 "dir", "w", "h", "fg", "bg"}], flagpoles [[x, y]], bike_racks, lots handled by the general builder."""
 from PIL import Image as _CI, ImageDraw as _CD, ImageFont as _CF
 
@@ -58,6 +58,15 @@ def build_campus(C):
         for p in polys(pg):
             for ring in [p.exterior] + list(p.interiors):
                 wall_uv_quads(B, fm, ring, G - 0.4, G + h, G)
+            for bz in b.get("bands", []):                      # limestone belt courses / water table round the walls
+                mbd = plain_mat("cp_band", "concrete_wall_008", (0.92, 0.86, 0.74), 0.85, 0.0, 1.5)
+                csb = list(pg.exterior.coords); z0b = G + (bz if bz >= 0 else h + bz); z1b = z0b + 0.32
+                for (ax_, ay_), (bx_, by_) in zip(csb, csb[1:]):
+                    L_ = math.hypot(bx_ - ax_, by_ - ay_)
+                    if L_ < 0.05: continue
+                    nx_, ny_ = (by_ - ay_) / L_ * 0.06, -(bx_ - ax_) / L_ * 0.06
+                    B.add(mbd, [(ax_ + nx_, ay_ + ny_, z0b), (bx_ + nx_, by_ + ny_, z0b), (bx_ + nx_, by_ + ny_, z1b), (ax_ + nx_, ay_ + ny_, z1b)], [[0, 1, 2, 3], [3, 2, 1, 0]])
+                    B.add(mbd, [(ax_, ay_, z1b), (bx_, by_, z1b), (bx_ + nx_, by_ + ny_, z1b), (ax_ + nx_, ay_ + ny_, z1b)], [[0, 1, 2, 3], [3, 2, 1, 0]])
             AR = b.get("arcade")                              # Moorish / WPA arched openings: dark arched panels with a pale surround, spaced along the long walls
             if AR:
                 am_ = plain_mat("cp_arc_%s_%d" % (key, i), "", _hexlin(AR["fill"]) if AR.get("fill") else (0.04, 0.05, 0.06), 0.25 if not AR.get("fill") else 0.5, 0.0, 2.0); sm_ = plain_mat("cp_arcs_%s_%d" % (key, i), "", _hexlin(AR.get("trim", "#e8dcc0")), 0.9, 0.0, 2.0)
@@ -96,6 +105,7 @@ def build_campus(C):
             NOGRASS.append(p.buffer(0.5)); GWALL.extend((a[0], a[1], c[0], c[1], G) for a, c in zip(list(p.exterior.coords), list(p.exterior.coords)[1:]) if math.hypot(c[0] - a[0], c[1] - a[1]) > 5)
             RF = b.get("roof", {"type": "flat"}); rt = RF.get("type", "flat")
             rcol = plain_mat("cp_roof_%s_%d" % (key, i), RF.get("tex", ""), _hexlin(RF["color"]) if RF.get("color") else (0.55, 0.55, 0.53), 0.9, RF.get("metal", 0.0), 2.0) if (RF.get("color") or RF.get("tex")) else ROOF
+            if RF.get("glazed"): rcol = glass("cp_rglass_%s_%d" % (key, i), (0.08, 0.11, 0.11), 0.05)
             pp = b.get("parapet", 0.6 if rt == "flat" else 0.0)
             if rt == "flat":
                 for t in tris(p): B.add(rcol, [(x, y, G + h - 0.05) for x, y in t], [[0, 1, 2]])
@@ -141,6 +151,15 @@ def build_campus(C):
                         B.add(rcol, [PT(s0 - o_, ta + ea, zf(ta) - (0.15 if ea else 0)), PT(s1 + o_, ta + ea, zf(ta) - (0.15 if ea else 0)), PT(s1 + o_ - (ins if tb == tm else 0), tb + eb, zf(tb)), PT(s0 - o_ + (ins if tb == tm else 0), tb + eb, zf(tb))], [[0, 1, 2, 3]])
                     else:
                         B.add(rcol, [PT(s0 - o_, ta + ea, zf(ta) - (0.15 if ea else 0)), PT(s1 + o_, ta + ea, zf(ta) - (0.15 if ea else 0)), PT(s1 + o_, tb + eb, zf(tb) - (0.15 if eb else 0)), PT(s0 - o_, tb + eb, zf(tb) - (0.15 if eb else 0))], [[0, 1, 2, 3]])
+                if RF.get("ribs"):                            # glasshouse frame: white ribs over the roof, and along the eaves
+                    mrib = plain_mat("cp_rib", "", _hexlin(RF.get("rib_color", "#f0f0ea")), 0.5, 0.2, 1.0); spn = RF["ribs"]
+                    nr = max(2, int((s1 - s0) / spn))
+                    for k in range(nr + 1):
+                        sr = s0 + (s1 - s0) * k / nr
+                        for ta, tb in zip(ts, ts[1:]):
+                            B.add(mrib, [PT(sr - 0.05, ta, zf(ta) + 0.04), PT(sr + 0.05, ta, zf(ta) + 0.04), PT(sr + 0.05, tb, zf(tb) + 0.04), PT(sr - 0.05, tb, zf(tb) + 0.04)], [[0, 1, 2, 3]])
+                    for tr in (ts[0], ts[len(ts) // 2], ts[-1]):
+                        B.add(mrib, [PT(s0, tr - 0.06, zf(tr) + 0.05), PT(s1, tr - 0.06, zf(tr) + 0.05), PT(s1, tr + 0.06, zf(tr) + 0.05), PT(s0, tr + 0.06, zf(tr) + 0.05)], [[0, 1, 2, 3]])
                 if rt == "hip":
                     for se, sg_ in ((s0 - o_, 1), (s1 + o_, -1)):
                         B.add(rcol, [PT(se, t0 - o_, G + h - 0.15), PT(se, t1 + o_, G + h - 0.15), PT(se + sg_ * hw * 0.9, tm, G + h + rise)], [[0, 1, 2]])
@@ -237,7 +256,7 @@ def build_campus(C):
             if got >= rk.get("n", 6): break
             px_, py_ = rng_.uniform(x0_, x1_), rng_.uniform(y0_, y1_)
             if not _rp.contains(Point(px_, py_)): continue
-            s_ = rng_.uniform(*rk.get("size", [0.6, 2.0])); _blob(MROCK, px_, py_, TZ(px_, py_) - 0.25 * s_, s_ * rng_.uniform(0.9, 1.4), s_, s_ * rng_.uniform(0.5, 0.9), rng_, rng_.uniform(0, 6.3)); got += 1
+            s_ = rng_.uniform(*rk.get("size", [0.6, 2.0])); _blob(MROCK, px_, py_, TZ(px_, py_) - 0.25 * s_, s_ * rng_.uniform(0.9, 1.4), s_, s_ * rng_.uniform(0.5, 0.9), rng_, rng_.uniform(0, 6.3), 13, 8, 0.18); got += 1
     MPOOLR = plain_mat("cp_pool_rim", "large_sandstone_blocks", (0.8, 0.76, 0.68), 0.9, 0.0, 1.2)
     for po in C.get("pools", []):                           # exhibit pools, ponds, the reflecting pool: {"poly" | "ellipse": [cx, cy, rx, ry, deg], "rim": 0.4, "drop": 0.35}
         _pp = _pool_poly(po)

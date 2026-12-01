@@ -671,7 +671,11 @@
     "spacing": 4.4,
     "trim": "#ddd2b8",
     "minlen": 4.0
-   }
+   },
+   "bands": [
+    0.8,
+    -0.9
+   ]
   },
   {
    "poly": [
@@ -1533,7 +1537,11 @@
     "spacing": 4.4,
     "trim": "#ddd2b8",
     "minlen": 4.0
-   }
+   },
+   "bands": [
+    0.8,
+    -0.9
+   ]
   },
   {
    "poly": [
@@ -1592,7 +1600,11 @@
     "overhang": 0.4,
     "cell": 0.75
    },
-   "parapet": 0
+   "parapet": 0,
+   "bands": [
+    0.8,
+    -0.9
+   ]
   },
   {
    "poly": [
@@ -1651,7 +1663,11 @@
     "overhang": 0.4,
     "cell": 0.75
    },
-   "parapet": 0
+   "parapet": 0,
+   "bands": [
+    0.8,
+    -0.9
+   ]
   },
   {
    "poly": [
@@ -1919,7 +1935,11 @@
     "spacing": 4.4,
     "trim": "#ddd2b8",
     "minlen": 4.0
-   }
+   },
+   "bands": [
+    0.8,
+    -0.9
+   ]
   },
   {
    "poly": [
@@ -2665,7 +2685,11 @@
     "trim": "#ddd2b8",
     "fill": "#c7d8d4",
     "minlen": 4.0
-   }
+   },
+   "bands": [
+    0.8,
+    -0.9
+   ]
   },
   {
    "poly": [
@@ -2894,11 +2918,11 @@
    },
    "roof": {
     "type": "flat",
-    "color": "#534f4a",
+    "color": "#3b3a38",
     "rtu": 2
    },
-   "parapet": 0.4,
-   "cap": "#cfcac0",
+   "parapet": 0.8,
+   "cap": "#9a4a30",
    "arcade": {
     "w": 2.4,
     "h": 3.8,
@@ -2906,7 +2930,10 @@
     "trim": "#ddd2b8",
     "fill": "#c7d8d4",
     "minlen": 4.0
-   }
+   },
+   "bands": [
+    0.8
+   ]
   },
   {
    "poly": [
@@ -3343,7 +3370,11 @@
     "spacing": 4.4,
     "trim": "#ddd2b8",
     "minlen": 4.0
-   }
+   },
+   "bands": [
+    0.8,
+    -0.9
+   ]
   },
   {
    "poly": [
@@ -3462,7 +3493,9 @@
     ],
     "color": "#b7c4c8",
     "metal": 0.4,
-    "overhang": 0.05
+    "overhang": 0.05,
+    "glazed": true,
+    "ribs": 1.0
    },
    "_note": "greenhouse range (glass)"
   },
@@ -3509,7 +3542,9 @@
     ],
     "color": "#b7c4c8",
     "metal": 0.4,
-    "overhang": 0.05
+    "overhang": 0.05,
+    "glazed": true,
+    "ribs": 1.0
    },
    "_note": "greenhouse range (glass)"
   },
@@ -3556,7 +3591,9 @@
     ],
     "color": "#b7c4c8",
     "metal": 0.4,
-    "overhang": 0.05
+    "overhang": 0.05,
+    "glazed": true,
+    "ribs": 1.0
    },
    "_note": "greenhouse range (glass)"
   },
@@ -3603,7 +3640,9 @@
     ],
     "color": "#b7c4c8",
     "metal": 0.4,
-    "overhang": 0.05
+    "overhang": 0.05,
+    "glazed": true,
+    "ribs": 1.0
    },
    "_note": "greenhouse range (glass)"
   },
@@ -3650,7 +3689,9 @@
     ],
     "color": "#b7c4c8",
     "metal": 0.4,
-    "overhang": 0.05
+    "overhang": 0.05,
+    "glazed": true,
+    "ribs": 1.0
    },
    "_note": "greenhouse range (glass)"
   },
@@ -3697,7 +3738,9 @@
     ],
     "color": "#b7c4c8",
     "metal": 0.4,
-    "overhang": 0.05
+    "overhang": 0.05,
+    "glazed": true,
+    "ribs": 1.0
    },
    "_note": "greenhouse range (glass)"
   },
@@ -3744,7 +3787,9 @@
     ],
     "color": "#e4eaeb",
     "metal": 0.5,
-    "overhang": 0.1
+    "overhang": 0.1,
+    "glazed": true,
+    "ribs": 1.2
    },
    "_note": "Ziems-style glass conservatory, white frame"
   },
@@ -3791,7 +3836,9 @@
     ],
     "color": "#e4eaeb",
     "metal": 0.5,
-    "overhang": 0.1
+    "overhang": 0.1,
+    "glazed": true,
+    "ribs": 1.2
    },
    "_note": "conservatory cross wing"
   },
@@ -33335,6 +33382,231 @@
    },
    "parapet": 0,
    "_note2": "amphitheatre aisle step"
+  },
+  {
+   "poly": [
+    [
+     -3654.45,
+     -3711.75
+    ],
+    [
+     -3650.95,
+     -3711.75
+    ],
+    [
+     -3650.95,
+     -3708.25
+    ],
+    [
+     -3654.45,
+     -3708.25
+    ]
+   ],
+   "h": 6.4,
+   "floor": 6.4,
+   "wall": {
+    "tex": "brick_wall_005",
+    "tint": [
+     0.86,
+     0.62,
+     0.5
+    ],
+    "size": 2.2
+   },
+   "windows": {
+    "style": "none"
+   },
+   "roof": {
+    "type": "hip",
+    "rise": 1.4,
+    "axis": [
+     1,
+     0
+    ],
+    "glazed": true,
+    "overhang": 0.05
+   },
+   "_note2": "pyramid skylight"
+  },
+  {
+   "poly": [
+    [
+     -3649.75,
+     -3707.75
+    ],
+    [
+     -3646.25,
+     -3707.75
+    ],
+    [
+     -3646.25,
+     -3704.25
+    ],
+    [
+     -3649.75,
+     -3704.25
+    ]
+   ],
+   "h": 6.4,
+   "floor": 6.4,
+   "wall": {
+    "tex": "brick_wall_005",
+    "tint": [
+     0.86,
+     0.62,
+     0.5
+    ],
+    "size": 2.2
+   },
+   "windows": {
+    "style": "none"
+   },
+   "roof": {
+    "type": "hip",
+    "rise": 1.4,
+    "axis": [
+     1,
+     0
+    ],
+    "glazed": true,
+    "overhang": 0.05
+   },
+   "_note2": "pyramid skylight"
+  },
+  {
+   "poly": [
+    [
+     -3642.45,
+     -3719.05
+    ],
+    [
+     -3638.95,
+     -3719.05
+    ],
+    [
+     -3638.95,
+     -3715.55
+    ],
+    [
+     -3642.45,
+     -3715.55
+    ]
+   ],
+   "h": 6.4,
+   "floor": 6.4,
+   "wall": {
+    "tex": "brick_wall_005",
+    "tint": [
+     0.86,
+     0.62,
+     0.5
+    ],
+    "size": 2.2
+   },
+   "windows": {
+    "style": "none"
+   },
+   "roof": {
+    "type": "hip",
+    "rise": 1.4,
+    "axis": [
+     1,
+     0
+    ],
+    "glazed": true,
+    "overhang": 0.05
+   },
+   "_note2": "pyramid skylight"
+  },
+  {
+   "poly": [
+    [
+     -3639.05,
+     -3715.75
+    ],
+    [
+     -3635.55,
+     -3715.75
+    ],
+    [
+     -3635.55,
+     -3712.25
+    ],
+    [
+     -3639.05,
+     -3712.25
+    ]
+   ],
+   "h": 6.4,
+   "floor": 6.4,
+   "wall": {
+    "tex": "brick_wall_005",
+    "tint": [
+     0.86,
+     0.62,
+     0.5
+    ],
+    "size": 2.2
+   },
+   "windows": {
+    "style": "none"
+   },
+   "roof": {
+    "type": "hip",
+    "rise": 1.4,
+    "axis": [
+     1,
+     0
+    ],
+    "glazed": true,
+    "overhang": 0.05
+   },
+   "_note2": "pyramid skylight"
+  },
+  {
+   "poly": [
+    [
+     -3631.75,
+     -3702.45
+    ],
+    [
+     -3628.25,
+     -3702.45
+    ],
+    [
+     -3628.25,
+     -3698.95
+    ],
+    [
+     -3631.75,
+     -3698.95
+    ]
+   ],
+   "h": 6.4,
+   "floor": 6.4,
+   "wall": {
+    "tex": "brick_wall_005",
+    "tint": [
+     0.86,
+     0.62,
+     0.5
+    ],
+    "size": 2.2
+   },
+   "windows": {
+    "style": "none"
+   },
+   "roof": {
+    "type": "hip",
+    "rise": 1.4,
+    "axis": [
+     1,
+     0
+    ],
+    "glazed": true,
+    "overhang": 0.05
+   },
+   "_note2": "pyramid skylight"
   }
  ],
  "signs": [
@@ -40112,6 +40384,27 @@
     ]
    ],
    "kind": "dirt"
+  },
+  {
+   "poly": [
+    [
+     -3588.0,
+     -3663.3
+    ],
+    [
+     -3564.0,
+     -3663.3
+    ],
+    [
+     -3564.0,
+     -3696.7
+    ],
+    [
+     -3588.0,
+     -3696.7
+    ]
+   ],
+   "kind": "gravel"
   }
  ],
  "rocks": [
@@ -41112,6 +41405,58 @@
     2.4
    ],
    "seed": 21
+  },
+  {
+   "poly": [
+    [
+     -3586.0,
+     -3665.3
+    ],
+    [
+     -3571.3,
+     -3665.3
+    ],
+    [
+     -3571.3,
+     -3680.0
+    ],
+    [
+     -3586.0,
+     -3680.0
+    ]
+   ],
+   "n": 14,
+   "size": [
+    1.4,
+    3.2
+   ],
+   "seed": 31
+  },
+  {
+   "poly": [
+    [
+     -3580.7,
+     -3682.7
+    ],
+    [
+     -3566.0,
+     -3682.7
+    ],
+    [
+     -3566.0,
+     -3694.7
+    ],
+    [
+     -3580.7,
+     -3694.7
+    ]
+   ],
+   "n": 12,
+   "size": [
+    1.2,
+    3.0
+   ],
+   "seed": 32
   }
  ],
  "pools": [
