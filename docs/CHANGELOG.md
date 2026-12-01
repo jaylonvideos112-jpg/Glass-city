@@ -1,7 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
-* Glass City Zoo & Aquarium first pass: main buildings, amphitheatre tiers and entrance sign (`zoo_campus.json`).
+* Glass City Zoo & Aquarium second pass: all 30 buildings on the site, amphitheatre tiers in blue. First pass: main buildings, amphitheatre tiers and entrance sign (`zoo_campus.json`).
 * Half and Half Field (Fifth Third Field) built by hand with the Ratville stage and lawn; new `ballpark.py` kit and `*_ballpark.json` landmarks.
 * Baseball team renamed Glass City Swamp Rats (owner's pick); ballpark is Half and Half Field (Fifth Third Field), Hensville is Ratville.
 * University Hall (University of Glass City) built by hand with its 206 ft bell tower; the game replica's misplaced tower fixed and the model rebuilt; campuses can replace an older replica.
