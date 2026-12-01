@@ -126,6 +126,24 @@
    ],
    "axle": 0.299,
    "wr": 0.35
+  },
+  {
+   "id": "bulward_haul",
+   "glb": "fleet/car_bulward_haul",
+   "make": "Bulward",
+   "model": "Haul 1500",
+   "family": "pickup",
+   "years": "2009-2018",
+   "ranks": [
+    8
+   ],
+   "size": [
+    5.82,
+    2.02,
+    1.96
+   ],
+   "axle": 0.3076,
+   "wr": 0.4
   }
  ]
 }

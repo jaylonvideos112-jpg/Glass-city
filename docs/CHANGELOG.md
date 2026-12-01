@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Car #8 built: Bulward Haul 1500 (2009-18 style), in traffic and parked at its real share (fleet_cars.py `bulward_haul`).
 * Cornerstone Christian (Emmanuel Christian) built by hand; every high school is now hand-built.
 * Glass City Early College (Driscoll Center) built by hand.
 * Glass City School for the Arts (TSA) built by hand: the Willys-Overland finishing plant.
