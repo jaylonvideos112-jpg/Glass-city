@@ -1247,7 +1247,13 @@ if globals().get("CAMPUS_PROPS"):
     p2(park_lamp, "cube", (0, 0, 3.95), (0.15, 0.15, 0.2), MAT_LED)
     p2(park_lamp, "cube", (0, 0, 4.2), (0.22, 0.22, 0.04), MAT_POLE)
     print("campus props", len(CAMPUS_PROPS))
-    for kind, x, y, rot in CAMPUS_PROPS: put({"lamp": park_lamp, "bench": bench_c, "can": can_c}[kind], x, y, rot, "cp_" + kind)
+    FL_OM = [q for q in fleet if "overmark" in q[0].name] or fleet
+    for kind, x, y, rot in CAMPUS_PROPS:
+        if kind in ("overmark", "fleet"):                  # lot cars: the Overmark model for plant output, the weighted fleet for staff lots
+            c, rot0, L, _ = rng.choice(FL_OM) if kind == "overmark" else rng.choices(fleet, weights=[q[3] for q in fleet])[0]
+            e = bpy.data.objects.new("lotcar", None); e.instance_type = "COLLECTION"; e.instance_collection = c
+            e.location = (x, y, TZ(x, y)); e.rotation_euler = (0, 0, rot - rot0); coll("cars").objects.link(e)
+        else: put({"lamp": park_lamp, "bench": bench_c, "can": can_c, "streetlamp": lc}[kind], x, y, rot, "cp_" + kind)
 
 
 # bus stop zones: no parking and no meters within 15 m of a stop (the bus pulls in there)

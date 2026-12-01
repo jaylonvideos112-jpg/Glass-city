@@ -513,6 +513,7 @@ The owner moved to a new Claude account. Everything below is the state at handof
 ## 8. Current state: East Toledo phase (2026-11-20 → now)
 
 **Done:**
+- **Overmark Glass City Assembly** (real: Stellantis Toledo Assembly Complex, 4400 Chrysler Dr, where Jeeps are built; Jeep is Overmark in the game; owner picked the name 2026-12-01; `landmarks/jeep_campus.json`): the whole North plant (one 298,000 m2 OSM footprint) and the south halls split into 127 roof-level blocks by `tools/photoreal/industrial_layers.py` from the 2016 LiDAR (roof returns are sparse, so they are averaged over 7 m and cut into 2 m height bands; the white-roofed south-east hall has no 2016 returns and is set to 12 m). Pale precast walls with panel joints over a concrete base, high ribbon windows, rooftop units, truck docks with bumpers and backed-in trailers on the outer walls, an asphalt yard with tall lot lights, the finished-vehicle lots packed with Overmark Trailhands, the trailer yard, the staff lot, and an OVERMARK GLASS CITY ASSEMBLY sign on the east wall facing the interstate. Research: 3.64 million sq ft on 312 acres, Toledo North (2001) and Toledo South / Supplier Park (2005-06) with supplier-run body, paint and chassis buildings (Stellantis fact sheet).
 - Terrain everywhere; all buildings, roads and water sit on it.
 - 9,167 East Toledo house photos analysed into real colours, plus hand labels.
 - About 1,000 demolished houses removed.
@@ -3731,11 +3732,14 @@ Changes to the development bible made by the project owner. The latest explicit 
 
 - 2026-11-30 (owner): research each place from ground-level and inside descriptions too, not only the aerial.
 
+- 2026-12-01 (owner): the Jeep Toledo Assembly Complex is Overmark Glass City Assembly (Jeep is Overmark in the game).
+
 ## 28. Changelog (full feature history) (`docs/CHANGELOG.md`, inlined)
 
 ### Changelog
 
 #### Photoreal Blender map pilot (2026-11-28)
+* Overmark Glass City Assembly (the Jeep plant): new `tools/photoreal/industrial_layers.py` (LiDAR height bands to roof-level blocks for huge industrial footprints) and `landmarks/jeep_campus.json`; campus builder gained `docks` (with trailers), `vehicle_lots` (overmark / fleet / trailer), `lot_lights`, panel `joints`, `outline`; build_downtown places lot cars and lot lights from the campus queue.
 * Cathedral second pass: twin front towers, limestone portal frame with arched entry, rose window, Plateresque multicolour tile roofs, buttress pinnacles, arched stained-glass windows, tiled apse cone, forecourt. Campus builder: `roses`, roof `mottle`/`tile`, arcade `z`/`qs`, block `band_tint`; belt-course faces drawn one-sided (two-sided coplanar faces rendered black).
 * Zoo final pass: glass conservatory and greenhouse roofs with white ribs (roof `glazed`, `ribs`); limestone belt courses on the WPA brick buildings (block `bands`); mock rockwork in the bear/Arctic yards beside Polar Chill; red tile coping and glass pyramid skylights on the building west of the Carnivore Cafe; smoother boulders.
 * Zoo: path furniture (park lamps, benches, bins along the paved walks; campus `props`, placed by build_downtown after the street-furniture assets load); stone animals rebuilt from many parts (resting big cat, seated bear; generic forms); conservatory porch given a flat roof; aquarium turrets in brick.

@@ -7,7 +7,7 @@ Block keys: poly (plan metres) or circle [cx, cy, r]; h (wall top above ground);
 WALLS' names or {"tex", "tint", "size"}); windows {"style": punched | ribbon | curtain | none, "bay", "u", "v", Block option "arcade" {w,h,spacing,trim,minlen}: arched openings on long walls.
 "gf"}; base {"h", "wall"} (a proud split-face / stone plinth); parapet (m) and cap colour; roof {"type": flat |
 barrel | gable | hip | shed, "rise", "axis": [ux, uy], "rtu": count, "color"}.
-"per_block_ground": true puts each block on its own ground (big sites); "paving": [plan polygons or {"poly", "color"}]; "grounds": [{"poly", "kind": dirt|mulch|gravel}]; "rocks": [{"poly", "n", "size", "seed"}]; "pools": [{"poly"|"ellipse", "rim", "drop"}]; "cages": [{"centre", "r_out", "r_in", "sides", "h_out", "h_in"}]; "netyards": [{"poly", "h", "poles", "seed"}]; "gateways": [{"a", "b", "h"}]; "props": {"lamp", "bench", "can": spacing m} along paved walks; block "bands": [z, ...] limestone belt courses (negative = down from the top); roof "glazed": true, "ribs": spacing (glasshouse); roof "mottle": [hex colours], "tile": m (multicolour glazed tile); arcade "z": base height; "roses": [{"x", "y", "dir", "z", "r"}] rose windows; "statues": [{"x", "y", "dir", "kind": cat|bear, "scale"}] (original generic forms only); "fences": [{"kind": fence|wall|hedge, "pts", "h"}]; "site": optional plan polygon of the school's cleared grounds (general buildings inside are skipped); "replaces_replicas": older hand-made replica keys this campus stands in for (photoreal build only). Other keys: entrances [{"x", "y", "dir": [nx, ny] (outward), "w", "h", "canopy": depth}], signs [{"text", "x", "y",
+"per_block_ground": true puts each block on its own ground (big sites); "paving": [plan polygons or {"poly", "color"}]; "grounds": [{"poly", "kind": dirt|mulch|gravel}]; "rocks": [{"poly", "n", "size", "seed"}]; "pools": [{"poly"|"ellipse", "rim", "drop"}]; "cages": [{"centre", "r_out", "r_in", "sides", "h_out", "h_in"}]; "netyards": [{"poly", "h", "poles", "seed"}]; "vehicle_lots": [{"poly", "kind": overmark|fleet|trailer, "fill", "dir", "seed"}]; "lot_lights": [{"poly", "spacing"}]; block "joints": spacing (panel joints); block "docks": {"w", "h", "spacing", "minlen", "trailers"} on walls along "outline" (plan polygons); "gateways": [{"a", "b", "h"}]; "props": {"lamp", "bench", "can": spacing m} along paved walks; block "bands": [z, ...] limestone belt courses (negative = down from the top); roof "glazed": true, "ribs": spacing (glasshouse); roof "mottle": [hex colours], "tile": m (multicolour glazed tile); arcade "z": base height; "roses": [{"x", "y", "dir", "z", "r"}] rose windows; "statues": [{"x", "y", "dir", "kind": cat|bear, "scale"}] (original generic forms only); "fences": [{"kind": fence|wall|hedge, "pts", "h"}]; "site": optional plan polygon of the school's cleared grounds (general buildings inside are skipped); "replaces_replicas": older hand-made replica keys this campus stands in for (photoreal build only). Other keys: entrances [{"x", "y", "dir": [nx, ny] (outward), "w", "h", "canopy": depth}], signs [{"text", "x", "y",
 "dir", "w", "h", "fg", "bg"}], flagpoles [[x, y]], bike_racks, lots handled by the general builder."""
 from PIL import Image as _CI, ImageDraw as _CD, ImageFont as _CF
 
@@ -45,6 +45,15 @@ def _mottle_mat(name, cols, tile=0.35):
     return m
 
 
+def _trailer(B, cx, cy, d, rng_):
+    """a 53 ft semi trailer standing on its landing legs; d = unit vector from the dock door out along the trailer"""
+    m_ = plain_mat("cp_trailer_%d" % rng_.randint(0, 3), "", [(0.9, 0.9, 0.88), (0.85, 0.86, 0.87), (0.78, 0.8, 0.82), (0.9, 0.88, 0.84)][rng_.randint(0, 3)], 0.5, 0.2, 2.0)
+    mw = plain_mat("cp_tyre", "", (0.02, 0.02, 0.02), 0.9, 0.0, 1.0); zg = TZ(cx, cy); u = (d[0], d[1]); v = (-d[1], d[0])
+    _c_box(B, m_, cx, cy, u, 8.0, 1.3, zg + 1.25, zg + 4.05)
+    _c_box(B, mw, cx - u[0] * 3.0, cy - u[1] * 3.0, u, 1.6, 1.25, zg, zg + 1.25)          # tandem wheels near the dock
+    _c_box(B, mw, cx + u[0] * 4.5, cy + u[1] * 4.5, u, 0.15, 1.0, zg, zg + 1.25)          # landing legs
+
+
 def _c_box(B, m, cx_, cy_, u, hu, hv, z0, z1):
     v = (-u[1], u[0]); P = lambda a, b_, z: (cx_ + u[0] * a + v[0] * b_, cy_ + u[1] * a + v[1] * b_, z)
     V = [P(-hu, -hv, z0), P(hu, -hv, z0), P(hu, hv, z0), P(-hu, hv, z0), P(-hu, -hv, z1), P(hu, -hv, z1), P(hu, hv, z1), P(-hu, hv, z1)]
@@ -80,6 +89,32 @@ def build_campus(C):
                     nx_, ny_ = (by_ - ay_) / L_ * 0.06, -(bx_ - ax_) / L_ * 0.06
                     B.add(mbd, [(ax_ + nx_, ay_ + ny_, z0b), (bx_ + nx_, by_ + ny_, z0b), (bx_ + nx_, by_ + ny_, z1b), (ax_ + nx_, ay_ + ny_, z1b)], [[3, 2, 1, 0]])
                     B.add(mbd, [(ax_, ay_, z1b), (bx_, by_, z1b), (bx_ + nx_, by_ + ny_, z1b), (ax_ + nx_, ay_ + ny_, z1b)], [[0, 1, 2, 3]])
+            JS = b.get("joints")                              # precast / panel joints: thin dark vertical lines every JS metres
+            if JS:
+                mj = plain_mat("cp_joint", "", (0.25, 0.24, 0.22), 0.9, 0.0, 1.0)
+                for (ax_, ay_), (bx_, by_) in zip(list(pg.exterior.coords), list(pg.exterior.coords)[1:]):
+                    L_ = math.hypot(bx_ - ax_, by_ - ay_)
+                    if L_ < JS: continue
+                    ux, uy = (bx_ - ax_) / L_, (by_ - ay_) / L_; nx, ny = uy * 0.03, -ux * 0.03
+                    for k in range(1, int(L_ / JS)):
+                        cx, cy = ax_ + ux * k * JS + nx, ay_ + uy * k * JS + ny
+                        B.add(mj, [(cx - ux * 0.03, cy - uy * 0.03, G + 3.0), (cx + ux * 0.03, cy + uy * 0.03, G + 3.0), (cx + ux * 0.03, cy + uy * 0.03, G + h), (cx - ux * 0.03, cy - uy * 0.03, G + h)], [[3, 2, 1, 0]])
+            DK = b.get("docks")                               # truck docks on the outer walls: dark roll-up doors with bumpers, a trailer backed into some
+            if DK:
+                if "_OUTL" not in C: C["_OUTL"] = unary_union([Polygon(o).buffer(0) for o in C.get("outline", [])]).boundary if C.get("outline") else None
+                mdoor = plain_mat("cp_dock", "", _hexlin(DK.get("color", "#4a5058")), 0.6, 0.3, 1.0); mbump = plain_mat("cp_bump", "", (0.02, 0.02, 0.02), 0.9, 0.0, 1.0)
+                rngd = random.Random(i * 7 + 3)
+                for (ax_, ay_), (bx_, by_) in zip(list(pg.exterior.coords), list(pg.exterior.coords)[1:]):
+                    L_ = math.hypot(bx_ - ax_, by_ - ay_)
+                    if L_ < DK.get("minlen", 20): continue
+                    if C["_OUTL"] is not None and C["_OUTL"].distance(Point((ax_ + bx_) / 2, (ay_ + by_) / 2)) > 1.5: continue
+                    ux, uy = (bx_ - ax_) / L_, (by_ - ay_) / L_; nx, ny = uy, -ux
+                    nd = int((L_ - 6) // DK.get("spacing", 4.2))
+                    for k in range(nd):
+                        t_ = (L_ - (nd - 1) * DK.get("spacing", 4.2)) / 2 + k * DK.get("spacing", 4.2); cx, cy = ax_ + ux * t_, ay_ + uy * t_; hw_ = DK.get("w", 3.0) / 2; z0d = G + 1.2
+                        B.add(mdoor, [(cx - ux * hw_ + nx * 0.05, cy - uy * hw_ + ny * 0.05, z0d), (cx + ux * hw_ + nx * 0.05, cy + uy * hw_ + ny * 0.05, z0d), (cx + ux * hw_ + nx * 0.05, cy + uy * hw_ + ny * 0.05, z0d + DK.get("h", 3.0)), (cx - ux * hw_ + nx * 0.05, cy - uy * hw_ + ny * 0.05, z0d + DK.get("h", 3.0))], [[3, 2, 1, 0]])
+                        for sg in (-1, 1): _c_box(B, mbump, cx + ux * sg * (hw_ + 0.25) + nx * 0.2, cy + uy * sg * (hw_ + 0.25) + ny * 0.2, (ux, uy), 0.15, 0.2, z0d - 0.3, z0d + 0.4)
+                        if rngd.random() < DK.get("trailers", 0.35): _trailer(B, cx + nx * 8.4, cy + ny * 8.4, (nx, ny), rngd)
             AR = b.get("arcade")                              # Moorish / WPA arched openings: dark arched panels with a pale surround, spaced along the long walls
             if AR:
                 am_ = plain_mat("cp_arc_%s_%d" % (key, i), "", _hexlin(AR["fill"]) if AR.get("fill") else (0.04, 0.05, 0.06), 0.25 if not AR.get("fill") else 0.5, 0.0, 2.0); sm_ = plain_mat("cp_arcs_%s_%d" % (key, i), "", _hexlin(AR.get("trim", "#e8dcc0")), 0.9, 0.0, 2.0)
@@ -357,6 +392,37 @@ def build_campus(C):
                             CAMPUS_PROPS.append((kind, px_, py_, math.atan2(ny, nx) + (math.pi / 2 if kind == "bench" else 0)))
                         nxt[kind] += sp
                 run += L_
+    for ll in C.get("lot_lights", []):                      # tall lot lights on a grid over paved yards, kept off the buildings
+        _lp = Polygon(ll["poly"]).buffer(-3); sp = ll.get("spacing", 45); x0_, y0_, x1_, y1_ = _lp.bounds
+        _blk = unary_union([_c_poly(b).buffer(4) for b in C["blocks"]])
+        yy = y0_
+        while yy < y1_:
+            xx = x0_
+            while xx < x1_:
+                q = Point(xx, yy)
+                if _lp.contains(q) and not _blk.contains(q): CAMPUS_PROPS.append(("streetlamp", xx, yy, 0.0))
+                xx += sp
+            yy += sp
+    for vl in C.get("vehicle_lots", []):                    # lots packed with cars ("overmark": finished plant output, "fleet": staff cars) or trailers
+        _vp = Polygon(vl["poly"]).buffer(0)
+        if _vp.is_empty: continue
+        if vl.get("dir"): ux, uy = vl["dir"]
+        else:
+            rr = list(_vp.minimum_rotated_rectangle.exterior.coords); e0 = (rr[1][0] - rr[0][0], rr[1][1] - rr[0][1]); e1 = (rr[2][0] - rr[1][0], rr[2][1] - rr[1][1])
+            e = e0 if math.hypot(*e0) > math.hypot(*e1) else e1; n_ = math.hypot(*e); ux, uy = e[0] / n_, e[1] / n_
+        vx, vy = -uy, ux; kind = vl.get("kind", "overmark"); rng_ = random.Random(vl.get("seed", 9))
+        across, along, aisle = (3.9, 18.5, 12.0) if kind == "trailer" else (2.6, 5.4, 6.5)
+        c_ = _vp.centroid; R_ = math.hypot(*(lambda b_: (b_[2] - b_[0], b_[3] - b_[1]))(_vp.bounds)) / 2 + 5
+        inner = _vp.buffer(-2.5); a_ = -R_; nrow = 0
+        while a_ < R_:                                       # rows run along u; cars stand across them (nose to the aisle)
+            b_ = -R_
+            while b_ < R_:
+                px_, py_ = c_.x + vx * a_ + ux * b_, c_.y + vy * a_ + uy * b_
+                if inner.contains(Point(px_, py_)) and rng_.random() < vl.get("fill", 0.85):
+                    if kind == "trailer": _trailer(B, px_, py_, (vx, vy), rng_)
+                    else: CAMPUS_PROPS.append((kind, px_, py_, math.atan2(vy, vx)))
+                b_ += across
+            nrow += 1; a_ += along + (aisle if nrow % 2 == 0 else 0.0)
     for ny_ in C.get("netyards", []):                       # mesh-roofed outdoor yards (ape yards): {"poly", "h", "poles": n, "seed"}
         _np = Polygon(ny_["poly"]).buffer(0); hh_ = ny_.get("h", 8.0); cs = list(_np.exterior.coords); zmax = max(TZ(x, y) for x, y in cs) + hh_
         mesh_ = plain_mat("cp_cagemesh", "", (0.12, 0.13, 0.12), 0.9, 0.3, 1.0); mesh_.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.3

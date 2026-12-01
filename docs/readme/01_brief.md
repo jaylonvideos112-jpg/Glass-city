@@ -513,6 +513,7 @@ The owner moved to a new Claude account. Everything below is the state at handof
 ## 8. Current state: East Toledo phase (2026-11-20 → now)
 
 **Done:**
+- **Overmark Glass City Assembly** (real: Stellantis Toledo Assembly Complex, 4400 Chrysler Dr, where Jeeps are built; Jeep is Overmark in the game; owner picked the name 2026-12-01; `landmarks/jeep_campus.json`): the whole North plant (one 298,000 m2 OSM footprint) and the south halls split into 127 roof-level blocks by `tools/photoreal/industrial_layers.py` from the 2016 LiDAR (roof returns are sparse, so they are averaged over 7 m and cut into 2 m height bands; the white-roofed south-east hall has no 2016 returns and is set to 12 m). Pale precast walls with panel joints over a concrete base, high ribbon windows, rooftop units, truck docks with bumpers and backed-in trailers on the outer walls, an asphalt yard with tall lot lights, the finished-vehicle lots packed with Overmark Trailhands, the trailer yard, the staff lot, and an OVERMARK GLASS CITY ASSEMBLY sign on the east wall facing the interstate. Research: 3.64 million sq ft on 312 acres, Toledo North (2001) and Toledo South / Supplier Park (2005-06) with supplier-run body, paint and chassis buildings (Stellantis fact sheet).
 - Terrain everywhere; all buildings, roads and water sit on it.
 - 9,167 East Toledo house photos analysed into real colours, plus hand labels.
 - About 1,000 demolished houses removed.
