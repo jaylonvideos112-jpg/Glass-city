@@ -3725,11 +3725,14 @@ Changes to the development bible made by the project owner. The latest explicit 
 
 * 2026-11-30: owner named Rosary Cathedral "Our Lady of the Glass City Cathedral".
 
+- 2026-11-30 (owner): real statues and art pieces can't be copied (copyright). Build original or generic stand-ins, never replicas of a specific artwork.
+
 ## 28. Changelog (full feature history) (`docs/CHANGELOG.md`, inlined)
 
 ### Changelog
 
 #### Photoreal Blender map pilot (2026-11-28)
+* Zoo fifth pass: clerestories on the large red-roof buildings; irregular footprints use `hipgrid` roofs, fixing the oversized Carnivore Cafe roof. Rule: statues and art pieces are never copied (owner).
 * Our Lady of the Glass City Cathedral (Rosary Cathedral) first pass (`rosary_campus.json`).
 * Zoo fourth pass: roof-level blocks (`zoo_layers.py`), paving from the aerial. Campus builder: `paving`, `per_block_ground` and `fences`. Zoo third pass: fences, aquarium cupola and turrets, sign verified. Zoo second pass: all 30 buildings on the site, amphitheatre tiers in blue. First pass: main buildings, amphitheatre tiers and entrance sign (`zoo_campus.json`).
 * Half and Half Field (Fifth Third Field) built by hand with the Ratville stage and lawn; new `ballpark.py` kit and `*_ballpark.json` landmarks.

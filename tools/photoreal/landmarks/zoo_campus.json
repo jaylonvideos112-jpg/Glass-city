@@ -5,7 +5,7 @@
   -3540,
   -3700
  ],
- "_research": "First pass (2026-11-30): OSM footprints with 2016 LiDAR heights for the aquarium, Museum of Natural History, Kingdom of Apes, cafes, aviary and Ziems Conservatory; wall and roof materials are estimates. The amphitheatre is nine stepped seating tiers in a fan south of the stage (centre and radii read off the aerial). The rest of the zoo (exhibits, paths, the train, the rest of the 40 ha) is still the general builder. Second pass (2026-11-30): every other OSM building inside the zoo boundary (relation 6858046) added with its LiDAR height (flat roof if over 350 m2, hip if 5 m or taller, else flat), brick or concrete; exhibit fences, paths and trees come from the general builder. Third pass: per_block_ground (each block on its own ground; the site spans 15 m of fall), fences / walls / hedges from the OSM barrier lines and exhibit enclosure outlines. Aquarium: octagonal cupola and two corner turrets with teal copper roofs placed from the aerial (-3523,-3894), (-3500.6,-3870), (-3552,-3843); stone courses at 1.1 m. Fourth pass (2026-11-30): roof levels of the aquarium, museum, Kingdom of Apes, aviary, conservatory and others cut from the LiDAR and aerial by zoo_layers.py (red clay tile roofs become hip-roofed blocks, flat roofs are 2 m plateaus coloured from the aerial); paved plazas and paths cut from the aerial (light grey, low saturation, no height) as 'paving'. Web research: the WPA buildings (Reptile House 1934, museum, amphitheatre 1936, aviary, aquarium 1939, the last) are Spanish and Moorish in style, built of salvaged brick and limestone with hand-carved stone animals; the aquarium curves to form the amphitheatre's rear wall; the Carnivora building (1927, Stophlet & Stophlet) is the old cafe.",
+ "_research": "First pass (2026-11-30): OSM footprints with 2016 LiDAR heights for the aquarium, Museum of Natural History, Kingdom of Apes, cafes, aviary and Ziems Conservatory; wall and roof materials are estimates. The amphitheatre is nine stepped seating tiers in a fan south of the stage (centre and radii read off the aerial). The rest of the zoo (exhibits, paths, the train, the rest of the 40 ha) is still the general builder. Second pass (2026-11-30): every other OSM building inside the zoo boundary (relation 6858046) added with its LiDAR height (flat roof if over 350 m2, hip if 5 m or taller, else flat), brick or concrete; exhibit fences, paths and trees come from the general builder. Third pass: per_block_ground (each block on its own ground; the site spans 15 m of fall), fences / walls / hedges from the OSM barrier lines and exhibit enclosure outlines. Aquarium: octagonal cupola and two corner turrets with teal copper roofs placed from the aerial (-3523,-3894), (-3500.6,-3870), (-3552,-3843); stone courses at 1.1 m. Fourth pass (2026-11-30): roof levels of the aquarium, museum, Kingdom of Apes, aviary, conservatory and others cut from the LiDAR and aerial by zoo_layers.py (red clay tile roofs become hip-roofed blocks, flat roofs are 2 m plateaus coloured from the aerial); paved plazas and paths cut from the aerial (light grey, low saturation, no height) as 'paving'. Web research: the WPA buildings (Reptile House 1934, museum, amphitheatre 1936, aviary, aquarium 1939, the last) are Spanish and Moorish in style, built of salvaged brick and limestone with hand-carved stone animals; the aquarium curves to form the amphitheatre's rear wall; the Carnivora building (1927, Stophlet & Stophlet) is the old cafe. Clerestory on the long red-tile halls: the Carnivora building (1927, Stophlet & Stophlet, Moorish and Spanish, clerestory and quatrefoil windows) and the 1923 Elephant House (Spanish colonial revival, stucco, red tile, second-floor clerestory 'a cathedral for elephants'); sources: HMDB marker 228636, zoohistories.com.",
  "replaces_buildings": [
   "w297950011",
   "w297950942",
@@ -110,10 +110,13 @@
     ]
    },
    "roof": {
-    "type": "hip",
+    "type": "hipgrid",
     "rise": 3.2,
-    "color": "#8a3b2a"
-   }
+    "color": "#8a3b2a",
+    "pitch": 0.55,
+    "overhang": 0.4
+   },
+   "clerestory": true
   },
   {
    "poly": [
@@ -1717,7 +1720,11 @@
    "roof": {
     "type": "hip",
     "rise": 2.3,
-    "color": "#6b4a3a"
+    "color": "#6b4a3a",
+    "axis": [
+     0.756,
+     0.654
+    ]
    }
   },
   {
@@ -1801,8 +1808,13 @@
    "roof": {
     "type": "hip",
     "rise": 2.7,
-    "color": "#6b4a3a"
-   }
+    "color": "#6b4a3a",
+    "axis": [
+     -0.763,
+     -0.646
+    ]
+   },
+   "clerestory": true
   },
   {
    "poly": [
@@ -2247,7 +2259,11 @@
    "roof": {
     "type": "hip",
     "rise": 2.0,
-    "color": "#6b4a3a"
+    "color": "#6b4a3a",
+    "axis": [
+     -0.745,
+     -0.668
+    ]
    }
   },
   {
@@ -3063,9 +3079,11 @@
     "style": "none"
    },
    "roof": {
-    "type": "hip",
+    "type": "hipgrid",
     "rise": 3.6,
-    "color": "#4f8f86"
+    "color": "#4f8f86",
+    "pitch": 0.55,
+    "overhang": 0.4
    }
   },
   {
@@ -3118,9 +3136,11 @@
     "style": "none"
    },
    "roof": {
-    "type": "hip",
+    "type": "hipgrid",
     "rise": 3.0,
-    "color": "#4f8f86"
+    "color": "#4f8f86",
+    "pitch": 0.55,
+    "overhang": 0.4
    }
   },
   {
@@ -3173,9 +3193,11 @@
     "style": "none"
    },
    "roof": {
-    "type": "hip",
+    "type": "hipgrid",
     "rise": 3.0,
-    "color": "#4f8f86"
+    "color": "#4f8f86",
+    "pitch": 0.55,
+    "overhang": 0.4
    }
   },
   {
@@ -5209,6 +5231,172 @@
    },
    "parapet": 0.4,
    "cap": "#cfcac0"
+  },
+  {
+   "poly": [
+    [
+     -3569.8,
+     -3733.9
+    ],
+    [
+     -3571.5,
+     -3732.0
+    ],
+    [
+     -3566.4,
+     -3727.9
+    ],
+    [
+     -3565.0,
+     -3729.5
+    ],
+    [
+     -3564.1,
+     -3729.6
+    ],
+    [
+     -3552.9,
+     -3741.8
+    ],
+    [
+     -3553.1,
+     -3743.0
+    ],
+    [
+     -3552.7,
+     -3743.5
+    ],
+    [
+     -3557.4,
+     -3747.8
+    ],
+    [
+     -3558.7,
+     -3747.4
+    ],
+    [
+     -3569.4,
+     -3735.6
+    ]
+   ],
+   "h": 14.7,
+   "floor": 2.6,
+   "wall": {
+    "tex": "brick_wall_001",
+    "tint": [
+     0.85,
+     0.6,
+     0.48
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "ribbon",
+    "bay": 2.4,
+    "u": [
+     0.06,
+     0.94
+    ],
+    "v": [
+     0.25,
+     0.8
+    ]
+   },
+   "roof": {
+    "type": "hipgrid",
+    "rise": 1.4,
+    "color": "#8a3b2a",
+    "pitch": 0.55,
+    "overhang": 0.4
+   }
+  },
+  {
+   "poly": [
+    [
+     -3582.5,
+     -3896.7
+    ],
+    [
+     -3584.0,
+     -3898.0
+    ],
+    [
+     -3585.3,
+     -3896.5
+    ],
+    [
+     -3585.6,
+     -3896.1
+    ],
+    [
+     -3585.2,
+     -3895.8
+    ],
+    [
+     -3586.0,
+     -3895.0
+    ],
+    [
+     -3586.7,
+     -3894.1
+    ],
+    [
+     -3577.7,
+     -3886.6
+    ],
+    [
+     -3576.4,
+     -3888.2
+    ],
+    [
+     -3576.1,
+     -3887.9
+    ],
+    [
+     -3574.7,
+     -3889.5
+    ],
+    [
+     -3574.4,
+     -3889.8
+    ],
+    [
+     -3575.6,
+     -3890.9
+    ]
+   ],
+   "h": 12.2,
+   "floor": 2.6,
+   "wall": {
+    "tex": "brick_wall_001",
+    "tint": [
+     0.85,
+     0.6,
+     0.48
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "ribbon",
+    "bay": 2.4,
+    "u": [
+     0.06,
+     0.94
+    ],
+    "v": [
+     0.25,
+     0.8
+    ]
+   },
+   "roof": {
+    "type": "gable",
+    "rise": 1.4,
+    "color": "#6b4a3a",
+    "axis": [
+     -0.764,
+     -0.646
+    ]
+   }
   }
  ],
  "signs": [
