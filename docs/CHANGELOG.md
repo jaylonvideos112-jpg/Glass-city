@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* NS Chicago Line Maumee swing bridge built by hand (`landmarks/nsb_bridge.json`, `build_rail_swing()`: Parker trusses, swing span with operator house, pivot drum, protection pier); rails.py lays open-deck track over hand-built rail bridges.
 * Railways in the photoreal map: new `rails.py` (ballast, ties, rails, right of way, grade crossings with crossbucks / gates, rail bridges) and `tanks.py` (silos and storage tanks as round steel bins).
 * Ohio Turnpike (I-80/90) Maumee bridge built by hand (`landmarks/turnpike_bridge.json`, viaduct, NBI figures + LiDAR profile).
 * Bridge names from Jay: Craig = Crane Memorial Bridge, DiSalle = DeSoto Bridge, MLK = Glass City Memorial Bridge, Fort Meigs = Fort Kingsferry Bridge (street_names.json `_fixed`, bridge JSON `game_name`).

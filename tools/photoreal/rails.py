@@ -33,12 +33,20 @@ MAT_XBLACK = plain_mat("crossing_black", "", (0.02, 0.02, 0.02), 0.5, 0.0, 1.0)
 
 RAIL_KINDS = ("rail", "disused", "light_rail")
 _tracks = []
+_RD = RAIL_DECKS if "RAIL_DECKS" in globals() else []
+_RDU = unary_union([c_ for c_, z_ in _RD]) if _RD else Polygon()
 for l_ in D.get("lines", []):
     t_ = l_["tags"]
     if t_.get("railway") not in RAIL_KINDS or t_.get("tunnel"): continue
-    ls_ = LineString(l_["pts"]).intersection(area.buffer(30))
-    for g_ in getattr(ls_, "geoms", [ls_]):
-        if g_.geom_type == "LineString" and g_.length > 2: _tracks.append((g_, t_))
+    ls0_ = LineString(l_["pts"]).intersection(area.buffer(30))
+    for part_, deck_ in ((ls0_.difference(_RDU), None), (ls0_.intersection(_RDU), True)) if not _RDU.is_empty else ((ls0_, None),):
+        for g_ in getattr(part_, "geoms", [part_]):
+            if g_.geom_type == "LineString" and g_.length > 2:
+                if deck_:
+                    z_ = next(z for c_, z in _RD if c_.buffer(0.5).contains(g_.interpolate(0.5, normalized=True)))
+                    _tracks.append((g_, dict(t_, bridge="hand", _deck_z=z_)))
+                else:
+                    _tracks.append((g_, dict(t_, bridge=None) if t_.get("bridge") and False else t_))
 print("railway tracks", len(_tracks))
 
 # at-grade road lines (no bridges / tunnels) for crossings
@@ -52,10 +60,12 @@ for r_ in D["roads"]:
 GAUGE = 1.435; RAIL_TOP = 0.05 + 0.16          # tie + plate + rail above the ballast top
 
 
-def _track_profile(ls, crossings, bridge):
+def _track_profile(ls, crossings, bridge, deck_z=0.0):
     """ballast-top height every 2 m: smoothed ground, eased down to the road at crossings; bridges: straight line"""
     n = max(2, int(ls.length / 2.0) + 1)
     ss = [ls.length * i / (n - 1) for i in range(n)]
+    if bridge == "hand":
+        return ss, [deck_z - 0.38] * n
     if bridge:
         z0 = TZ(*ls.coords[0]) - 0.1; z1 = TZ(*ls.coords[-1]) - 0.1
         return ss, [z0 + (z1 - z0) * s / ls.length for s in ss]
@@ -83,7 +93,7 @@ RB = MB()
 _row = []
 _cross_done = []
 for ls, tg in _tracks:
-    bridge = bool(tg.get("bridge"))
+    bridge = "hand" if tg.get("bridge") == "hand" else bool(tg.get("bridge"))
     busy = tg.get("railway") == "rail" and not tg.get("service") and tg.get("usage") in (None, "main", "branch", "industrial")
     disused = tg.get("railway") == "disused"
     # crossings with at-grade roads
@@ -94,7 +104,7 @@ for ls, tg in _tracks:
             for p_ in getattr(rl.intersection(ls), "geoms", [rl.intersection(ls)]):
                 if p_.geom_type != "Point": continue
                 crs.append((ls.project(p_), TZ(p_.x, p_.y) + 0.06, p_, rl, rw, hw))
-    ss, zz = _track_profile(ls, [(c[0], c[1]) for c in crs], bridge)
+    ss, zz = _track_profile(ls, [(c[0], c[1]) for c in crs], bridge, tg.get("_deck_z", 0.0))
     Z = lambda s: zz[min(len(zz) - 1, int(round(s / (ls.length / (len(zz) - 1)))))] if len(zz) > 1 else zz[0]
     fr = []
     for s, z in zip(ss, zz):
@@ -113,7 +123,7 @@ for ls, tg in _tracks:
     if not bridge:
         _row.append(ls.buffer(3.6, cap_style=2))
         sweep(MAT_BALLAST, [(-2.9, -0.6), (-1.75, 0.0), (1.75, 0.0), (2.9, -0.6)])
-    else:
+    elif bridge != "hand":
         # open-deck plate girder bridge: two girders under the rails, walkway grating, handrail, piers
         for tg_ in (-0.95, 0.95):
             sweep(MAT_RAILRUST, [(tg_ - 0.02, -0.02), (tg_ + 0.02, -0.02), (tg_ + 0.02, -1.9), (tg_ - 0.02, -1.9)])

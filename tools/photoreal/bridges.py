@@ -912,6 +912,125 @@ def build_viaduct(S):
     B.done(S["key"], "bridge")
 
 
+RAIL_DECKS = []          # (cover polygon, rail-top z) of hand-built railway bridges: rails.py lays open-deck track there
+
+
+def _truss(B, m, L, Zb, s0, s1, th, n, hfun, end_inclined=True):
+    """two through trusses (t = +-th) from chainage s0 to s1, bottom chord at Zb, depth hfun(f) at panel fraction f:
+    chords, end posts, verticals, Pratt diagonals, top struts and lateral X bracing, portals, floor beams"""
+    P = lambda s, t, z: (_b_frame(L, s)[0][0] - _b_frame(L, s)[1][1] * t, _b_frame(L, s)[0][1] + _b_frame(L, s)[1][0] * t, z)
+    ss = [s0 + (s1 - s0) * k / n for k in range(n + 1)]
+    hs = [hfun(k / n) for k in range(n + 1)]
+    for t in (-th, th):
+        Bn = [P(s, t, Zb) for s in ss]; Tn = [P(s, t, Zb + h) for s, h in zip(ss, hs)]
+        for a, b in zip(Bn, Bn[1:]): _b_cyl(B, m, a, b, 0.42, 4)
+        k0, k1 = (1, n - 1) if end_inclined else (0, n)
+        for k in range(k0, k1): _b_cyl(B, m, Tn[k], Tn[k + 1], 0.45, 4)
+        if end_inclined:
+            _b_cyl(B, m, Bn[0], Tn[1], 0.45, 4); _b_cyl(B, m, Bn[n], Tn[n - 1], 0.45, 4)
+        for k in range(k0 if end_inclined else 0, (k1 if end_inclined else n) + 1):
+            if 0 < k < n or not end_inclined: _b_cyl(B, m, Bn[k], Tn[k], 0.28, 4)
+        for k in range(1, n - 1):                      # Pratt diagonals, sloping down toward mid-span
+            if k < n / 2: _b_cyl(B, m, Tn[k], Bn[k + 1], 0.18, 4)
+            if k + 1 > n / 2: _b_cyl(B, m, Bn[k], Tn[k + 1], 0.18, 4)
+        if n % 2 == 0:
+            c = n // 2; _b_cyl(B, m, Tn[c - 1], Bn[c], 0.12, 4); _b_cyl(B, m, Tn[c + 1], Bn[c], 0.12, 4)
+    k0, k1 = (1, n - 1) if end_inclined else (0, n)
+    for k in range(k0, k1 + 1):                       # top struts + lateral X bracing
+        za = Zb + hs[k]
+        _b_cyl(B, m, P(ss[k], -th, za - 0.3), P(ss[k], th, za - 0.3), 0.22, 4)
+        if k < k1:
+            zb_ = Zb + hs[k + 1]
+            _b_cyl(B, m, P(ss[k], -th, za - 0.3), P(ss[k + 1], th, zb_ - 0.3), 0.08, 4)
+            _b_cyl(B, m, P(ss[k], th, za - 0.3), P(ss[k + 1], -th, zb_ - 0.3), 0.08, 4)
+    for k in (k0, k1):                                # portal knee braces
+        za = Zb + hs[k]
+        for sg in (-1, 1):
+            _b_cyl(B, m, P(ss[k], sg * th, za - 2.8), P(ss[k], sg * (th - 2.2), za - 0.3), 0.15, 4)
+    for k in range(n + 1):                            # floor beams
+        c, u = _b_frame(L, ss[k]); _b_box(B, m, c, (-u[1], u[0]), th, 0.25, Zb - 1.3, Zb + 0.1)
+
+
+def build_rail_swing(S):
+    keep = area.buffer(S.get("margin", 250))
+    L = LineString(S["pts"])
+    if not keep.intersects(L): return
+    RZ = S["rail_z"]; TH = S["truss_half"]; WZ = S["water_z"]
+    Zb = RZ - 0.95                                    # bottom chord / floor-beam top under the open deck
+    B = MB()
+    for kind, s0, s1, *rest in S["spans"]:
+        if kind == "parker":
+            H = rest[0]; n = 8
+            _truss(B, MAT_RSTEEL, L, Zb, s0, s1, TH, n, lambda f, H=H: H * (0.72 + 0.28 * math.sin(math.pi * f)))
+        elif kind == "swing":
+            H = rest[0]; n = 14
+            _truss(B, MAT_RSTEEL, L, Zb, s0, s1, TH, n, lambda f, H=H: H * (0.9 + 0.1 * math.sin(math.pi * f)))
+            sp = S["pivot"]; c, u = _b_frame(L, sp)
+            # pivot pier (masonry drum) + rim-bearing drum, overhead operator's house on the trusses at mid-span
+            ring = lambda r, z: [(c[0] + r * math.cos(2 * math.pi * i / 32), c[1] + r * math.sin(2 * math.pi * i / 32), z) for i in range(32)]
+            _b_loft(B, MAT_MASON, [ring(9.5, WZ - 3.0), ring(9.5, Zb - 3.2), ring(9.0, Zb - 3.0)])
+            _b_loft(B, MAT_RSTEEL, [ring(7.0, Zb - 3.0), ring(7.0, Zb - 1.3)])
+            zt = Zb + H
+            rect = [(4.5, -TH - 0.6), (4.5, TH + 0.6), (-4.5, TH + 0.6), (-4.5, -TH - 0.6)]
+            _b_loft(B, MAT_OPHOUSE, [_b_place(c, u, rect, zt - 0.2), _b_place(c, u, rect, zt + 3.2)])
+            for side in (1, -1):
+                w = [(side * 4.52, -TH + 0.4), (side * 4.52, TH - 0.4)]
+                B.add(MAT_HGLASS2 if "MAT_HGLASS2" in globals() else MAT_RSTEEL, _b_place(c, u, w, zt + 1.0) + _b_place(c, u, w[::-1], zt + 2.6), [[0, 1, 2, 3]])
+            ridge = _b_place(c, u, [(4.8, 0.0), (-4.8, 0.0)], zt + 4.6)
+            eav = _b_place(c, u, [(4.8, -TH - 0.9), (4.8, TH + 0.9), (-4.8, TH + 0.9), (-4.8, -TH - 0.9)], zt + 3.2)
+            B.add(MAT_RSTEEL, eav + ridge, [[0, 1, 4], [1, 2, 5, 4], [2, 3, 5], [3, 0, 4, 5]])
+            # ladder up the centre vertical to the house
+            q0 = P_ = (c[0] - u[1] * (TH + 0.5), c[1] + u[0] * (TH + 0.5))
+            _b_cyl(B, MAT_RSTEEL, (q0[0], q0[1], Zb), (q0[0], q0[1], zt), 0.05, 4)
+        elif kind == "girder":
+            r = [s0 + (s1 - s0) * i / 8 for i in range(9)]
+            for t in (-TH, TH):
+                _b_loft(B, MAT_RSTEEL, [[(lambda c, u: (c[0] - u[1] * (t + dt), c[1] + u[0] * (t + dt), Zb + dz))(*_b_frame(L, s)) for dt, dz in
+                                         ((-0.03, -1.2), (0.03, -1.2), (0.03, 2.4), (-0.03, 2.4))] for s in r])
+                _b_loft(B, MAT_RSTEEL, [[(lambda c, u: (c[0] - u[1] * (t + dt), c[1] + u[0] * (t + dt), Zb + dz))(*_b_frame(L, s)) for dt, dz in
+                                         ((-0.35, 2.4), (0.35, 2.4), (0.35, 2.55), (-0.35, 2.55))] for s in r])
+            for s in r:
+                c, u = _b_frame(L, s); _b_box(B, MAT_RSTEEL, c, (-u[1], u[0]), TH, 0.25, Zb - 1.2, Zb + 0.1)
+        # stringers under each rail of each track
+        for to in (-S["track_off"], S["track_off"]):
+            for rr in (-0.8, 0.8):
+                r = [s0 + (s1 - s0) * i / 12 for i in range(13)]
+                _b_loft(B, MAT_RSTEEL, [[(lambda c, u: (c[0] - u[1] * (to + rr + dt), c[1] + u[0] * (to + rr + dt), Zb + dz))(*_b_frame(L, s)) for dt, dz in
+                                         ((-0.15, -0.9), (0.15, -0.9), (0.15, 0.55), (-0.15, 0.55))] for s in r])
+    # masonry rest piers at every span break and the abutments
+    breaks = sorted({round(sp[1], 1) for sp in S["spans"]} | {round(sp[2], 1) for sp in S["spans"]})
+    for sb in breaks:
+        c, u = _b_frame(L, sb)
+        g = min(TZ(*c), WZ) if True else WZ
+        prof_ = [(2.0, -TH - 1.2), (2.0, TH + 1.2), (0, TH + 3.0), (-2.0, TH + 1.2), (-2.0, -TH - 1.2), (0, -TH - 3.0)]
+        _b_loft(B, MAT_MASON, [_b_place(c, u, prof_, g - 3.0), _b_place(c, u, prof_, Zb - 1.3)])
+    # protection pier the open draw swings onto: two timber fender walls, cross walers, a walkway, pointed ends, a pad
+    Fd = S.get("fender")
+    if Fd:
+        cx, cy = Fd["centre"]; ax, ay = Fd["along"]; nx, ny = -ay, ax; hl = Fd["length"] / 2; hw = Fd["width"] / 2
+        Q = lambda a, b, z: (cx + ax * a + nx * b, cy + ay * a + ny * b, z)
+        for sg in (-1, 1):
+            pts = [(-hl, 0.0), (-hl + hw * 1.6, sg * hw), (hl - hw * 1.6, sg * hw), (hl, 0.0)]
+            for (a0, b0), (a1, b1) in zip(pts, pts[1:]):
+                V = [Q(a0, b0, WZ - 2.0), Q(a1, b1, WZ - 2.0), Q(a1, b1, WZ + 3.2), Q(a0, b0, WZ + 3.2)]
+                V += [Q(a0, b0 - sg * 0.5, WZ - 2.0), Q(a1, b1 - sg * 0.5, WZ - 2.0), Q(a1, b1 - sg * 0.5, WZ + 3.2), Q(a0, b0 - sg * 0.5, WZ + 3.2)]
+                B.add(MAT_FENDER, V, [[0, 1, 2, 3], [4, 7, 6, 5], [3, 2, 6, 7]])
+        a = -hl + hw * 1.6
+        while a < hl - hw * 1.6:
+            V = [Q(a, -hw, WZ + 2.6), Q(a + 0.4, -hw, WZ + 2.6), Q(a + 0.4, hw, WZ + 2.6), Q(a, hw, WZ + 2.6)]
+            V += [(x, y, z + 0.6) for x, y, z in V]
+            B.add(MAT_FENDER, V, [[4, 5, 6, 7], [0, 1, 5, 4], [2, 3, 7, 6]])
+            a += 6.0
+        px_, py_, pl, pw = Fd["pad"]
+        q = [(px_ + ax * a_ + nx * b_, py_ + ay * a_ + ny * b_) for a_, b_ in ((-pl / 2, -pw / 2), (pl / 2, -pw / 2), (pl / 2, pw / 2), (-pl / 2, pw / 2))]
+        _b_loft(B, MAT_BPIER, [[(x, y, WZ - 2.0) for x, y in q], [(x, y, WZ + 2.4) for x, y in q]])
+    for x, y, r in S.get("dolphins", []):
+        ring = lambda rr, z: [(x + rr * math.cos(2 * math.pi * i / 20), y + rr * math.sin(2 * math.pi * i / 20), z) for i in range(20)]
+        _b_loft(B, MAT_BPIER, [ring(r, WZ - 2.0), ring(r, WZ + 2.4), ring(r * 0.4, WZ + 3.2)])
+    B.done(S["key"], "bridge")
+    RAIL_DECKS.append((L.buffer(S.get("cover_buf", 6)), RZ))
+
+
 _BR_DONE = []
 MAT_HANGER = plain_mat("hanger_rope", "", (0.12, 0.13, 0.13), 0.5, 0.8, 1.0)
 MAT_POLEB = plain_mat("bridge_pole_head", "", (0.05, 0.05, 0.055), 0.5, 0.6, 1.0)
@@ -943,6 +1062,13 @@ for _f in sorted(_bglob.glob(os.path.join(os.path.dirname(os.path.abspath(__file
             if _n not in globals(): globals()[_n] = plain_mat(*_a) if _a else glass("ctl_glass", (0.04, 0.05, 0.06))
         MAT_CRAIG = plain_mat("craig_steel", "", tuple(_S.get("paint", (0.34, 0.37, 0.37))), 0.55, 0.45, 1.0)
         build_girder_bascule(_S)
+    elif _S.get("kind") == "rail_swing":
+        if "MAT_RSTEEL" not in globals():
+            MAT_RSTEEL = plain_mat("rail_bridge_steel", "", (0.07, 0.07, 0.075), 0.6, 0.6, 1.0)
+            MAT_MASON = plain_mat("bridge_masonry", "large_sandstone_blocks", (0.62, 0.6, 0.56), 0.9, 0.0, 3.0)
+            MAT_FENDER = plain_mat("fender_timber", "wood_planks_grey", (0.45, 0.4, 0.34), 0.9, 0.0, 2.0)
+            MAT_OPHOUSE = plain_mat("swing_house", "", (0.12, 0.12, 0.12), 0.6, 0.4, 1.0)
+        build_rail_swing(_S)
     elif _S.get("kind") == "suspension":
         if "MAT_AWB" not in globals():
             MAT_AWB = plain_mat("awb_skyblue", "", tuple(_S.get("paint", (0.3, 0.5, 0.62))), 0.55, 0.4, 1.0)
