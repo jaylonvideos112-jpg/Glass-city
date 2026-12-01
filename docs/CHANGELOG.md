@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Glass City Tech (DeVilbiss / TTA) built by hand: Colonial brick, portico (campus `porticos`), cupola.
 * South Glass (Rogers) built by hand: 2007 spine-and-pods plan under pitched metal roofs, flat gym.
 * Hold On High (Waite) built by hand: battlemented Collegiate Gothic H plan, raised centre block, Gothic entrance pavilion; campus block option `merlons`.
 * Overmark Glass City Assembly (the Jeep plant): new `tools/photoreal/industrial_layers.py` (LiDAR height bands to roof-level blocks for huge industrial footprints) and `landmarks/jeep_campus.json`; campus builder gained `docks` (with trailers), `vehicle_lots` (overmark / fleet / trailer), `lot_lights`, panel `joints`, `outline`; build_downtown places lot cars and lot lights from the campus queue.

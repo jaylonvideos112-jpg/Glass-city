@@ -1,0 +1,1015 @@
+{
+ "key": "tta",
+ "name": "Toledo Technology Academy of Engineering, 3301 Upton Ave (the former DeVilbiss High School, 1931)",
+ "game_name": "Glass City Tech",
+ "_research": "DeVilbiss High School opened 1931 and closed 1991; renovated by Duket Architects, it has housed Toledo Technology Academy since 1997 (Wikipedia). Built in the Colonial style, the largest Toledo school building at 435 ft long (Toledo Lucas County Public Library). Footprint OSM r3360618 split by tools/photoreal/industrial_layers.py into 2 m height bands from the 2016 LiDAR: the north and south ranges and east wing at about 14 m, the central block 14 m with a raised part, the west wing and north addition 8 m, connectors 6 m. Red brick with white stone trim, the classical columned portico on the east front facing Upton Ave are Colonial-style estimates; the 33.9 m LiDAR spike over the middle of the east wing is a cupola (modelled as a brick base, white arched lantern and a copper spire); no ground photo seen.",
+ "centre": [
+  -4430,
+  3290
+ ],
+ "replaces_buildings": [
+  "r3360618",
+  "r3360618_0",
+  "w8000078801"
+ ],
+ "replaces_replicas": [
+  "r3360618",
+  "w8000078801"
+ ],
+ "blocks": [
+  {
+   "poly": [
+    [
+     -4440.8,
+     3256.8
+    ],
+    [
+     -4447.2,
+     3261.8
+    ],
+    [
+     -4448.8,
+     3293.8
+    ],
+    [
+     -4440.8,
+     3302.8
+    ],
+    [
+     -4439.8,
+     3308.8
+    ],
+    [
+     -4435.8,
+     3308.8
+    ],
+    [
+     -4429.8,
+     3302.8
+    ],
+    [
+     -4399.2,
+     3302.8
+    ],
+    [
+     -4398.2,
+     3249.2
+    ],
+    [
+     -4412.2,
+     3253.2
+    ],
+    [
+     -4439.2,
+     3251.2
+    ]
+   ],
+   "h": 14.0,
+   "floor": 4.3,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.78,
+     0.5,
+     0.4
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.2,
+    "u": [
+     0.28,
+     0.72
+    ],
+    "v": [
+     0.22,
+     0.8
+    ]
+   },
+   "base": {
+    "h": 1.2,
+    "wall": {
+     "tex": "concrete_wall_008",
+     "tint": [
+      0.98,
+      0.95,
+      0.88
+     ],
+     "size": 1.5
+    }
+   },
+   "roof": {
+    "type": "flat",
+    "color": "#67645a",
+    "rtu": 3
+   },
+   "parapet": 0.9,
+   "cap": "#f2efe6",
+   "bands": [
+    -1.4
+   ],
+   "band_tint": [
+    0.98,
+    0.95,
+    0.88
+   ]
+  },
+  {
+   "poly": [
+    [
+     -4500.2,
+     3343.8
+    ],
+    [
+     -4495.8,
+     3346.8
+    ],
+    [
+     -4466.2,
+     3346.2
+    ],
+    [
+     -4463.3,
+     3342.8
+    ],
+    [
+     -4464.2,
+     3326.2
+    ],
+    [
+     -4479.7,
+     3323.3
+    ],
+    [
+     -4479.8,
+     3288.8
+    ],
+    [
+     -4483.8,
+     3285.8
+    ],
+    [
+     -4498.8,
+     3286.2
+    ],
+    [
+     -4501.8,
+     3307.8
+    ]
+   ],
+   "h": 8.0,
+   "floor": 4.3,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.78,
+     0.5,
+     0.4
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.2,
+    "u": [
+     0.28,
+     0.72
+    ],
+    "v": [
+     0.22,
+     0.8
+    ]
+   },
+   "base": {
+    "h": 1.2,
+    "wall": {
+     "tex": "concrete_wall_008",
+     "tint": [
+      0.98,
+      0.95,
+      0.88
+     ],
+     "size": 1.5
+    }
+   },
+   "roof": {
+    "type": "flat",
+    "color": "#9d9c94",
+    "rtu": 2
+   },
+   "parapet": 0.5,
+   "cap": "#f2efe6",
+   "bands": [],
+   "band_tint": [
+    0.98,
+    0.95,
+    0.88
+   ]
+  },
+  {
+   "poly": [
+    [
+     -4407.2,
+     3390.8
+    ],
+    [
+     -4365.2,
+     3391.2
+    ],
+    [
+     -4361.9,
+     3387.9
+    ],
+    [
+     -4362.2,
+     3367.8
+    ],
+    [
+     -4381.3,
+     3365.4
+    ],
+    [
+     -4381.2,
+     3350.2
+    ],
+    [
+     -4396.8,
+     3349.2
+    ],
+    [
+     -4398.9,
+     3364.4
+    ],
+    [
+     -4411.8,
+     3365.8
+    ],
+    [
+     -4411.8,
+     3384.8
+    ]
+   ],
+   "h": 8.0,
+   "floor": 4.3,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.78,
+     0.5,
+     0.4
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.2,
+    "u": [
+     0.28,
+     0.72
+    ],
+    "v": [
+     0.22,
+     0.8
+    ]
+   },
+   "base": {
+    "h": 1.2,
+    "wall": {
+     "tex": "concrete_wall_008",
+     "tint": [
+      0.98,
+      0.95,
+      0.88
+     ],
+     "size": 1.5
+    }
+   },
+   "roof": {
+    "type": "flat",
+    "color": "#828079",
+    "rtu": 2
+   },
+   "parapet": 0.5,
+   "cap": "#f2efe6",
+   "bands": [],
+   "band_tint": [
+    0.98,
+    0.95,
+    0.88
+   ]
+  },
+  {
+   "poly": [
+    [
+     -4386.2,
+     3324.2
+    ],
+    [
+     -4394.8,
+     3328.8
+    ],
+    [
+     -4448.2,
+     3326.2
+    ],
+    [
+     -4449.8,
+     3338.2
+    ],
+    [
+     -4446.8,
+     3342.2
+    ],
+    [
+     -4394.8,
+     3341.2
+    ],
+    [
+     -4359.2,
+     3345.8
+    ],
+    [
+     -4356.8,
+     3333.2
+    ],
+    [
+     -4359.8,
+     3327.8
+    ],
+    [
+     -4381.8,
+     3328.8
+    ]
+   ],
+   "h": 14.0,
+   "floor": 4.3,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.78,
+     0.5,
+     0.4
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.2,
+    "u": [
+     0.28,
+     0.72
+    ],
+    "v": [
+     0.22,
+     0.8
+    ]
+   },
+   "base": {
+    "h": 1.2,
+    "wall": {
+     "tex": "concrete_wall_008",
+     "tint": [
+      0.98,
+      0.95,
+      0.88
+     ],
+     "size": 1.5
+    }
+   },
+   "roof": {
+    "type": "flat",
+    "color": "#a4a49c",
+    "rtu": 2
+   },
+   "parapet": 0.9,
+   "cap": "#f2efe6",
+   "bands": [
+    -1.4
+   ],
+   "band_tint": [
+    0.98,
+    0.95,
+    0.88
+   ]
+  },
+  {
+   "poly": [
+    [
+     -4382.2,
+     3218.2
+    ],
+    [
+     -4447.8,
+     3215.8
+    ],
+    [
+     -4448.8,
+     3227.8
+    ],
+    [
+     -4445.8,
+     3231.2
+    ],
+    [
+     -4386.2,
+     3231.2
+    ],
+    [
+     -4359.2,
+     3235.2
+    ],
+    [
+     -4359.8,
+     3215.2
+    ]
+   ],
+   "h": 14.0,
+   "floor": 4.3,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.78,
+     0.5,
+     0.4
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.2,
+    "u": [
+     0.28,
+     0.72
+    ],
+    "v": [
+     0.22,
+     0.8
+    ]
+   },
+   "base": {
+    "h": 1.2,
+    "wall": {
+     "tex": "concrete_wall_008",
+     "tint": [
+      0.98,
+      0.95,
+      0.88
+     ],
+     "size": 1.5
+    }
+   },
+   "roof": {
+    "type": "flat",
+    "color": "#6a675e",
+    "rtu": 2
+   },
+   "parapet": 0.9,
+   "cap": "#f2efe6",
+   "bands": [
+    -1.4
+   ],
+   "band_tint": [
+    0.98,
+    0.95,
+    0.88
+   ]
+  },
+  {
+   "poly": [
+    [
+     -4403.8,
+     3413.8
+    ],
+    [
+     -4400.8,
+     3410.8
+    ],
+    [
+     -4397.8,
+     3391.8
+    ],
+    [
+     -4413.1,
+     3389.8
+    ],
+    [
+     -4413.1,
+     3392.0
+    ],
+    [
+     -4421.2,
+     3396.2
+    ],
+    [
+     -4421.2,
+     3409.8
+    ],
+    [
+     -4417.3,
+     3413.7
+    ]
+   ],
+   "h": 6.0,
+   "floor": 4.3,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.78,
+     0.5,
+     0.4
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.2,
+    "u": [
+     0.28,
+     0.72
+    ],
+    "v": [
+     0.22,
+     0.8
+    ]
+   },
+   "base": {
+    "h": 1.2,
+    "wall": {
+     "tex": "concrete_wall_008",
+     "tint": [
+      0.98,
+      0.95,
+      0.88
+     ],
+     "size": 1.5
+    }
+   },
+   "roof": {
+    "type": "flat",
+    "color": "#7f7c75",
+    "rtu": 0
+   },
+   "parapet": 0.5,
+   "cap": "#f2efe6",
+   "bands": [],
+   "band_tint": [
+    0.98,
+    0.95,
+    0.88
+   ]
+  },
+  {
+   "poly": [
+    [
+     -4464.2,
+     3301.2
+    ],
+    [
+     -4455.8,
+     3301.2
+    ],
+    [
+     -4455.2,
+     3261.2
+    ],
+    [
+     -4463.8,
+     3261.2
+    ],
+    [
+     -4466.8,
+     3264.2
+    ],
+    [
+     -4467.2,
+     3298.3
+    ]
+   ],
+   "h": 6.0,
+   "floor": 4.3,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.78,
+     0.5,
+     0.4
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.2,
+    "u": [
+     0.28,
+     0.72
+    ],
+    "v": [
+     0.22,
+     0.8
+    ]
+   },
+   "base": {
+    "h": 1.2,
+    "wall": {
+     "tex": "concrete_wall_008",
+     "tint": [
+      0.98,
+      0.95,
+      0.88
+     ],
+     "size": 1.5
+    }
+   },
+   "roof": {
+    "type": "flat",
+    "color": "#535049",
+    "rtu": 0
+   },
+   "parapet": 0.5,
+   "cap": "#f2efe6",
+   "bands": [],
+   "band_tint": [
+    0.98,
+    0.95,
+    0.88
+   ]
+  },
+  {
+   "poly": [
+    [
+     -4363.8,
+     3401.8
+    ],
+    [
+     -4368.8,
+     3401.8
+    ],
+    [
+     -4375.2,
+     3394.8
+    ],
+    [
+     -4395.2,
+     3394.2
+    ],
+    [
+     -4398.8,
+     3398.2
+    ],
+    [
+     -4398.8,
+     3406.2
+    ],
+    [
+     -4364.2,
+     3408.8
+    ]
+   ],
+   "h": 4.0,
+   "floor": 4.3,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.78,
+     0.5,
+     0.4
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.2,
+    "u": [
+     0.28,
+     0.72
+    ],
+    "v": [
+     0.22,
+     0.8
+    ]
+   },
+   "base": {
+    "h": 1.2,
+    "wall": {
+     "tex": "concrete_wall_008",
+     "tint": [
+      0.98,
+      0.95,
+      0.88
+     ],
+     "size": 1.5
+    }
+   },
+   "roof": {
+    "type": "flat",
+    "color": "#79756d",
+    "rtu": 0
+   },
+   "parapet": 0.5,
+   "cap": "#f2efe6",
+   "bands": [],
+   "band_tint": [
+    0.98,
+    0.95,
+    0.88
+   ]
+  },
+  {
+   "poly": [
+    [
+     -4428.2,
+     3253.8
+    ],
+    [
+     -4428.8,
+     3238.8
+    ],
+    [
+     -4412.2,
+     3236.2
+    ],
+    [
+     -4412.2,
+     3232.2
+    ],
+    [
+     -4450.2,
+     3231.2
+    ],
+    [
+     -4449.2,
+     3236.2
+    ],
+    [
+     -4437.5,
+     3237.8
+    ],
+    [
+     -4437.5,
+     3243.6
+    ],
+    [
+     -4439.8,
+     3243.6
+    ],
+    [
+     -4440.8,
+     3249.2
+    ]
+   ],
+   "h": 12.0,
+   "floor": 4.3,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.78,
+     0.5,
+     0.4
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.2,
+    "u": [
+     0.28,
+     0.72
+    ],
+    "v": [
+     0.22,
+     0.8
+    ]
+   },
+   "base": {
+    "h": 1.2,
+    "wall": {
+     "tex": "concrete_wall_008",
+     "tint": [
+      0.98,
+      0.95,
+      0.88
+     ],
+     "size": 1.5
+    }
+   },
+   "roof": {
+    "type": "flat",
+    "color": "#57544e",
+    "rtu": 0
+   },
+   "parapet": 0.9,
+   "cap": "#f2efe6",
+   "bands": [
+    -1.4
+   ],
+   "band_tint": [
+    0.98,
+    0.95,
+    0.88
+   ]
+  },
+  {
+   "poly": [
+    [
+     -4449.8,
+     3347.8
+    ],
+    [
+     -4405.2,
+     3345.8
+    ],
+    [
+     -4405.2,
+     3341.8
+    ],
+    [
+     -4452.8,
+     3340.8
+    ]
+   ],
+   "h": 12.0,
+   "floor": 4.3,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.78,
+     0.5,
+     0.4
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.2,
+    "u": [
+     0.28,
+     0.72
+    ],
+    "v": [
+     0.22,
+     0.8
+    ]
+   },
+   "base": {
+    "h": 1.2,
+    "wall": {
+     "tex": "concrete_wall_008",
+     "tint": [
+      0.98,
+      0.95,
+      0.88
+     ],
+     "size": 1.5
+    }
+   },
+   "roof": {
+    "type": "flat",
+    "color": "#57554f",
+    "rtu": 0
+   },
+   "parapet": 0.9,
+   "cap": "#f2efe6",
+   "bands": [
+    -1.4
+   ],
+   "band_tint": [
+    0.98,
+    0.95,
+    0.88
+   ]
+  },
+  {
+   "name": "cupola base (white)",
+   "poly": [
+    [
+     -4407.01,
+     3277.8
+    ],
+    [
+     -4402.610000000001,
+     3277.8
+    ],
+    [
+     -4402.610000000001,
+     3282.2
+    ],
+    [
+     -4407.01,
+     3282.2
+    ]
+   ],
+   "h": 18.5,
+   "floor": 18.5,
+   "wall": {
+    "tex": "concrete_wall_008",
+    "tint": [
+     1.0,
+     0.98,
+     0.94
+    ],
+    "size": 1.5
+   },
+   "windows": {
+    "style": "none"
+   },
+   "parapet": 0.4,
+   "cap": "#ffffff",
+   "roof": {
+    "type": "flat",
+    "color": "#5a5a58"
+   }
+  },
+  {
+   "name": "cupola lantern (white, open arches)",
+   "circle": [
+    -4404.81,
+    3280.0,
+    1.7
+   ],
+   "h": 25.5,
+   "floor": 25.5,
+   "wall": {
+    "tex": "concrete_wall_008",
+    "tint": [
+     1.0,
+     0.98,
+     0.94
+    ],
+    "size": 1.5
+   },
+   "windows": {
+    "style": "none"
+   },
+   "arcade": {
+    "w": 0.9,
+    "h": 2.4,
+    "spacing": 1.4,
+    "z": 21.6,
+    "minlen": 0.5,
+    "fill": "#1c1c1c",
+    "trim": "#ffffff",
+    "quatrefoil": false
+   },
+   "roof": {
+    "type": "hipgrid",
+    "rise": 8.0,
+    "pitch": 4.0,
+    "cell": 0.25,
+    "overhang": 0.25,
+    "color": "#5f8f7e",
+    "metal": 0.5
+   }
+  }
+ ],
+ "porticos": [
+  {
+   "x": -4398.81,
+   "y": 3282,
+   "dir": [
+    1,
+    0
+   ],
+   "w": 14,
+   "depth": 4.5,
+   "h": 10.5,
+   "n": 6,
+   "rise": 2.6
+  }
+ ],
+ "entrances": [
+  {
+   "x": -4398.71,
+   "y": 3282,
+   "dir": [
+    1,
+    0
+   ],
+   "w": 3.4,
+   "h": 3.4,
+   "canopy": 0
+  }
+ ],
+ "signs": [
+  {
+   "text": "GLASS CITY TECH",
+   "x": -4394.16,
+   "y": 3282,
+   "dir": [
+    1,
+    0
+   ],
+   "w": 10,
+   "z": 9.8,
+   "fg": "#2a2a2a",
+   "bg": "#f2efe6",
+   "serif": true
+  }
+ ],
+ "flagpoles": [
+  [
+   -4345,
+   3282
+  ]
+ ]
+}

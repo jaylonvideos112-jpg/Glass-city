@@ -7,7 +7,7 @@ Block keys: poly (plan metres) or circle [cx, cy, r]; h (wall top above ground);
 WALLS' names or {"tex", "tint", "size"}); windows {"style": punched | ribbon | curtain | none, "bay", "u", "v", Block option "arcade" {w,h,spacing,trim,minlen}: arched openings on long walls.
 "gf"}; base {"h", "wall"} (a proud split-face / stone plinth); parapet (m) and cap colour; roof {"type": flat |
 barrel | gable | hip | shed, "rise", "axis": [ux, uy], "rtu": count, "color"}.
-"per_block_ground": true puts each block on its own ground (big sites); "paving": [plan polygons or {"poly", "color"}]; "grounds": [{"poly", "kind": dirt|mulch|gravel}]; "rocks": [{"poly", "n", "size", "seed"}]; "pools": [{"poly"|"ellipse", "rim", "drop"}]; "cages": [{"centre", "r_out", "r_in", "sides", "h_out", "h_in"}]; "netyards": [{"poly", "h", "poles", "seed"}]; "vehicle_lots": [{"poly", "kind": overmark|fleet|trailer, "fill", "dir", "seed"}]; "lot_lights": [{"poly", "spacing"}]; block "joints": spacing (panel joints); block "merlons": {"h", "w", "gap", "wall"} battlements; block "docks": {"w", "h", "spacing", "minlen", "trailers"} on walls along "outline" (plan polygons); "gateways": [{"a", "b", "h"}]; "props": {"lamp", "bench", "can": spacing m} along paved walks; block "bands": [z, ...] limestone belt courses (negative = down from the top); roof "glazed": true, "ribs": spacing (glasshouse); roof "mottle": [hex colours], "tile": m (multicolour glazed tile); arcade "z": base height; "roses": [{"x", "y", "dir", "z", "r"}] rose windows; "statues": [{"x", "y", "dir", "kind": cat|bear, "scale"}] (original generic forms only); "fences": [{"kind": fence|wall|hedge, "pts", "h"}]; "site": optional plan polygon of the school's cleared grounds (general buildings inside are skipped); "replaces_replicas": older hand-made replica keys this campus stands in for (photoreal build only). Other keys: entrances [{"x", "y", "dir": [nx, ny] (outward), "w", "h", "canopy": depth}], signs [{"text", "x", "y",
+"per_block_ground": true puts each block on its own ground (big sites); "paving": [plan polygons or {"poly", "color"}]; "grounds": [{"poly", "kind": dirt|mulch|gravel}]; "rocks": [{"poly", "n", "size", "seed"}]; "pools": [{"poly"|"ellipse", "rim", "drop"}]; "cages": [{"centre", "r_out", "r_in", "sides", "h_out", "h_in"}]; "netyards": [{"poly", "h", "poles", "seed"}]; "vehicle_lots": [{"poly", "kind": overmark|fleet|trailer, "fill", "dir", "seed"}]; "lot_lights": [{"poly", "spacing"}]; block "joints": spacing (panel joints); block "merlons": {"h", "w", "gap", "wall"} battlements; block "docks": {"w", "h", "spacing", "minlen", "trailers"} on walls along "outline" (plan polygons); "gateways": [{"a", "b", "h"}]; "props": {"lamp", "bench", "can": spacing m} along paved walks; block "bands": [z, ...] limestone belt courses (negative = down from the top); roof "glazed": true, "ribs": spacing (glasshouse); roof "mottle": [hex colours], "tile": m (multicolour glazed tile); arcade "z": base height; "roses": [{"x", "y", "dir", "z", "r"}] rose windows; "porticos": [{"x", "y", "dir", "w", "depth", "h", "n", "rise"}] columned entrance porticos; "statues": [{"x", "y", "dir", "kind": cat|bear, "scale"}] (original generic forms only); "fences": [{"kind": fence|wall|hedge, "pts", "h"}]; "site": optional plan polygon of the school's cleared grounds (general buildings inside are skipped); "replaces_replicas": older hand-made replica keys this campus stands in for (photoreal build only). Other keys: entrances [{"x", "y", "dir": [nx, ny] (outward), "w", "h", "canopy": depth}], signs [{"text", "x", "y",
 "dir", "w", "h", "fg", "bg"}], flagpoles [[x, y]], bike_racks, lots handled by the general builder."""
 from PIL import Image as _CI, ImageDraw as _CD, ImageFont as _CF
 
@@ -367,6 +367,23 @@ def build_campus(C):
             a_ = math.pi * k / 4; ca, sa = math.cos(a_), math.sin(a_); w_ = 0.09
             P4 = [(ro["x"] + nx_ * 0.12 + ux * (ca * r1 - sa * ww), ro["y"] + ny_ * 0.12 + uy * (ca * r1 - sa * ww), zc + sa * r1 + ca * ww) for r1, ww in ((0, -w_), (R_, -w_), (R_, w_), (0, w_))]
             B.add(mring, P4, [[0, 1, 2, 3]])
+    for pt in C.get("porticos", []):                        # classical entrance porticos: white columns, entablature, pediment; {"x", "y", "dir" (out), "w", "depth", "h", "n"}
+        nx_, ny_ = pt["dir"]; ux, uy = -ny_, nx_; w_, d_, hh_, n_ = pt.get("w", 12), pt.get("depth", 4), pt.get("h", 8), pt.get("n", 4)
+        zg = TZ(pt["x"] + nx_ * d_, pt["y"] + ny_ * d_); mw_ = plain_mat("cp_portico", "concrete_wall_008", (1.0, 0.98, 0.94), 0.7, 0.0, 1.5)
+        for k in range(n_):
+            t_ = -w_ / 2 + 0.6 + (w_ - 1.2) * k / max(1, n_ - 1); cx, cy = pt["x"] + ux * t_ + nx_ * (d_ - 0.6), pt["y"] + uy * t_ + ny_ * (d_ - 0.6)
+            _c_box(B, mw_, cx, cy, (ux, uy), 0.45, 0.45, zg - 0.3, zg + 0.5)
+            _cyl(mw_, cx, cy, 0.36, zg + 0.5, zg + hh_ - 0.9, 14)
+        mx, my = pt["x"] + nx_ * d_ / 2, pt["y"] + ny_ * d_ / 2
+        _c_box(B, mw_, mx, my, (ux, uy), w_ / 2, d_ / 2, zg + hh_ - 0.9, zg + hh_)                       # entablature
+        _c_box(B, mw_, mx, my, (ux, uy), w_ / 2, d_ / 2, zg - 0.3, zg + 0.25)                            # porch floor / steps
+        fx, fy = pt["x"] + nx_ * d_, pt["y"] + ny_ * d_; rp = pt.get("rise", w_ * 0.2)
+        for sx_, sy_, sg in ((fx, fy, 1), (pt["x"], pt["y"], -1)):
+            P3 = [(sx_ - ux * w_ / 2, sy_ - uy * w_ / 2, zg + hh_), (sx_ + ux * w_ / 2, sy_ + uy * w_ / 2, zg + hh_), (sx_, sy_, zg + hh_ + rp)]
+            B.add(mw_, P3, [[0, 1, 2], [2, 1, 0]])
+        mr_ = plain_mat("cp_portroof", "grey_roof_01", (0.5, 0.5, 0.5), 0.8, 0.0, 2.0)
+        for sg in (-1, 1):
+            B.add(mr_, [(pt["x"] + ux * sg * w_ / 2, pt["y"] + uy * sg * w_ / 2, zg + hh_), (fx + ux * sg * w_ / 2, fy + uy * sg * w_ / 2, zg + hh_), (fx, fy, zg + hh_ + rp), (pt["x"], pt["y"], zg + hh_ + rp)], [[0, 1, 2, 3], [3, 2, 1, 0]])
     for gw in C.get("gateways", []):                        # entrance gateways: stone piers either side, a lintel across, red tile caps; {"a", "b", "h"}
         (ax_, ay_), (bx_, by_) = gw["a"], gw["b"]; L_ = math.hypot(bx_ - ax_, by_ - ay_); u_ = ((bx_ - ax_) / L_, (by_ - ay_) / L_); hh_ = gw.get("h", 5.5)
         mst = plain_mat("cp_gatestone", "concrete_wall_008", (0.95, 0.88, 0.76), 0.85, 0.0, 1.5); mtl = plain_mat("cp_gatetile", "", _hexlin("#9a4a30"), 0.7, 0.0, 1.0)
