@@ -5,7 +5,7 @@
   -3540,
   -3700
  ],
- "_research": "First pass (2026-11-30): OSM footprints with 2016 LiDAR heights for the aquarium, Museum of Natural History, Kingdom of Apes, cafes, aviary and Ziems Conservatory; wall and roof materials are estimates. The amphitheatre is nine stepped seating tiers in a fan south of the stage (centre and radii read off the aerial). The rest of the zoo (exhibits, paths, the train, the rest of the 40 ha) is still the general builder. Second pass (2026-11-30): every other OSM building inside the zoo boundary (relation 6858046) added with its LiDAR height (flat roof if over 350 m2, hip if 5 m or taller, else flat), brick or concrete; exhibit fences, paths and trees come from the general builder.",
+ "_research": "First pass (2026-11-30): OSM footprints with 2016 LiDAR heights for the aquarium, Museum of Natural History, Kingdom of Apes, cafes, aviary and Ziems Conservatory; wall and roof materials are estimates. The amphitheatre is nine stepped seating tiers in a fan south of the stage (centre and radii read off the aerial). The rest of the zoo (exhibits, paths, the train, the rest of the 40 ha) is still the general builder. Second pass (2026-11-30): every other OSM building inside the zoo boundary (relation 6858046) added with its LiDAR height (flat roof if over 350 m2, hip if 5 m or taller, else flat), brick or concrete; exhibit fences, paths and trees come from the general builder. Third pass: per_block_ground (each block on its own ground; the site spans 15 m of fall), fences / walls / hedges from the OSM barrier lines and exhibit enclosure outlines. Aquarium: octagonal cupola and two corner turrets with teal copper roofs placed from the aerial (-3523,-3894), (-3500.6,-3870), (-3552,-3843); stone courses at 1.1 m.",
  "replaces_buildings": [
   "w297950011",
   "w297950942",
@@ -167,7 +167,7 @@
      0.93,
      0.82
     ],
-    "size": 2.2
+    "size": 1.1
    },
    "windows": {
     "style": "none"
@@ -177,6 +177,18 @@
    "roof": {
     "type": "flat",
     "rtu": 4
+   },
+   "base": {
+    "h": 0.9,
+    "wall": {
+     "tex": "concrete_wall_008",
+     "tint": [
+      0.75,
+      0.72,
+      0.66
+     ],
+     "size": 2.0
+    }
    }
   },
   {
@@ -633,9 +645,7 @@
     ]
    },
    "roof": {
-    "type": "hip",
-    "rise": 3.4,
-    "color": "#8a3b2a"
+    "type": "flat"
    }
   },
   {
@@ -2697,9 +2707,7 @@
    },
    "floor": 3.38,
    "roof": {
-    "type": "hip",
-    "rise": 2.4,
-    "color": "#6b4a3a"
+    "type": "flat"
    }
   },
   {
@@ -2781,9 +2789,7 @@
    },
    "floor": 5.79,
    "roof": {
-    "type": "hip",
-    "rise": 2.0,
-    "color": "#6b4a3a"
+    "type": "flat"
    }
   },
   {
@@ -3269,9 +3275,7 @@
    },
    "floor": 5.23,
    "roof": {
-    "type": "hip",
-    "rise": 3.0,
-    "color": "#6b4a3a"
+    "type": "flat"
    }
   },
   {
@@ -3684,9 +3688,7 @@
    },
    "floor": 3.75,
    "roof": {
-    "type": "hip",
-    "rise": 3.0,
-    "color": "#6b4a3a"
+    "type": "flat"
    }
   },
   {
@@ -3740,9 +3742,7 @@
    },
    "floor": 4.47,
    "roof": {
-    "type": "hip",
-    "rise": 3.0,
-    "color": "#6b4a3a"
+    "type": "flat"
    }
   },
   {
@@ -3796,25 +3796,692 @@
    },
    "floor": 4.49,
    "roof": {
+    "type": "flat"
+   }
+  },
+  {
+   "poly": [
+    [
+     -3516.9,
+     -3891.5
+    ],
+    [
+     -3520.5,
+     -3887.9
+    ],
+    [
+     -3525.5,
+     -3887.9
+    ],
+    [
+     -3529.1,
+     -3891.5
+    ],
+    [
+     -3529.1,
+     -3896.5
+    ],
+    [
+     -3525.5,
+     -3900.1
+    ],
+    [
+     -3520.5,
+     -3900.1
+    ],
+    [
+     -3516.9,
+     -3896.5
+    ]
+   ],
+   "h": 11.5,
+   "floor": 5.75,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     1.0,
+     0.93,
+     0.82
+    ],
+    "size": 1.1
+   },
+   "windows": {
+    "style": "none"
+   },
+   "roof": {
+    "type": "hip",
+    "rise": 3.6,
+    "color": "#4f8f86"
+   }
+  },
+  {
+   "poly": [
+    [
+     -3497.6,
+     -3868.8
+    ],
+    [
+     -3499.4,
+     -3867.0
+    ],
+    [
+     -3501.8,
+     -3867.0
+    ],
+    [
+     -3503.6,
+     -3868.8
+    ],
+    [
+     -3503.6,
+     -3871.2
+    ],
+    [
+     -3501.8,
+     -3873.0
+    ],
+    [
+     -3499.4,
+     -3873.0
+    ],
+    [
+     -3497.6,
+     -3871.2
+    ]
+   ],
+   "h": 10.5,
+   "floor": 5.25,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     1.0,
+     0.93,
+     0.82
+    ],
+    "size": 1.1
+   },
+   "windows": {
+    "style": "none"
+   },
+   "roof": {
     "type": "hip",
     "rise": 3.0,
-    "color": "#6b4a3a"
+    "color": "#4f8f86"
+   }
+  },
+  {
+   "poly": [
+    [
+     -3549.0,
+     -3841.8
+    ],
+    [
+     -3550.8,
+     -3840.0
+    ],
+    [
+     -3553.2,
+     -3840.0
+    ],
+    [
+     -3555.0,
+     -3841.8
+    ],
+    [
+     -3555.0,
+     -3844.2
+    ],
+    [
+     -3553.2,
+     -3846.0
+    ],
+    [
+     -3550.8,
+     -3846.0
+    ],
+    [
+     -3549.0,
+     -3844.2
+    ]
+   ],
+   "h": 10.5,
+   "floor": 5.25,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     1.0,
+     0.93,
+     0.82
+    ],
+    "size": 1.1
+   },
+   "windows": {
+    "style": "none"
+   },
+   "roof": {
+    "type": "hip",
+    "rise": 3.0,
+    "color": "#4f8f86"
    }
   }
  ],
  "signs": [
   {
    "text": "GLASS CITY ZOO & AQUARIUM",
-   "x": -3505.8,
-   "y": -3900.7,
+   "x": -3540.8,
+   "y": -3887.8,
    "dir": [
-    0.682,
-    -0.732
+    -0.746,
+    -0.666
    ],
-   "w": 14,
+   "w": 12,
    "z": 4.2,
    "fg": "#f2e6c0",
    "bg": "#2d5a45"
+  }
+ ],
+ "per_block_ground": true,
+ "fences": [
+  {
+   "kind": "wall",
+   "pts": [
+    [
+     -3631.5,
+     -3968.8
+    ],
+    [
+     -3634.8,
+     -3972.2
+    ],
+    [
+     -3651.4,
+     -3971.9
+    ],
+    [
+     -3656.2,
+     -3976.0
+    ],
+    [
+     -3656.8,
+     -4020.3
+    ],
+    [
+     -3647.8,
+     -4029.1
+    ]
+   ]
+  },
+  {
+   "kind": "hedge",
+   "pts": [
+    [
+     -3608.5,
+     -3966.2
+    ],
+    [
+     -3606.7,
+     -3934.2
+    ],
+    [
+     -3592.2,
+     -3934.2
+    ],
+    [
+     -3592.2,
+     -3941.5
+    ],
+    [
+     -3595.2,
+     -3941.5
+    ]
+   ]
+  },
+  {
+   "kind": "hedge",
+   "pts": [
+    [
+     -3570.6,
+     -3967.5
+    ],
+    [
+     -3569.1,
+     -3935.1
+    ],
+    [
+     -3583.7,
+     -3934.5
+    ],
+    [
+     -3584.1,
+     -3942.3
+    ],
+    [
+     -3580.4,
+     -3942.5
+    ]
+   ]
+  },
+  {
+   "kind": "hedge",
+   "pts": [
+    [
+     -3597.8,
+     -3952.9
+    ],
+    [
+     -3594.2,
+     -3956.9
+    ],
+    [
+     -3592.3,
+     -3955.0
+    ],
+    [
+     -3592.2,
+     -3946.1
+    ],
+    [
+     -3595.0,
+     -3946.1
+    ]
+   ]
+  },
+  {
+   "kind": "hedge",
+   "pts": [
+    [
+     -3580.1,
+     -3946.8
+    ],
+    [
+     -3584.5,
+     -3946.8
+    ],
+    [
+     -3584.8,
+     -3955.8
+    ],
+    [
+     -3582.2,
+     -3957.9
+    ],
+    [
+     -3579.8,
+     -3954.8
+    ]
+   ]
+  },
+  {
+   "kind": "fence",
+   "pts": [
+    [
+     -3651.9,
+     -3732.2
+    ],
+    [
+     -3661.4,
+     -3741.5
+    ],
+    [
+     -3656.9,
+     -3747.2
+    ]
+   ]
+  },
+  {
+   "kind": "fence",
+   "pts": [
+    [
+     -3617.3,
+     -3587.5
+    ],
+    [
+     -3641.2,
+     -3608.6
+    ],
+    [
+     -3639.3,
+     -3610.6
+    ]
+   ]
+  },
+  {
+   "kind": "wall",
+   "pts": [
+    [
+     -3668.2,
+     -3615.7
+    ],
+    [
+     -3648.9,
+     -3598.6
+    ],
+    [
+     -3646.4,
+     -3601.2
+    ],
+    [
+     -3612.7,
+     -3570.5
+    ],
+    [
+     -3557.9,
+     -3520.8
+    ]
+   ]
+  },
+  {
+   "kind": "fence",
+   "pts": [
+    [
+     -3634.8,
+     -3615.6
+    ],
+    [
+     -3624.1,
+     -3627.7
+    ],
+    [
+     -3612.0,
+     -3617.9
+    ],
+    [
+     -3610.6,
+     -3610.2
+    ],
+    [
+     -3601.4,
+     -3603.2
+    ],
+    [
+     -3610.5,
+     -3594.8
+    ]
+   ]
+  },
+  {
+   "kind": "fence",
+   "pts": [
+    [
+     -3624.1,
+     -3627.7
+    ],
+    [
+     -3618.2,
+     -3634.8
+    ],
+    [
+     -3624.0,
+     -3639.6
+    ],
+    [
+     -3602.6,
+     -3664.5
+    ],
+    [
+     -3596.8,
+     -3657.4
+    ],
+    [
+     -3591.1,
+     -3648.3
+    ],
+    [
+     -3591.3,
+     -3643.5
+    ],
+    [
+     -3594.7,
+     -3638.7
+    ],
+    [
+     -3600.8,
+     -3631.2
+    ],
+    [
+     -3606.1,
+     -3625.1
+    ],
+    [
+     -3612.0,
+     -3617.9
+    ]
+   ]
+  },
+  {
+   "kind": "wall",
+   "pts": [
+    [
+     -3444.8,
+     -3583.6
+    ],
+    [
+     -3445.4,
+     -3600.1
+    ]
+   ]
+  },
+  {
+   "kind": "wall",
+   "pts": [
+    [
+     -3431.0,
+     -3583.3
+    ],
+    [
+     -3431.8,
+     -3602.5
+    ],
+    [
+     -3441.4,
+     -3601.9
+    ]
+   ]
+  },
+  {
+   "kind": "hedge",
+   "pts": [
+    [
+     -3623.2,
+     -3689.9
+    ],
+    [
+     -3613.5,
+     -3700.7
+    ]
+   ]
+  },
+  {
+   "kind": "fence",
+   "pts": [
+    [
+     -3670.2,
+     -3941.3
+    ],
+    [
+     -3670.0,
+     -3903.0
+    ]
+   ]
+  },
+  {
+   "kind": "fence",
+   "pts": [
+    [
+     -3670.1,
+     -3950.8
+    ],
+    [
+     -3672.2,
+     -4032.5
+    ]
+   ]
+  },
+  {
+   "kind": "fence",
+   "pts": [
+    [
+     -3624.1,
+     -3627.7
+    ],
+    [
+     -3612.0,
+     -3617.9
+    ],
+    [
+     -3610.6,
+     -3610.2
+    ],
+    [
+     -3601.4,
+     -3603.2
+    ],
+    [
+     -3610.5,
+     -3594.8
+    ],
+    [
+     -3617.3,
+     -3587.5
+    ],
+    [
+     -3641.2,
+     -3608.6
+    ],
+    [
+     -3639.3,
+     -3610.6
+    ],
+    [
+     -3634.8,
+     -3615.6
+    ],
+    [
+     -3624.1,
+     -3627.7
+    ]
+   ],
+   "h": 2.6
+  },
+  {
+   "kind": "fence",
+   "pts": [
+    [
+     -3584.9,
+     -3654.7
+    ],
+    [
+     -3583.6,
+     -3655.7
+    ],
+    [
+     -3576.5,
+     -3660.7
+    ],
+    [
+     -3580.5,
+     -3666.8
+    ],
+    [
+     -3576.7,
+     -3676.9
+    ],
+    [
+     -3573.2,
+     -3680.5
+    ],
+    [
+     -3578.9,
+     -3690.8
+    ],
+    [
+     -3593.0,
+     -3675.1
+    ],
+    [
+     -3593.7,
+     -3672.3
+    ],
+    [
+     -3592.9,
+     -3668.9
+    ],
+    [
+     -3584.9,
+     -3654.7
+    ]
+   ],
+   "h": 2.6
+  },
+  {
+   "kind": "fence",
+   "pts": [
+    [
+     -3698.7,
+     -3556.4
+    ],
+    [
+     -3701.5,
+     -3546.0
+    ],
+    [
+     -3701.8,
+     -3543.5
+    ],
+    [
+     -3701.7,
+     -3541.1
+    ],
+    [
+     -3700.9,
+     -3539.2
+    ],
+    [
+     -3699.7,
+     -3537.8
+    ],
+    [
+     -3697.9,
+     -3536.7
+    ],
+    [
+     -3695.6,
+     -3536.3
+    ],
+    [
+     -3693.1,
+     -3536.5
+    ],
+    [
+     -3691.3,
+     -3537.5
+    ],
+    [
+     -3689.5,
+     -3539.3
+    ],
+    [
+     -3688.4,
+     -3541.4
+    ],
+    [
+     -3688.4,
+     -3543.9
+    ],
+    [
+     -3688.7,
+     -3546.0
+    ],
+    [
+     -3690.1,
+     -3548.5
+    ],
+    [
+     -3698.7,
+     -3556.4
+    ]
+   ],
+   "h": 2.6
   }
  ]
 }
