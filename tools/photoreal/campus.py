@@ -227,7 +227,7 @@ def build_campus(C):
         F = [[j * nu + k, j * nu + (k + 1) % nu, (j + 1) * nu + (k + 1) % nu, (j + 1) * nu + k] for j in range(nv) for k in range(nu)]
         F.append([k for k in range(nu)][::-1])
         B.add(m_, V, F)
-    MROCK = plain_mat("cp_rock", "", (0.5, 0.46, 0.4), 0.95, 0.0, 3.0)
+    MROCK = plain_mat("cp_rock", "concrete_wall_008", (0.66, 0.6, 0.52), 0.95, 0.0, 1.5)
     for rk in C.get("rocks", []):                           # rockwork / boulders scattered in exhibit yards: {"poly", "n", "size": [min, max], "seed"}
         _rp = Polygon(rk["poly"]).buffer(0); rng_ = random.Random(rk.get("seed", 7)); x0_, y0_, x1_, y1_ = _rp.bounds; got = 0
         for _try in range(rk.get("n", 6) * 30):
@@ -273,7 +273,7 @@ def build_campus(C):
         NOGRASS.append(Point(cx_, cy_).buffer(ro + 0.3))
     for gw in C.get("gateways", []):                        # entrance gateways: stone piers either side, a lintel across, red tile caps; {"a", "b", "h"}
         (ax_, ay_), (bx_, by_) = gw["a"], gw["b"]; L_ = math.hypot(bx_ - ax_, by_ - ay_); u_ = ((bx_ - ax_) / L_, (by_ - ay_) / L_); hh_ = gw.get("h", 5.5)
-        mst = plain_mat("cp_gatestone", "large_sandstone_blocks", (0.86, 0.8, 0.7), 0.85, 0.0, 1.5); mtl = plain_mat("cp_gatetile", "", _hexlin("#9a4a30"), 0.7, 0.0, 1.0)
+        mst = plain_mat("cp_gatestone", "concrete_wall_008", (0.95, 0.88, 0.76), 0.85, 0.0, 1.5); mtl = plain_mat("cp_gatetile", "", _hexlin("#9a4a30"), 0.7, 0.0, 1.0)
         zg = min(TZ(ax_, ay_), TZ(bx_, by_))
         for (px_, py_), sg in (((ax_, ay_), -1), ((bx_, by_), 1)):
             qx, qy = px_ + u_[0] * sg * 0.9, py_ + u_[1] * sg * 0.9
@@ -311,17 +311,17 @@ def build_campus(C):
         _flat(plain_mat("cp_gnd_mulch", "coast_sand_01", (0.32, 0.2, 0.12), 0.95, 0.0, 1.5), _np, 0.1); NOGRASS.append(_np)
     for stt in C.get("statues", []):                        # carved stone animals on plinths: original, generic forms (never copies of real artworks)
         sx, sy = stt["x"], stt["y"]; dx_, dy_ = stt.get("dir", [1, 0]); a_ = math.atan2(dy_, dx_); sc = stt.get("scale", 1.0); zs = TZ(sx, sy); rng_ = random.Random(int(abs(sx * sy)) % 9999)
-        mst = plain_mat("cp_statue", "large_sandstone_blocks", (0.86, 0.82, 0.74), 0.85, 0.0, 0.6)
+        mst = plain_mat("cp_statue", "concrete_wall_008", (0.95, 0.9, 0.8), 0.85, 0.0, 0.8)
         _c_box(B, mst, sx, sy, (dx_, dy_), 0.9 * sc, 0.55 * sc, zs - 0.2, zs + 1.1 * sc)
         zt = zs + 1.1 * sc; ca, sa = math.cos(a_), math.sin(a_); P_ = lambda f, l: (sx + ca * f - sa * l, sy + sa * f + ca * l)
         if stt.get("kind", "cat") == "cat":                 # a resting big cat, front paws forward
-            bx_, by_ = P_(-0.15 * sc, 0); _blob(mst, bx_, by_, zt, 0.75 * sc, 0.38 * sc, 0.55 * sc, rng_, a_, 10, 6, 0.04)
-            hx, hy = P_(0.55 * sc, 0); _blob(mst, hx, hy, zt + 0.55 * sc, 0.28 * sc, 0.26 * sc, 0.32 * sc, rng_, a_, 9, 5, 0.03)
+            bx_, by_ = P_(-0.15 * sc, 0); _blob(mst, bx_, by_, zt, 0.75 * sc, 0.38 * sc, 0.55 * sc, rng_, a_, 18, 12, 0.02)
+            hx, hy = P_(0.55 * sc, 0); _blob(mst, hx, hy, zt + 0.55 * sc, 0.28 * sc, 0.26 * sc, 0.32 * sc, rng_, a_, 16, 10, 0.02)
             for l_ in (-0.17, 0.17):
-                px_, py_ = P_(0.62 * sc, l_ * sc); _blob(mst, px_, py_, zt, 0.3 * sc, 0.09 * sc, 0.12 * sc, rng_, a_, 8, 4, 0.02)
+                px_, py_ = P_(0.62 * sc, l_ * sc); _blob(mst, px_, py_, zt, 0.3 * sc, 0.09 * sc, 0.12 * sc, rng_, a_, 12, 6, 0.01)
         else:                                               # a seated bear
-            bx_, by_ = P_(0, 0); _blob(mst, bx_, by_, zt, 0.5 * sc, 0.45 * sc, 0.95 * sc, rng_, a_, 10, 6, 0.04)
-            hx, hy = P_(0.12 * sc, 0); _blob(mst, hx, hy, zt + 1.15 * sc, 0.25 * sc, 0.24 * sc, 0.28 * sc, rng_, a_, 9, 5, 0.03)
+            bx_, by_ = P_(0, 0); _blob(mst, bx_, by_, zt, 0.5 * sc, 0.45 * sc, 0.95 * sc, rng_, a_, 18, 12, 0.02)
+            hx, hy = P_(0.12 * sc, 0); _blob(mst, hx, hy, zt + 1.15 * sc, 0.25 * sc, 0.24 * sc, 0.28 * sc, rng_, a_, 16, 10, 0.02)
     for fe in C.get("fences", []):                           # fences / walls / hedges: {"kind": fence | wall | hedge, "pts": [[x, y]...], "h"}
         kd = fe.get("kind", "fence"); hh_ = fe.get("h", {"fence": 2.2, "wall": 1.2, "hedge": 1.1}[kd]); pts_ = fe["pts"]
         mf = {"fence": plain_mat("cp_fence", "", (0.45, 0.47, 0.48), 0.5, 0.8, 1.0), "wall": plain_mat("cp_fwall", "concrete_wall_008", (0.7, 0.68, 0.64), 0.9, 0.0, 2.0),
