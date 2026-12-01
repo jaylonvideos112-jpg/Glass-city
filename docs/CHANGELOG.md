@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Weiler Homes (Eastport Homes) pilot: real row typology ported into the tile builder (`weiler.py`), buff brick, front walks, shrubs; park rebuilt from `landmarks/weiler_campus.json` with the new fields.py basketball court, playgrounds and game tables.
 * Generic road bridges / overpasses (`overpasses.py`): slab, girders, barriers or parapet rails, paint, bents, abutments, 14 ft clearance lift; one-way decks sized by lanes; layer=-1 roads kept, tunnels skipped.
 * Generic diesel locomotives at the end of some long cuts of parked cars.
 * Rail yard details: parked freight cars where the LiDAR saw them (osm_area.py `cars`) plus stable cuts on empty yard tracks, six procedural car models (`trains.py`), switch stands, signal masts, yard light towers.

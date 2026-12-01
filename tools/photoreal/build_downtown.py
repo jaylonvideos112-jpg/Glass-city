@@ -774,6 +774,7 @@ def _stadium_outline0(S):            # footprint of a hand-built stadium (genera
     return sbox(min(xs_) - 1, cy_ - ya, max(xs_) + 1, cy_ + ya)
 _STAD_U = unary_union([_stadium_outline0(json.load(open(_f))) for _f in _g0.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "landmarks", "*_stadium.json"))])
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tanks.py")).read())         # silos / storage tanks
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "weiler.py")).read())        # Weiler Homes rows
 for b in D["buildings"]:
     if b["id"] in rep_keys or b["id"] in EXACT or b["id"] in STADIUM_BLD: continue
     _c0 = Polygon(b["ring"]).buffer(0).centroid
@@ -786,6 +787,7 @@ for b in D["buildings"]:
     h = max(3.5, float(L_.get("h", 8.0)))
     ground = float(L_.get("g", DATUM + TZ(pg.centroid.x, pg.centroid.y))) - DATUM
     if is_tank(b): tank(b, pg, h, ground); foot_all.append(pg); nb += 1; continue
+    if is_weiler_row(pg, L_): weiler_building(b, pg, L_, ground); foot_all.append(pg); nb += 1; continue
     k_ = kind_of(b, pg, L_)
     if k_ == "house": real_house(b, pg, L_, ground); nhouse += 1
     elif k_ == "garage": garage(b["id"], pg, L_, ground); nhouse += 1
@@ -805,6 +807,7 @@ for b in D["buildings"]:
     foot_all.append(pg); nb += 1
 HB.done("houses", "houses")
 TK.done("tanks", "buildings")
+WB_MB.done("weiler_rows", "buildings")
 print("buildings", nb, "of them houses / garages", nhouse, "house parts", NPARTS[0])
 _CAMPUS_B = unary_union([Polygon(bb_["poly"], bb_.get("holes", [])).buffer(0) if "poly" in bb_ else Point(*bb_["circle"][:2]).buffer(bb_["circle"][2])
                          for _f in _g0.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "landmarks", "*_campus.json"))

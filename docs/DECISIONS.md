@@ -33,3 +33,5 @@ Changes to the development bible made by the project owner. The latest explicit 
 - 2026-12-01 (owner): "Get back to the map, we're gonna need a lot better models for cars so let's not worry about that yet": the car-by-car build is paused at #14; the cars need a much higher-quality approach later.
 
 - 2026-12-01 (owner): Maumee bridge game names: Craig Memorial = Crane Memorial Bridge, DiSalle (I-75) = DeSoto Bridge, Martin Luther King Jr. (Cherry St) = Glass City Memorial Bridge, Fort Meigs Memorial (Conant St) = Fort Kingsferry Bridge. Hand-built bridges live in tools/photoreal/landmarks/*_bridge.json, built by tools/photoreal/bridges.py.
+
+- 2026-12-01: Weiler Homes rows in the photoreal tile builder reuse the hand-matched `weiler_row` typology from the old pilot (copied into `weiler.py`) instead of the generic building; buff brick is Poly Haven `yellow_brick` lightly warmed, because `brick_wall_07` with the pilot tint renders orange under build_downtown materials.

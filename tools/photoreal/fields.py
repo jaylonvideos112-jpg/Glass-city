@@ -8,6 +8,9 @@ Kinds:
                         "tarps": [[x, y, r]] (blue covers on the mound / plate)}
   tennis               {"centre": [x, y], "dir": [dx, dy] (court length axis), "courts": n (side by side), "color"}
   practice             {"centre": [x, y], "dir": [dx, dy], "len": 100, "wid": 50, "goals": "football" | "soccer"}
+  basketball           {"centre": [x, y], "dir": [dx, dy] (court length), "len": 28.65, "wid": 15.24, "key": "#rrggbb"}
+Playgrounds ("playgrounds": [{"mulch": [[x, y], ...], "items": [{"kind": climber | slide | spring | swings, "at": [x, y],
+"dir": [dx, dy], "seats": n}]}]) and picnic / game tables ("tables": [[x, y], ...]) come from the same campus JSONs.
 Measured from the 0.12 m aerial (tools/photoreal/aerial_ref.py)."""
 FT = 0.3048
 
@@ -147,6 +150,121 @@ def build_practice(MT, F):
                 xx, yy = W(sg * L / 2, e); _cyl(MT["base"], xx, yy, 0.05, z + 3.05, z + 9.1, 8)
 
 
+def _hexrgb(h):
+    h = h.lstrip("#"); return tuple((int(h[i:i + 2], 16) / 255.0) ** 2.2 for i in (0, 2, 4))
+
+
+def build_basketball(MT, F):
+    """outdoor asphalt court: lines, painted keys, centre circle, two hoops on gooseneck poles with backboards and chain nets"""
+    cx, cy = F["centre"]; dx, dy = F["dir"]; n = math.hypot(dx, dy); dx, dy = dx / n, dy / n; px_, py_ = -dy, dx
+    L, Wd = F.get("len", 28.65), F.get("wid", 15.24)
+    W = lambda a, c: (cx + dx * a + px_ * c, cy + dy * a + py_ * c)
+    slab = Polygon([W(-L / 2 - 1.5, -Wd / 2 - 1.5), W(L / 2 + 1.5, -Wd / 2 - 1.5), W(L / 2 + 1.5, Wd / 2 + 1.5), W(-L / 2 - 1.5, Wd / 2 + 1.5)])
+    _flat(MAT_ASPH, slab, 0.06); NOGRASS.append(slab.buffer(0.3)); STADIUM_FOOT.append(slab)
+    keym = plain_mat("bk_key_%s" % F.get("key", "#2f5fa0").strip("#"), "", _hexrgb(F.get("key", "#2f5fa0")), 0.8, 0.0, 1.0)
+    court = Polygon([W(-L / 2, -Wd / 2), W(L / 2, -Wd / 2), W(L / 2, Wd / 2), W(-L / 2, Wd / 2)])
+    lines = [court.exterior, LineString([W(0, -Wd / 2), W(0, Wd / 2)]), Point(*W(0, 0)).buffer(1.8).exterior]
+    for sg in (-1, 1):
+        key = Polygon([W(sg * L / 2, -2.45), W(sg * (L / 2 - 5.8), -2.45), W(sg * (L / 2 - 5.8), 2.45), W(sg * L / 2, 2.45)])
+        _flat(keym, key, 0.065); lines.append(key.exterior)
+        lines.append(Point(*W(sg * (L / 2 - 5.8), 0)).buffer(1.8).exterior)
+        arc = [W(sg * (L / 2 - 1.575) - sg * 6.75 * math.cos(a), 6.75 * math.sin(a)) for a in [(-math.pi / 2) + math.pi * k / 24 for k in range(25)]]
+        arc = [(x, y) for x, y in arc]
+        lines.append(LineString([W(sg * L / 2, -6.75)] + arc[1:-1] + [W(sg * L / 2, 6.75)]))
+        # hoop: gooseneck pole behind the end line, backboard, orange rim, chain net
+        bx_, by_ = W(sg * (L / 2 + 1.2), 0); z = TZ(bx_, by_)
+        _cyl(MT["post"], bx_, by_, 0.09, z - 0.3, z + 3.5, 10)
+        ex, ey = W(sg * (L / 2 - 0.3), 0)
+        SP.add(MT["post"], [(bx_ - px_ * 0.05, by_ - py_ * 0.05, z + 3.4), (bx_ + px_ * 0.05, by_ + py_ * 0.05, z + 3.4),
+                            (ex + px_ * 0.05, ey + py_ * 0.05, z + 3.55), (ex - px_ * 0.05, ey - py_ * 0.05, z + 3.55)], [[0, 1, 2, 3]])
+        _box(MT["base"], ex, ey, (px_, py_), (dx, dy), 0.9, 0.03, z + 2.9, z + 3.95)
+        _box(MT["post"], ex, ey, (px_, py_), (dx, dy), 0.92, 0.035, z + 2.88, z + 2.9)
+        rx, ry = W(sg * (L / 2 - 1.575), 0)
+        ring = [(rx + 0.23 * math.cos(2 * math.pi * k / 16), ry + 0.23 * math.sin(2 * math.pi * k / 16)) for k in range(17)]
+        for (ax, ay), (cx2, cy2) in zip(ring, ring[1:]):
+            sl_ = math.hypot(cx2 - ax, cy2 - ay) or 1; ux_, uy_ = (cx2 - ax) / sl_, (cy2 - ay) / sl_
+            _box(MAT_RIM, (ax + cx2) / 2, (ay + cy2) / 2, (ux_, uy_), (-uy_, ux_), sl_ / 2, 0.012, z + 3.04, z + 3.06)
+            SP.add(MT["post"], [(ax, ay, z + 3.04), (cx2, cy2, z + 3.04), ((cx2 - rx) * 0.6 + rx, (cy2 - ry) * 0.6 + ry, z + 2.6), ((ax - rx) * 0.6 + rx, (ay - ry) * 0.6 + ry, z + 2.6)], [[0, 1, 2, 3]])
+    for ln_ in lines: _flat(MT["chalk"], ln_.buffer(0.025), 0.07)
+
+
+def build_playground(MT, PG):
+    mulch = Polygon(PG["mulch"]).buffer(0)
+    _flat(MAT_MULCH, mulch, 0.05); NOGRASS.append(mulch.buffer(0.2)); STADIUM_FOOT.append(mulch)
+    cs = list(mulch.exterior.coords)                      # black plastic edging
+    for (ax, ay), (bx, by) in zip(cs, cs[1:]):
+        za, zb = TZ(ax, ay), TZ(bx, by)
+        SP.add(MT["roof"], [(ax, ay, za), (bx, by, zb), (bx, by, zb + 0.15), (ax, ay, za + 0.15)], [[0, 1, 2, 3]])
+    for it in PG.get("items", []):
+        x, y = it["at"]; dx, dy = it.get("dir", [1, 0]); n = math.hypot(dx, dy); dx, dy = dx / n, dy / n; px_, py_ = -dy, dx
+        z = TZ(x, y) + 0.05
+        Wp = lambda a, c: (x + dx * a + px_ * c, y + dy * a + py_ * c)
+        k = it["kind"]
+        if k == "climber":
+            # two decks on green posts, a red roof over the tall deck, a yellow tube slide, a ladder, blue panels
+            for (a0, c0, hdeck) in ((-1.3, 0.0, 1.5), (1.3, 0.0, 1.0)):
+                for ea, ec in ((-0.75, -0.75), (0.75, -0.75), (0.75, 0.75), (-0.75, 0.75)):
+                    qx, qy = Wp(a0 + ea, c0 + ec); _cyl(MAT_PLAYG, qx, qy, 0.06, z - 0.3, z + hdeck + 1.0 + (0.9 if hdeck > 1.2 else 0), 8)
+                qx, qy = Wp(a0, c0); _box(MAT_PLAYM, qx, qy, (dx, dy), (px_, py_), 0.8, 0.8, z + hdeck - 0.05, z + hdeck)
+                for sgp in (-1, 1):
+                    rx_, ry_ = Wp(a0, c0 + sgp * 0.78); _box(MAT_PLAYB, rx_, ry_, (dx, dy), (px_, py_), 0.7, 0.03, z + hdeck + 0.1, z + hdeck + 0.85)
+            qx, qy = Wp(-1.3, 0.0)
+            V = [(*Wp(-2.15, -0.85), z + 2.85), (*Wp(-0.45, -0.85), z + 2.85), (*Wp(-0.45, 0.85), z + 2.85), (*Wp(-2.15, 0.85), z + 2.85), (qx, qy, z + 3.6)]
+            SP.add(MAT_PLAYR, V, [[0, 1, 4], [1, 2, 4], [2, 3, 4], [3, 0, 4]])
+            tube = [Wp(-2.1 - 0.6 * k_, 0.0) for k_ in range(6)]
+            for k_ in range(5):
+                (ax, ay), (bx, by) = tube[k_], tube[k_ + 1]
+                za_, zb_ = z + 1.45 - 0.28 * k_, z + 1.45 - 0.28 * (k_ + 1)
+                SP.add(MAT_PLAYY, [(ax - px_ * 0.32, ay - py_ * 0.32, za_), (bx - px_ * 0.32, by - py_ * 0.32, zb_), (bx + px_ * 0.32, by + py_ * 0.32, zb_), (ax + px_ * 0.32, ay + py_ * 0.32, za_)], [[0, 1, 2, 3]])
+                for sgp in (-1, 1):
+                    SP.add(MAT_PLAYY, [(ax + px_ * 0.32 * sgp, ay + py_ * 0.32 * sgp, za_), (bx + px_ * 0.32 * sgp, by + py_ * 0.32 * sgp, zb_),
+                                       (bx + px_ * 0.32 * sgp, by + py_ * 0.32 * sgp, zb_ + 0.35), (ax + px_ * 0.32 * sgp, ay + py_ * 0.32 * sgp, za_ + 0.35)], [[0, 1, 2, 3]])
+            for r_ in range(5):                                   # ladder rungs up to the low deck
+                lx, ly = Wp(2.15, 0.0); _box(MAT_PLAYG, lx + dx * 0.15 * r_, ly + dy * 0.15 * r_, (px_, py_), (dx, dy), 0.35, 0.03, z + 0.2 * (r_ + 1), z + 0.2 * (r_ + 1) + 0.04)
+        elif k == "slide":
+            for ea in (-0.4, 0.4):
+                qx, qy = Wp(0, ea); _cyl(MAT_PLAYG, qx, qy, 0.04, z, z + 1.3, 8)
+            qx, qy = Wp(0, 0); _box(MAT_PLAYM, qx, qy, (dx, dy), (px_, py_), 0.4, 0.45, z + 1.2, z + 1.25)
+            a0x, a0y = Wp(0.4, 0); a1x, a1y = Wp(2.6, 0)
+            SP.add(MAT_PLAYY, [(a0x - px_ * 0.3, a0y - py_ * 0.3, z + 1.2), (a1x - px_ * 0.3, a1y - py_ * 0.3, z + 0.3), (a1x + px_ * 0.3, a1y + py_ * 0.3, z + 0.3), (a0x + px_ * 0.3, a0y + py_ * 0.3, z + 1.2)], [[0, 1, 2, 3]])
+        elif k == "spring":
+            _cyl(MAT_PLAYG, x, y, 0.07, z, z + 0.45, 8)
+            _box(MAT_PLAYY, x, y, (dx, dy), (px_, py_), 0.4, 0.13, z + 0.45, z + 0.75)
+            _box(MAT_PLAYY, x + dx * 0.35, y + dy * 0.35, (dx, dy), (px_, py_), 0.12, 0.1, z + 0.75, z + 1.05)
+            _box(MAT_PLAYM, x + dx * 0.25, y + dy * 0.25, (px_, py_), (dx, dy), 0.18, 0.02, z + 0.9, z + 0.93)
+        elif k == "swings":
+            nS = it.get("seats", 4); half = 0.8 * nS / 2 + 0.6
+            for sgp in (-1, 1):                                   # A-frame legs at each end
+                for e in (-0.9, 0.9):
+                    fx, fy = Wp(sgp * half, e); tx, ty = Wp(sgp * half, 0)
+                    SP.add(MAT_PLAYG, [(fx - dx * 0.05, fy - dy * 0.05, z - 0.3), (fx + dx * 0.05, fy + dy * 0.05, z - 0.3), (tx + dx * 0.05, ty + dy * 0.05, z + 2.45), (tx - dx * 0.05, ty - dy * 0.05, z + 2.45)], [[0, 1, 2, 3]])
+            tx0, ty0 = Wp(-half, 0); tx1, ty1 = Wp(half, 0)
+            _box(MAT_PLAYG, (tx0 + tx1) / 2, (ty0 + ty1) / 2, (dx, dy), (px_, py_), half, 0.06, z + 2.4, z + 2.52)
+            for i in range(nS):
+                a = -half + 0.6 + 0.4 + 0.8 * i
+                sx_, sy_ = Wp(a, 0)
+                for e in (-0.22, 0.22):
+                    cx2, cy2 = Wp(a + e, 0); SP.add(MT["post"], [(cx2, cy2, z + 2.4), (cx2 + px_ * 0.01, cy2 + py_ * 0.01, z + 2.4), (cx2 + px_ * 0.01, cy2 + py_ * 0.01, z + 0.5), (cx2, cy2, z + 0.5)], [[0, 1, 2, 3]])
+                _box(MAT_PLAYM, sx_, sy_, (dx, dy), (px_, py_), 0.25, 0.1, z + 0.46, z + 0.5)
+
+
+def build_table(MT, x, y):
+    """round blue steel game table with three stools"""
+    z = TZ(x, y)
+    _cyl(MAT_PLAYB, x, y, 0.1, z, z + 0.72, 8); _cyl(MAT_PLAYB, x, y, 0.5, z + 0.72, z + 0.76, 16)
+    for k in range(3):
+        a = 2 * math.pi * k / 3
+        sx, sy = x + 0.85 * math.cos(a), y + 0.85 * math.sin(a)
+        _cyl(MAT_PLAYB, sx, sy, 0.06, z, z + 0.44, 8); _cyl(MAT_PLAYB, sx, sy, 0.2, z + 0.44, z + 0.47, 12)
+
+
+MAT_MULCH = plain_mat("pg_mulch", "forest_leaves_02", (0.5, 0.33, 0.2), 0.95, 0.0, 1.2)
+MAT_PLAYG = plain_mat("pg_green", "", (0.05, 0.25, 0.1), 0.45, 0.4, 1.0)
+MAT_PLAYR = plain_mat("pg_red", "", (0.5, 0.04, 0.03), 0.5, 0.0, 1.0)
+MAT_PLAYY = plain_mat("pg_yellow", "", (0.75, 0.55, 0.03), 0.45, 0.0, 1.0)
+MAT_PLAYB = plain_mat("pg_blue", "", (0.04, 0.12, 0.45), 0.5, 0.2, 1.0)
+MAT_PLAYM = plain_mat("pg_deck", "", (0.03, 0.03, 0.035), 0.6, 0.2, 1.0)
+MAT_RIM = plain_mat("pg_rim", "", (0.6, 0.12, 0.02), 0.4, 0.6, 1.0)
 _MT = None
 for C_ in CAMPUSES:
     if not C_.get("fields"): continue
@@ -154,5 +272,14 @@ for C_ in CAMPUSES:
         anchor = F_.get("home") or F_.get("centre")
         if not area.contains(Point(*anchor)): continue
         if _MT is None: _MT = _f_mats()
-        {"baseball": build_diamond, "softball": build_diamond, "tennis": build_tennis, "practice": build_practice}[F_["kind"]](_MT, F_)
+        {"baseball": build_diamond, "softball": build_diamond, "tennis": build_tennis, "practice": build_practice,
+         "basketball": build_basketball}[F_["kind"]](_MT, F_)
         print("field", C_["key"], F_["kind"])
+for C_ in CAMPUSES:                                        # playgrounds and tables
+    PGS_ = [pg_ for pg_ in C_.get("playgrounds", []) if area.contains(Point(*pg_["mulch"][0]))]
+    TBS_ = [t_ for t_ in C_.get("tables", []) if area.contains(Point(*t_))]
+    if not PGS_ and not TBS_: continue
+    if _MT is None: _MT = _f_mats()
+    for pg_ in PGS_: build_playground(_MT, pg_)
+    for t_ in TBS_: build_table(_MT, *t_)
+    print("playgrounds", C_["key"], len(PGS_), "tables", len(TBS_))

@@ -1,0 +1,302 @@
+{
+ "key": "weiler",
+ "name": "Weiler Homes (Lucas Metropolitan Housing), 601 Fassett St, East Toledo: the park corner",
+ "game_name": "Eastport Homes",
+ "_research": "From the 0.12 m aerial and the OSM park 'Weller Playground': a one-storey flat-roofed community / management building by the rail line (OSM w752079994, 4.5 m in the LiDAR), a full basketball court with blue keys, a grass softball diamond worn into the lawn, two mulch play areas (a climbing structure; spring riders and a small slide), a swing set on its own mulch bed, blue game tables beside it. Building wall and canopy colours follow the weiler_row typology (buff brick, white fascia, copper-green canopies) matched to the county photos.",
+ "centre": [
+  1395.11,
+  -2612.45
+ ],
+ "replaces_buildings": [
+  "w752079994"
+ ],
+ "replaces_replicas": [
+  "w752079994"
+ ],
+ "blocks": [
+  {
+   "name": "community / management building",
+   "poly": [
+    [
+     1394.51,
+     -2620.81
+    ],
+    [
+     1406.76,
+     -2631.72
+    ],
+    [
+     1409.17,
+     -2629.02
+    ],
+    [
+     1417.67,
+     -2619.46
+    ],
+    [
+     1401.85,
+     -2605.35
+    ],
+    [
+     1386.47,
+     -2591.64
+    ],
+    [
+     1372.21,
+     -2607.66
+    ],
+    [
+     1384.72,
+     -2618.8
+    ],
+    [
+     1390.04,
+     -2612.82
+    ],
+    [
+     1396.5,
+     -2618.57
+    ]
+   ],
+   "h": 4.4,
+   "floor": 4.2,
+   "wall": {
+    "tex": "yellow_brick",
+    "tint": [
+     1.0,
+     0.96,
+     0.88
+    ],
+    "size": 1.7
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.2,
+    "u": [
+     0.2,
+     0.8
+    ],
+    "v": [
+     0.32,
+     0.78
+    ]
+   },
+   "parapet": 0.5,
+   "roof": {
+    "type": "flat",
+    "rtu": 3
+   }
+  }
+ ],
+ "entrances": [
+  {
+   "x": 1403.67,
+   "y": -2603.11,
+   "dir": [
+    0.678,
+    0.735
+   ],
+   "w": 3.0,
+   "h": 2.8,
+   "canopy": 1.8
+  }
+ ],
+ "signs": [
+  {
+   "text": "EASTPORT HOMES",
+   "x": 1404.76,
+   "y": -2601.87,
+   "dir": [
+    0.678,
+    0.735
+   ],
+   "w": 7,
+   "z": 3.4,
+   "fg": "#ffffff",
+   "bg": "#3c6e5a"
+  }
+ ],
+ "fields": [
+  {
+   "kind": "softball",
+   "home": [
+    1377.69,
+    -2576.67
+   ],
+   "dir": [
+    -0.584,
+    0.812
+   ],
+   "base_ft": 60,
+   "mound_ft": 43,
+   "arc_ft": 60,
+   "skinned": false,
+   "foul_ft": 200,
+   "fence_ft": 0
+  },
+  {
+   "kind": "basketball",
+   "centre": [
+    1410.05,
+    -2552.56
+   ],
+   "dir": [
+    0.788,
+    0.616
+   ],
+   "len": 26.0,
+   "wid": 14.5,
+   "key": "#2f5fa0"
+  }
+ ],
+ "playgrounds": [
+  {
+   "mulch": [
+    [
+     1405.22,
+     -2570.76
+    ],
+    [
+     1418.45,
+     -2563.29
+    ],
+    [
+     1434.0,
+     -2581.33
+    ],
+    [
+     1427.78,
+     -2586.31
+    ],
+    [
+     1419.54,
+     -2576.67
+    ],
+    [
+     1412.54,
+     -2583.67
+    ]
+   ],
+   "items": [
+    {
+     "kind": "climber",
+     "at": [
+      1415.34,
+      -2572.78
+     ],
+     "dir": [
+      0.871,
+      0.492
+     ]
+    }
+   ]
+  },
+  {
+   "mulch": [
+    [
+     1385.47,
+     -2586.0
+    ],
+    [
+     1395.11,
+     -2579.78
+    ],
+    [
+     1407.87,
+     -2589.89
+    ],
+    [
+     1399.16,
+     -2596.58
+    ]
+   ],
+   "items": [
+    {
+     "kind": "spring",
+     "at": [
+      1392.31,
+      -2585.69
+     ],
+     "dir": [
+      1,
+      0
+     ]
+    },
+    {
+     "kind": "spring",
+     "at": [
+      1395.42,
+      -2589.74
+     ],
+     "dir": [
+      0,
+      1
+     ]
+    },
+    {
+     "kind": "slide",
+     "at": [
+      1399.78,
+      -2589.89
+     ],
+     "dir": [
+      0.84,
+      0.542
+     ]
+    }
+   ]
+  },
+  {
+   "mulch": [
+    [
+     1430.58,
+     -2596.11
+    ],
+    [
+     1449.56,
+     -2582.11
+    ],
+    [
+     1459.2,
+     -2590.2
+    ],
+    [
+     1440.22,
+     -2605.76
+    ]
+   ],
+   "items": [
+    {
+     "kind": "swings",
+     "at": [
+      1451.89,
+      -2588.8
+     ],
+     "dir": [
+      0.879,
+      -0.477
+     ],
+     "seats": 4
+    }
+   ]
+  }
+ ],
+ "tables": [
+  [
+   1445.2,
+   -2607.31
+  ],
+  [
+   1449.56,
+   -2603.11
+  ],
+  [
+   1455.16,
+   -2599.54
+  ],
+  [
+   1459.2,
+   -2596.11
+  ]
+ ]
+}
