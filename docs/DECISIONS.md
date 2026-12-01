@@ -31,3 +31,5 @@ Changes to the development bible made by the project owner. The latest explicit 
 - 2026-12-01: Overmark (the Jeep parody) grilles are always a panel of horizontal slots, never vertical slots, to stay clear of the real seven-slot trademark.
 
 - 2026-12-01 (owner): "Get back to the map, we're gonna need a lot better models for cars so let's not worry about that yet": the car-by-car build is paused at #14; the cars need a much higher-quality approach later.
+
+- 2026-12-01 (owner): Maumee bridge game names: Craig Memorial = Crane Memorial Bridge, DiSalle (I-75) = DeSoto Bridge, Martin Luther King Jr. (Cherry St) = Glass City Memorial Bridge, Fort Meigs Memorial (Conant St) = Fort Kingsferry Bridge. Hand-built bridges live in tools/photoreal/landmarks/*_bridge.json, built by tools/photoreal/bridges.py.
