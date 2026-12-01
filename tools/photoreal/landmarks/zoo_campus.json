@@ -1573,13 +1573,13 @@
    "h": 10.5,
    "floor": 5.25,
    "wall": {
-    "tex": "large_sandstone_blocks",
+    "tex": "brick_wall_005",
     "tint": [
-     1.0,
-     0.93,
-     0.82
+     0.86,
+     0.62,
+     0.5
     ],
-    "size": 2.6
+    "size": 2.2
    },
    "windows": {
     "style": "none"
@@ -1591,7 +1591,8 @@
     "pitch": 0.55,
     "overhang": 0.4,
     "cell": 0.75
-   }
+   },
+   "parapet": 0
   },
   {
    "poly": [
@@ -1631,13 +1632,13 @@
    "h": 10.5,
    "floor": 5.25,
    "wall": {
-    "tex": "large_sandstone_blocks",
+    "tex": "brick_wall_005",
     "tint": [
-     1.0,
-     0.93,
-     0.82
+     0.86,
+     0.62,
+     0.5
     ],
-    "size": 2.6
+    "size": 2.2
    },
    "windows": {
     "style": "none"
@@ -1649,7 +1650,8 @@
     "pitch": 0.55,
     "overhang": 0.4,
     "cell": 0.75
-   }
+   },
+   "parapet": 0
   },
   {
    "poly": [
@@ -3799,7 +3801,7 @@
     -3933.5,
     1.9
    ],
-   "h": 3.2,
+   "h": 3.4,
    "floor": 3.2,
    "wall": {
     "tex": "white_stucco",
@@ -3814,14 +3816,11 @@
     "style": "none"
    },
    "roof": {
-    "type": "hipgrid",
-    "profile": "dome",
-    "radius": 1.9,
-    "rise": 1.4,
-    "color": "#e8e8e4",
-    "cell": 0.4
+    "type": "flat",
+    "color": "#e8e8e4"
    },
-   "_note": "entrance porch"
+   "_note": "entrance porch",
+   "parapet": 0.35
   },
   {
    "poly": [
@@ -41582,5 +41581,10 @@
    ],
    "h": 4.0
   }
- ]
+ ],
+ "props": {
+  "lamp": 22,
+  "bench": 30,
+  "can": 55
+ }
 }

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Zoo: path furniture (park lamps, benches, bins along the paved walks; campus `props`, placed by build_downtown after the street-furniture assets load); stone animals rebuilt from many parts (resting big cat, seated bear; generic forms); conservatory porch given a flat roof; aquarium turrets in brick.
 * Zoo: boulders, stone animals and gate piers re-textured in weathered limestone; smoother carved animals.
 * Zoo: entrance gateways at the OSM gates (stone piers, lintel, red tile caps, iron gates; campus `gateways`) with a GLASS CITY ZOO sign on the west gate.
 * Zoo eighth pass: amphitheatre rebuilt as 46 bench rows in six blocks with aisle steps and a stone stage with Moorish arches; Kingdom of Apes (green standing-seam hall, brick pavilions with glass pyramid skylights, mesh-roofed ape yard with climbing timbers; campus `netyards`); aquarium sign moved clear of the wall with an entrance and canopy under it; arches on the aquarium's shorter wall runs; stucco re-textured with weathering.

@@ -1239,6 +1239,17 @@ def on_walk(x, y):
     return SIDE_P.contains(q) and not FOOT_P.contains(q) and not ROADS_P.contains(q)
 
 
+# campus path furniture queued by campus.py ("props"): low park lamps, benches, bins along paved walks
+if globals().get("CAMPUS_PROPS"):
+    park_lamp = src_coll("park_lamp")
+    p2(park_lamp, "cyl", (0, 0, 0.25), (0.1, 0.1, 0.25), MAT_POLE, verts=8)
+    p2(park_lamp, "cyl", (0, 0, 2.0), (0.05, 0.05, 1.8), MAT_POLE, verts=8)
+    p2(park_lamp, "cube", (0, 0, 3.95), (0.15, 0.15, 0.2), MAT_LED)
+    p2(park_lamp, "cube", (0, 0, 4.2), (0.22, 0.22, 0.04), MAT_POLE)
+    print("campus props", len(CAMPUS_PROPS))
+    for kind, x, y, rot in CAMPUS_PROPS: put({"lamp": park_lamp, "bench": bench_c, "can": can_c}[kind], x, y, rot, "cp_" + kind)
+
+
 # bus stop zones: no parking and no meters within 15 m of a stop (the bus pulls in there)
 STOPS = json.load(open(os.path.join(WORK, "photoreal", "transit_stops.json")))
 STOP_Z = prep(unary_union([Point(*st["p"]).buffer(15) for st in STOPS if X0 - 20 <= st["p"][0] <= X1 + 20 and Y0 - 20 <= st["p"][1] <= Y1 + 20] or [Polygon()]))

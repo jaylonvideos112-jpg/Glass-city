@@ -7,7 +7,7 @@ Block keys: poly (plan metres) or circle [cx, cy, r]; h (wall top above ground);
 WALLS' names or {"tex", "tint", "size"}); windows {"style": punched | ribbon | curtain | none, "bay", "u", "v", Block option "arcade" {w,h,spacing,trim,minlen}: arched openings on long walls.
 "gf"}; base {"h", "wall"} (a proud split-face / stone plinth); parapet (m) and cap colour; roof {"type": flat |
 barrel | gable | hip | shed, "rise", "axis": [ux, uy], "rtu": count, "color"}.
-"per_block_ground": true puts each block on its own ground (big sites); "paving": [plan polygons or {"poly", "color"}]; "grounds": [{"poly", "kind": dirt|mulch|gravel}]; "rocks": [{"poly", "n", "size", "seed"}]; "pools": [{"poly"|"ellipse", "rim", "drop"}]; "cages": [{"centre", "r_out", "r_in", "sides", "h_out", "h_in"}]; "netyards": [{"poly", "h", "poles", "seed"}]; "gateways": [{"a", "b", "h"}]; "statues": [{"x", "y", "dir", "kind": cat|bear, "scale"}] (original generic forms only); "fences": [{"kind": fence|wall|hedge, "pts", "h"}]; "site": optional plan polygon of the school's cleared grounds (general buildings inside are skipped); "replaces_replicas": older hand-made replica keys this campus stands in for (photoreal build only). Other keys: entrances [{"x", "y", "dir": [nx, ny] (outward), "w", "h", "canopy": depth}], signs [{"text", "x", "y",
+"per_block_ground": true puts each block on its own ground (big sites); "paving": [plan polygons or {"poly", "color"}]; "grounds": [{"poly", "kind": dirt|mulch|gravel}]; "rocks": [{"poly", "n", "size", "seed"}]; "pools": [{"poly"|"ellipse", "rim", "drop"}]; "cages": [{"centre", "r_out", "r_in", "sides", "h_out", "h_in"}]; "netyards": [{"poly", "h", "poles", "seed"}]; "gateways": [{"a", "b", "h"}]; "props": {"lamp", "bench", "can": spacing m} along paved walks; "statues": [{"x", "y", "dir", "kind": cat|bear, "scale"}] (original generic forms only); "fences": [{"kind": fence|wall|hedge, "pts", "h"}]; "site": optional plan polygon of the school's cleared grounds (general buildings inside are skipped); "replaces_replicas": older hand-made replica keys this campus stands in for (photoreal build only). Other keys: entrances [{"x", "y", "dir": [nx, ny] (outward), "w", "h", "canopy": depth}], signs [{"text", "x", "y",
 "dir", "w", "h", "fg", "bg"}], flagpoles [[x, y]], bike_racks, lots handled by the general builder."""
 from PIL import Image as _CI, ImageDraw as _CD, ImageFont as _CF
 
@@ -27,6 +27,9 @@ def _c_poly(b):
     if "circle" in b:
         cx_, cy_, r_ = b["circle"]; return Point(cx_, cy_).buffer(r_, 32)
     return Polygon(b["poly"], b.get("holes", [])).buffer(0)
+
+
+CAMPUS_PROPS = []
 
 
 def _c_box(B, m, cx_, cy_, u, hu, hv, z0, z1):
@@ -288,6 +291,25 @@ def build_campus(C):
             x_, y_ = ax_ + u_[0] * L_ * k / nb_, ay_ + u_[1] * L_ * k / nb_
             if k % 3 == 0: _cyl(mgate, x_, y_, 0.02, zg, zg + 2.4, 4)
         _c_box(B, mgate, mx, my, u_, L_ / 2, 0.03, zg + 2.3, zg + 2.4); _c_box(B, mgate, mx, my, u_, L_ / 2, 0.03, zg + 0.15, zg + 0.25)
+    PR = C.get("props")                                    # path furniture along the paved walks: {"lamp": spacing, "bench": spacing, "can": spacing}; placed later by build_downtown
+    if PR:
+        for pv in C.get("paving", []):
+            if isinstance(pv, dict): continue
+            _pp = Polygon(pv).buffer(0)
+            if _pp.is_empty or _pp.geom_type != "Polygon" or _pp.area < 40: continue
+            cs = list(shapely.geometry.polygon.orient(_pp, 1.0).exterior.coords); run = 0.0; nxt = {k: v / 2 for k, v in PR.items()}
+            for (ax_, ay_), (bx_, by_) in zip(cs, cs[1:]):
+                L_ = math.hypot(bx_ - ax_, by_ - ay_)
+                if L_ < 0.5: continue
+                ux, uy = (bx_ - ax_) / L_, (by_ - ay_) / L_; nx, ny = -uy, ux                 # inward normal for a CCW ring
+                for kind, sp in PR.items():
+                    while nxt[kind] <= run + L_:
+                        t_ = nxt[kind] - run; off = {"lamp": 0.5, "bench": 0.9, "can": 0.6}[kind]
+                        px_, py_ = ax_ + ux * t_ + nx * off, ay_ + uy * t_ + ny * off
+                        if _pp.contains(Point(px_, py_)) and not any(Polygon(b["poly"]).buffer(1.0).contains(Point(px_, py_)) for b in C["blocks"] if "poly" in b):
+                            CAMPUS_PROPS.append((kind, px_, py_, math.atan2(ny, nx) + (math.pi / 2 if kind == "bench" else 0)))
+                        nxt[kind] += sp
+                run += L_
     for ny_ in C.get("netyards", []):                       # mesh-roofed outdoor yards (ape yards): {"poly", "h", "poles": n, "seed"}
         _np = Polygon(ny_["poly"]).buffer(0); hh_ = ny_.get("h", 8.0); cs = list(_np.exterior.coords); zmax = max(TZ(x, y) for x, y in cs) + hh_
         mesh_ = plain_mat("cp_cagemesh", "", (0.12, 0.13, 0.12), 0.9, 0.3, 1.0); mesh_.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.3
@@ -314,14 +336,29 @@ def build_campus(C):
         mst = plain_mat("cp_statue", "concrete_wall_008", (0.95, 0.9, 0.8), 0.85, 0.0, 0.8)
         _c_box(B, mst, sx, sy, (dx_, dy_), 0.9 * sc, 0.55 * sc, zs - 0.2, zs + 1.1 * sc)
         zt = zs + 1.1 * sc; ca, sa = math.cos(a_), math.sin(a_); P_ = lambda f, l: (sx + ca * f - sa * l, sy + sa * f + ca * l)
-        if stt.get("kind", "cat") == "cat":                 # a resting big cat, front paws forward
-            bx_, by_ = P_(-0.15 * sc, 0); _blob(mst, bx_, by_, zt, 0.75 * sc, 0.38 * sc, 0.55 * sc, rng_, a_, 18, 12, 0.02)
-            hx, hy = P_(0.55 * sc, 0); _blob(mst, hx, hy, zt + 0.55 * sc, 0.28 * sc, 0.26 * sc, 0.32 * sc, rng_, a_, 16, 10, 0.02)
-            for l_ in (-0.17, 0.17):
-                px_, py_ = P_(0.62 * sc, l_ * sc); _blob(mst, px_, py_, zt, 0.3 * sc, 0.09 * sc, 0.12 * sc, rng_, a_, 12, 6, 0.01)
-        else:                                               # a seated bear
-            bx_, by_ = P_(0, 0); _blob(mst, bx_, by_, zt, 0.5 * sc, 0.45 * sc, 0.95 * sc, rng_, a_, 18, 12, 0.02)
-            hx, hy = P_(0.12 * sc, 0); _blob(mst, hx, hy, zt + 1.15 * sc, 0.25 * sc, 0.24 * sc, 0.28 * sc, rng_, a_, 16, 10, 0.02)
+        def part(f, l, dz, rx, ry, rz, ang_off=0.0, nu=16, nv=10):
+            px_, py_ = P_(f * sc, l * sc); _blob(mst, px_, py_, zt + dz * sc, rx * sc, ry * sc, rz * sc, rng_, a_ + ang_off, nu, nv, 0.015)
+        if stt.get("kind", "cat") == "cat":                 # a resting big cat (sphinx pose), generic form
+            part(-0.3, 0, 0.0, 0.5, 0.34, 0.3)             # haunches, low
+            part(0.1, 0, 0.0, 0.5, 0.3, 0.3)               # long low body
+            part(0.42, 0, 0.0, 0.26, 0.3, 0.55)            # raised chest / mane
+            part(0.5, 0, 0.62, 0.27, 0.3, 0.3)             # mane round the head
+            part(0.62, 0, 0.78, 0.2, 0.19, 0.22)           # face
+            part(0.8, 0, 0.8, 0.1, 0.11, 0.09)             # muzzle
+            for l_ in (-0.14, 0.14):
+                part(0.55, l_ * 1.3, 1.08, 0.05, 0.05, 0.06)    # ears
+                part(0.72, l_, 0.0, 0.3, 0.08, 0.08)        # forelegs stretched forward
+            part(-0.72, 0.22, 0.0, 0.3, 0.05, 0.05, -0.6)   # tail lying on the plinth
+        else:                                               # a seated bear, generic form
+            part(0, 0, 0.0, 0.52, 0.48, 0.8)
+            part(0.06, 0, 0.75, 0.38, 0.4, 0.45)
+            part(0.12, 0, 1.18, 0.24, 0.24, 0.24)
+            part(0.34, 0, 1.18, 0.12, 0.1, 0.09)
+            for l_ in (-0.16, 0.16):
+                part(0.05, l_, 1.4, 0.06, 0.06, 0.07)
+                part(0.3, l_ * 1.6, 0.0, 0.18, 0.12, 0.55)    # front legs
+                part(0.45, l_ * 2.0, 0.0, 0.26, 0.11, 0.08)   # hind feet forward
+
     for fe in C.get("fences", []):                           # fences / walls / hedges: {"kind": fence | wall | hedge, "pts": [[x, y]...], "h"}
         kd = fe.get("kind", "fence"); hh_ = fe.get("h", {"fence": 2.2, "wall": 1.2, "hedge": 1.1}[kd]); pts_ = fe["pts"]
         mf = {"fence": plain_mat("cp_fence", "", (0.45, 0.47, 0.48), 0.5, 0.8, 1.0), "wall": plain_mat("cp_fwall", "concrete_wall_008", (0.7, 0.68, 0.64), 0.9, 0.0, 2.0),
