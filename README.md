@@ -3732,6 +3732,7 @@ Changes to the development bible made by the project owner. The latest explicit 
 ### Changelog
 
 #### Photoreal Blender map pilot (2026-11-28)
+* Zoo amphitheatre tiers now render blue (roof colour, no parapet).
 * Zoo fifth pass: clerestories on the large red-roof buildings; irregular footprints use `hipgrid` roofs, fixing the oversized Carnivore Cafe roof. Rule: statues and art pieces are never copied (owner).
 * Our Lady of the Glass City Cathedral (Rosary Cathedral) first pass (`rosary_campus.json`).
 * Zoo fourth pass: roof-level blocks (`zoo_layers.py`), paving from the aerial. Campus builder: `paving`, `per_block_ground` and `fences`. Zoo third pass: fences, aquarium cupola and turrets, sign verified. Zoo second pass: all 30 buildings on the site, amphitheatre tiers in blue. First pass: main buildings, amphitheatre tiers and entrance sign (`zoo_campus.json`).
