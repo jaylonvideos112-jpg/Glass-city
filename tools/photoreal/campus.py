@@ -227,7 +227,7 @@ def build_campus(C):
         F = [[j * nu + k, j * nu + (k + 1) % nu, (j + 1) * nu + (k + 1) % nu, (j + 1) * nu + k] for j in range(nv) for k in range(nu)]
         F.append([k for k in range(nu)][::-1])
         B.add(m_, V, F)
-    MROCK = plain_mat("cp_rock", "large_sandstone_blocks", (0.9, 0.85, 0.76), 0.95, 0.0, 3.0)
+    MROCK = plain_mat("cp_rock", "", (0.5, 0.46, 0.4), 0.95, 0.0, 3.0)
     for rk in C.get("rocks", []):                           # rockwork / boulders scattered in exhibit yards: {"poly", "n", "size": [min, max], "seed"}
         _rp = Polygon(rk["poly"]).buffer(0); rng_ = random.Random(rk.get("seed", 7)); x0_, y0_, x1_, y1_ = _rp.bounds; got = 0
         for _try in range(rk.get("n", 6) * 30):
