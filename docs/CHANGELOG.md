@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Railways in the photoreal map: new `rails.py` (ballast, ties, rails, right of way, grade crossings with crossbucks / gates, rail bridges) and `tanks.py` (silos and storage tanks as round steel bins).
 * Ohio Turnpike (I-80/90) Maumee bridge built by hand (`landmarks/turnpike_bridge.json`, viaduct, NBI figures + LiDAR profile).
 * Bridge names from Jay: Craig = Crane Memorial Bridge, DiSalle = DeSoto Bridge, MLK = Glass City Memorial Bridge, Fort Meigs = Fort Kingsferry Bridge (street_names.json `_fixed`, bridge JSON `game_name`).
 * I-475 twin bridges and the Fort Meigs Memorial (Conant St) bridge built by hand; `build_viaduct()` gained single decks, haunched girders and river `ruins` (the 1905 interurban piers).

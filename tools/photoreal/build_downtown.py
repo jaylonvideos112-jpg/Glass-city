@@ -771,6 +771,7 @@ def _stadium_outline0(S):            # footprint of a hand-built stadium (genera
     cx_, cy_ = S["field_centre"]; xs_ = [cx_ - R, cx_ + R] + ks
     return sbox(min(xs_) - 1, cy_ - ya, max(xs_) + 1, cy_ + ya)
 _STAD_U = unary_union([_stadium_outline0(json.load(open(_f))) for _f in _g0.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "landmarks", "*_stadium.json"))])
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tanks.py")).read())         # silos / storage tanks
 for b in D["buildings"]:
     if b["id"] in rep_keys or b["id"] in EXACT or b["id"] in STADIUM_BLD: continue
     _c0 = Polygon(b["ring"]).buffer(0).centroid
@@ -782,6 +783,7 @@ for b in D["buildings"]:
     L_ = b.get("lidar", {})
     h = max(3.5, float(L_.get("h", 8.0)))
     ground = float(L_.get("g", DATUM + TZ(pg.centroid.x, pg.centroid.y))) - DATUM
+    if is_tank(b): tank(b, pg, h, ground); foot_all.append(pg); nb += 1; continue
     k_ = kind_of(b, pg, L_)
     if k_ == "house": real_house(b, pg, L_, ground); nhouse += 1
     elif k_ == "garage": garage(b["id"], pg, L_, ground); nhouse += 1
@@ -800,6 +802,7 @@ for b in D["buildings"]:
         building(b["id"], [(0.0, h, pg)], ground, bool(shop)); BLOCKS.append(pg)
     foot_all.append(pg); nb += 1
 HB.done("houses", "houses")
+TK.done("tanks", "buildings")
 print("buildings", nb, "of them houses / garages", nhouse, "house parts", NPARTS[0])
 _CAMPUS_B = unary_union([Polygon(bb_["poly"], bb_.get("holes", [])).buffer(0) if "poly" in bb_ else Point(*bb_["circle"][:2]).buffer(bb_["circle"][2])
                          for _f in _g0.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "landmarks", "*_campus.json"))
@@ -944,10 +947,11 @@ for a_ in D["areas"]:
                         V2 = [(x, y, zb + 1.2) for x, y in q[:2]] + [(x, y, zb + 2.4) for x, y in reversed(q[:2])]
                         SP.add(PRESS_GLASS, [(x + v[0] * -0.02, y + v[1] * -0.02, z) for x, y, z in V2], [[0, 1, 2, 3]])
 SP.done("sports", "ground")
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "bridges.py")).read())       # hand-built bridges (Skyway ...)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rails.py")).read())         # railways: ballast, ties, rails, crossings
 NOGRASS_U = unary_union(NOGRASS) if NOGRASS else Polygon()
 rest = rest.difference(NOGRASS_U)
 drape("grass", rest, MAT_GRASS, "ground", dz=0.1)
-exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "bridges.py")).read())       # hand-built bridges (Skyway ...)
 # bridges: decks at their own height over the river (absolute: road height at the ends)
 BB = MB()
 for ls, w, t in bridges:
@@ -1451,6 +1455,10 @@ if "MAT_BCON" in globals():                                                     
         dirt(mm, 1.0, 0.5, 0.68, 0.45, (0.2, 0.18, 0.15), stretch=(14, 14, 0.2))
         dirt(mm, 0.5, 0.4, 0.7, 0.4, (0.25, 0.23, 0.2))
     dirt(MAT_BPAINT_W, 0.9, 0.4, 0.7, 0.75, (0.12, 0.12, 0.11)); dirt(MAT_BPAINT_Y, 0.9, 0.45, 0.7, 0.6, (0.12, 0.11, 0.09))
+if "MAT_BALLAST" in globals():                                                     # railways: rust-stained ballast, grimy ties
+    dirt(MAT_BALLAST, 0.8, 0.45, 0.7, 0.55, (0.3, 0.2, 0.13)); dirt(MAT_TIE, 0.5, 0.4, 0.7, 0.5, (0.12, 0.1, 0.08))
+if "MAT_TANKW" in globals():
+    dirt(MAT_TANKW, 1.0, 0.5, 0.68, 0.45, (0.25, 0.22, 0.18), stretch=(12, 12, 0.25))
 if "MAT_ARCH" in globals():                                                        # old concrete arches: streaks, river grime
     dirt(MAT_ARCH, 1.0, 0.5, 0.68, 0.5, (0.2, 0.18, 0.15), stretch=(14, 14, 0.2))
     dirt(MAT_ARCH, 0.5, 0.4, 0.7, 0.45, (0.24, 0.22, 0.18))
