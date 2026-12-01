@@ -258,6 +258,20 @@ for full, runs, tg in RAIL_CARS_SRC:
         else: kind, clen = ("coal", 16.0) if shash((round(s0), 3)) % 2 else ("gondola", 16.8)
         n = max(1, int(round((s1 - s0 + 0.9) / (clen + 0.9))))
         step = (s1 - s0) / n
+        nloco = (1 + shash((round(s0), round(s1))) % 2) if (s1 - s0) > 120 and (shash((round(s1), 5)) % 3 == 0 or os.environ.get("GC_LOCO_TEST")) else 0
+        if nloco:                                       # a long cut with its power still on: 1-2 units at one end
+            front = shash((round(s0), 9)) % 2
+            for j in range(nloco):
+                sc = (s0 + 11.8 + j * 23.5) if front else (s1 - 11.8 - j * 23.5)
+                p = full.interpolate(sc); a = full.interpolate(max(0, sc - 2)); b = full.interpolate(min(full.length, sc + 2))
+                if not area.contains(p): continue
+                hd = math.atan2(b.y - a.y, b.x - a.x) + (math.pi if front else 0.0)
+                z = _rail_z_at(p.x, p.y)
+                if z is None: z = TZ(p.x, p.y) + 0.05 + RAIL_TOP
+                RAIL_CARS.append(("loco", p.x, p.y, z, hd, shash((round(p.x), round(p.y))), 22.6))
+            if front: s0 = s0 + nloco * 23.5
+            else: s1 = s1 - nloco * 23.5
+            n = max(1, int(round((s1 - s0 + 0.9) / (clen + 0.9)))); step = (s1 - s0) / n
         for k in range(n):
             sc = s0 + step * (k + 0.5)
             p = full.interpolate(sc); a = full.interpolate(max(0, sc - 2)); b = full.interpolate(min(full.length, sc + 2))
