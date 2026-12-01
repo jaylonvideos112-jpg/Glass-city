@@ -947,6 +947,7 @@ SP.done("sports", "ground")
 NOGRASS_U = unary_union(NOGRASS) if NOGRASS else Polygon()
 rest = rest.difference(NOGRASS_U)
 drape("grass", rest, MAT_GRASS, "ground", dz=0.1)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "bridges.py")).read())       # hand-built bridges (Skyway ...)
 # bridges: decks at their own height over the river (absolute: road height at the ends)
 BB = MB()
 for ls, w, t in bridges:
@@ -1445,6 +1446,11 @@ dirt(MAT_PAINT_W, 0.9, 0.4, 0.7, 0.75, (0.12, 0.12, 0.11)); dirt(MAT_PAINT_Y, 0.
 for mm in list(HTRIM.values()) + list(HROOF.values()): dirt(mm, 1.5, 0.5, 0.7, 0.4, (0.16, 0.14, 0.12))
 dirt(MAT_GRASS, 0.09, 0.55, 0.68, 0.55, (0.3, 0.26, 0.15))                              # worn patches
 dirt(MAT_SIDE, 0.3, 0.35, 0.6, 0.5, (0.42, 0.4, 0.36))
+if "MAT_BCON" in globals():                                                        # photoreal bridges: streaked, weathered
+    for mm in (MAT_BCON, MAT_BPIER):
+        dirt(mm, 1.0, 0.5, 0.68, 0.45, (0.2, 0.18, 0.15), stretch=(14, 14, 0.2))
+        dirt(mm, 0.5, 0.4, 0.7, 0.4, (0.25, 0.23, 0.2))
+    dirt(MAT_BPAINT_W, 0.9, 0.4, 0.7, 0.75, (0.12, 0.12, 0.11)); dirt(MAT_BPAINT_Y, 0.9, 0.45, 0.7, 0.6, (0.12, 0.11, 0.09))
 
 # ------------------------------------------------------------------ trash and grit (owner 2026-11-28: "add realistic trash and
 # shi to give it more realism and look less flat"): litter piled against walls and curbs, gutter leaves and butts, dumpsters
