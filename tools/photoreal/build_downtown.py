@@ -428,7 +428,9 @@ for r in D["roads"]:
     if not ls.intersects(area.buffer(30)): continue
     w = W_[hw]
     g = ls.buffer(w / 2, cap_style="flat")
-    if r["tags"].get("bridge") or r["tags"].get("layer", "0") not in ("0", ""):
+    if r["tags"].get("tunnel") in ("yes", "building_passage"): continue
+    _lay = r["tags"].get("layer", "0")
+    if r["tags"].get("bridge") or (_lay not in ("0", "") and not _lay.startswith("-")):
         bridges.append((ls, w, r["tags"])); continue
     road_g.append(g)
     if hw not in ("service", "motorway", "motorway_link", "trunk_link"):
@@ -952,25 +954,16 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rails.py")).
 NOGRASS_U = unary_union(NOGRASS) if NOGRASS else Polygon()
 rest = rest.difference(NOGRASS_U)
 drape("grass", rest, MAT_GRASS, "ground", dz=0.1)
-# bridges: decks at their own height over the river (absolute: road height at the ends)
-BB = MB()
-for ls, w, t in bridges:
-    a, b = ls.coords[0], ls.coords[-1]
-    za, zb = TZ(*a), TZ(*b)
-    deck = ls.buffer(w / 2, cap_style="flat")
-    for tr in tris(deck):
-        V = []
-        for x, y in tr:
-            f = ls.project(Point(x, y)) / max(ls.length, 1)
-            V.append((x, y, za + (zb - za) * f + 0.05))
-        BB.add(MAT_ASPH, V, [[0, 1, 2]])
-BB.done("bridge_decks", "ground")
+# bridges and overpasses not built by hand (bridges.py): a deck between the road heights at its ends, with fascia,
+# girders, parapets (jersey barriers on highways, parapet + rail on streets), lane paint, multi-column bents every
+# ~30 m where the gap below is over 4 m (kept off the roads underneath), and abutment walls where the ends stand high
 
 # ------------------------------------------------------------------ street life: curbs, paint, crosswalks, lamps, parked cars, props
 MAT_CURB = plain_mat("curb", "concrete_pavement", (0.85, 0.83, 0.8), 0.8, 0.0, 1.0)
 MAT_PAINT_Y = plain_mat("paint_yellow", "", (0.75, 0.55, 0.08), 0.7, 0.0, 1.0)
 MAT_PAINT_W = plain_mat("paint_white", "", (0.6, 0.6, 0.58), 0.7, 0.0, 1.0)
 MAT_POLE = plain_mat("lamp_pole", "", (0.03, 0.035, 0.04), 0.5, 0.8, 1.0)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "overpasses.py")).read())
 CB = MB()
 for p in polys(roads.difference(water.buffer(2))):          # the curb runs along the road edge (tree lawns sit behind it)
     for ring in [p.exterior] + list(p.interiors):

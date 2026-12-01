@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Generic road bridges / overpasses (`overpasses.py`): slab, girders, barriers or parapet rails, paint, bents, abutments, 14 ft clearance lift; one-way decks sized by lanes; layer=-1 roads kept, tunnels skipped.
 * Generic diesel locomotives at the end of some long cuts of parked cars.
 * Rail yard details: parked freight cars where the LiDAR saw them (osm_area.py `cars`) plus stable cuts on empty yard tracks, six procedural car models (`trains.py`), switch stands, signal masts, yard light towers.
 * CSX lower Maumee swing bridge and the Wheeling & Lake Erie swing bridge (built open, as in the aerial) built by hand; `build_rail_swing()` gained Pratt / Warren / camelback spans, open draws, single track, rust paint.
