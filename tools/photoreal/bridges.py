@@ -772,16 +772,52 @@ def build_girder_bascule(S):
     B.done(S["key"], "bridge")
 
 
+def _viaduct_single_dress(S, B, fr, P):
+    """single deck: sidewalks with parapet + ornamental rail, curbs, 2+2 lanes with a double yellow, lamp posts"""
+    RH = S["road_half"]
+    for sg in (-1, 1):
+        e = lambda f: f[6]
+        _b_loft(B, MAT_SIDE, [[P(f, sg * RH, 0.2), P(f, sg * (e(f) - 0.45), 0.2), P(f, sg * (e(f) - 0.45), 0.0), P(f, sg * RH, 0.0)] for f in fr])
+        _b_loft(B, MAT_BCON, [[P(f, sg * (e(f) - 0.45), 0.0), P(f, sg * e(f), 0.0), P(f, sg * e(f), 0.75), P(f, sg * (e(f) - 0.45), 0.75)] for f in fr])
+        for hz in (1.1,):
+            _b_loft(B, MAT_BRAIL, [[P(f, sg * (e(f) - 0.22) + dt, hz + dz) for dt, dz in ((-0.05, -0.04), (0.05, -0.04), (0.05, 0.04), (-0.05, 0.04))] for f in fr])
+        for f in fr:
+            q = P(f, sg * (e(f) - 0.22), 0.75); _b_box(B, MAT_BRAIL, q[:2], f[2], 0.04, 0.04, q[2], q[2] + 0.35)
+            if f[0] % 36.0 < 4.0:                  # lamp posts on the parapet
+                b0 = P(f, sg * (e(f) - 0.22), 0.75); b1 = P(f, sg * (e(f) - 0.22), 9.0); a1 = P(f, sg * (e(f) - 2.0), 9.3)
+                _b_cyl(B, MAT_BRAIL, b0, b1, 0.09, 8); _b_cyl(B, MAT_BRAIL, (b1[0], b1[1], b1[2] - 0.2), a1, 0.05, 6)
+                acr = (-f[2][1], f[2][0])
+                _b_box(B, MAT_POLEB, a1[:2], acr, 0.4, 0.16, a1[2] - 0.12, a1[2] + 0.02)
+                _b_box(B, MAT_BLED, a1[:2], acr, 0.32, 0.1, a1[2] - 0.13, a1[2] - 0.12)
+    for t0, mt, dash in ((-0.12, MAT_BPAINT_Y, False), (0.12, MAT_BPAINT_Y, False), (-RH / 2, MAT_BPAINT_W, True), (RH / 2, MAT_BPAINT_W, True),
+                         (-RH + 0.3, MAT_BPAINT_W, False), (RH - 0.3, MAT_BPAINT_W, False)):
+        V, F = [], []
+        for a_, b_ in zip(fr, fr[1:]):
+            if dash and (a_[0] % 12.0) >= 3.0: continue
+            o = len(V); V += [P(a_, t0 - 0.06, 0.035), P(a_, t0 + 0.06, 0.035), P(b_, t0 + 0.06, 0.035), P(b_, t0 - 0.06, 0.035)]
+            F.append([o, o + 1, o + 2, o + 3])
+        if V: B.add(mt, V, F)
+
+
 def build_viaduct(S):
     """twin highway decks on steel plate girders (cross frames), single-slope barriers, paint, light poles on the
     median barriers, one hammerhead pier per deck every S["span"] m (none where the deck sits on fill)"""
     keep = area.buffer(S.get("margin", 200))
-    L = {k: LineString(S[k]["pts"]) for k in ("nb", "sb")}
+    single = "pts" in S
+    L = {"c": LineString(S["pts"])} if single else {k: LineString(S[k]["pts"]) for k in ("nb", "sb")}
     step = S["step"]; HW = S["half_width"]; NG = S["girders"]; GD = S["girder_depth"]
-    Z = {k: (lambda s, k=k: _b_prof(S[k]["profile"], step, s)) for k in L}
+    Z = {k: (lambda s, k=k: _b_prof((S if single else S[k])["profile"], step, s)) for k in L}
+    HA = S.get("haunch", 0.0)
+
+    def GDf(Lk, s):
+        """girder depth: deeper over the piers when the girders are haunched"""
+        if not HA: return GD
+        sp_ = S["span"]; d = abs(s - round(s / sp_) * sp_)
+        if s < sp_ / 2 or s > Lk.length - sp_ / 2: d = max(d, sp_)
+        return GD + HA * max(0.0, 1.0 - d / (0.3 * sp_)) ** 2
     B = MB()
     for k, Lk in L.items():
-        other = L["sb" if k == "nb" else "nb"]
+        other = None if single else L["sb" if k == "nb" else "nb"]
         ss = [min(i * 4.0, Lk.length) for i in range(int(Lk.length // 4.0) + 2)]
         runs, cur = [], []
         for s in ss:
@@ -793,13 +829,15 @@ def build_viaduct(S):
             fr = []
             for s in run:
                 c, u = _b_frame(Lk, s); z = Z[k](s)
+                if other is None:
+                    fr.append((s, c, u, z, 1.0, HW, HW, GDf(Lk, s))); continue
                 q = other.interpolate(other.project(Point(c))); nx, ny = -u[1], u[0]
                 side = 1.0 if (q.x - c[0]) * nx + (q.y - c[1]) * ny > 0 else -1.0
                 sep = math.hypot(q.x - c[0], q.y - c[1])
-                fr.append((s, c, u, z, side, min(HW, sep / 2 - 0.15), HW))
+                fr.append((s, c, u, z, side, min(HW, sep / 2 - 0.15), HW, GDf(Lk, s)))
 
             def P(f, t, dz):
-                s, c, u, z, side, hi, ho = f
+                s, c, u, z, side, hi, ho = f[:7]
                 return (c[0] - u[1] * t * side, c[1] + u[0] * t * side, z + dz)
             _b_loft(B, MAT_BCON, [[P(f, t, dz) for t, dz in ((-f[6], 0.0), (f[5], 0.0), (f[5], -0.3), (-f[6], -0.3))] for f in fr])
             V, F = [], []
@@ -811,15 +849,18 @@ def build_viaduct(S):
             for gi in range(NG):                   # plate girders: web + bottom flange
                 tg = -HW + 1.0 + span_t * gi / (NG - 1)
                 tgf = lambda f, tg=tg: min(tg, f[5] - 0.8)
-                _b_loft(B, MAT_VSTEEL, [[P(f, tgf(f) + dt, dz) for dt, dz in ((-0.03, -0.3), (0.03, -0.3), (0.03, -0.3 - GD), (-0.03, -0.3 - GD))] for f in fr])
-                _b_loft(B, MAT_VSTEEL, [[P(f, tgf(f) + dt, dz) for dt, dz in ((-0.3, -0.3 - GD), (0.3, -0.3 - GD), (0.3, -0.36 - GD), (-0.3, -0.36 - GD))] for f in fr])
+                _b_loft(B, MAT_VSTEEL, [[P(f, tgf(f) + dt, dz) for dt, dz in ((-0.03, -0.3), (0.03, -0.3), (0.03, -0.3 - f[7]), (-0.03, -0.3 - f[7]))] for f in fr])
+                _b_loft(B, MAT_VSTEEL, [[P(f, tgf(f) + dt, dz) for dt, dz in ((-0.3, -0.3 - f[7]), (0.3, -0.3 - f[7]), (0.3, -0.36 - f[7]), (-0.3, -0.36 - f[7]))] for f in fr])
                 _b_loft(B, MAT_VSTEEL, [[P(f, tgf(f) + dt, dz) for dt, dz in ((-0.25, -0.3), (0.25, -0.3), (0.25, -0.34), (-0.25, -0.34))] for f in fr])
             for f in fr[::2]:                      # cross frames (X) every 8 m
                 for gi in range(NG - 1):
                     ta = min(-HW + 1.0 + span_t * gi / (NG - 1), f[5] - 0.8); tb = min(-HW + 1.0 + span_t * (gi + 1) / (NG - 1), f[5] - 0.8)
                     if tb - ta < 0.5: continue
-                    _b_cyl(B, MAT_VSTEEL, P(f, ta, -0.5), P(f, tb, -0.2 - GD), 0.05, 4)
-                    _b_cyl(B, MAT_VSTEEL, P(f, ta, -0.2 - GD), P(f, tb, -0.5), 0.05, 4)
+                    _b_cyl(B, MAT_VSTEEL, P(f, ta, -0.5), P(f, tb, -0.2 - f[7]), 0.05, 4)
+                    _b_cyl(B, MAT_VSTEEL, P(f, ta, -0.2 - f[7]), P(f, tb, -0.5), 0.05, 4)
+            if single:
+                _viaduct_single_dress(S, B, fr, P)
+                continue
             for sg in (-1, 1):                     # single-slope barriers both edges
                 e = (lambda f: -f[6]) if sg < 0 else (lambda f: f[5])
                 _b_loft(B, MAT_BCON, [[P(f, e(f), 0.0), P(f, e(f) - sg * 0.6, 0.0), P(f, e(f) - sg * 0.25, 1.07), P(f, e(f), 1.07)] for f in fr])
@@ -846,10 +887,12 @@ def build_viaduct(S):
         while s < Lk.length - 5:
             c, u = _b_frame(Lk, s)
             if keep.contains(Point(c)):
-                zb = Z[k](s) - 0.36 - GD; g = TZ(*c)
+                zb = Z[k](s) - 0.36 - GDf(Lk, s); g = TZ(*c)
                 if zb - g > 3.0:
-                    q = other.interpolate(other.project(Point(c))); nx, ny = -u[1], u[0]
-                    side = 1.0 if (q.x - c[0]) * nx + (q.y - c[1]) * ny > 0 else -1.0
+                    side = 1.0
+                    if other is not None:
+                        q = other.interpolate(other.project(Point(c))); nx, ny = -u[1], u[0]
+                        side = 1.0 if (q.x - c[0]) * nx + (q.y - c[1]) * ny > 0 else -1.0
                     off = 0.0
                     cc = (c[0], c[1])
                     col = _b_chamf(1.4, 2.6, 0.6)
@@ -861,6 +904,11 @@ def build_viaduct(S):
                         pp = (c[0] - u[1] * tg * side, c[1] + u[0] * tg * side)
                         _b_box(B, MAT_BRAIL, pp, u, 0.35, 0.35, zb - 0.05, zb + 0.0)
             s += S["span"]
+    for x, y, ang, a_, b_, h_ in S.get("ruins", []):     # old piers left standing in the river
+        c = (x, y); u = (math.cos(math.radians(ang)), math.sin(math.radians(ang)))
+        g = min(TZ(x, y), WATER_Z)
+        prof_ = [(a_ / 2, -b_ / 2), (a_ / 2, b_ / 2), (-a_ / 2 + b_ / 2, b_ / 2), (-a_ / 2, 0), (-a_ / 2 + b_ / 2, -b_ / 2)]
+        _b_loft(B, MAT_RUIN, [_b_place(c, u, prof_, g - 1.0), _b_place(c, u, prof_, WATER_Z + h_)])
     B.done(S["key"], "bridge")
 
 
@@ -877,6 +925,7 @@ for _f in sorted(_bglob.glob(os.path.join(os.path.dirname(os.path.abspath(__file
     elif _S.get("kind") == "viaduct":
         if "MAT_VSTEEL" not in globals():
             MAT_VSTEEL = plain_mat("viaduct_steel", "", (0.36, 0.25, 0.17), 0.7, 0.35, 1.0)    # weathering steel
+            MAT_RUIN = plain_mat("old_pier_stone", "concrete_wall_008", (0.5, 0.47, 0.42), 0.95, 0.0, 2.0)
         build_viaduct(_S)
     elif _S.get("kind") == "arch_bascule":
         if "MAT_ARCH" not in globals():

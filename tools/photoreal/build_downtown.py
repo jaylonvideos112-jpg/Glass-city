@@ -1455,6 +1455,9 @@ if "MAT_ARCH" in globals():                                                     
     dirt(MAT_ARCH, 1.0, 0.5, 0.68, 0.5, (0.2, 0.18, 0.15), stretch=(14, 14, 0.2))
     dirt(MAT_ARCH, 0.5, 0.4, 0.7, 0.45, (0.24, 0.22, 0.18))
     dirt(MAT_BSTEEL, 1.2, 0.5, 0.68, 0.4, (0.2, 0.11, 0.05), stretch=(10, 10, 0.25))
+if "MAT_VSTEEL" in globals():
+    dirt(MAT_VSTEEL, 1.0, 0.45, 0.7, 0.5, (0.18, 0.09, 0.04), stretch=(10, 10, 0.25))
+    dirt(MAT_RUIN, 0.6, 0.35, 0.7, 0.8, (0.14, 0.13, 0.1)); dirt(MAT_RUIN, 1.5, 0.45, 0.7, 0.6, (0.08, 0.1, 0.06), stretch=(8, 8, 0.4))
 if "MAT_CRAIG" in globals():
     dirt(MAT_CRAIG, 1.2, 0.5, 0.68, 0.5, (0.22, 0.12, 0.06), stretch=(10, 10, 0.25))
 if "MAT_AWB" in globals():                                                         # old painted steel: rust streaks, grime
