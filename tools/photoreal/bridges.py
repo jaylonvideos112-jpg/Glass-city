@@ -772,6 +772,98 @@ def build_girder_bascule(S):
     B.done(S["key"], "bridge")
 
 
+def build_viaduct(S):
+    """twin highway decks on steel plate girders (cross frames), single-slope barriers, paint, light poles on the
+    median barriers, one hammerhead pier per deck every S["span"] m (none where the deck sits on fill)"""
+    keep = area.buffer(S.get("margin", 200))
+    L = {k: LineString(S[k]["pts"]) for k in ("nb", "sb")}
+    step = S["step"]; HW = S["half_width"]; NG = S["girders"]; GD = S["girder_depth"]
+    Z = {k: (lambda s, k=k: _b_prof(S[k]["profile"], step, s)) for k in L}
+    B = MB()
+    for k, Lk in L.items():
+        other = L["sb" if k == "nb" else "nb"]
+        ss = [min(i * 4.0, Lk.length) for i in range(int(Lk.length // 4.0) + 2)]
+        runs, cur = [], []
+        for s in ss:
+            if keep.contains(Lk.interpolate(s)): cur.append(s)
+            elif cur: runs.append(cur); cur = []
+        if cur: runs.append(cur)
+        for run in runs:
+            if len(run) < 2: continue
+            fr = []
+            for s in run:
+                c, u = _b_frame(Lk, s); z = Z[k](s)
+                q = other.interpolate(other.project(Point(c))); nx, ny = -u[1], u[0]
+                side = 1.0 if (q.x - c[0]) * nx + (q.y - c[1]) * ny > 0 else -1.0
+                sep = math.hypot(q.x - c[0], q.y - c[1])
+                fr.append((s, c, u, z, side, min(HW, sep / 2 - 0.15), HW))
+
+            def P(f, t, dz):
+                s, c, u, z, side, hi, ho = f
+                return (c[0] - u[1] * t * side, c[1] + u[0] * t * side, z + dz)
+            _b_loft(B, MAT_BCON, [[P(f, t, dz) for t, dz in ((-f[6], 0.0), (f[5], 0.0), (f[5], -0.3), (-f[6], -0.3))] for f in fr])
+            V, F = [], []
+            for f in fr:
+                o = len(V); V += [P(f, -f[6] + 0.55, 0.02), P(f, f[5] - 0.55, 0.02)]
+                if o: F.append([o - 2, o - 1, o + 1, o])
+            B.add(MAT_ASPH, V, F)
+            span_t = 2 * HW - 2.0
+            for gi in range(NG):                   # plate girders: web + bottom flange
+                tg = -HW + 1.0 + span_t * gi / (NG - 1)
+                tgf = lambda f, tg=tg: min(tg, f[5] - 0.8)
+                _b_loft(B, MAT_VSTEEL, [[P(f, tgf(f) + dt, dz) for dt, dz in ((-0.03, -0.3), (0.03, -0.3), (0.03, -0.3 - GD), (-0.03, -0.3 - GD))] for f in fr])
+                _b_loft(B, MAT_VSTEEL, [[P(f, tgf(f) + dt, dz) for dt, dz in ((-0.3, -0.3 - GD), (0.3, -0.3 - GD), (0.3, -0.36 - GD), (-0.3, -0.36 - GD))] for f in fr])
+                _b_loft(B, MAT_VSTEEL, [[P(f, tgf(f) + dt, dz) for dt, dz in ((-0.25, -0.3), (0.25, -0.3), (0.25, -0.34), (-0.25, -0.34))] for f in fr])
+            for f in fr[::2]:                      # cross frames (X) every 8 m
+                for gi in range(NG - 1):
+                    ta = min(-HW + 1.0 + span_t * gi / (NG - 1), f[5] - 0.8); tb = min(-HW + 1.0 + span_t * (gi + 1) / (NG - 1), f[5] - 0.8)
+                    if tb - ta < 0.5: continue
+                    _b_cyl(B, MAT_VSTEEL, P(f, ta, -0.5), P(f, tb, -0.2 - GD), 0.05, 4)
+                    _b_cyl(B, MAT_VSTEEL, P(f, ta, -0.2 - GD), P(f, tb, -0.5), 0.05, 4)
+            for sg in (-1, 1):                     # single-slope barriers both edges
+                e = (lambda f: -f[6]) if sg < 0 else (lambda f: f[5])
+                _b_loft(B, MAT_BCON, [[P(f, e(f), 0.0), P(f, e(f) - sg * 0.6, 0.0), P(f, e(f) - sg * 0.25, 1.07), P(f, e(f), 1.07)] for f in fr])
+            for f in fr:                           # median-side light poles, twin arms every 60 m
+                if f[0] % 60.0 >= 4.0: continue
+                b0 = P(f, f[5] - 0.3, 1.07); b1 = P(f, f[5] - 0.3, 13.0); a1 = P(f, f[5] - 3.0, 13.3)
+                _b_cyl(B, MAT_BRAIL, b0, b1, 0.12, 8); _b_cyl(B, MAT_BRAIL, (b1[0], b1[1], b1[2] - 0.2), a1, 0.06, 6)
+                acr = (-f[2][1] * f[4], f[2][0] * f[4])
+                _b_box(B, MAT_POLEB, a1[:2], acr, 0.45, 0.18, a1[2] - 0.12, a1[2] + 0.02)
+                _b_box(B, MAT_BLED, a1[:2], acr, 0.36, 0.12, a1[2] - 0.13, a1[2] - 0.12)
+            lanes = [(-f_ + 0.55 + 3.05) for f_ in (HW,)]
+            for t0f, mt, dash in ((lambda f: -f[6] + 3.6, MAT_BPAINT_W, False), (lambda f: -f[6] + 3.6 + 3.66, MAT_BPAINT_W, True),
+                                  (lambda f: -f[6] + 3.6 + 7.32, MAT_BPAINT_W, True), (lambda f: -f[6] + 3.6 + 10.98, MAT_BPAINT_W, True),
+                                  (lambda f: min(-f[6] + 3.6 + 14.64, f[5] - 1.0), MAT_BPAINT_Y, False)):
+                V, F = [], []
+                for a_, b_ in zip(fr, fr[1:]):
+                    if dash and (a_[0] % 12.0) >= 3.0: continue
+                    o = len(V)
+                    V += [P(a_, t0f(a_) - 0.075, 0.035), P(a_, t0f(a_) + 0.075, 0.035), P(b_, t0f(b_) + 0.075, 0.035), P(b_, t0f(b_) - 0.075, 0.035)]
+                    F.append([o, o + 1, o + 2, o + 3])
+                if V: B.add(mt, V, F)
+        # hammerhead piers
+        s = S["span"]
+        while s < Lk.length - 5:
+            c, u = _b_frame(Lk, s)
+            if keep.contains(Point(c)):
+                zb = Z[k](s) - 0.36 - GD; g = TZ(*c)
+                if zb - g > 3.0:
+                    q = other.interpolate(other.project(Point(c))); nx, ny = -u[1], u[0]
+                    side = 1.0 if (q.x - c[0]) * nx + (q.y - c[1]) * ny > 0 else -1.0
+                    off = 0.0
+                    cc = (c[0], c[1])
+                    col = _b_chamf(1.4, 2.6, 0.6)
+                    cap0 = _b_chamf(1.4, 3.2, 0.6); cap1 = _b_chamf(1.4, HW - 0.6, 0.3)
+                    _b_loft(B, MAT_BPIER, [_b_place(cc, u, col, min(g, -1.2) - 1.0), _b_place(cc, u, col, zb - 3.2),
+                                           _b_place(cc, u, cap0, zb - 3.0), _b_place(cc, u, cap1, zb - 1.0), _b_place(cc, u, cap1, zb - 0.05)])
+                    for gi in range(NG):           # bearings
+                        tg = -HW + 1.0 + (2 * HW - 2.0) * gi / (NG - 1)
+                        pp = (c[0] - u[1] * tg * side, c[1] + u[0] * tg * side)
+                        _b_box(B, MAT_BRAIL, pp, u, 0.35, 0.35, zb - 0.05, zb + 0.0)
+            s += S["span"]
+    B.done(S["key"], "bridge")
+
+
 _BR_DONE = []
 MAT_HANGER = plain_mat("hanger_rope", "", (0.12, 0.13, 0.13), 0.5, 0.8, 1.0)
 MAT_POLEB = plain_mat("bridge_pole_head", "", (0.05, 0.05, 0.055), 0.5, 0.6, 1.0)
@@ -782,6 +874,10 @@ for _f in sorted(_bglob.glob(os.path.join(os.path.dirname(os.path.abspath(__file
     if not _cov.intersects(area.buffer(_S.get("pylon_margin", 700))): continue
     bridges[:] = [b_ for b_ in bridges if not _cov.contains(b_[0])]
     if _S["key"] == "skyway": build_skyway(_S)
+    elif _S.get("kind") == "viaduct":
+        if "MAT_VSTEEL" not in globals():
+            MAT_VSTEEL = plain_mat("viaduct_steel", "", (0.36, 0.25, 0.17), 0.7, 0.35, 1.0)    # weathering steel
+        build_viaduct(_S)
     elif _S.get("kind") == "arch_bascule":
         if "MAT_ARCH" not in globals():
             MAT_ARCH = plain_mat("arch_concrete", "concrete_wall_008", (0.86, 0.83, 0.77), 0.85, 0.0, 3.0)

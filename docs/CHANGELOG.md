@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* DiSalle (I-75) bridge built by hand: `landmarks/disalle_bridge.json` + generic `build_viaduct()` (twin decks on steel plate girders, hammerhead piers, barriers, poles, paint).
 * Axton Wayne fixes from the ODOT inspection report: concrete median barrier, curb railings on the approaches, multi-girder units on steel bents where the Warren trusses were replaced.
 * Craig Memorial bascule bridge built by hand: `landmarks/craig_bridge.json` + `build_girder_bascule()` (deck-girder approaches on wall piers and bents, trunnion piers with platforms and houses, open-grid leaves).
 * Martin Luther King Jr. (Cherry St) Bridge built by hand: `landmarks/mlk_bridge.json` + `build_arch_bascule()` (elliptical concrete arches, bascule piers, rolling double-leaf bascule, balustrade and lanterns, octagonal control houses); bridge JSONs can list `replaces_buildings`.
