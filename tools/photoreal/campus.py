@@ -4,7 +4,7 @@ from a 0.12 m aerial (tools/photoreal/aerial_ref.py), full-density LiDAR (tools/
 research. The OSM / county footprints a campus replaces are listed in "replaces_buildings" and skipped by the
 general building loop.
 Block keys: poly (plan metres) or circle [cx, cy, r]; h (wall top above ground); floor (storey height); wall (one of
-WALLS' names or {"tex", "tint", "size"}); windows {"style": punched | ribbon | curtain | none, "bay", "u", "v",
+WALLS' names or {"tex", "tint", "size"}); windows {"style": punched | ribbon | curtain | none, "bay", "u", "v", Block option "arcade" {w,h,spacing,trim,minlen}: arched openings on long walls.
 "gf"}; base {"h", "wall"} (a proud split-face / stone plinth); parapet (m) and cap colour; roof {"type": flat |
 barrel | gable | hip | shed, "rise", "axis": [ux, uy], "rtu": count, "color"}.
 "per_block_ground": true puts each block on its own ground (big sites); "paving": [plan polygons]; "fences": [{"kind": fence|wall|hedge, "pts", "h"}]; "site": optional plan polygon of the school's cleared grounds (general buildings inside are skipped); "replaces_replicas": older hand-made replica keys this campus stands in for (photoreal build only). Other keys: entrances [{"x", "y", "dir": [nx, ny] (outward), "w", "h", "canopy": depth}], signs [{"text", "x", "y",
@@ -55,6 +55,25 @@ def build_campus(C):
         for p in polys(pg):
             for ring in [p.exterior] + list(p.interiors):
                 wall_uv_quads(B, fm, ring, G - 0.4, G + h, G)
+            AR = b.get("arcade")                              # Moorish / WPA arched openings: dark arched panels with a pale surround, spaced along the long walls
+            if AR:
+                am_ = plain_mat("cp_arc_%s_%d" % (key, i), "", (0.04, 0.05, 0.06), 0.25, 0.0, 2.0); sm_ = plain_mat("cp_arcs_%s_%d" % (key, i), "", _hexlin(AR.get("trim", "#e8dcc0")), 0.9, 0.0, 2.0)
+                aw, ah, asp = AR.get("w", 2.2), min(AR.get("h", 3.4), h - 0.8), AR.get("spacing", 4.4)
+                def _arch(m_, cx, cy, ux, uy, nx, ny, w_, h_, off):
+                    pts = [(-w_ / 2, 0.0)] + [(-w_ / 2, h_ - w_ / 2)] + [(math.cos(math.pi - math.pi * k / 8) * w_ / 2, h_ - w_ / 2 + math.sin(math.pi * k / 8) * w_ / 2) for k in range(1, 8)] + [(w_ / 2, h_ - w_ / 2), (w_ / 2, 0.0)]
+                    P3 = [(cx + ux * a + nx * off, cy + uy * a + ny * off, G + 0.15 + z) for a, z in pts]
+                    for k in range(1, len(P3) - 1): B.add(m_, [P3[0], P3[k], P3[k + 1]], [[0, 1, 2]])
+                for ring in [pg.exterior]:
+                    cs = list(ring.coords)
+                    for (ax_, ay_), (bx_, by_) in zip(cs, cs[1:]):
+                        L_ = math.hypot(bx_ - ax_, by_ - ay_)
+                        if L_ < AR.get("minlen", 7.0): continue
+                        ux, uy = (bx_ - ax_) / L_, (by_ - ay_) / L_; nx, ny = uy, -ux       # ring is CCW so (uy,-ux) points outward
+                        nb = int((L_ - 1.0) // asp)
+                        for k in range(nb):
+                            t_ = (L_ - (nb - 1) * asp) / 2 + k * asp
+                            _arch(sm_, ax_ + ux * t_, ay_ + uy * t_, ux, uy, nx, ny, aw + 0.7, ah + 0.35, 0.04)
+                            _arch(am_, ax_ + ux * t_, ay_ + uy * t_, ux, uy, nx, ny, aw, ah, 0.07)
             bs = b.get("base")
             if bs:                                   # proud plinth (split-face block / limestone)
                 bt, bti, bsz = _c_wall_mat(bs.get("wall", "precast"), key); bm_ = plain_mat("cp_base_%s_%d" % (key, i), bt, bti, 0.9, 0.0, bsz)

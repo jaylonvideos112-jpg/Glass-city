@@ -1861,9 +1861,9 @@
    "wall": {
     "tex": "concrete_wall_008",
     "tint": [
-     0.7,
-     0.68,
-     0.64
+     0.93,
+     0.86,
+     0.72
     ],
     "size": 2.5
    },
@@ -1874,6 +1874,12 @@
    "roof": {
     "type": "flat",
     "rtu": 1
+   },
+   "arcade": {
+    "w": 2.2,
+    "h": 3.4,
+    "spacing": 4.6,
+    "trim": "#efe3c8"
    }
   },
   {
@@ -2111,9 +2117,9 @@
    "wall": {
     "tex": "concrete_wall_008",
     "tint": [
-     0.7,
-     0.68,
-     0.64
+     0.93,
+     0.86,
+     0.72
     ],
     "size": 2.5
    },
@@ -2124,6 +2130,12 @@
    "roof": {
     "type": "flat",
     "rtu": 1
+   },
+   "arcade": {
+    "w": 2.2,
+    "h": 3.4,
+    "spacing": 4.6,
+    "trim": "#efe3c8"
    }
   },
   {
@@ -2217,9 +2229,9 @@
    "wall": {
     "tex": "concrete_wall_008",
     "tint": [
-     0.7,
-     0.68,
-     0.64
+     0.93,
+     0.86,
+     0.72
     ],
     "size": 2.5
    },
@@ -2230,6 +2242,12 @@
    "roof": {
     "type": "flat",
     "rtu": 1
+   },
+   "arcade": {
+    "w": 2.2,
+    "h": 3.4,
+    "spacing": 4.6,
+    "trim": "#efe3c8"
    }
   },
   {
@@ -2573,9 +2591,9 @@
    "wall": {
     "tex": "concrete_wall_008",
     "tint": [
-     0.7,
-     0.68,
-     0.64
+     0.93,
+     0.86,
+     0.72
     ],
     "size": 2.5
    },
@@ -2586,6 +2604,12 @@
    "roof": {
     "type": "flat",
     "rtu": 1
+   },
+   "arcade": {
+    "w": 2.2,
+    "h": 3.4,
+    "spacing": 4.6,
+    "trim": "#efe3c8"
    }
   },
   {
@@ -2696,9 +2720,9 @@
    "wall": {
     "tex": "concrete_wall_008",
     "tint": [
-     0.7,
-     0.68,
-     0.64
+     0.93,
+     0.86,
+     0.72
     ],
     "size": 2.5
    },
@@ -2709,6 +2733,12 @@
    "roof": {
     "type": "flat",
     "rtu": 3
+   },
+   "arcade": {
+    "w": 2.2,
+    "h": 3.4,
+    "spacing": 4.6,
+    "trim": "#efe3c8"
    }
   },
   {
@@ -2734,9 +2764,9 @@
    "wall": {
     "tex": "concrete_wall_008",
     "tint": [
-     0.7,
-     0.68,
-     0.64
+     0.93,
+     0.86,
+     0.72
     ],
     "size": 2.5
    },
@@ -2747,6 +2777,12 @@
    "roof": {
     "type": "flat",
     "rtu": 1
+   },
+   "arcade": {
+    "w": 2.2,
+    "h": 3.4,
+    "spacing": 4.6,
+    "trim": "#efe3c8"
    }
   },
   {
@@ -2780,9 +2816,9 @@
    "wall": {
     "tex": "concrete_wall_008",
     "tint": [
-     0.7,
-     0.68,
-     0.64
+     0.93,
+     0.86,
+     0.72
     ],
     "size": 2.5
    },
@@ -2792,6 +2828,12 @@
    "floor": 4.4,
    "roof": {
     "type": "flat"
+   },
+   "arcade": {
+    "w": 2.2,
+    "h": 3.4,
+    "spacing": 4.6,
+    "trim": "#efe3c8"
    }
   },
   {
@@ -2854,9 +2896,9 @@
    "wall": {
     "tex": "concrete_wall_008",
     "tint": [
-     0.7,
-     0.68,
-     0.64
+     0.93,
+     0.86,
+     0.72
     ],
     "size": 2.5
    },
@@ -2867,6 +2909,12 @@
    "roof": {
     "type": "flat",
     "rtu": 1
+   },
+   "arcade": {
+    "w": 2.2,
+    "h": 3.4,
+    "spacing": 4.6,
+    "trim": "#efe3c8"
    }
   },
   {
@@ -3477,7 +3525,13 @@
     "rtu": 2
    },
    "parapet": 0.4,
-   "cap": "#cfcac0"
+   "cap": "#cfcac0",
+   "arcade": {
+    "w": 2.2,
+    "h": 3.4,
+    "spacing": 4.6,
+    "trim": "#efe3c8"
+   }
   },
   {
    "poly": [
@@ -3602,16 +3656,7 @@
     "size": 2.5
    },
    "windows": {
-    "style": "punched",
-    "bay": 3.4,
-    "u": [
-     0.2,
-     0.8
-    ],
-    "v": [
-     0.3,
-     0.78
-    ]
+    "style": "none"
    },
    "roof": {
     "type": "flat",
@@ -3619,7 +3664,13 @@
     "rtu": 2
    },
    "parapet": 0.4,
-   "cap": "#cfcac0"
+   "cap": "#cfcac0",
+   "arcade": {
+    "w": 2.2,
+    "h": 3.4,
+    "spacing": 4.6,
+    "trim": "#efe3c8"
+   }
   },
   {
    "poly": [
@@ -4594,16 +4645,7 @@
     "size": 2.5
    },
    "windows": {
-    "style": "punched",
-    "bay": 3.4,
-    "u": [
-     0.2,
-     0.8
-    ],
-    "v": [
-     0.3,
-     0.78
-    ]
+    "style": "none"
    },
    "roof": {
     "type": "flat",
@@ -4611,7 +4653,13 @@
     "rtu": 2
    },
    "parapet": 0.4,
-   "cap": "#cfcac0"
+   "cap": "#cfcac0",
+   "arcade": {
+    "w": 2.2,
+    "h": 3.4,
+    "spacing": 4.6,
+    "trim": "#efe3c8"
+   }
   },
   {
    "poly": [
@@ -4792,16 +4840,7 @@
     "size": 2.5
    },
    "windows": {
-    "style": "punched",
-    "bay": 3.4,
-    "u": [
-     0.2,
-     0.8
-    ],
-    "v": [
-     0.3,
-     0.78
-    ]
+    "style": "none"
    },
    "roof": {
     "type": "flat",
@@ -4809,7 +4848,13 @@
     "rtu": 2
    },
    "parapet": 0.4,
-   "cap": "#cfcac0"
+   "cap": "#cfcac0",
+   "arcade": {
+    "w": 2.2,
+    "h": 3.4,
+    "spacing": 4.6,
+    "trim": "#efe3c8"
+   }
   },
   {
    "poly": [
