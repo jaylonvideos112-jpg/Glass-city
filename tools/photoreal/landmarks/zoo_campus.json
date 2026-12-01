@@ -5,7 +5,7 @@
   -3540,
   -3700
  ],
- "_research": "First pass (2026-11-30): OSM footprints with 2016 LiDAR heights for the aquarium, Museum of Natural History, Kingdom of Apes, cafes, aviary and Ziems Conservatory; wall and roof materials are estimates. The amphitheatre is nine stepped seating tiers in a fan south of the stage (centre and radii read off the aerial). The rest of the zoo (exhibits, paths, the train, the rest of the 40 ha) is still the general builder. Second pass (2026-11-30): every other OSM building inside the zoo boundary (relation 6858046) added with its LiDAR height (flat roof if over 350 m2, hip if 5 m or taller, else flat), brick or concrete; exhibit fences, paths and trees come from the general builder. Third pass: per_block_ground (each block on its own ground; the site spans 15 m of fall), fences / walls / hedges from the OSM barrier lines and exhibit enclosure outlines. Aquarium: octagonal cupola and two corner turrets with teal copper roofs placed from the aerial (-3523,-3894), (-3500.6,-3870), (-3552,-3843); stone courses at 1.1 m. Fourth pass (2026-11-30): roof levels of the aquarium, museum, Kingdom of Apes, aviary, conservatory and others cut from the LiDAR and aerial by zoo_layers.py (red clay tile roofs become hip-roofed blocks, flat roofs are 2 m plateaus coloured from the aerial); paved plazas and paths cut from the aerial (light grey, low saturation, no height) as 'paving'. Web research: the WPA buildings (Reptile House 1934, museum, amphitheatre 1936, aviary, aquarium 1939, the last) are Spanish and Moorish in style, built of salvaged brick and limestone with hand-carved stone animals; the aquarium curves to form the amphitheatre's rear wall; the Carnivora building (1927, Stophlet & Stophlet) is the old cafe. Clerestory on the long red-tile halls: the Carnivora building (1927, Stophlet & Stophlet, Moorish and Spanish, clerestory and quatrefoil windows) and the 1923 Elephant House (Spanish colonial revival, stucco, red tile, second-floor clerestory 'a cathedral for elephants'); sources: HMDB marker 228636, zoohistories.com.",
+ "_research": "First pass (2026-11-30): OSM footprints with 2016 LiDAR heights for the aquarium, Museum of Natural History, Kingdom of Apes, cafes, aviary and Ziems Conservatory; wall and roof materials are estimates. The amphitheatre is nine stepped seating tiers in a fan south of the stage (centre and radii read off the aerial). The rest of the zoo (exhibits, paths, the train, the rest of the 40 ha) is still the general builder. Second pass (2026-11-30): every other OSM building inside the zoo boundary (relation 6858046) added with its LiDAR height (flat roof if over 350 m2, hip if 5 m or taller, else flat), brick or concrete; exhibit fences, paths and trees come from the general builder. Third pass: per_block_ground (each block on its own ground; the site spans 15 m of fall), fences / walls / hedges from the OSM barrier lines and exhibit enclosure outlines. Aquarium: octagonal cupola and two corner turrets with teal copper roofs placed from the aerial (-3523,-3894), (-3500.6,-3870), (-3552,-3843); stone courses at 1.1 m. Fourth pass (2026-11-30): roof levels of the aquarium, museum, Kingdom of Apes, aviary, conservatory and others cut from the LiDAR and aerial by zoo_layers.py (red clay tile roofs become hip-roofed blocks, flat roofs are 2 m plateaus coloured from the aerial); paved plazas and paths cut from the aerial (light grey, low saturation, no height) as 'paving'. Web research: the WPA buildings (Reptile House 1934, museum, amphitheatre 1936, aviary, aquarium 1939, the last) are Spanish and Moorish in style, built of salvaged brick and limestone with hand-carved stone animals; the aquarium curves to form the amphitheatre's rear wall; the Carnivora building (1927, Stophlet & Stophlet) is the old cafe. Clerestory on the long red-tile halls: the Carnivora building (1927, Stophlet & Stophlet, Moorish and Spanish, clerestory and quatrefoil windows) and the 1923 Elephant House (Spanish colonial revival, stucco, red tile, second-floor clerestory 'a cathedral for elephants'); sources: HMDB marker 228636, zoohistories.com. Sixth pass: Ziems Conservatory (1904): tall curved roof, white-painted metal frame almost all glass (toledozoo.org audio tour). Aviary (1937): first building with glass-block walls (Owens-Illinois). WPA buildings built of salvaged brick, limestone and timber; Arthur Cox limestone animals and museum medallions (Ohio Outdoor Sculpture inventory) are artworks, so the game uses original generic stone animals. Carnivora: stucco walls, red tile roof (zoohistories.com). Amphitheatre seats 5,000. Pheasantry: 12-sided wire aviary round an open hub (aerial). Africa! savanna, pools, reflecting pool, blue compass plaza traced from the aerial.",
  "replaces_buildings": [
   "w297950011",
   "w297950942",
@@ -89,25 +89,16 @@
    "h": 9.9,
    "floor": 4.9,
    "wall": {
-    "tex": "brick_wall_001",
+    "tex": "white_stucco",
     "tint": [
-     0.85,
-     0.6,
-     0.48
+     0.96,
+     0.9,
+     0.78
     ],
-    "size": 2.0
+    "size": 3.0
    },
    "windows": {
-    "style": "punched",
-    "bay": 3.3,
-    "u": [
-     0.2,
-     0.8
-    ],
-    "v": [
-     0.3,
-     0.78
-    ]
+    "style": "none"
    },
    "roof": {
     "type": "hipgrid",
@@ -117,7 +108,13 @@
     "overhang": 0.4,
     "cell": 0.75
    },
-   "clerestory": true
+   "clerestory": true,
+   "arcade": {
+    "w": 2.0,
+    "h": 3.2,
+    "spacing": 4.4,
+    "trim": "#f1e7d2"
+   }
   },
   {
    "poly": [
@@ -277,11 +274,11 @@
    "h": 0.35,
    "floor": 0.35,
    "wall": {
-    "tex": "",
+    "tex": "concrete_wall_008",
     "tint": [
-     0.2,
-     0.33,
-     0.6
+     0.72,
+     0.7,
+     0.66
     ],
     "size": 2.0
    },
@@ -290,7 +287,7 @@
    },
    "roof": {
     "type": "flat",
-    "color": "#2e5aa3"
+    "color": "#5476ad"
    },
    "parapet": 0
   },
@@ -452,11 +449,11 @@
    "h": 0.77,
    "floor": 0.77,
    "wall": {
-    "tex": "",
+    "tex": "concrete_wall_008",
     "tint": [
-     0.2,
-     0.33,
-     0.6
+     0.72,
+     0.7,
+     0.66
     ],
     "size": 2.0
    },
@@ -465,7 +462,7 @@
    },
    "roof": {
     "type": "flat",
-    "color": "#2e5aa3"
+    "color": "#5476ad"
    },
    "parapet": 0
   },
@@ -627,11 +624,11 @@
    "h": 1.19,
    "floor": 1.19,
    "wall": {
-    "tex": "",
+    "tex": "concrete_wall_008",
     "tint": [
-     0.2,
-     0.33,
-     0.6
+     0.72,
+     0.7,
+     0.66
     ],
     "size": 2.0
    },
@@ -640,7 +637,7 @@
    },
    "roof": {
     "type": "flat",
-    "color": "#2e5aa3"
+    "color": "#5476ad"
    },
    "parapet": 0
   },
@@ -802,11 +799,11 @@
    "h": 1.6099999999999999,
    "floor": 1.6099999999999999,
    "wall": {
-    "tex": "",
+    "tex": "concrete_wall_008",
     "tint": [
-     0.2,
-     0.33,
-     0.6
+     0.72,
+     0.7,
+     0.66
     ],
     "size": 2.0
    },
@@ -815,7 +812,7 @@
    },
    "roof": {
     "type": "flat",
-    "color": "#2e5aa3"
+    "color": "#5476ad"
    },
    "parapet": 0
   },
@@ -977,11 +974,11 @@
    "h": 2.03,
    "floor": 2.03,
    "wall": {
-    "tex": "",
+    "tex": "concrete_wall_008",
     "tint": [
-     0.2,
-     0.33,
-     0.6
+     0.72,
+     0.7,
+     0.66
     ],
     "size": 2.0
    },
@@ -990,7 +987,7 @@
    },
    "roof": {
     "type": "flat",
-    "color": "#2e5aa3"
+    "color": "#5476ad"
    },
    "parapet": 0
   },
@@ -1152,11 +1149,11 @@
    "h": 2.45,
    "floor": 2.45,
    "wall": {
-    "tex": "",
+    "tex": "concrete_wall_008",
     "tint": [
-     0.2,
-     0.33,
-     0.6
+     0.72,
+     0.7,
+     0.66
     ],
     "size": 2.0
    },
@@ -1165,7 +1162,7 @@
    },
    "roof": {
     "type": "flat",
-    "color": "#2e5aa3"
+    "color": "#5476ad"
    },
    "parapet": 0
   },
@@ -1327,11 +1324,11 @@
    "h": 2.87,
    "floor": 2.87,
    "wall": {
-    "tex": "",
+    "tex": "concrete_wall_008",
     "tint": [
-     0.2,
-     0.33,
-     0.6
+     0.72,
+     0.7,
+     0.66
     ],
     "size": 2.0
    },
@@ -1340,7 +1337,7 @@
    },
    "roof": {
     "type": "flat",
-    "color": "#2e5aa3"
+    "color": "#5476ad"
    },
    "parapet": 0
   },
@@ -1502,11 +1499,11 @@
    "h": 3.29,
    "floor": 3.29,
    "wall": {
-    "tex": "",
+    "tex": "concrete_wall_008",
     "tint": [
-     0.2,
-     0.33,
-     0.6
+     0.72,
+     0.7,
+     0.66
     ],
     "size": 2.0
    },
@@ -1515,7 +1512,7 @@
    },
    "roof": {
     "type": "flat",
-    "color": "#2e5aa3"
+    "color": "#5476ad"
    },
    "parapet": 0
   },
@@ -1677,11 +1674,11 @@
    "h": 3.71,
    "floor": 3.71,
    "wall": {
-    "tex": "",
+    "tex": "concrete_wall_008",
     "tint": [
-     0.2,
-     0.33,
-     0.6
+     0.72,
+     0.7,
+     0.66
     ],
     "size": 2.0
    },
@@ -1690,7 +1687,7 @@
    },
    "roof": {
     "type": "flat",
-    "color": "#2e5aa3"
+    "color": "#5476ad"
    },
    "parapet": 0
   },
@@ -1827,7 +1824,7 @@
    "roof": {
     "type": "hip",
     "rise": 2.7,
-    "color": "#6b4a3a",
+    "color": "#5f5853",
     "axis": [
      -0.763,
      -0.646
@@ -1860,13 +1857,13 @@
    ],
    "h": 5.5,
    "wall": {
-    "tex": "concrete_wall_008",
+    "tex": "concrete_block_wall",
     "tint": [
-     0.93,
-     0.86,
-     0.72
+     0.78,
+     0.7,
+     0.6
     ],
-    "size": 2.5
+    "size": 2.0
    },
    "windows": {
     "style": "none"
@@ -1875,12 +1872,6 @@
    "roof": {
     "type": "flat",
     "rtu": 1
-   },
-   "arcade": {
-    "w": 2.2,
-    "h": 3.4,
-    "spacing": 4.6,
-    "trim": "#efe3c8"
    }
   },
   {
@@ -2116,13 +2107,13 @@
    ],
    "h": 4.0,
    "wall": {
-    "tex": "concrete_wall_008",
+    "tex": "concrete_block_wall",
     "tint": [
-     0.93,
-     0.86,
-     0.72
+     0.78,
+     0.7,
+     0.6
     ],
-    "size": 2.5
+    "size": 2.0
    },
    "windows": {
     "style": "none"
@@ -2131,12 +2122,6 @@
    "roof": {
     "type": "flat",
     "rtu": 1
-   },
-   "arcade": {
-    "w": 2.2,
-    "h": 3.4,
-    "spacing": 4.6,
-    "trim": "#efe3c8"
    }
   },
   {
@@ -2228,13 +2213,13 @@
    ],
    "h": 4.0,
    "wall": {
-    "tex": "concrete_wall_008",
+    "tex": "brick_wall_005",
     "tint": [
-     0.93,
      0.86,
-     0.72
+     0.62,
+     0.5
     ],
-    "size": 2.5
+    "size": 2.2
    },
    "windows": {
     "style": "none"
@@ -2245,10 +2230,10 @@
     "rtu": 1
    },
    "arcade": {
-    "w": 2.2,
-    "h": 3.4,
-    "spacing": 4.6,
-    "trim": "#efe3c8"
+    "w": 2.0,
+    "h": 3.2,
+    "spacing": 4.4,
+    "trim": "#ddd2b8"
    }
   },
   {
@@ -2476,142 +2461,43 @@
    }
   },
   {
-   "poly": [
-    [
-     -3588.4,
-     -3862.5
-    ],
-    [
-     -3589.7,
-     -3865.1
-    ],
-    [
-     -3588.8,
-     -3869.6
-    ],
-    [
-     -3584.5,
-     -3872.9
-    ],
-    [
-     -3578.4,
-     -3871.9
-    ],
-    [
-     -3575.7,
-     -3867.7
-    ],
-    [
-     -3576.8,
-     -3862.3
-    ],
-    [
-     -3578.7,
-     -3860.4
-    ],
-    [
-     -3579.7,
-     -3855.3
-    ],
-    [
-     -3589.5,
-     -3857.3
-    ]
+   "circle": [
+    -3584,
+    -3866,
+    7.3
    ],
-   "h": 10.5,
+   "h": 4.2,
+   "floor": 4.2,
    "wall": {
-    "tex": "brick_wall_001",
+    "tex": "large_sandstone_blocks",
     "tint": [
-     0.85,
-     0.6,
-     0.48
+     0.8,
+     0.74,
+     0.64
     ],
-    "size": 2.0
+    "size": 2.6
    },
    "windows": {
     "style": "punched",
-    "bay": 3.3,
+    "bay": 3.0,
     "u": [
-     0.2,
-     0.8
+     0.25,
+     0.75
     ],
     "v": [
      0.3,
-     0.78
+     0.75
     ]
    },
-   "floor": 5.23,
    "roof": {
-    "type": "flat"
-   }
-  },
-  {
-   "poly": [
-    [
-     -3617.5,
-     -3875.8
-    ],
-    [
-     -3613.9,
-     -3882.1
-    ],
-    [
-     -3606.4,
-     -3886.1
-    ],
-    [
-     -3600.2,
-     -3884.9
-    ],
-    [
-     -3595.8,
-     -3879.7
-    ],
-    [
-     -3594.3,
-     -3873.3
-    ],
-    [
-     -3597.6,
-     -3866.9
-    ],
-    [
-     -3603.8,
-     -3863.7
-    ],
-    [
-     -3610.5,
-     -3864.5
-    ],
-    [
-     -3615.9,
-     -3868.8
-    ]
-   ],
-   "h": 3.1,
-   "wall": {
-    "tex": "concrete_wall_008",
-    "tint": [
-     0.93,
-     0.86,
-     0.72
-    ],
-    "size": 2.5
+    "type": "hipgrid",
+    "rise": 4.2,
+    "pitch": 0.6,
+    "color": "#6e6a66",
+    "cell": 0.6,
+    "overhang": 0.5
    },
-   "windows": {
-    "style": "none"
-   },
-   "floor": 3.15,
-   "roof": {
-    "type": "flat",
-    "rtu": 1
-   },
-   "arcade": {
-    "w": 2.2,
-    "h": 3.4,
-    "spacing": 4.6,
-    "trim": "#efe3c8"
-   }
+   "_note2": "octagonal pavilion, grey hip roof (aerial)"
   },
   {
    "poly": [
@@ -2719,13 +2605,13 @@
    ],
    "h": 10.1,
    "wall": {
-    "tex": "concrete_wall_008",
+    "tex": "concrete_block_wall",
     "tint": [
-     0.93,
-     0.86,
-     0.72
+     0.78,
+     0.7,
+     0.6
     ],
-    "size": 2.5
+    "size": 2.0
    },
    "windows": {
     "style": "none"
@@ -2734,12 +2620,6 @@
    "roof": {
     "type": "flat",
     "rtu": 3
-   },
-   "arcade": {
-    "w": 2.2,
-    "h": 3.4,
-    "spacing": 4.6,
-    "trim": "#efe3c8"
    }
   },
   {
@@ -2763,13 +2643,13 @@
    ],
    "h": 8.1,
    "wall": {
-    "tex": "concrete_wall_008",
+    "tex": "concrete_block_wall",
     "tint": [
-     0.93,
-     0.86,
-     0.72
+     0.78,
+     0.7,
+     0.6
     ],
-    "size": 2.5
+    "size": 2.0
    },
    "windows": {
     "style": "none"
@@ -2778,12 +2658,6 @@
    "roof": {
     "type": "flat",
     "rtu": 1
-   },
-   "arcade": {
-    "w": 2.2,
-    "h": 3.4,
-    "spacing": 4.6,
-    "trim": "#efe3c8"
    }
   },
   {
@@ -2815,13 +2689,13 @@
    ],
    "h": 4.4,
    "wall": {
-    "tex": "concrete_wall_008",
+    "tex": "concrete_block_wall",
     "tint": [
-     0.93,
-     0.86,
-     0.72
+     0.78,
+     0.7,
+     0.6
     ],
-    "size": 2.5
+    "size": 2.0
    },
    "windows": {
     "style": "none"
@@ -2829,12 +2703,6 @@
    "floor": 4.4,
    "roof": {
     "type": "flat"
-   },
-   "arcade": {
-    "w": 2.2,
-    "h": 3.4,
-    "spacing": 4.6,
-    "trim": "#efe3c8"
    }
   },
   {
@@ -2895,13 +2763,13 @@
    ],
    "h": 3.7,
    "wall": {
-    "tex": "concrete_wall_008",
+    "tex": "concrete_block_wall",
     "tint": [
-     0.93,
-     0.86,
-     0.72
+     0.78,
+     0.7,
+     0.6
     ],
-    "size": 2.5
+    "size": 2.0
    },
    "windows": {
     "style": "none"
@@ -2910,12 +2778,6 @@
    "roof": {
     "type": "flat",
     "rtu": 1
-   },
-   "arcade": {
-    "w": 2.2,
-    "h": 3.4,
-    "spacing": 4.6,
-    "trim": "#efe3c8"
    }
   },
   {
@@ -3134,13 +2996,13 @@
    "h": 11.5,
    "floor": 5.75,
    "wall": {
-    "tex": "large_sandstone_blocks",
+    "tex": "brick_wall_005",
     "tint": [
-     1.0,
-     0.93,
-     0.82
+     0.86,
+     0.62,
+     0.5
     ],
-    "size": 1.1
+    "size": 2.2
    },
    "windows": {
     "style": "none"
@@ -3152,6 +3014,12 @@
     "pitch": 0.55,
     "overhang": 0.4,
     "cell": 0.75
+   },
+   "arcade": {
+    "w": 2.0,
+    "h": 3.6,
+    "spacing": 4.4,
+    "trim": "#ddd2b8"
    }
   },
   {
@@ -3198,7 +3066,7 @@
      0.93,
      0.82
     ],
-    "size": 1.1
+    "size": 2.6
    },
    "windows": {
     "style": "none"
@@ -3256,7 +3124,7 @@
      0.93,
      0.82
     ],
-    "size": 1.1
+    "size": 2.6
    },
    "windows": {
     "style": "none"
@@ -3512,13 +3380,13 @@
    "h": 5.6,
    "floor": 5.61,
    "wall": {
-    "tex": "large_sandstone_blocks",
+    "tex": "brick_wall_005",
     "tint": [
-     1.0,
-     0.93,
-     0.82
+     0.86,
+     0.62,
+     0.5
     ],
-    "size": 1.1
+    "size": 2.2
    },
    "windows": {
     "style": "none"
@@ -3531,10 +3399,10 @@
    "parapet": 0.4,
    "cap": "#cfcac0",
    "arcade": {
-    "w": 2.2,
-    "h": 3.4,
-    "spacing": 4.6,
-    "trim": "#efe3c8"
+    "w": 2.0,
+    "h": 3.6,
+    "spacing": 4.4,
+    "trim": "#ddd2b8"
    }
   },
   {
@@ -3651,13 +3519,13 @@
    "h": 6.8,
    "floor": 3.39,
    "wall": {
-    "tex": "concrete_wall_008",
+    "tex": "concrete_block_wall",
     "tint": [
-     0.93,
-     0.86,
-     0.72
+     0.78,
+     0.7,
+     0.6
     ],
-    "size": 2.5
+    "size": 2.0
    },
    "windows": {
     "style": "none"
@@ -3668,13 +3536,7 @@
     "rtu": 2
    },
    "parapet": 0.4,
-   "cap": "#cfcac0",
-   "arcade": {
-    "w": 2.2,
-    "h": 3.4,
-    "spacing": 4.6,
-    "trim": "#efe3c8"
-   }
+   "cap": "#cfcac0"
   },
   {
    "poly": [
@@ -3814,25 +3676,16 @@
    "h": 9.3,
    "floor": 4.66,
    "wall": {
-    "tex": "brick_wall_001",
+    "tex": "white_stucco",
     "tint": [
-     0.85,
-     0.6,
-     0.48
+     0.96,
+     0.9,
+     0.78
     ],
-    "size": 2.0
+    "size": 3.0
    },
    "windows": {
-    "style": "punched",
-    "bay": 3.4,
-    "u": [
-     0.2,
-     0.8
-    ],
-    "v": [
-     0.3,
-     0.78
-    ]
+    "style": "none"
    },
    "roof": {
     "type": "flat",
@@ -3840,7 +3693,13 @@
     "rtu": 2
    },
    "parapet": 0.4,
-   "cap": "#cfcac0"
+   "cap": "#cfcac0",
+   "arcade": {
+    "w": 2.0,
+    "h": 3.2,
+    "spacing": 4.4,
+    "trim": "#f1e7d2"
+   }
   },
   {
    "poly": [
@@ -4401,29 +4260,27 @@
    "h": 15.5,
    "floor": 0.0,
    "wall": {
-    "tex": "concrete_wall_008",
+    "tex": "brick_wall_005",
     "tint": [
-     0.93,
      0.86,
-     0.72
+     0.62,
+     0.5
     ],
-    "size": 2.5
+    "size": 2.2
    },
    "windows": {
-    "style": "punched",
-    "bay": 3.4,
-    "u": [
-     0.2,
-     0.8
-    ],
-    "v": [
-     0.3,
-     0.78
-    ]
+    "style": "none"
    },
    "roof": {
     "type": "flat",
     "color": "#59433b"
+   },
+   "arcade": {
+    "w": 2.4,
+    "h": 3.8,
+    "spacing": 4.0,
+    "trim": "#ddd2b8",
+    "fill": "#c7d8d4"
    }
   },
   {
@@ -4640,13 +4497,13 @@
    "h": 5.9,
    "floor": 5.9,
    "wall": {
-    "tex": "concrete_wall_008",
+    "tex": "brick_wall_005",
     "tint": [
-     0.93,
      0.86,
-     0.72
+     0.62,
+     0.5
     ],
-    "size": 2.5
+    "size": 2.2
    },
    "windows": {
     "style": "none"
@@ -4659,205 +4516,11 @@
    "parapet": 0.4,
    "cap": "#cfcac0",
    "arcade": {
-    "w": 2.2,
-    "h": 3.4,
-    "spacing": 4.6,
-    "trim": "#efe3c8"
-   }
-  },
-  {
-   "poly": [
-    [
-     -3581.0,
-     -3903.0
-    ],
-    [
-     -3580.5,
-     -3901.5
-    ],
-    [
-     -3579.6,
-     -3901.4
-    ],
-    [
-     -3577.5,
-     -3899.0
-    ],
-    [
-     -3576.6,
-     -3898.9
-    ],
-    [
-     -3571.0,
-     -3893.5
-    ],
-    [
-     -3569.5,
-     -3893.0
-    ],
-    [
-     -3568.0,
-     -3894.5
-    ],
-    [
-     -3567.9,
-     -3895.4
-    ],
-    [
-     -3564.0,
-     -3899.0
-    ],
-    [
-     -3563.9,
-     -3899.9
-    ],
-    [
-     -3560.5,
-     -3903.0
-    ],
-    [
-     -3560.4,
-     -3903.9
-    ],
-    [
-     -3557.0,
-     -3907.0
-    ],
-    [
-     -3556.9,
-     -3907.9
-    ],
-    [
-     -3549.5,
-     -3915.5
-    ],
-    [
-     -3549.4,
-     -3916.4
-    ],
-    [
-     -3547.2,
-     -3918.5
-    ],
-    [
-     -3545.0,
-     -3917.0
-    ],
-    [
-     -3538.5,
-     -3924.5
-    ],
-    [
-     -3538.5,
-     -3925.5
-    ],
-    [
-     -3544.0,
-     -3930.2
-    ],
-    [
-     -3543.0,
-     -3933.0
-    ],
-    [
-     -3545.5,
-     -3935.0
-    ],
-    [
-     -3548.3,
-     -3934.0
-    ],
-    [
-     -3551.0,
-     -3937.0
-    ],
-    [
-     -3551.9,
-     -3937.1
-    ],
-    [
-     -3553.0,
-     -3938.5
-    ],
-    [
-     -3554.0,
-     -3938.5
-    ],
-    [
-     -3554.6,
-     -3937.1
-    ],
-    [
-     -3560.5,
-     -3931.0
-    ],
-    [
-     -3558.6,
-     -3928.9
-    ],
-    [
-     -3558.6,
-     -3928.1
-    ],
-    [
-     -3561.0,
-     -3926.0
-    ],
-    [
-     -3561.1,
-     -3925.1
-    ],
-    [
-     -3565.0,
-     -3921.5
-    ],
-    [
-     -3565.1,
-     -3920.6
-    ],
-    [
-     -3568.5,
-     -3917.5
-    ],
-    [
-     -3568.6,
-     -3916.6
-    ],
-    [
-     -3572.0,
-     -3913.5
-    ],
-    [
-     -3572.1,
-     -3912.6
-    ]
-   ],
-   "h": 12.9,
-   "floor": 4.29,
-   "wall": {
-    "tex": "concrete_wall_008",
-    "tint": [
-     0.93,
-     0.86,
-     0.72
-    ],
-    "size": 2.5
-   },
-   "windows": {
-    "style": "none"
-   },
-   "roof": {
-    "type": "flat",
-    "color": "#706f6a",
-    "rtu": 2
-   },
-   "parapet": 0.4,
-   "cap": "#cfcac0",
-   "arcade": {
-    "w": 2.2,
-    "h": 3.4,
-    "spacing": 4.6,
-    "trim": "#efe3c8"
+    "w": 2.4,
+    "h": 3.8,
+    "spacing": 4.0,
+    "trim": "#ddd2b8",
+    "fill": "#c7d8d4"
    }
   },
   {
@@ -5271,25 +4934,16 @@
    "h": 3.8,
    "floor": 3.79,
    "wall": {
-    "tex": "brick_wall_001",
+    "tex": "brick_wall_005",
     "tint": [
-     0.85,
-     0.6,
-     0.48
+     0.86,
+     0.62,
+     0.5
     ],
-    "size": 2.0
+    "size": 2.2
    },
    "windows": {
-    "style": "punched",
-    "bay": 3.4,
-    "u": [
-     0.2,
-     0.8
-    ],
-    "v": [
-     0.3,
-     0.78
-    ]
+    "style": "none"
    },
    "roof": {
     "type": "flat",
@@ -5297,7 +4951,13 @@
     "rtu": 2
    },
    "parapet": 0.4,
-   "cap": "#cfcac0"
+   "cap": "#cfcac0",
+   "arcade": {
+    "w": 2.0,
+    "h": 3.2,
+    "spacing": 4.4,
+    "trim": "#ddd2b8"
+   }
   },
   {
    "poly": [
@@ -5349,24 +5009,19 @@
    "h": 14.7,
    "floor": 2.6,
    "wall": {
-    "tex": "brick_wall_001",
+    "tex": "white_stucco",
     "tint": [
-     0.85,
-     0.6,
-     0.48
+     0.96,
+     0.9,
+     0.78
     ],
-    "size": 2.0
+    "size": 3.0
    },
    "windows": {
     "style": "ribbon",
-    "bay": 2.4,
-    "u": [
-     0.06,
-     0.94
-    ],
     "v": [
      0.25,
-     0.8
+     0.85
     ]
    },
    "roof": {
@@ -5381,90 +5036,408 @@
   {
    "poly": [
     [
-     -3582.5,
-     -3896.7
+     -3580.7,
+     -3903.3
     ],
     [
-     -3584.0,
-     -3898.0
+     -3576.37,
+     -3907.02
     ],
     [
-     -3585.3,
-     -3896.5
+     -3569.67,
+     -3899.72
     ],
     [
-     -3585.6,
-     -3896.1
-    ],
-    [
-     -3585.2,
-     -3895.8
-    ],
-    [
-     -3586.0,
-     -3895.0
-    ],
-    [
-     -3586.7,
-     -3894.1
-    ],
-    [
-     -3577.7,
-     -3886.6
-    ],
-    [
-     -3576.4,
-     -3888.2
-    ],
-    [
-     -3576.1,
-     -3887.9
-    ],
-    [
-     -3574.7,
-     -3889.5
-    ],
-    [
-     -3574.4,
-     -3889.8
-    ],
-    [
-     -3575.6,
-     -3890.9
+     -3574.01,
+     -3896.0
     ]
    ],
-   "h": 12.2,
-   "floor": 2.6,
+   "h": 3.2,
+   "floor": 3.2,
    "wall": {
-    "tex": "brick_wall_001",
+    "tex": "",
     "tint": [
-     0.85,
-     0.6,
-     0.48
+     0.55,
+     0.62,
+     0.64
     ],
     "size": 2.0
    },
    "windows": {
-    "style": "ribbon",
-    "bay": 2.4,
-    "u": [
-     0.06,
-     0.94
-    ],
-    "v": [
-     0.25,
-     0.8
-    ]
+    "style": "curtain",
+    "bay": 1.2
    },
    "roof": {
     "type": "gable",
-    "rise": 1.4,
-    "color": "#6b4a3a",
+    "rise": 1.6,
     "axis": [
-     -0.764,
-     -0.646
+     0.676,
+     0.737
+    ],
+    "color": "#b7c4c8",
+    "metal": 0.4,
+    "overhang": 0.05
+   },
+   "_note": "greenhouse range (glass)"
+  },
+  {
+   "poly": [
+    [
+     -3576.37,
+     -3907.02
+    ],
+    [
+     -3572.03,
+     -3910.73
+    ],
+    [
+     -3565.34,
+     -3903.44
+    ],
+    [
+     -3569.67,
+     -3899.72
     ]
-   }
+   ],
+   "h": 3.2,
+   "floor": 3.2,
+   "wall": {
+    "tex": "",
+    "tint": [
+     0.55,
+     0.62,
+     0.64
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "curtain",
+    "bay": 1.2
+   },
+   "roof": {
+    "type": "gable",
+    "rise": 1.6,
+    "axis": [
+     0.676,
+     0.737
+    ],
+    "color": "#b7c4c8",
+    "metal": 0.4,
+    "overhang": 0.05
+   },
+   "_note": "greenhouse range (glass)"
+  },
+  {
+   "poly": [
+    [
+     -3572.03,
+     -3910.73
+    ],
+    [
+     -3567.7,
+     -3914.45
+    ],
+    [
+     -3561.01,
+     -3907.15
+    ],
+    [
+     -3565.34,
+     -3903.44
+    ]
+   ],
+   "h": 3.2,
+   "floor": 3.2,
+   "wall": {
+    "tex": "",
+    "tint": [
+     0.55,
+     0.62,
+     0.64
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "curtain",
+    "bay": 1.2
+   },
+   "roof": {
+    "type": "gable",
+    "rise": 1.6,
+    "axis": [
+     0.676,
+     0.737
+    ],
+    "color": "#b7c4c8",
+    "metal": 0.4,
+    "overhang": 0.05
+   },
+   "_note": "greenhouse range (glass)"
+  },
+  {
+   "poly": [
+    [
+     -3567.7,
+     -3914.45
+    ],
+    [
+     -3563.37,
+     -3918.16
+    ],
+    [
+     -3556.68,
+     -3910.87
+    ],
+    [
+     -3561.01,
+     -3907.15
+    ]
+   ],
+   "h": 3.2,
+   "floor": 3.2,
+   "wall": {
+    "tex": "",
+    "tint": [
+     0.55,
+     0.62,
+     0.64
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "curtain",
+    "bay": 1.2
+   },
+   "roof": {
+    "type": "gable",
+    "rise": 1.6,
+    "axis": [
+     0.676,
+     0.737
+    ],
+    "color": "#b7c4c8",
+    "metal": 0.4,
+    "overhang": 0.05
+   },
+   "_note": "greenhouse range (glass)"
+  },
+  {
+   "poly": [
+    [
+     -3563.37,
+     -3918.16
+    ],
+    [
+     -3559.04,
+     -3921.88
+    ],
+    [
+     -3552.34,
+     -3914.58
+    ],
+    [
+     -3556.68,
+     -3910.87
+    ]
+   ],
+   "h": 3.2,
+   "floor": 3.2,
+   "wall": {
+    "tex": "",
+    "tint": [
+     0.55,
+     0.62,
+     0.64
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "curtain",
+    "bay": 1.2
+   },
+   "roof": {
+    "type": "gable",
+    "rise": 1.6,
+    "axis": [
+     0.676,
+     0.737
+    ],
+    "color": "#b7c4c8",
+    "metal": 0.4,
+    "overhang": 0.05
+   },
+   "_note": "greenhouse range (glass)"
+  },
+  {
+   "poly": [
+    [
+     -3559.04,
+     -3921.88
+    ],
+    [
+     -3554.7,
+     -3925.6
+    ],
+    [
+     -3548.01,
+     -3918.3
+    ],
+    [
+     -3552.34,
+     -3914.58
+    ]
+   ],
+   "h": 3.2,
+   "floor": 3.2,
+   "wall": {
+    "tex": "",
+    "tint": [
+     0.55,
+     0.62,
+     0.64
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "curtain",
+    "bay": 1.2
+   },
+   "roof": {
+    "type": "gable",
+    "rise": 1.6,
+    "axis": [
+     0.676,
+     0.737
+    ],
+    "color": "#b7c4c8",
+    "metal": 0.4,
+    "overhang": 0.05
+   },
+   "_note": "greenhouse range (glass)"
+  },
+  {
+   "poly": [
+    [
+     -3549.95,
+     -3939.15
+    ],
+    [
+     -3536.09,
+     -3927.63
+    ],
+    [
+     -3545.05,
+     -3916.85
+    ],
+    [
+     -3558.91,
+     -3928.37
+    ]
+   ],
+   "h": 4.2,
+   "floor": 4.8,
+   "wall": {
+    "tex": "",
+    "tint": [
+     0.6,
+     0.68,
+     0.7
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "curtain",
+    "bay": 1.0
+   },
+   "roof": {
+    "type": "barrel",
+    "rise": 4.0,
+    "axis": [
+     0.77,
+     0.64
+    ],
+    "color": "#e4eaeb",
+    "metal": 0.5,
+    "overhang": 0.1
+   },
+   "_note": "Ziems-style glass conservatory, white frame"
+  },
+  {
+   "poly": [
+    [
+     -3545.33,
+     -3935.31
+    ],
+    [
+     -3540.71,
+     -3931.47
+    ],
+    [
+     -3549.68,
+     -3920.68
+    ],
+    [
+     -3554.3,
+     -3924.52
+    ]
+   ],
+   "h": 4.4,
+   "floor": 5.6,
+   "wall": {
+    "tex": "",
+    "tint": [
+     0.6,
+     0.68,
+     0.7
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "curtain",
+    "bay": 1.0
+   },
+   "roof": {
+    "type": "barrel",
+    "rise": 4.6,
+    "axis": [
+     -0.64,
+     0.77
+    ],
+    "color": "#e4eaeb",
+    "metal": 0.5,
+    "overhang": 0.1
+   },
+   "_note": "conservatory cross wing"
+  },
+  {
+   "circle": [
+    -3545.7,
+    -3933.5,
+    1.9
+   ],
+   "h": 3.2,
+   "floor": 3.2,
+   "wall": {
+    "tex": "white_stucco",
+    "tint": [
+     0.95,
+     0.95,
+     0.92
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "roof": {
+    "type": "hipgrid",
+    "profile": "dome",
+    "radius": 1.9,
+    "rise": 1.4,
+    "color": "#e8e8e4",
+    "cell": 0.4
+   },
+   "_note": "entrance porch"
   }
  ],
  "signs": [
@@ -11634,6 +11607,1359 @@
     -3671.0,
     -3815.0
    ]
-  ]
+  ],
+  {
+   "poly": [
+    [
+     -3602.0,
+     -3829.4
+    ],
+    [
+     -3596.0,
+     -3823.4
+    ],
+    [
+     -3585.2,
+     -3821.0
+    ],
+    [
+     -3578.6,
+     -3822.2
+    ],
+    [
+     -3574.4,
+     -3827.6
+    ],
+    [
+     -3573.8,
+     -3836.0
+    ],
+    [
+     -3578.0,
+     -3841.4
+    ],
+    [
+     -3588.8,
+     -3842.0
+    ],
+    [
+     -3591.2,
+     -3839.6
+    ],
+    [
+     -3596.0,
+     -3836.0
+    ],
+    [
+     -3602.0,
+     -3833.6
+    ]
+   ],
+   "color": "#3d5f9e"
+  },
+  {
+   "poly": [
+    [
+     -3582.5,
+     -3827.8
+    ],
+    [
+     -3582.5,
+     -3828.1
+    ],
+    [
+     -3582.5,
+     -3828.4
+    ],
+    [
+     -3582.6,
+     -3828.6
+    ],
+    [
+     -3582.7,
+     -3828.9
+    ],
+    [
+     -3582.8,
+     -3829.2
+    ],
+    [
+     -3582.9,
+     -3829.4
+    ],
+    [
+     -3583.0,
+     -3829.7
+    ],
+    [
+     -3583.2,
+     -3829.9
+    ],
+    [
+     -3583.4,
+     -3830.1
+    ],
+    [
+     -3583.6,
+     -3830.3
+    ],
+    [
+     -3583.8,
+     -3830.5
+    ],
+    [
+     -3584.0,
+     -3830.7
+    ],
+    [
+     -3584.2,
+     -3830.9
+    ],
+    [
+     -3584.5,
+     -3831.0
+    ],
+    [
+     -3584.7,
+     -3831.1
+    ],
+    [
+     -3585.0,
+     -3831.2
+    ],
+    [
+     -3585.3,
+     -3831.3
+    ],
+    [
+     -3585.5,
+     -3831.4
+    ],
+    [
+     -3585.8,
+     -3831.4
+    ],
+    [
+     -3586.1,
+     -3831.4
+    ],
+    [
+     -3586.4,
+     -3831.4
+    ],
+    [
+     -3586.7,
+     -3831.4
+    ],
+    [
+     -3586.9,
+     -3831.3
+    ],
+    [
+     -3587.2,
+     -3831.2
+    ],
+    [
+     -3587.5,
+     -3831.1
+    ],
+    [
+     -3587.7,
+     -3831.0
+    ],
+    [
+     -3588.0,
+     -3830.9
+    ],
+    [
+     -3588.2,
+     -3830.7
+    ],
+    [
+     -3588.4,
+     -3830.5
+    ],
+    [
+     -3588.6,
+     -3830.3
+    ],
+    [
+     -3588.8,
+     -3830.1
+    ],
+    [
+     -3589.0,
+     -3829.9
+    ],
+    [
+     -3589.2,
+     -3829.7
+    ],
+    [
+     -3589.3,
+     -3829.4
+    ],
+    [
+     -3589.4,
+     -3829.2
+    ],
+    [
+     -3589.5,
+     -3828.9
+    ],
+    [
+     -3589.6,
+     -3828.6
+    ],
+    [
+     -3589.7,
+     -3828.4
+    ],
+    [
+     -3589.7,
+     -3828.1
+    ],
+    [
+     -3589.7,
+     -3827.8
+    ],
+    [
+     -3589.7,
+     -3827.5
+    ],
+    [
+     -3589.7,
+     -3827.2
+    ],
+    [
+     -3589.6,
+     -3827.0
+    ],
+    [
+     -3589.5,
+     -3826.7
+    ],
+    [
+     -3589.4,
+     -3826.4
+    ],
+    [
+     -3589.3,
+     -3826.2
+    ],
+    [
+     -3589.2,
+     -3825.9
+    ],
+    [
+     -3589.0,
+     -3825.7
+    ],
+    [
+     -3588.8,
+     -3825.5
+    ],
+    [
+     -3588.6,
+     -3825.3
+    ],
+    [
+     -3588.4,
+     -3825.1
+    ],
+    [
+     -3588.2,
+     -3824.9
+    ],
+    [
+     -3588.0,
+     -3824.7
+    ],
+    [
+     -3587.7,
+     -3824.6
+    ],
+    [
+     -3587.5,
+     -3824.5
+    ],
+    [
+     -3587.2,
+     -3824.4
+    ],
+    [
+     -3586.9,
+     -3824.3
+    ],
+    [
+     -3586.7,
+     -3824.2
+    ],
+    [
+     -3586.4,
+     -3824.2
+    ],
+    [
+     -3586.1,
+     -3824.2
+    ],
+    [
+     -3585.8,
+     -3824.2
+    ],
+    [
+     -3585.5,
+     -3824.2
+    ],
+    [
+     -3585.3,
+     -3824.3
+    ],
+    [
+     -3585.0,
+     -3824.4
+    ],
+    [
+     -3584.7,
+     -3824.5
+    ],
+    [
+     -3584.5,
+     -3824.6
+    ],
+    [
+     -3584.2,
+     -3824.7
+    ],
+    [
+     -3584.0,
+     -3824.9
+    ],
+    [
+     -3583.8,
+     -3825.1
+    ],
+    [
+     -3583.6,
+     -3825.3
+    ],
+    [
+     -3583.4,
+     -3825.5
+    ],
+    [
+     -3583.2,
+     -3825.7
+    ],
+    [
+     -3583.0,
+     -3825.9
+    ],
+    [
+     -3582.9,
+     -3826.2
+    ],
+    [
+     -3582.8,
+     -3826.4
+    ],
+    [
+     -3582.7,
+     -3826.7
+    ],
+    [
+     -3582.6,
+     -3827.0
+    ],
+    [
+     -3582.5,
+     -3827.2
+    ],
+    [
+     -3582.5,
+     -3827.5
+    ],
+    [
+     -3582.5,
+     -3827.8
+    ]
+   ],
+   "color": "#c9b48a",
+   "dz": 0.13
+  },
+  {
+   "poly": [
+    [
+     -3544.1,
+     -3941.0
+    ],
+    [
+     -3531.4,
+     -3953.7
+    ],
+    [
+     -3525.1,
+     -3947.4
+    ],
+    [
+     -3537.8,
+     -3934.7
+    ]
+   ],
+   "color": "#9b4a37"
+  },
+  {
+   "poly": [
+    [
+     -3549.8,
+     -3947.5
+    ],
+    [
+     -3530.0,
+     -3927.7
+    ],
+    [
+     -3532.6,
+     -3925.1
+    ],
+    [
+     -3552.4,
+     -3944.9
+    ]
+   ],
+   "color": "#9b4a37"
+  }
+ ],
+ "grounds": [
+  {
+   "poly": [
+    [
+     -3572,
+     -3545
+    ],
+    [
+     -3512,
+     -3494
+    ],
+    [
+     -3500,
+     -3502
+    ],
+    [
+     -3498,
+     -3520
+    ],
+    [
+     -3485,
+     -3522
+    ],
+    [
+     -3484,
+     -3545
+    ],
+    [
+     -3462,
+     -3545
+    ],
+    [
+     -3460,
+     -3632
+    ],
+    [
+     -3478,
+     -3632
+    ],
+    [
+     -3500,
+     -3610
+    ],
+    [
+     -3528,
+     -3626
+    ],
+    [
+     -3560,
+     -3600
+    ],
+    [
+     -3575,
+     -3575
+    ]
+   ],
+   "kind": "dirt"
+  },
+  {
+   "poly": [
+    [
+     -3592,
+     -3578
+    ],
+    [
+     -3562,
+     -3578
+    ],
+    [
+     -3560,
+     -3600
+    ],
+    [
+     -3590,
+     -3602
+    ]
+   ],
+   "kind": "mulch"
+  },
+  {
+   "poly": [
+    [
+     -3624.1,
+     -3627.7
+    ],
+    [
+     -3612.0,
+     -3617.9
+    ],
+    [
+     -3610.6,
+     -3610.2
+    ],
+    [
+     -3601.4,
+     -3603.2
+    ],
+    [
+     -3610.5,
+     -3594.8
+    ],
+    [
+     -3617.3,
+     -3587.5
+    ],
+    [
+     -3641.2,
+     -3608.6
+    ],
+    [
+     -3639.3,
+     -3610.6
+    ],
+    [
+     -3634.8,
+     -3615.6
+    ],
+    [
+     -3624.1,
+     -3627.7
+    ]
+   ],
+   "kind": "mulch"
+  },
+  {
+   "poly": [
+    [
+     -3584.9,
+     -3654.7
+    ],
+    [
+     -3583.6,
+     -3655.7
+    ],
+    [
+     -3576.5,
+     -3660.7
+    ],
+    [
+     -3580.5,
+     -3666.8
+    ],
+    [
+     -3576.7,
+     -3676.9
+    ],
+    [
+     -3573.2,
+     -3680.5
+    ],
+    [
+     -3578.9,
+     -3690.8
+    ],
+    [
+     -3593.0,
+     -3675.1
+    ],
+    [
+     -3593.7,
+     -3672.3
+    ],
+    [
+     -3592.9,
+     -3668.9
+    ],
+    [
+     -3584.9,
+     -3654.7
+    ]
+   ],
+   "kind": "dirt"
+  }
+ ],
+ "rocks": [
+  {
+   "poly": [
+    [
+     -3572,
+     -3545
+    ],
+    [
+     -3512,
+     -3494
+    ],
+    [
+     -3500,
+     -3502
+    ],
+    [
+     -3498,
+     -3520
+    ],
+    [
+     -3485,
+     -3522
+    ],
+    [
+     -3484,
+     -3545
+    ],
+    [
+     -3462,
+     -3545
+    ],
+    [
+     -3460,
+     -3632
+    ],
+    [
+     -3478,
+     -3632
+    ],
+    [
+     -3500,
+     -3610
+    ],
+    [
+     -3528,
+     -3626
+    ],
+    [
+     -3560,
+     -3600
+    ],
+    [
+     -3575,
+     -3575
+    ]
+   ],
+   "n": 22,
+   "size": [
+    1.0,
+    2.6
+   ],
+   "seed": 3
+  },
+  {
+   "poly": [
+    [
+     -3520.3,
+     -3924.7
+    ],
+    [
+     -3520.3,
+     -3925.1
+    ],
+    [
+     -3520.4,
+     -3925.5
+    ],
+    [
+     -3520.5,
+     -3925.8
+    ],
+    [
+     -3520.7,
+     -3926.2
+    ],
+    [
+     -3520.9,
+     -3926.5
+    ],
+    [
+     -3521.2,
+     -3926.8
+    ],
+    [
+     -3521.5,
+     -3927.1
+    ],
+    [
+     -3521.8,
+     -3927.3
+    ],
+    [
+     -3522.2,
+     -3927.5
+    ],
+    [
+     -3522.5,
+     -3927.6
+    ],
+    [
+     -3522.9,
+     -3927.7
+    ],
+    [
+     -3523.3,
+     -3927.7
+    ],
+    [
+     -3523.7,
+     -3927.7
+    ],
+    [
+     -3524.1,
+     -3927.6
+    ],
+    [
+     -3524.4,
+     -3927.5
+    ],
+    [
+     -3524.8,
+     -3927.3
+    ],
+    [
+     -3525.1,
+     -3927.1
+    ],
+    [
+     -3525.4,
+     -3926.8
+    ],
+    [
+     -3525.7,
+     -3926.5
+    ],
+    [
+     -3525.9,
+     -3926.2
+    ],
+    [
+     -3526.1,
+     -3925.8
+    ],
+    [
+     -3526.2,
+     -3925.5
+    ],
+    [
+     -3526.3,
+     -3925.1
+    ],
+    [
+     -3526.3,
+     -3924.7
+    ],
+    [
+     -3526.3,
+     -3924.3
+    ],
+    [
+     -3526.2,
+     -3923.9
+    ],
+    [
+     -3526.1,
+     -3923.6
+    ],
+    [
+     -3525.9,
+     -3923.2
+    ],
+    [
+     -3525.7,
+     -3922.9
+    ],
+    [
+     -3525.4,
+     -3922.6
+    ],
+    [
+     -3525.1,
+     -3922.3
+    ],
+    [
+     -3524.8,
+     -3922.1
+    ],
+    [
+     -3524.4,
+     -3921.9
+    ],
+    [
+     -3524.1,
+     -3921.8
+    ],
+    [
+     -3523.7,
+     -3921.7
+    ],
+    [
+     -3523.3,
+     -3921.7
+    ],
+    [
+     -3522.9,
+     -3921.7
+    ],
+    [
+     -3522.5,
+     -3921.8
+    ],
+    [
+     -3522.2,
+     -3921.9
+    ],
+    [
+     -3521.8,
+     -3922.1
+    ],
+    [
+     -3521.5,
+     -3922.3
+    ],
+    [
+     -3521.2,
+     -3922.6
+    ],
+    [
+     -3520.9,
+     -3922.9
+    ],
+    [
+     -3520.7,
+     -3923.2
+    ],
+    [
+     -3520.5,
+     -3923.6
+    ],
+    [
+     -3520.4,
+     -3923.9
+    ],
+    [
+     -3520.3,
+     -3924.3
+    ],
+    [
+     -3520.3,
+     -3924.7
+    ]
+   ],
+   "n": 7,
+   "size": [
+    0.7,
+    1.5
+   ],
+   "seed": 5
+  },
+  {
+   "poly": [
+    [
+     -3624.1,
+     -3627.7
+    ],
+    [
+     -3612.0,
+     -3617.9
+    ],
+    [
+     -3610.6,
+     -3610.2
+    ],
+    [
+     -3601.4,
+     -3603.2
+    ],
+    [
+     -3610.5,
+     -3594.8
+    ],
+    [
+     -3617.3,
+     -3587.5
+    ],
+    [
+     -3641.2,
+     -3608.6
+    ],
+    [
+     -3639.3,
+     -3610.6
+    ],
+    [
+     -3634.8,
+     -3615.6
+    ],
+    [
+     -3624.1,
+     -3627.7
+    ]
+   ],
+   "n": 6,
+   "size": [
+    0.5,
+    1.2
+   ],
+   "seed": 8
+  },
+  {
+   "poly": [
+    [
+     -3584.9,
+     -3654.7
+    ],
+    [
+     -3583.6,
+     -3655.7
+    ],
+    [
+     -3576.5,
+     -3660.7
+    ],
+    [
+     -3580.5,
+     -3666.8
+    ],
+    [
+     -3576.7,
+     -3676.9
+    ],
+    [
+     -3573.2,
+     -3680.5
+    ],
+    [
+     -3578.9,
+     -3690.8
+    ],
+    [
+     -3593.0,
+     -3675.1
+    ],
+    [
+     -3593.7,
+     -3672.3
+    ],
+    [
+     -3592.9,
+     -3668.9
+    ],
+    [
+     -3584.9,
+     -3654.7
+    ]
+   ],
+   "n": 5,
+   "size": [
+    0.8,
+    1.6
+   ],
+   "seed": 9
+  }
+ ],
+ "pools": [
+  {
+   "poly": [
+    [
+     -3511.6,
+     -3600.8
+    ],
+    [
+     -3518.3,
+     -3596.5
+    ],
+    [
+     -3514.7,
+     -3581.7
+    ],
+    [
+     -3506.7,
+     -3578.1
+    ],
+    [
+     -3502.4,
+     -3581.9
+    ],
+    [
+     -3492.0,
+     -3581.9
+    ],
+    [
+     -3491.8,
+     -3583.1
+    ],
+    [
+     -3501.7,
+     -3583.4
+    ],
+    [
+     -3510.5,
+     -3590.9
+    ],
+    [
+     -3510.7,
+     -3595.5
+    ],
+    [
+     -3509.8,
+     -3597.1
+    ],
+    [
+     -3511.6,
+     -3600.8
+    ]
+   ],
+   "rim": 0,
+   "drop": 0.6
+  },
+  {
+   "ellipse": [
+    -3474,
+    -3567,
+    6,
+    5,
+    20
+   ],
+   "rim": 0,
+   "drop": 0.5
+  },
+  {
+   "ellipse": [
+    -3496,
+    -3594,
+    4,
+    3.2,
+    0
+   ],
+   "rim": 0.35,
+   "drop": 0.3
+  },
+  {
+   "poly": [
+    [
+     -3610.2,
+     -3649.3
+    ],
+    [
+     -3612.3,
+     -3647.9
+    ],
+    [
+     -3612.4,
+     -3645.1
+    ],
+    [
+     -3611.5,
+     -3643.2
+    ],
+    [
+     -3612.4,
+     -3642.1
+    ],
+    [
+     -3614.1,
+     -3641.9
+    ],
+    [
+     -3618.3,
+     -3642.9
+    ],
+    [
+     -3618.9,
+     -3641.6
+    ],
+    [
+     -3618.5,
+     -3639.9
+    ],
+    [
+     -3616.1,
+     -3638.2
+    ],
+    [
+     -3611.7,
+     -3638.5
+    ],
+    [
+     -3607.8,
+     -3638.9
+    ],
+    [
+     -3602.2,
+     -3641.5
+    ],
+    [
+     -3601.0,
+     -3643.6
+    ],
+    [
+     -3600.3,
+     -3646.3
+    ],
+    [
+     -3601.2,
+     -3648.3
+    ],
+    [
+     -3603.2,
+     -3649.1
+    ],
+    [
+     -3605.4,
+     -3648.4
+    ],
+    [
+     -3607.7,
+     -3648.3
+    ],
+    [
+     -3610.2,
+     -3649.3
+    ]
+   ],
+   "rim": 0,
+   "drop": 0.5
+  },
+  {
+   "poly": [
+    [
+     -3592.7,
+     -3614.2
+    ],
+    [
+     -3593.7,
+     -3612.9
+    ],
+    [
+     -3594.9,
+     -3613.1
+    ],
+    [
+     -3595.2,
+     -3614.8
+    ],
+    [
+     -3594.4,
+     -3616.7
+    ],
+    [
+     -3589.7,
+     -3621.8
+    ],
+    [
+     -3588.0,
+     -3622.7
+    ],
+    [
+     -3586.1,
+     -3622.3
+    ],
+    [
+     -3584.9,
+     -3621.4
+    ],
+    [
+     -3580.9,
+     -3611.5
+    ],
+    [
+     -3580.9,
+     -3609.3
+    ],
+    [
+     -3581.7,
+     -3608.1
+    ],
+    [
+     -3586.2,
+     -3605.8
+    ],
+    [
+     -3587.4,
+     -3609.0
+    ],
+    [
+     -3585.9,
+     -3610.1
+    ],
+    [
+     -3585.1,
+     -3611.8
+    ],
+    [
+     -3586.2,
+     -3613.2
+    ],
+    [
+     -3587.5,
+     -3614.2
+    ],
+    [
+     -3587.4,
+     -3617.7
+    ],
+    [
+     -3588.1,
+     -3618.6
+    ],
+    [
+     -3590.0,
+     -3618.4
+    ],
+    [
+     -3591.0,
+     -3615.7
+    ],
+    [
+     -3592.7,
+     -3614.2
+    ]
+   ],
+   "rim": 0,
+   "drop": 0.5
+  },
+  {
+   "ellipse": [
+    -3622.6,
+    -3882.8,
+    4,
+    5.5,
+    -20
+   ],
+   "rim": 0,
+   "drop": 0.5
+  },
+  {
+   "ellipse": [
+    -3617.4,
+    -3890.4,
+    2,
+    2,
+    0
+   ],
+   "rim": 0,
+   "drop": 0.4
+  },
+  {
+   "poly": [
+    [
+     -3540.3,
+     -3940.9
+    ],
+    [
+     -3531.3,
+     -3949.9
+    ],
+    [
+     -3528.9,
+     -3947.5
+    ],
+    [
+     -3537.9,
+     -3938.5
+    ]
+   ],
+   "rim": 0.45,
+   "drop": 0.25
+  },
+  {
+   "ellipse": [
+    -3506.2,
+    -3932.4,
+    3.5,
+    5,
+    30
+   ],
+   "rim": 0,
+   "drop": 0.5
+  },
+  {
+   "ellipse": [
+    -3642.97,
+    -3666.6,
+    2.6,
+    2.6,
+    0
+   ],
+   "rim": 0.4,
+   "drop": 0.2
+  }
+ ],
+ "cages": [
+  {
+   "centre": [
+    -3605.4,
+    -3875.6
+   ],
+   "r_out": 11.7,
+   "r_in": 5.2,
+   "sides": 12,
+   "rot": 15,
+   "h_out": 3.0,
+   "h_in": 4.4
+  }
+ ],
+ "statues": [
+  {
+   "x": -3541.6,
+   "y": -3937.2,
+   "dir": [
+    0.707,
+    -0.707
+   ],
+   "kind": "cat",
+   "scale": 1.0
+  },
+  {
+   "x": -3527.6,
+   "y": -3951.2,
+   "dir": [
+    -0.707,
+    0.707
+   ],
+   "kind": "cat",
+   "scale": 1.0
+  },
+  {
+   "x": -3492,
+   "y": -3757,
+   "dir": [
+    1,
+    0
+   ],
+   "kind": "bear",
+   "scale": 0.9
+  },
+  {
+   "x": -3492,
+   "y": -3749,
+   "dir": [
+    1,
+    0
+   ],
+   "kind": "bear",
+   "scale": 0.9
+  }
  ]
 }

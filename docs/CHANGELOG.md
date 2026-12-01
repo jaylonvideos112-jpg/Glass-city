@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Zoo sixth pass (research from zoo, HMDB and WPA sources): Ziems Conservatory rebuilt as a white-framed curved glass house with the greenhouse range; WPA buildings (aquarium, museum, reptile house, aviary) in salvaged brick with limestone arches and medallions, the aviary's arches filled with glass block; Carnivora and other red-tile buildings in stucco; Pheasantry wire aviary; Africa! savanna dirt with boulders; exhibit pools, ponds, the reflecting pool; blue compass plaza; brick walks; generic stone animals (original forms). Campus builder: `grounds`, `rocks`, `pools`, `cages`, `statues`, coloured `paving`, arcade `fill`.
 * Zoo: quatrefoil medallions above the arches (arcade `quatrefoil`), smoother hip roofs (`cell` 0.75), aquarium sign shifted 7 m along its face.
 * Campus builder `arcade` (arched dark openings with pale trim along long walls); zoo's big stucco buildings use it.
 * Zoo amphitheatre tiers now render blue (roof colour, no parapet).

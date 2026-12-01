@@ -7,7 +7,7 @@ Block keys: poly (plan metres) or circle [cx, cy, r]; h (wall top above ground);
 WALLS' names or {"tex", "tint", "size"}); windows {"style": punched | ribbon | curtain | none, "bay", "u", "v", Block option "arcade" {w,h,spacing,trim,minlen}: arched openings on long walls.
 "gf"}; base {"h", "wall"} (a proud split-face / stone plinth); parapet (m) and cap colour; roof {"type": flat |
 barrel | gable | hip | shed, "rise", "axis": [ux, uy], "rtu": count, "color"}.
-"per_block_ground": true puts each block on its own ground (big sites); "paving": [plan polygons]; "fences": [{"kind": fence|wall|hedge, "pts", "h"}]; "site": optional plan polygon of the school's cleared grounds (general buildings inside are skipped); "replaces_replicas": older hand-made replica keys this campus stands in for (photoreal build only). Other keys: entrances [{"x", "y", "dir": [nx, ny] (outward), "w", "h", "canopy": depth}], signs [{"text", "x", "y",
+"per_block_ground": true puts each block on its own ground (big sites); "paving": [plan polygons or {"poly", "color"}]; "grounds": [{"poly", "kind": dirt|mulch|gravel}]; "rocks": [{"poly", "n", "size", "seed"}]; "pools": [{"poly"|"ellipse", "rim", "drop"}]; "cages": [{"centre", "r_out", "r_in", "sides", "h_out", "h_in"}]; "statues": [{"x", "y", "dir", "kind": cat|bear, "scale"}] (original generic forms only); "fences": [{"kind": fence|wall|hedge, "pts", "h"}]; "site": optional plan polygon of the school's cleared grounds (general buildings inside are skipped); "replaces_replicas": older hand-made replica keys this campus stands in for (photoreal build only). Other keys: entrances [{"x", "y", "dir": [nx, ny] (outward), "w", "h", "canopy": depth}], signs [{"text", "x", "y",
 "dir", "w", "h", "fg", "bg"}], flagpoles [[x, y]], bike_racks, lots handled by the general builder."""
 from PIL import Image as _CI, ImageDraw as _CD, ImageFont as _CF
 
@@ -57,7 +57,7 @@ def build_campus(C):
                 wall_uv_quads(B, fm, ring, G - 0.4, G + h, G)
             AR = b.get("arcade")                              # Moorish / WPA arched openings: dark arched panels with a pale surround, spaced along the long walls
             if AR:
-                am_ = plain_mat("cp_arc_%s_%d" % (key, i), "", (0.04, 0.05, 0.06), 0.25, 0.0, 2.0); sm_ = plain_mat("cp_arcs_%s_%d" % (key, i), "", _hexlin(AR.get("trim", "#e8dcc0")), 0.9, 0.0, 2.0)
+                am_ = plain_mat("cp_arc_%s_%d" % (key, i), "", _hexlin(AR["fill"]) if AR.get("fill") else (0.04, 0.05, 0.06), 0.25 if not AR.get("fill") else 0.5, 0.0, 2.0); sm_ = plain_mat("cp_arcs_%s_%d" % (key, i), "", _hexlin(AR.get("trim", "#e8dcc0")), 0.9, 0.0, 2.0)
                 aw, ah, asp = AR.get("w", 2.2), min(AR.get("h", 3.4), h - 0.8), AR.get("spacing", 4.4)
                 def _arch(m_, cx, cy, ux, uy, nx, ny, w_, h_, off):
                     pts = [(-w_ / 2, 0.0)] + [(-w_ / 2, h_ - w_ / 2)] + [(math.cos(math.pi - math.pi * k / 8) * w_ / 2, h_ - w_ / 2 + math.sin(math.pi * k / 8) * w_ / 2) for k in range(1, 8)] + [(w_ / 2, h_ - w_ / 2), (w_ / 2, 0.0)]
@@ -82,7 +82,7 @@ def build_campus(C):
                             t_ = (L_ - (nb - 1) * asp) / 2 + k * asp
                             _arch(sm_, ax_ + ux * t_, ay_ + uy * t_, ux, uy, nx, ny, aw + 0.7, ah + 0.35, 0.04)
                             _arch(am_, ax_ + ux * t_, ay_ + uy * t_, ux, uy, nx, ny, aw, ah, 0.07)
-                            if AR.get("quatrefoil", True) and h - (ah + 0.15) >= 1.9: _quatre(am_, ax_ + ux * t_, ay_ + uy * t_, nx, ny, ux, uy, 0.15 + ah + (h - ah - 0.15) / 2, 0.07)
+                            if AR.get("quatrefoil", True) and h - (ah + 0.15) >= 1.9: _quatre(sm_, ax_ + ux * t_, ay_ + uy * t_, nx, ny, ux, uy, 0.15 + ah + (h - ah - 0.15) / 2, 0.07)
             bs = b.get("base")
             if bs:                                   # proud plinth (split-face block / limestone)
                 bt, bti, bsz = _c_wall_mat(bs.get("wall", "precast"), key); bm_ = plain_mat("cp_base_%s_%d" % (key, i), bt, bti, 0.9, 0.0, bsz)
@@ -196,9 +196,94 @@ def build_campus(C):
         nt_.links.new(tx.outputs["Color"], b_.inputs["Base Color"]); nt_.links.new(tx.outputs["Alpha"], b_.inputs["Alpha"])
         SP.add(m, [(x_ - tu[0] * hw, y_ - tu[1] * hw, z0_), (x_ + tu[0] * hw, y_ + tu[1] * hw, z0_), (x_ + tu[0] * hw, y_ + tu[1] * hw, z0_ + hh), (x_ - tu[0] * hw, y_ - tu[1] * hw, z0_ + hh)],
                [[0, 1, 2, 3]], [[(0, 0), (1, 0), (1, 1), (0, 1)]])
-    for pv in C.get("paving", []):                        # paved plazas and paths (plan polygons) draped on the ground
-        _pp = Polygon(pv).buffer(0)
-        if not _pp.is_empty: _flat(MAT_PLAZA, _pp, 0.11); NOGRASS.append(_pp)
+    def _pool_poly(po):
+        if "ellipse" in po:
+            ex, ey, erx, ery, ed = po["ellipse"]; ca, sa = math.cos(math.radians(ed)), math.sin(math.radians(ed))
+            return Polygon([(ex + erx * math.cos(t) * ca - ery * math.sin(t) * sa, ey + erx * math.cos(t) * sa + ery * math.sin(t) * ca) for t in [2 * math.pi * k / 28 for k in range(28)]])
+        return Polygon(po["poly"]).buffer(0)
+    POOLU = unary_union([_pool_poly(po).buffer(po.get("rim", 0.4)) for po in C.get("pools", [])]) if C.get("pools") else Polygon()
+    for pv in C.get("paving", []):                        # paved plazas and paths (plan polygons, or {"poly", "color"}) draped on the ground
+        _pc = None; _pdz = None
+        if isinstance(pv, dict): _pc = pv.get("color"); _pdz = pv.get("dz"); pv = pv["poly"]
+        _pp = Polygon(pv).buffer(0).difference(POOLU)
+        if not _pp.is_empty: _flat(plain_mat("cp_pave_%s" % _pc.strip("#"), "concrete_pavement", _hexlin(_pc), 0.75, 0.0, 2.0) if _pc else MAT_PLAZA, _pp, _pdz or (0.115 if _pc else 0.11)); NOGRASS.append(_pp)
+    _GK = {"dirt": ("coast_sand_01", (0.62, 0.48, 0.34), 3.0), "mulch": ("coast_sand_01", (0.32, 0.2, 0.12), 1.5), "gravel": ("concrete_pavement", (0.72, 0.68, 0.6), 1.2)}
+    for gd in C.get("grounds", []):                         # bare exhibit ground: {"poly", "kind": dirt | mulch | gravel}
+        _gp = Polygon(gd["poly"]).buffer(0).difference(unary_union([Polygon(pv["poly"] if isinstance(pv, dict) else pv).buffer(0) for pv in C.get("paving", [])]) if C.get("paving") else Polygon())
+        _gp = _gp.difference(POOLU)
+        if _gp.is_empty: continue
+        _t, _ti, _sz = _GK[gd.get("kind", "dirt")]
+        _flat(plain_mat("cp_gnd_%s" % gd.get("kind", "dirt"), _t, _ti, 0.95, 0.0, _sz), _gp, 0.1); NOGRASS.append(_gp)
+    def _blob(m_, cx, cy, z0, rx, ry, rz, rng_, ang=0.0, nu=9, nv=6, rough=0.22):
+        """a lumpy boulder (or a carved body part): a noisy ellipsoid, flattened at the bottom"""
+        ca, sa = math.cos(ang), math.sin(ang); nz = [[1 + rng_.uniform(-rough, rough) for _ in range(nu)] for _ in range(nv + 1)]
+        V = []
+        for j in range(nv + 1):
+            ph = -0.25 * math.pi + 0.75 * math.pi * j / nv
+            for k in range(nu):
+                th = 2 * math.pi * k / nu; f_ = nz[j][k] if 0 < j < nv else 1.0
+                lx, ly = rx * math.cos(ph) * math.cos(th) * f_, ry * math.cos(ph) * math.sin(th) * f_
+                V.append((cx + lx * ca - ly * sa, cy + lx * sa + ly * ca, z0 + rz * (math.sin(ph) + 0.7071) * f_))
+        F = [[j * nu + k, j * nu + (k + 1) % nu, (j + 1) * nu + (k + 1) % nu, (j + 1) * nu + k] for j in range(nv) for k in range(nu)]
+        F.append([k for k in range(nu)][::-1])
+        B.add(m_, V, F)
+    MROCK = plain_mat("cp_rock", "large_sandstone_blocks", (0.9, 0.85, 0.76), 0.95, 0.0, 3.0)
+    for rk in C.get("rocks", []):                           # rockwork / boulders scattered in exhibit yards: {"poly", "n", "size": [min, max], "seed"}
+        _rp = Polygon(rk["poly"]).buffer(0); rng_ = random.Random(rk.get("seed", 7)); x0_, y0_, x1_, y1_ = _rp.bounds; got = 0
+        for _try in range(rk.get("n", 6) * 30):
+            if got >= rk.get("n", 6): break
+            px_, py_ = rng_.uniform(x0_, x1_), rng_.uniform(y0_, y1_)
+            if not _rp.contains(Point(px_, py_)): continue
+            s_ = rng_.uniform(*rk.get("size", [0.6, 2.0])); _blob(MROCK, px_, py_, TZ(px_, py_) - 0.25 * s_, s_ * rng_.uniform(0.9, 1.4), s_, s_ * rng_.uniform(0.5, 0.9), rng_, rng_.uniform(0, 6.3)); got += 1
+    MPOOLR = plain_mat("cp_pool_rim", "large_sandstone_blocks", (0.8, 0.76, 0.68), 0.9, 0.0, 1.2)
+    for po in C.get("pools", []):                           # exhibit pools, ponds, the reflecting pool: {"poly" | "ellipse": [cx, cy, rx, ry, deg], "rim": 0.4, "drop": 0.35}
+        _pp = _pool_poly(po)
+        zw = min(TZ(x, y) for x, y in _pp.exterior.coords) - po.get("drop", 0.35)
+        if po.get("rim", 0.4): zw = max(TZ(x, y) for x, y in _pp.exterior.coords) + 0.2        # formal pools: water held up inside a raised stone coping (clear of plazas)
+        for t in tris(_pp): B.add(MAT_WATER, [(x, y, zw) for x, y in t], [[0, 1, 2]])
+        cs = list(shapely.geometry.polygon.orient(_pp, 1.0).exterior.coords)
+        for (ax_, ay_), (bx_, by_) in zip(cs, cs[1:]):          # the bank / pool wall down to the water
+            B.add(MPOOLR if po.get("rim", 0.4) else MROCK, [(ax_, ay_, zw - 0.3), (bx_, by_, zw - 0.3), (bx_, by_, max(zw, TZ(bx_, by_)) + (0.25 if po.get("rim", 0.4) else 0.12)), (ax_, ay_, max(zw, TZ(ax_, ay_)) + (0.25 if po.get("rim", 0.4) else 0.12))], [[3, 2, 1, 0]])
+        if po.get("rim", 0.4):
+            _rr = _pp.buffer(po.get("rim", 0.4)).difference(_pp); zc_ = zw + 0.25
+            for t in tris(_rr): B.add(MPOOLR, [(x, y, zc_) for x, y in t], [[0, 1, 2]])
+            for (ax_, ay_), (bx_, by_) in zip(list(_rr.exterior.coords), list(_rr.exterior.coords)[1:]):
+                B.add(MPOOLR, [(ax_, ay_, TZ(ax_, ay_) - 0.1), (bx_, by_, TZ(bx_, by_) - 0.1), (bx_, by_, zc_), (ax_, ay_, zc_)], [[0, 1, 2, 3], [3, 2, 1, 0]])
+        else:
+            rng_ = random.Random(int(abs(zw) * 100))
+            for (ax_, ay_), (bx_, by_) in zip(cs[::2], cs[2::2]): s_ = rng_.uniform(0.4, 0.9); _blob(MROCK, ax_, ay_, TZ(ax_, ay_) - 0.3, s_ * 1.3, s_, s_ * 0.6, rng_, rng_.uniform(0, 6))
+        NOGRASS.append(_pp.buffer(0.5))
+    for cg in C.get("cages", []):                           # round walk-through aviary (the Pheasantry): wire pens in a ring round an open hub
+        cx_, cy_ = cg["centre"]; ro, ri, nsd = cg.get("r_out", 11.5), cg.get("r_in", 4.0), cg.get("sides", 12); zg = TZ(cx_, cy_); ho, hi_ = cg.get("h_out", 3.2), cg.get("h_in", 4.6)
+        mesh_ = plain_mat("cp_cagemesh", "", (0.12, 0.13, 0.12), 0.9, 0.3, 1.0); mesh_.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.3
+        mstn = plain_mat("cp_cagestone", "large_sandstone_blocks", (0.78, 0.72, 0.62), 0.9, 0.0, 1.2)
+        ang = [2 * math.pi * k / nsd + math.radians(cg.get("rot", 0)) for k in range(nsd)]
+        PO = [(cx_ + ro * math.cos(a), cy_ + ro * math.sin(a)) for a in ang]; PI = [(cx_ + ri * math.cos(a), cy_ + ri * math.sin(a)) for a in ang]
+        for k in range(nsd):
+            a_, b_ = PO[k], PO[(k + 1) % nsd]; ia, ib = PI[k], PI[(k + 1) % nsd]
+            B.add(mstn, [(a_[0], a_[1], zg - 0.3), (b_[0], b_[1], zg - 0.3), (b_[0], b_[1], zg + 0.8), (a_[0], a_[1], zg + 0.8)], [[0, 1, 2, 3]])     # stone kerb
+            B.add(mesh_, [(a_[0], a_[1], zg + 0.8), (b_[0], b_[1], zg + 0.8), (b_[0], b_[1], zg + ho), (a_[0], a_[1], zg + ho)], [[0, 1, 2, 3], [3, 2, 1, 0]])
+            B.add(mesh_, [(ia[0], ia[1], zg + 0.8), (ib[0], ib[1], zg + 0.8), (ib[0], ib[1], zg + hi_), (ia[0], ia[1], zg + hi_)], [[0, 1, 2, 3], [3, 2, 1, 0]])
+            B.add(mesh_, [(a_[0], a_[1], zg + ho), (b_[0], b_[1], zg + ho), (ib[0], ib[1], zg + hi_), (ia[0], ia[1], zg + hi_)], [[0, 1, 2, 3], [3, 2, 1, 0]])   # wire roof sloping up to the hub
+            B.add(mesh_, [(a_[0], a_[1], zg + 0.8), (ia[0], ia[1], zg + 0.8), (ia[0], ia[1], zg + hi_), (a_[0], a_[1], zg + ho)], [[0, 1, 2, 3], [3, 2, 1, 0]])  # radial partition
+            _cyl(M_METAL, a_[0], a_[1], 0.07, zg, zg + ho + 0.05, 6); _cyl(M_METAL, ia[0], ia[1], 0.07, zg, zg + hi_ + 0.05, 6)
+            for t_ in (0.33, 0.66):                                                   # rafters
+                rx_, ry_ = a_[0] + (ia[0] - a_[0]) * t_, a_[1] + (ia[1] - a_[1]) * t_
+        _flat(MAT_PLAZA, Point(cx_, cy_).buffer(ri - 0.1, 24), 0.12); _flat(plain_mat("cp_gnd_mulch", "coast_sand_01", (0.32, 0.2, 0.12), 0.95, 0.0, 1.5), Point(cx_, cy_).buffer(ro).difference(Point(cx_, cy_).buffer(ri)), 0.1)
+        NOGRASS.append(Point(cx_, cy_).buffer(ro + 0.3))
+    for stt in C.get("statues", []):                        # carved stone animals on plinths: original, generic forms (never copies of real artworks)
+        sx, sy = stt["x"], stt["y"]; dx_, dy_ = stt.get("dir", [1, 0]); a_ = math.atan2(dy_, dx_); sc = stt.get("scale", 1.0); zs = TZ(sx, sy); rng_ = random.Random(int(abs(sx * sy)) % 9999)
+        mst = plain_mat("cp_statue", "large_sandstone_blocks", (0.86, 0.82, 0.74), 0.85, 0.0, 0.6)
+        _c_box(B, mst, sx, sy, (dx_, dy_), 0.9 * sc, 0.55 * sc, zs - 0.2, zs + 1.1 * sc)
+        zt = zs + 1.1 * sc; ca, sa = math.cos(a_), math.sin(a_); P_ = lambda f, l: (sx + ca * f - sa * l, sy + sa * f + ca * l)
+        if stt.get("kind", "cat") == "cat":                 # a resting big cat, front paws forward
+            bx_, by_ = P_(-0.15 * sc, 0); _blob(mst, bx_, by_, zt, 0.75 * sc, 0.38 * sc, 0.55 * sc, rng_, a_, 10, 6, 0.04)
+            hx, hy = P_(0.55 * sc, 0); _blob(mst, hx, hy, zt + 0.55 * sc, 0.28 * sc, 0.26 * sc, 0.32 * sc, rng_, a_, 9, 5, 0.03)
+            for l_ in (-0.17, 0.17):
+                px_, py_ = P_(0.62 * sc, l_ * sc); _blob(mst, px_, py_, zt, 0.3 * sc, 0.09 * sc, 0.12 * sc, rng_, a_, 8, 4, 0.02)
+        else:                                               # a seated bear
+            bx_, by_ = P_(0, 0); _blob(mst, bx_, by_, zt, 0.5 * sc, 0.45 * sc, 0.95 * sc, rng_, a_, 10, 6, 0.04)
+            hx, hy = P_(0.12 * sc, 0); _blob(mst, hx, hy, zt + 1.15 * sc, 0.25 * sc, 0.24 * sc, 0.28 * sc, rng_, a_, 9, 5, 0.03)
     for fe in C.get("fences", []):                           # fences / walls / hedges: {"kind": fence | wall | hedge, "pts": [[x, y]...], "h"}
         kd = fe.get("kind", "fence"); hh_ = fe.get("h", {"fence": 2.2, "wall": 1.2, "hedge": 1.1}[kd]); pts_ = fe["pts"]
         mf = {"fence": plain_mat("cp_fence", "", (0.45, 0.47, 0.48), 0.5, 0.8, 1.0), "wall": plain_mat("cp_fwall", "concrete_wall_008", (0.7, 0.68, 0.64), 0.9, 0.0, 2.0),

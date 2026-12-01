@@ -23,3 +23,5 @@ Changes to the development bible made by the project owner. The latest explicit 
 * 2026-11-30: owner named Rosary Cathedral "Our Lady of the Glass City Cathedral".
 
 - 2026-11-30 (owner): real statues and art pieces can't be copied (copyright). Build original or generic stand-ins, never replicas of a specific artwork.
+
+- 2026-11-30 (owner): research each place from ground-level and inside descriptions too, not only the aerial.

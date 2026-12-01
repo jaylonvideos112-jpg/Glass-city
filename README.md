@@ -3727,11 +3727,14 @@ Changes to the development bible made by the project owner. The latest explicit 
 
 - 2026-11-30 (owner): real statues and art pieces can't be copied (copyright). Build original or generic stand-ins, never replicas of a specific artwork.
 
+- 2026-11-30 (owner): research each place from ground-level and inside descriptions too, not only the aerial.
+
 ## 28. Changelog (full feature history) (`docs/CHANGELOG.md`, inlined)
 
 ### Changelog
 
 #### Photoreal Blender map pilot (2026-11-28)
+* Zoo sixth pass (research from zoo, HMDB and WPA sources): Ziems Conservatory rebuilt as a white-framed curved glass house with the greenhouse range; WPA buildings (aquarium, museum, reptile house, aviary) in salvaged brick with limestone arches and medallions, the aviary's arches filled with glass block; Carnivora and other red-tile buildings in stucco; Pheasantry wire aviary; Africa! savanna dirt with boulders; exhibit pools, ponds, the reflecting pool; blue compass plaza; brick walks; generic stone animals (original forms). Campus builder: `grounds`, `rocks`, `pools`, `cages`, `statues`, coloured `paving`, arcade `fill`.
 * Zoo: quatrefoil medallions above the arches (arcade `quatrefoil`), smoother hip roofs (`cell` 0.75), aquarium sign shifted 7 m along its face.
 * Campus builder `arcade` (arched dark openings with pale trim along long walls); zoo's big stucco buildings use it.
 * Zoo amphitheatre tiers now render blue (roof colour, no parapet).
