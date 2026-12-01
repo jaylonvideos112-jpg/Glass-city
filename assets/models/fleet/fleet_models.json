@@ -216,6 +216,42 @@
    ],
    "axle": 0.302,
    "wr": 0.37
+  },
+  {
+   "id": "bulward_haul_02",
+   "glb": "fleet/car_bulward_haul_02",
+   "make": "Bulward",
+   "model": "Haul 1500",
+   "family": "pickup",
+   "years": "2002-2008",
+   "ranks": [
+    13
+   ],
+   "size": [
+    5.79,
+    2.01,
+    1.92
+   ],
+   "axle": 0.3,
+   "wr": 0.4
+  },
+  {
+   "id": "corvane_drifter",
+   "glb": "fleet/car_corvane_drifter",
+   "make": "Corvane",
+   "model": "Drifter",
+   "family": "sedan_small",
+   "years": "2011-2016",
+   "ranks": [
+    14
+   ],
+   "size": [
+    4.6,
+    1.8,
+    1.48
+   ],
+   "axle": 0.288,
+   "wr": 0.32
   }
  ]
 }

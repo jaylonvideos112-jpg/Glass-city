@@ -504,6 +504,7 @@ The owner moved to a new Claude account. Everything below is the state at handof
      - #9 Halden Fairway (2006–12 mid-size sedan style: wedgy three-box, the Halden three-bar chrome grille in a black frame, swept headlamps, black lower intake with round fogs, tall wraparound taillamps, chrome deck strip), ~26k tris;
      - #10 Overmark Freedom (2002–12 compact SUV style: short upright box, round lamps in chrome rings in the Overmark slotted panel, long flat roof with rails, spare on the swing gate, tall corner taillamps), ~27.5k tris;
      - #11 / #12 Overmark Grand Ridgeback (mid-size SUV style, two generations from one builder: 2011–21 smooth and wide with a raked tail, slim lamps and a chrome-framed panel; 2005–10 boxier with squared twin-projector lamps and black cladding). Overmark's grille is always its own panel of horizontal slots, never vertical slots; ~25–27k tris;
+     - #13 Bulward Haul 1500 (2002–08 quad-cab style: big-rig nose with a trapezoid mesh grille in a heavy chrome surround and chevron centre bar, big upright lamps, painted bumper caps, tube steps), ~12k tris; #14 Corvane Drifter (2011–16 compact sedan style: split grille with a slim badge bar over a wide lower intake, long swept lamps, short high deck), ~24k tris;
    - pickups share one builder, `pickup(P, front_fn, rear_fn)` with `PICKUP` defaults (size, axle, belt, cowl, cab, rake, bonnet dome, flare shape, steps, taillamps); each model only writes its front end;
    - how it plugs in: `fleet_cars.py` writes `assets/models/fleet/fleet_models.json` (glb, size, axle, wheel radius, ranks covered). `traffic.gd` `fleet_types()` turns each into a roster entry whose share = its ranks' `toledo_fleet.json` weight; the generic roster shrinks by the same total. Wheels use the model's own axle and radius (`wheel_r`, `axle_f`). Test: `toledo_fleet_models_load`;
    - lofted bodies (sedans, SUVs…) reuse `cars.py`'s loft (`build_body`, now importable, with a per-model `axle`), then `conform()` lays lamps, grilles, badges and glass as patches projected onto the curved surface (clean outlines, no stair-stepped glass);
@@ -3751,6 +3752,7 @@ Changes to the development bible made by the project owner. The latest explicit 
 ### Changelog
 
 #### Photoreal Blender map pilot (2026-11-28)
+* Cars #13 and #14 built: Bulward Haul 1500 (2002-08 style) and Corvane Drifter (2011-16 compact sedan style).
 * Cars #11 and #12 built: Overmark Grand Ridgeback 2011-21 and 2005-10 styles (fleet_cars.py `overmark_ridgeback`, `overmark_ridgeback_05`).
 * Car #10 built: Overmark Freedom (2002-12 compact SUV style), fleet_cars.py `overmark_freedom`.
 * Car #9 built: Halden Fairway (2006-12 mid-size sedan style), fleet_cars.py `halden_fairway`.
