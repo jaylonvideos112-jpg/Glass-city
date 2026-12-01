@@ -35,10 +35,12 @@ RAIL_KINDS = ("rail", "disused", "light_rail")
 _tracks = []
 _RD = RAIL_DECKS if "RAIL_DECKS" in globals() else []
 _RDU = unary_union([c_ for c_, z_ in _RD]) if _RD else Polygon()
+_RGU = unary_union(RAIL_GAPS) if "RAIL_GAPS" in globals() and RAIL_GAPS else Polygon()
 for l_ in D.get("lines", []):
     t_ = l_["tags"]
     if t_.get("railway") not in RAIL_KINDS or t_.get("tunnel"): continue
     ls0_ = LineString(l_["pts"]).intersection(area.buffer(30))
+    if not _RGU.is_empty: ls0_ = ls0_.difference(_RGU)
     for part_, deck_ in ((ls0_.difference(_RDU), None), (ls0_.intersection(_RDU), True)) if not _RDU.is_empty else ((ls0_, None),):
         for g_ in getattr(part_, "geoms", [part_]):
             if g_.geom_type == "LineString" and g_.length > 2:
