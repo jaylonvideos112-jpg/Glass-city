@@ -491,7 +491,7 @@ The owner moved to a new Claude account. Everything below is the state at handof
 **HUD (owner, 2026-11-28): option "B · Cinematic Minimal"** from the HUD options canvas (https://claude.ai/artifact/3qtVuGybyEnZ3fDPHQPgmb, 8 directions A–H). Built in `scripts/hud.gd`: warm off-white Inter type with soft shadows; small rounded-square minimap bottom-left (muted map, gold GPS route and waypoint); three thin rings under it (health, stamina, hunger, with heart / bolt / fork glyphs; turn red below 25%) beside the street and area name; cash top-right with a CASH caption that settles to half opacity after 6 s idle; **no wanted stars: when the cops are on you, red and blue police lights flash along the top edge of the screen** (owner, 2026-11-28; wig-wag with strobe bursts, brighter and faster with more heat; **the closer you are to beating the cops the smaller and tamer it gets** (`police.escape_progress()`: time unseen vs. time needed, plus a little for distance; the bar shrinks from 170 to 45 px, pulls back into the corners, dims and stops strobing); the star count still exists underneath for police logic); small clock, date and job; weapon + ammo bottom-right; speed and car state there when driving; light prompt box with key caps.
 
 **Next steps, in order:**
-1. **Build the 200 cars.** About 18 Bully-style body families (`body` in `source_data/toledo_fleet.json`):
+1. **Build the 200 cars** (PAUSED 2026-12-01 at #14, owner: "we're gonna need a lot better models for cars so let's not worry about that yet"; map first). About 18 Bully-style body families (`body` in `source_data/toledo_fleet.json`):
    - each of the 200 gets its own proportions, grille, lights and bumpers from `parody_make` / `parody_model`;
    - wear (fade, rust, dents, a mismatched door) comes from the model year (`year_weights`);
    - traffic and parked cars then spawn by `weight`;
@@ -3746,6 +3746,8 @@ Changes to the development bible made by the project owner. The latest explicit 
 - 2026-12-01 (owner): the Jeep Toledo Assembly Complex is Overmark Glass City Assembly (Jeep is Overmark in the game).
 
 - 2026-12-01: Overmark (the Jeep parody) grilles are always a panel of horizontal slots, never vertical slots, to stay clear of the real seven-slot trademark.
+
+- 2026-12-01 (owner): "Get back to the map, we're gonna need a lot better models for cars so let's not worry about that yet": the car-by-car build is paused at #14; the cars need a much higher-quality approach later.
 
 ## 28. Changelog (full feature history) (`docs/CHANGELOG.md`, inlined)
 
