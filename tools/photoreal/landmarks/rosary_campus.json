@@ -5,7 +5,7 @@
   -1515,
   2200
  ],
- "_research": "First pass: footprint from OSM way 299678331, heights from the 2016 LiDAR (nave ridge 27 m, aisles 12 to 13 m, north turret 15 m, south wing 12 m, tower 39 m at (-1540,2186)); apse is a half circle r 11.7 about (-1546,2201); the east (Collingwood Blvd) front is a 21 m screen with a 29 m centre gable. Buff brick walls and red clay tile roof are read from the aerial; the facade carving, buttresses and windows are not modelled. Walls are a buff plaster-brick stand-in (concrete texture, buff tint).",
+ "_research": "First pass: footprint from OSM way 299678331, heights from the 2016 LiDAR (nave ridge 27 m, aisles 12 to 13 m, north turret 15 m, south wing 12 m, tower 39 m at (-1540,2186)); apse is a half circle r 11.7 about (-1546,2201); the east (Collingwood Blvd) front is a 21 m screen with a 29 m centre gable. Buff brick walls and red clay tile roof are read from the aerial; the facade carving, buttresses and windows are not modelled. Walls are a buff plaster-brick stand-in (concrete texture, buff tint). Second pass (research): the only US cathedral in Spanish Plateresque; twin front towers (named Peter and Paul) rise past a glazed tile roof patterned in blue, green, purple, red, orange and chartreuse; single entry recessed in a barrel-vault arch framed in carved limestone, a niche figure above (not copied: the game leaves a plain niche/rose), a frieze round the exterior (ncregister.com, Wikipedia). LiDAR: front towers 39 m at (-1472.8, 2196.8) and (-1473.2, 2209.8), centre gable 34 m, nave ridge 30 m, buttress pinnacles 24-25 m every 7 m along y 2192 and 2212, round turret 37.5 m at (-1538, 2187).",
  "per_block_ground": true,
  "replaces_buildings": [
   "w299678331"
@@ -33,57 +33,81 @@
    "h": 17.5,
    "floor": 17.5,
    "wall": {
-    "tex": "concrete_wall_008",
+    "tex": "white_sandstone_bricks",
     "tint": [
-     0.93,
-     0.82,
-     0.62
+     1.0,
+     0.92,
+     0.78
     ],
-    "size": 2.5
+    "size": 2.0
    },
    "windows": {
-    "style": "punched",
-    "bay": 6.0,
-    "u": [
-     0.3,
-     0.7
-    ],
-    "v": [
-     0.25,
-     0.8
-    ]
+    "style": "none"
    },
    "roof": {
     "type": "gable",
-    "rise": 9.5,
+    "rise": 12.5,
     "axis": [
      1,
      0
     ],
-    "color": "#8f4429"
-   }
+    "mottle": [
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#9a4f2c",
+     "#9a4f2c",
+     "#9a4f2c",
+     "#7d3a26",
+     "#7d3a26",
+     "#7d3a26",
+     "#a5612f",
+     "#a5612f",
+     "#94492b",
+     "#94492b",
+     "#94492b",
+     "#6b3b4f",
+     "#3f5f8a",
+     "#4f7a4a",
+     "#9aa43a"
+    ],
+    "tile": 0.28
+   },
+   "arcade": {
+    "w": 2.3,
+    "h": 4.2,
+    "spacing": 7.0,
+    "z": 12.6,
+    "fill": "#2b3c5a",
+    "trim": "#e6dcc4",
+    "quatrefoil": false,
+    "minlen": 10
+   },
+   "bands": [
+    -1.0,
+    12.2
+   ],
+   "band_tint": [
+    0.8,
+    0.7,
+    0.55
+   ]
   },
   {
    "poly": [
     [
-     -1534.3,
-     2201.2
+     -1534.7,
+     2198.2
     ],
     [
      -1534.7,
      2204.2
     ],
     [
-     -1535.9,
-     2207.0
-    ],
-    [
      -1537.7,
      2209.5
-    ],
-    [
-     -1540.2,
-     2211.3
     ],
     [
      -1543.0,
@@ -98,16 +122,8 @@
      2212.5
     ],
     [
-     -1551.8,
-     2211.3
-    ],
-    [
      -1554.3,
      2209.5
-    ],
-    [
-     -1556.1,
-     2207.0
     ],
     [
      -1557.3,
@@ -122,16 +138,8 @@
      2198.2
     ],
     [
-     -1556.1,
-     2195.3
-    ],
-    [
      -1554.3,
      2192.9
-    ],
-    [
-     -1551.8,
-     2191.1
     ],
     [
      -1549.0,
@@ -146,49 +154,71 @@
      2189.9
     ],
     [
-     -1540.2,
-     2191.1
-    ],
-    [
      -1537.7,
      2192.9
-    ],
-    [
-     -1535.9,
-     2195.3
-    ],
-    [
-     -1534.7,
-     2198.2
     ]
    ],
    "h": 17.5,
    "floor": 17.5,
    "wall": {
-    "tex": "concrete_wall_008",
+    "tex": "white_sandstone_bricks",
     "tint": [
-     0.93,
-     0.82,
-     0.62
+     1.0,
+     0.92,
+     0.78
     ],
-    "size": 2.5
+    "size": 2.0
    },
    "windows": {
-    "style": "punched",
-    "bay": 6.0,
-    "u": [
-     0.3,
-     0.7
-    ],
-    "v": [
-     0.25,
-     0.8
-    ]
+    "style": "none"
    },
    "roof": {
-    "type": "hip",
+    "type": "hipgrid",
     "rise": 9.5,
-    "color": "#8f4429"
+    "pitch": 0.9,
+    "cell": 0.6,
+    "overhang": 0.3,
+    "mottle": [
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#9a4f2c",
+     "#9a4f2c",
+     "#9a4f2c",
+     "#7d3a26",
+     "#7d3a26",
+     "#7d3a26",
+     "#a5612f",
+     "#a5612f",
+     "#94492b",
+     "#94492b",
+     "#94492b",
+     "#6b3b4f",
+     "#3f5f8a",
+     "#4f7a4a",
+     "#9aa43a"
+    ],
+    "tile": 0.28
+   },
+   "bands": [
+    -0.8
+   ],
+   "band_tint": [
+    0.8,
+    0.7,
+    0.55
+   ],
+   "arcade": {
+    "w": 1.5,
+    "h": 6.5,
+    "spacing": 2.9,
+    "z": 5.5,
+    "minlen": 2.4,
+    "fill": "#2b3c5a",
+    "trim": "#e6dcc4",
+    "quatrefoil": false
    }
   },
   {
@@ -213,31 +243,69 @@
    "h": 12,
    "floor": 6,
    "wall": {
-    "tex": "concrete_wall_008",
+    "tex": "white_sandstone_bricks",
     "tint": [
-     0.93,
-     0.82,
-     0.62
+     1.0,
+     0.92,
+     0.78
     ],
-    "size": 2.5
+    "size": 2.0
    },
    "windows": {
-    "style": "punched",
-    "bay": 4.5,
-    "u": [
-     0.3,
-     0.7
-    ],
-    "v": [
-     0.3,
-     0.8
-    ]
+    "style": "none"
    },
    "roof": {
-    "type": "flat"
+    "type": "shed",
+    "rise": 2.5,
+    "axis": [
+     -1,
+     0
+    ],
+    "mottle": [
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#9a4f2c",
+     "#9a4f2c",
+     "#9a4f2c",
+     "#7d3a26",
+     "#7d3a26",
+     "#7d3a26",
+     "#a5612f",
+     "#a5612f",
+     "#94492b",
+     "#94492b",
+     "#94492b",
+     "#6b3b4f",
+     "#3f5f8a",
+     "#4f7a4a",
+     "#9aa43a"
+    ],
+    "tile": 0.28
    },
-   "parapet": 0.5,
-   "cap": "#d8c9a8"
+   "parapet": 0,
+   "cap": "#d8c9a8",
+   "arcade": {
+    "w": 1.8,
+    "h": 5.0,
+    "spacing": 7.0,
+    "z": 2.6,
+    "fill": "#2b3c5a",
+    "trim": "#e6dcc4",
+    "quatrefoil": false,
+    "minlen": 10
+   },
+   "bands": [
+    1.0,
+    -0.9
+   ],
+   "band_tint": [
+    0.8,
+    0.7,
+    0.55
+   ]
   },
   {
    "poly": [
@@ -261,31 +329,69 @@
    "h": 12,
    "floor": 6,
    "wall": {
-    "tex": "concrete_wall_008",
+    "tex": "white_sandstone_bricks",
     "tint": [
-     0.93,
-     0.82,
-     0.62
+     1.0,
+     0.92,
+     0.78
     ],
-    "size": 2.5
+    "size": 2.0
    },
    "windows": {
-    "style": "punched",
-    "bay": 4.5,
-    "u": [
-     0.3,
-     0.7
-    ],
-    "v": [
-     0.3,
-     0.8
-    ]
+    "style": "none"
    },
    "roof": {
-    "type": "flat"
+    "type": "shed",
+    "rise": 2.5,
+    "axis": [
+     1,
+     0
+    ],
+    "mottle": [
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#9a4f2c",
+     "#9a4f2c",
+     "#9a4f2c",
+     "#7d3a26",
+     "#7d3a26",
+     "#7d3a26",
+     "#a5612f",
+     "#a5612f",
+     "#94492b",
+     "#94492b",
+     "#94492b",
+     "#6b3b4f",
+     "#3f5f8a",
+     "#4f7a4a",
+     "#9aa43a"
+    ],
+    "tile": 0.28
    },
-   "parapet": 0.5,
-   "cap": "#d8c9a8"
+   "parapet": 0,
+   "cap": "#d8c9a8",
+   "arcade": {
+    "w": 1.8,
+    "h": 5.0,
+    "spacing": 7.0,
+    "z": 2.6,
+    "fill": "#2b3c5a",
+    "trim": "#e6dcc4",
+    "quatrefoil": false,
+    "minlen": 10
+   },
+   "bands": [
+    1.0,
+    -0.9
+   ],
+   "band_tint": [
+    0.8,
+    0.7,
+    0.55
+   ]
   },
   {
    "poly": [
@@ -309,13 +415,13 @@
    "h": 21,
    "floor": 10.5,
    "wall": {
-    "tex": "large_sandstone_blocks",
+    "tex": "white_sandstone_bricks",
     "tint": [
      1.0,
-     0.93,
-     0.82
+     0.92,
+     0.78
     ],
-    "size": 0.8
+    "size": 2.0
    },
    "windows": {
     "style": "none"
@@ -324,7 +430,16 @@
     "type": "flat"
    },
    "parapet": 0.8,
-   "cap": "#d8c9a8"
+   "cap": "#d8c9a8",
+   "bands": [
+    1.0,
+    -2.0
+   ],
+   "band_tint": [
+    0.8,
+    0.7,
+    0.55
+   ]
   },
   {
    "poly": [
@@ -348,31 +463,61 @@
    "h": 29,
    "floor": 29,
    "wall": {
-    "tex": "large_sandstone_blocks",
+    "tex": "white_sandstone_bricks",
     "tint": [
      1.0,
-     0.93,
-     0.82
+     0.92,
+     0.78
     ],
-    "size": 0.8
+    "size": 2.0
    },
    "windows": {
-    "style": "punched",
-    "bay": 6.0,
-    "u": [
-     0.3,
-     0.7
-    ],
-    "v": [
-     0.52,
-     0.88
-    ]
+    "style": "none"
    },
    "roof": {
-    "type": "flat"
+    "type": "gable",
+    "rise": 5.0,
+    "axis": [
+     1,
+     0
+    ],
+    "mottle": [
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#9a4f2c",
+     "#9a4f2c",
+     "#9a4f2c",
+     "#7d3a26",
+     "#7d3a26",
+     "#7d3a26",
+     "#a5612f",
+     "#a5612f",
+     "#94492b",
+     "#94492b",
+     "#94492b",
+     "#6b3b4f",
+     "#3f5f8a",
+     "#4f7a4a",
+     "#9aa43a"
+    ],
+    "tile": 0.28,
+    "overhang": 0.05
    },
-   "parapet": 1.0,
-   "cap": "#d8c9a8"
+   "parapet": 0,
+   "cap": "#d8c9a8",
+   "bands": [
+    1.0,
+    14.0,
+    -2.0
+   ],
+   "band_tint": [
+    0.8,
+    0.7,
+    0.55
+   ]
   },
   {
    "poly": [
@@ -396,13 +541,13 @@
    "h": 15,
    "floor": 7.5,
    "wall": {
-    "tex": "concrete_wall_008",
+    "tex": "white_sandstone_bricks",
     "tint": [
-     0.93,
-     0.82,
-     0.62
+     1.0,
+     0.92,
+     0.78
     ],
-    "size": 2.5
+    "size": 2.0
    },
    "windows": {
     "style": "punched",
@@ -419,8 +564,39 @@
    "roof": {
     "type": "hip",
     "rise": 4,
-    "color": "#8f4429"
-   }
+    "color": "#8f4429",
+    "mottle": [
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#9a4f2c",
+     "#9a4f2c",
+     "#9a4f2c",
+     "#7d3a26",
+     "#7d3a26",
+     "#7d3a26",
+     "#a5612f",
+     "#a5612f",
+     "#94492b",
+     "#94492b",
+     "#94492b",
+     "#6b3b4f",
+     "#3f5f8a",
+     "#4f7a4a",
+     "#9aa43a"
+    ],
+    "tile": 0.28
+   },
+   "bands": [
+    -0.8
+   ],
+   "band_tint": [
+    0.8,
+    0.7,
+    0.55
+   ]
   },
   {
    "poly": [
@@ -444,13 +620,13 @@
    "h": 10,
    "floor": 5,
    "wall": {
-    "tex": "concrete_wall_008",
+    "tex": "white_sandstone_bricks",
     "tint": [
-     0.93,
-     0.82,
-     0.62
+     1.0,
+     0.92,
+     0.78
     ],
-    "size": 2.5
+    "size": 2.0
    },
    "windows": {
     "style": "punched",
@@ -466,7 +642,15 @@
    },
    "roof": {
     "type": "flat"
-   }
+   },
+   "bands": [
+    -0.8
+   ],
+   "band_tint": [
+    0.8,
+    0.7,
+    0.55
+   ]
   },
   {
    "poly": [
@@ -490,13 +674,13 @@
    "h": 12.5,
    "floor": 6.2,
    "wall": {
-    "tex": "concrete_wall_008",
+    "tex": "white_sandstone_bricks",
     "tint": [
-     0.93,
-     0.82,
-     0.62
+     1.0,
+     0.92,
+     0.78
     ],
-    "size": 2.5
+    "size": 2.0
    },
    "windows": {
     "style": "punched",
@@ -513,8 +697,39 @@
    "roof": {
     "type": "hip",
     "rise": 3.5,
-    "color": "#8f4429"
-   }
+    "color": "#8f4429",
+    "mottle": [
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#9a4f2c",
+     "#9a4f2c",
+     "#9a4f2c",
+     "#7d3a26",
+     "#7d3a26",
+     "#7d3a26",
+     "#a5612f",
+     "#a5612f",
+     "#94492b",
+     "#94492b",
+     "#94492b",
+     "#6b3b4f",
+     "#3f5f8a",
+     "#4f7a4a",
+     "#9aa43a"
+    ],
+    "tile": 0.28
+   },
+   "bands": [
+    -0.8
+   ],
+   "band_tint": [
+    0.8,
+    0.7,
+    0.55
+   ]
   },
   {
    "poly": [
@@ -538,13 +753,13 @@
    "h": 11,
    "floor": 5.5,
    "wall": {
-    "tex": "concrete_wall_008",
+    "tex": "white_sandstone_bricks",
     "tint": [
-     0.93,
-     0.82,
-     0.62
+     1.0,
+     0.92,
+     0.78
     ],
-    "size": 2.5
+    "size": 2.0
    },
    "windows": {
     "style": "punched",
@@ -560,83 +775,1257 @@
    },
    "roof": {
     "type": "flat"
-   }
+   },
+   "bands": [
+    -0.8
+   ],
+   "band_tint": [
+    0.8,
+    0.7,
+    0.55
+   ]
+  },
+  {
+   "circle": [
+    -1538.2,
+    2186.8,
+    2.3
+   ],
+   "h": 30.5,
+   "floor": 30.5,
+   "wall": {
+    "tex": "white_sandstone_bricks",
+    "tint": [
+     1.0,
+     0.92,
+     0.78
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "bands": [
+    1.0,
+    -1.0
+   ],
+   "roof": {
+    "type": "hipgrid",
+    "rise": 6.5,
+    "pitch": 2.5,
+    "cell": 0.3,
+    "overhang": 0.3,
+    "mottle": [
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#9a4f2c",
+     "#9a4f2c",
+     "#9a4f2c",
+     "#7d3a26",
+     "#7d3a26",
+     "#7d3a26",
+     "#a5612f",
+     "#a5612f",
+     "#94492b",
+     "#94492b",
+     "#94492b",
+     "#6b3b4f",
+     "#3f5f8a",
+     "#4f7a4a",
+     "#9aa43a"
+    ],
+    "tile": 0.28
+   },
+   "_note": "round turret, tiled cone",
+   "band_tint": [
+    0.8,
+    0.7,
+    0.55
+   ]
   },
   {
    "poly": [
     [
-     -1542,
-     2184.3
+     -1478.6,
+     2194.2000000000003
     ],
     [
-     -1538,
-     2184.3
+     -1473.4,
+     2194.2000000000003
     ],
     [
-     -1538,
-     2188.3
+     -1473.4,
+     2199.4
     ],
     [
-     -1542,
-     2188.3
+     -1478.6,
+     2199.4
     ]
    ],
-   "h": 32,
-   "floor": 16,
+   "h": 33.5,
+   "floor": 33.5,
    "wall": {
-    "tex": "large_sandstone_blocks",
+    "tex": "white_sandstone_bricks",
     "tint": [
      1.0,
-     0.93,
-     0.82
+     0.92,
+     0.78
     ],
-    "size": 0.8
+    "size": 2.0
    },
    "windows": {
-    "style": "punched",
-    "bay": 3.0,
-    "u": [
-     0.35,
-     0.65
+    "style": "none"
+   },
+   "arcade": {
+    "w": 1.5,
+    "h": 3.6,
+    "spacing": 2.6,
+    "z": 28.0,
+    "fill": "#14120f",
+    "trim": "#f1e6cc",
+    "quatrefoil": false,
+    "minlen": 4
+   },
+   "bands": [
+    1.0,
+    14.0,
+    27.4,
+    -0.6
+   ],
+   "roof": {
+    "type": "hip",
+    "rise": 5.5,
+    "axis": [
+     1,
+     0
     ],
-    "v": [
-     0.2,
-     0.8
+    "mottle": [
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#9a4f2c",
+     "#9a4f2c",
+     "#9a4f2c",
+     "#7d3a26",
+     "#7d3a26",
+     "#7d3a26",
+     "#a5612f",
+     "#a5612f",
+     "#94492b",
+     "#94492b",
+     "#94492b",
+     "#6b3b4f",
+     "#3f5f8a",
+     "#4f7a4a",
+     "#9aa43a"
+    ],
+    "tile": 0.28,
+    "overhang": 0.3
+   },
+   "_note": "front tower (twin towers, Peter and Paul)",
+   "band_tint": [
+    0.8,
+    0.7,
+    0.55
+   ]
+  },
+  {
+   "poly": [
+    [
+     -1478.6,
+     2207.2000000000003
+    ],
+    [
+     -1473.4,
+     2207.2000000000003
+    ],
+    [
+     -1473.4,
+     2212.4
+    ],
+    [
+     -1478.6,
+     2212.4
     ]
+   ],
+   "h": 33.5,
+   "floor": 33.5,
+   "wall": {
+    "tex": "white_sandstone_bricks",
+    "tint": [
+     1.0,
+     0.92,
+     0.78
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "arcade": {
+    "w": 1.5,
+    "h": 3.6,
+    "spacing": 2.6,
+    "z": 28.0,
+    "fill": "#14120f",
+    "trim": "#f1e6cc",
+    "quatrefoil": false,
+    "minlen": 4
+   },
+   "bands": [
+    1.0,
+    14.0,
+    27.4,
+    -0.6
+   ],
+   "roof": {
+    "type": "hip",
+    "rise": 5.5,
+    "axis": [
+     1,
+     0
+    ],
+    "mottle": [
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#8f4429",
+     "#9a4f2c",
+     "#9a4f2c",
+     "#9a4f2c",
+     "#7d3a26",
+     "#7d3a26",
+     "#7d3a26",
+     "#a5612f",
+     "#a5612f",
+     "#94492b",
+     "#94492b",
+     "#94492b",
+     "#6b3b4f",
+     "#3f5f8a",
+     "#4f7a4a",
+     "#9aa43a"
+    ],
+    "tile": 0.28,
+    "overhang": 0.3
+   },
+   "_note": "front tower (twin towers, Peter and Paul)",
+   "band_tint": [
+    0.8,
+    0.7,
+    0.55
+   ]
+  },
+  {
+   "poly": [
+    [
+     -1544.7,
+     2191.1
+    ],
+    [
+     -1543.3,
+     2191.1
+    ],
+    [
+     -1543.3,
+     2192.9
+    ],
+    [
+     -1544.7,
+     2192.9
+    ]
+   ],
+   "h": 21.5,
+   "floor": 21.5,
+   "wall": {
+    "tex": "white_sandstone_bricks",
+    "tint": [
+     1.0,
+     0.92,
+     0.78
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "none"
    },
    "roof": {
     "type": "hip",
-    "rise": 7,
-    "color": "#5a8f88"
-   }
+    "rise": 3.2,
+    "axis": [
+     1,
+     0
+    ],
+    "color": "#e4d8bd",
+    "overhang": 0.1
+   },
+   "_note": "buttress pier with pinnacle"
+  },
+  {
+   "poly": [
+    [
+     -1544.7,
+     2213.6
+    ],
+    [
+     -1543.3,
+     2213.6
+    ],
+    [
+     -1543.3,
+     2215.4
+    ],
+    [
+     -1544.7,
+     2215.4
+    ]
+   ],
+   "h": 21.5,
+   "floor": 21.5,
+   "wall": {
+    "tex": "white_sandstone_bricks",
+    "tint": [
+     1.0,
+     0.92,
+     0.78
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "roof": {
+    "type": "hip",
+    "rise": 3.2,
+    "axis": [
+     1,
+     0
+    ],
+    "color": "#e4d8bd",
+    "overhang": 0.1
+   },
+   "_note": "buttress pier with pinnacle"
+  },
+  {
+   "poly": [
+    [
+     -1537.7,
+     2191.1
+    ],
+    [
+     -1536.3,
+     2191.1
+    ],
+    [
+     -1536.3,
+     2192.9
+    ],
+    [
+     -1537.7,
+     2192.9
+    ]
+   ],
+   "h": 21.5,
+   "floor": 21.5,
+   "wall": {
+    "tex": "white_sandstone_bricks",
+    "tint": [
+     1.0,
+     0.92,
+     0.78
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "roof": {
+    "type": "hip",
+    "rise": 3.2,
+    "axis": [
+     1,
+     0
+    ],
+    "color": "#e4d8bd",
+    "overhang": 0.1
+   },
+   "_note": "buttress pier with pinnacle"
+  },
+  {
+   "poly": [
+    [
+     -1537.7,
+     2213.6
+    ],
+    [
+     -1536.3,
+     2213.6
+    ],
+    [
+     -1536.3,
+     2215.4
+    ],
+    [
+     -1537.7,
+     2215.4
+    ]
+   ],
+   "h": 21.5,
+   "floor": 21.5,
+   "wall": {
+    "tex": "white_sandstone_bricks",
+    "tint": [
+     1.0,
+     0.92,
+     0.78
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "roof": {
+    "type": "hip",
+    "rise": 3.2,
+    "axis": [
+     1,
+     0
+    ],
+    "color": "#e4d8bd",
+    "overhang": 0.1
+   },
+   "_note": "buttress pier with pinnacle"
+  },
+  {
+   "poly": [
+    [
+     -1530.7,
+     2191.1
+    ],
+    [
+     -1529.3,
+     2191.1
+    ],
+    [
+     -1529.3,
+     2192.9
+    ],
+    [
+     -1530.7,
+     2192.9
+    ]
+   ],
+   "h": 21.5,
+   "floor": 21.5,
+   "wall": {
+    "tex": "white_sandstone_bricks",
+    "tint": [
+     1.0,
+     0.92,
+     0.78
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "roof": {
+    "type": "hip",
+    "rise": 3.2,
+    "axis": [
+     1,
+     0
+    ],
+    "color": "#e4d8bd",
+    "overhang": 0.1
+   },
+   "_note": "buttress pier with pinnacle"
+  },
+  {
+   "poly": [
+    [
+     -1530.7,
+     2213.6
+    ],
+    [
+     -1529.3,
+     2213.6
+    ],
+    [
+     -1529.3,
+     2215.4
+    ],
+    [
+     -1530.7,
+     2215.4
+    ]
+   ],
+   "h": 21.5,
+   "floor": 21.5,
+   "wall": {
+    "tex": "white_sandstone_bricks",
+    "tint": [
+     1.0,
+     0.92,
+     0.78
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "roof": {
+    "type": "hip",
+    "rise": 3.2,
+    "axis": [
+     1,
+     0
+    ],
+    "color": "#e4d8bd",
+    "overhang": 0.1
+   },
+   "_note": "buttress pier with pinnacle"
+  },
+  {
+   "poly": [
+    [
+     -1523.7,
+     2191.1
+    ],
+    [
+     -1522.3,
+     2191.1
+    ],
+    [
+     -1522.3,
+     2192.9
+    ],
+    [
+     -1523.7,
+     2192.9
+    ]
+   ],
+   "h": 21.5,
+   "floor": 21.5,
+   "wall": {
+    "tex": "white_sandstone_bricks",
+    "tint": [
+     1.0,
+     0.92,
+     0.78
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "roof": {
+    "type": "hip",
+    "rise": 3.2,
+    "axis": [
+     1,
+     0
+    ],
+    "color": "#e4d8bd",
+    "overhang": 0.1
+   },
+   "_note": "buttress pier with pinnacle"
+  },
+  {
+   "poly": [
+    [
+     -1523.7,
+     2213.6
+    ],
+    [
+     -1522.3,
+     2213.6
+    ],
+    [
+     -1522.3,
+     2215.4
+    ],
+    [
+     -1523.7,
+     2215.4
+    ]
+   ],
+   "h": 21.5,
+   "floor": 21.5,
+   "wall": {
+    "tex": "white_sandstone_bricks",
+    "tint": [
+     1.0,
+     0.92,
+     0.78
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "roof": {
+    "type": "hip",
+    "rise": 3.2,
+    "axis": [
+     1,
+     0
+    ],
+    "color": "#e4d8bd",
+    "overhang": 0.1
+   },
+   "_note": "buttress pier with pinnacle"
+  },
+  {
+   "poly": [
+    [
+     -1516.7,
+     2191.1
+    ],
+    [
+     -1515.3,
+     2191.1
+    ],
+    [
+     -1515.3,
+     2192.9
+    ],
+    [
+     -1516.7,
+     2192.9
+    ]
+   ],
+   "h": 21.5,
+   "floor": 21.5,
+   "wall": {
+    "tex": "white_sandstone_bricks",
+    "tint": [
+     1.0,
+     0.92,
+     0.78
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "roof": {
+    "type": "hip",
+    "rise": 3.2,
+    "axis": [
+     1,
+     0
+    ],
+    "color": "#e4d8bd",
+    "overhang": 0.1
+   },
+   "_note": "buttress pier with pinnacle"
+  },
+  {
+   "poly": [
+    [
+     -1516.7,
+     2213.6
+    ],
+    [
+     -1515.3,
+     2213.6
+    ],
+    [
+     -1515.3,
+     2215.4
+    ],
+    [
+     -1516.7,
+     2215.4
+    ]
+   ],
+   "h": 21.5,
+   "floor": 21.5,
+   "wall": {
+    "tex": "white_sandstone_bricks",
+    "tint": [
+     1.0,
+     0.92,
+     0.78
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "roof": {
+    "type": "hip",
+    "rise": 3.2,
+    "axis": [
+     1,
+     0
+    ],
+    "color": "#e4d8bd",
+    "overhang": 0.1
+   },
+   "_note": "buttress pier with pinnacle"
+  },
+  {
+   "poly": [
+    [
+     -1509.7,
+     2191.1
+    ],
+    [
+     -1508.3,
+     2191.1
+    ],
+    [
+     -1508.3,
+     2192.9
+    ],
+    [
+     -1509.7,
+     2192.9
+    ]
+   ],
+   "h": 21.5,
+   "floor": 21.5,
+   "wall": {
+    "tex": "white_sandstone_bricks",
+    "tint": [
+     1.0,
+     0.92,
+     0.78
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "roof": {
+    "type": "hip",
+    "rise": 3.2,
+    "axis": [
+     1,
+     0
+    ],
+    "color": "#e4d8bd",
+    "overhang": 0.1
+   },
+   "_note": "buttress pier with pinnacle"
+  },
+  {
+   "poly": [
+    [
+     -1509.7,
+     2213.6
+    ],
+    [
+     -1508.3,
+     2213.6
+    ],
+    [
+     -1508.3,
+     2215.4
+    ],
+    [
+     -1509.7,
+     2215.4
+    ]
+   ],
+   "h": 21.5,
+   "floor": 21.5,
+   "wall": {
+    "tex": "white_sandstone_bricks",
+    "tint": [
+     1.0,
+     0.92,
+     0.78
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "roof": {
+    "type": "hip",
+    "rise": 3.2,
+    "axis": [
+     1,
+     0
+    ],
+    "color": "#e4d8bd",
+    "overhang": 0.1
+   },
+   "_note": "buttress pier with pinnacle"
+  },
+  {
+   "poly": [
+    [
+     -1502.7,
+     2191.1
+    ],
+    [
+     -1501.3,
+     2191.1
+    ],
+    [
+     -1501.3,
+     2192.9
+    ],
+    [
+     -1502.7,
+     2192.9
+    ]
+   ],
+   "h": 21.5,
+   "floor": 21.5,
+   "wall": {
+    "tex": "white_sandstone_bricks",
+    "tint": [
+     1.0,
+     0.92,
+     0.78
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "roof": {
+    "type": "hip",
+    "rise": 3.2,
+    "axis": [
+     1,
+     0
+    ],
+    "color": "#e4d8bd",
+    "overhang": 0.1
+   },
+   "_note": "buttress pier with pinnacle"
+  },
+  {
+   "poly": [
+    [
+     -1502.7,
+     2213.6
+    ],
+    [
+     -1501.3,
+     2213.6
+    ],
+    [
+     -1501.3,
+     2215.4
+    ],
+    [
+     -1502.7,
+     2215.4
+    ]
+   ],
+   "h": 21.5,
+   "floor": 21.5,
+   "wall": {
+    "tex": "white_sandstone_bricks",
+    "tint": [
+     1.0,
+     0.92,
+     0.78
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "roof": {
+    "type": "hip",
+    "rise": 3.2,
+    "axis": [
+     1,
+     0
+    ],
+    "color": "#e4d8bd",
+    "overhang": 0.1
+   },
+   "_note": "buttress pier with pinnacle"
+  },
+  {
+   "poly": [
+    [
+     -1495.7,
+     2191.1
+    ],
+    [
+     -1494.3,
+     2191.1
+    ],
+    [
+     -1494.3,
+     2192.9
+    ],
+    [
+     -1495.7,
+     2192.9
+    ]
+   ],
+   "h": 21.5,
+   "floor": 21.5,
+   "wall": {
+    "tex": "white_sandstone_bricks",
+    "tint": [
+     1.0,
+     0.92,
+     0.78
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "roof": {
+    "type": "hip",
+    "rise": 3.2,
+    "axis": [
+     1,
+     0
+    ],
+    "color": "#e4d8bd",
+    "overhang": 0.1
+   },
+   "_note": "buttress pier with pinnacle"
+  },
+  {
+   "poly": [
+    [
+     -1495.7,
+     2213.6
+    ],
+    [
+     -1494.3,
+     2213.6
+    ],
+    [
+     -1494.3,
+     2215.4
+    ],
+    [
+     -1495.7,
+     2215.4
+    ]
+   ],
+   "h": 21.5,
+   "floor": 21.5,
+   "wall": {
+    "tex": "white_sandstone_bricks",
+    "tint": [
+     1.0,
+     0.92,
+     0.78
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "roof": {
+    "type": "hip",
+    "rise": 3.2,
+    "axis": [
+     1,
+     0
+    ],
+    "color": "#e4d8bd",
+    "overhang": 0.1
+   },
+   "_note": "buttress pier with pinnacle"
+  },
+  {
+   "poly": [
+    [
+     -1488.7,
+     2191.1
+    ],
+    [
+     -1487.3,
+     2191.1
+    ],
+    [
+     -1487.3,
+     2192.9
+    ],
+    [
+     -1488.7,
+     2192.9
+    ]
+   ],
+   "h": 21.5,
+   "floor": 21.5,
+   "wall": {
+    "tex": "white_sandstone_bricks",
+    "tint": [
+     1.0,
+     0.92,
+     0.78
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "roof": {
+    "type": "hip",
+    "rise": 3.2,
+    "axis": [
+     1,
+     0
+    ],
+    "color": "#e4d8bd",
+    "overhang": 0.1
+   },
+   "_note": "buttress pier with pinnacle"
+  },
+  {
+   "poly": [
+    [
+     -1488.7,
+     2213.6
+    ],
+    [
+     -1487.3,
+     2213.6
+    ],
+    [
+     -1487.3,
+     2215.4
+    ],
+    [
+     -1488.7,
+     2215.4
+    ]
+   ],
+   "h": 21.5,
+   "floor": 21.5,
+   "wall": {
+    "tex": "white_sandstone_bricks",
+    "tint": [
+     1.0,
+     0.92,
+     0.78
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "roof": {
+    "type": "hip",
+    "rise": 3.2,
+    "axis": [
+     1,
+     0
+    ],
+    "color": "#e4d8bd",
+    "overhang": 0.1
+   },
+   "_note": "buttress pier with pinnacle"
+  },
+  {
+   "poly": [
+    [
+     -1473.0,
+     2199.1
+    ],
+    [
+     -1472.3,
+     2199.1
+    ],
+    [
+     -1472.3,
+     2207.9
+    ],
+    [
+     -1473.0,
+     2207.9
+    ]
+   ],
+   "h": 15.0,
+   "floor": 15.0,
+   "wall": {
+    "tex": "white_sandstone_bricks",
+    "tint": [
+     1.0,
+     0.96,
+     0.88
+    ],
+    "size": 1.2
+   },
+   "windows": {
+    "style": "none"
+   },
+   "arcade": {
+    "w": 5.4,
+    "h": 10.4,
+    "spacing": 7.5,
+    "minlen": 7,
+    "fill": "#1d1a17",
+    "trim": "#f6ecd4",
+    "quatrefoil": false
+   },
+   "bands": [
+    13.0
+   ],
+   "band_tint": [
+    0.75,
+    0.65,
+    0.5
+   ],
+   "parapet": 0.9,
+   "cap": "#efe4c8",
+   "roof": {
+    "type": "flat"
+   },
+   "_note": "carved limestone portal frame (Plateresque retablo)"
+  },
+  {
+   "poly": [
+    [
+     -1473.0,
+     2198.1
+    ],
+    [
+     -1472.0,
+     2198.1
+    ],
+    [
+     -1472.0,
+     2199.1
+    ],
+    [
+     -1473.0,
+     2199.1
+    ]
+   ],
+   "h": 16.5,
+   "floor": 16.5,
+   "wall": {
+    "tex": "white_sandstone_bricks",
+    "tint": [
+     1.0,
+     0.96,
+     0.88
+    ],
+    "size": 1.2
+   },
+   "windows": {
+    "style": "none"
+   },
+   "roof": {
+    "type": "hip",
+    "rise": 1.6,
+    "axis": [
+     1,
+     0
+    ],
+    "color": "#efe4c8",
+    "overhang": 0.05
+   },
+   "bands": [
+    1.0,
+    8.0,
+    13.0
+   ],
+   "band_tint": [
+    0.75,
+    0.65,
+    0.5
+   ],
+   "_note": "portal pilaster with finial"
+  },
+  {
+   "poly": [
+    [
+     -1473.0,
+     2207.9
+    ],
+    [
+     -1472.0,
+     2207.9
+    ],
+    [
+     -1472.0,
+     2208.9
+    ],
+    [
+     -1473.0,
+     2208.9
+    ]
+   ],
+   "h": 16.5,
+   "floor": 16.5,
+   "wall": {
+    "tex": "white_sandstone_bricks",
+    "tint": [
+     1.0,
+     0.96,
+     0.88
+    ],
+    "size": 1.2
+   },
+   "windows": {
+    "style": "none"
+   },
+   "roof": {
+    "type": "hip",
+    "rise": 1.6,
+    "axis": [
+     1,
+     0
+    ],
+    "color": "#efe4c8",
+    "overhang": 0.05
+   },
+   "bands": [
+    1.0,
+    8.0,
+    13.0
+   ],
+   "band_tint": [
+    0.75,
+    0.65,
+    0.5
+   ],
+   "_note": "portal pilaster with finial"
   }
  ],
  "signs": [
   {
    "text": "OUR LADY OF THE GLASS CITY CATHEDRAL",
-   "x": -1472.9,
+   "x": -1472.2,
    "y": 2203.5,
    "dir": [
     1,
     0
    ],
-   "w": 18,
-   "z": 8.0,
+   "w": 8.0,
+   "z": 12.0,
    "fg": "#f2e6c0",
    "bg": "#3a2f26"
   }
  ],
  "entrances": [
   {
-   "x": -1473.0,
+   "x": -1472.25,
    "y": 2203.5,
    "dir": [
     1,
     0
    ],
    "w": 4.6,
-   "h": 6.2,
-   "canopy": 1.6
+   "h": 6.0,
+   "canopy": 0
   },
   {
    "x": -1473.5,
@@ -647,7 +2036,7 @@
    ],
    "w": 2.4,
    "h": 4.4,
-   "canopy": 1.0
+   "canopy": 0
   },
   {
    "x": -1473.5,
@@ -658,7 +2047,57 @@
    ],
    "w": 2.4,
    "h": 4.4,
-   "canopy": 1.0
+   "canopy": 0
   }
+ ],
+ "roses": [
+  {
+   "x": -1473.0,
+   "y": 2203.5,
+   "dir": [
+    1,
+    0
+   ],
+   "z": 19.5,
+   "r": 2.6
+  }
+ ],
+ "paving": [
+  [
+   [
+    -1473.0,
+    2183.0
+   ],
+   [
+    -1461.5,
+    2183.0
+   ],
+   [
+    -1461.5,
+    2224.0
+   ],
+   [
+    -1473.0,
+    2224.0
+   ]
+  ],
+  [
+   [
+    -1461.5,
+    2200.5
+   ],
+   [
+    -1452.0,
+    2200.5
+   ],
+   [
+    -1452.0,
+    2206.5
+   ],
+   [
+    -1461.5,
+    2206.5
+   ]
+  ]
  ]
 }

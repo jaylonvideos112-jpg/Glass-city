@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Cathedral second pass: twin front towers, limestone portal frame with arched entry, rose window, Plateresque multicolour tile roofs, buttress pinnacles, arched stained-glass windows, tiled apse cone, forecourt. Campus builder: `roses`, roof `mottle`/`tile`, arcade `z`/`qs`, block `band_tint`; belt-course faces drawn one-sided (two-sided coplanar faces rendered black).
 * Zoo final pass: glass conservatory and greenhouse roofs with white ribs (roof `glazed`, `ribs`); limestone belt courses on the WPA brick buildings (block `bands`); mock rockwork in the bear/Arctic yards beside Polar Chill; red tile coping and glass pyramid skylights on the building west of the Carnivore Cafe; smoother boulders.
 * Zoo: path furniture (park lamps, benches, bins along the paved walks; campus `props`, placed by build_downtown after the street-furniture assets load); stone animals rebuilt from many parts (resting big cat, seated bear; generic forms); conservatory porch given a flat roof; aquarium turrets in brick.
 * Zoo: boulders, stone animals and gate piers re-textured in weathered limestone; smoother carved animals.
