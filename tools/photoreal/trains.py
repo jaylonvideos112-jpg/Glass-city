@@ -4,12 +4,34 @@ built once each: boxcar (ribbed sides, sliding door), a generic six-axle diesel 
 no railroad's livery), covered hopper (rounded roof, three bays), tank car (cylinder with
 end heads), open coal hopper (black, heaped load), gondola (scrap load), auto rack (tall, perforated sides). Each has a
 centre sill, two three-piece trucks with four wheels, couplers, end ladders. Paint colours vary by a stable hash, and
-the cars carry no real railroad names or reporting marks."""
+the cars carry no real railroad names or reporting marks. About half the boxcars, hoppers, gondolas, coal cars and auto
+racks carry graffiti on their sides: invented pieces and tags from graffiti.py (decal quads just off the side sheets)."""
 _TR = {}
+_GRAF = {}
+N_GRAF = 8                                           # distinct graffiti sheets per build (each car side picks one)
 
 
-def _car_model(kind, var):
-    key = (kind, var)
+def _graf_mat(i):
+    """graffiti sheet i as an alpha decal material; the PNG is generated once into the work folder"""
+    if i in _GRAF: return _GRAF[i]
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("gc_graffiti", os.path.join(os.path.dirname(os.path.abspath(__file__)), "graffiti.py"))
+    gm = importlib.util.module_from_spec(sp); sp.loader.exec_module(gm)
+    p = os.path.join(WORK, "photoreal", "graffiti", "graf_%02d.png" % i)
+    if not os.path.exists(p): gm.make_sheet(i, p)
+    m = bpy.data.materials.new("graffiti_%02d" % i); m.use_nodes = True
+    nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    tx = nt.nodes.new("ShaderNodeTexImage"); tx.image = bpy.data.images.load(p); tx.extension = "CLIP"
+    nt.links.new(tx.outputs["Color"], b.inputs["Base Color"]); nt.links.new(tx.outputs["Alpha"], b.inputs["Alpha"])
+    b.inputs["Roughness"].default_value = 0.6
+    try: m.blend_method = "HASHED"
+    except Exception: pass
+    _GRAF[i] = m
+    return m
+
+
+def _car_model(kind, var, graf=-1):
+    key = (kind, var, graf)
     if key in _TR: return _TR[key]
     before = set(bpy.data.objects)
     B = MB()
@@ -152,12 +174,34 @@ def _car_model(kind, var):
         for sy in (-1, 1):
             x = sx * (h - 0.15); y = sy * 1.45
             for k in range(6): box(MD, x - 0.03, x + 0.03, y - 0.25, y + 0.25, 1.6 + k * 0.4, 1.63 + k * 0.4)
-    B.done("car_%s_%d" % (kind, var), "rail_tmp")
-    c = src_coll("car_%s_%d" % (kind, var))
+    if graf >= 0 and kind in GRAF_SIDES:                                                  # graffiti decals on both sides
+        x0, x1, z0, z1, segs = GRAF_SIDES[kind](h)
+        for sy, gi in ((-1, graf), (1, (graf + 3) % N_GRAF)):
+            M_ = _graf_mat(gi)
+            for a, b_, yy in segs:
+                y_ = sy * yy
+                ua, ub = (a - x0) / (x1 - x0), (b_ - x0) / (x1 - x0)
+                if sy > 0: ua, ub = 1 - ua, 1 - ub
+                V = [(a, y_, z0), (b_, y_, z0), (b_, y_, z1), (a, y_, z1)]
+                F = [[0, 1, 2, 3]] if sy < 0 else [[3, 2, 1, 0]]
+                UV = [[(ua, 0), (ub, 0), (ub, 1), (ua, 1)]] if sy < 0 else [[(ua, 1), (ub, 1), (ub, 0), (ua, 0)]]
+                B.add(M_, V, F, UV)
+    B.done("car_%s_%d_%d" % (kind, var, graf), "rail_tmp")
+    c = src_coll("car_%s_%d_%d" % (kind, var, graf))
     for o in [o for o in bpy.data.objects if o not in before]: into(c, o)
     _TR[key] = c
     return c
 
+
+# decal extents per car kind: x0, x1 (whole side, for the UVs), z0, z1, and pieces (a, b, y offset) that clear the
+# posts, stakes and the boxcar door
+GRAF_SIDES = {
+    "boxcar": lambda h: (-h + 0.3, h - 0.3, 1.4, 4.5, [(-h + 0.3, -1.62, 1.665), (-1.6, 1.6, 1.725), (1.62, h - 0.3, 1.665)]),
+    "hopper": lambda h: (-h + 0.5, h - 0.5, 2.25, 3.8, [(-h + 0.5, h - 0.5, 1.605)]),
+    "coal": lambda h: (-h + 0.4, h - 0.4, 1.35, 3.55, [(-h + 0.4, h - 0.4, 1.685)]),
+    "gondola": lambda h: (-h + 0.4, h - 0.4, 1.35, 2.7, [(-h + 0.4, h - 0.4, 1.685)]),
+    "autorack": lambda h: (-h + 0.3, h - 0.3, 1.6, 5.4, [(-h + 0.3, h - 0.3, 1.67)]),
+}
 
 if globals().get("RAIL_CARS"):
     MAT_CARDARK = plain_mat("car_running_gear", "rusty_metal_02", (0.12, 0.1, 0.09), 0.7, 0.5, 1.5)
@@ -169,6 +213,9 @@ if globals().get("RAIL_CARS"):
     MAT_RACKSIDE = plain_mat("autorack_side", "metal_grate_rusty" if tex_files("metal_grate_rusty") else "", (0.5, 0.5, 0.5), 0.5, 0.6, 1.0)
     for kind, x, y, z, hd, seed, ln in RAIL_CARS:
         if not clear_of_cams(x, y, 3.0): continue
-        c = _car_model(kind, seed % 4)
+        g_ = (seed // 4) % (N_GRAF * 2)                     # about half the cars are painted
+        c = _car_model(kind, seed % 4, g_ if (g_ < N_GRAF and kind in GRAF_SIDES and os.environ.get("GC_NO_GRAFFITI") != "1") else -1)
         put(c, x, y, hd, "railcar", col="rail", z=z)
-    print("parked rail cars", len(RAIL_CARS), "models", len(_TR))
+    if os.environ.get("GC_PRINT_CARS"):
+        for q in RAIL_CARS[:40]: print("car", q[0], round(q[1], 1), round(q[2], 1), round(q[3], 2), round(q[4], 2))
+    print("parked rail cars", len(RAIL_CARS), "models", len(_TR), "graffiti sheets", len(_GRAF))
