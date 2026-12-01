@@ -7,7 +7,7 @@ Block keys: poly (plan metres) or circle [cx, cy, r]; h (wall top above ground);
 WALLS' names or {"tex", "tint", "size"}); windows {"style": punched | ribbon | curtain | none, "bay", "u", "v", Block option "arcade" {w,h,spacing,trim,minlen}: arched openings on long walls.
 "gf"}; base {"h", "wall"} (a proud split-face / stone plinth); parapet (m) and cap colour; roof {"type": flat |
 barrel | gable | hip | shed, "rise", "axis": [ux, uy], "rtu": count, "color"}.
-"per_block_ground": true puts each block on its own ground (big sites); "paving": [plan polygons or {"poly", "color"}]; "grounds": [{"poly", "kind": dirt|mulch|gravel}]; "rocks": [{"poly", "n", "size", "seed"}]; "pools": [{"poly"|"ellipse", "rim", "drop"}]; "cages": [{"centre", "r_out", "r_in", "sides", "h_out", "h_in"}]; "netyards": [{"poly", "h", "poles", "seed"}]; "statues": [{"x", "y", "dir", "kind": cat|bear, "scale"}] (original generic forms only); "fences": [{"kind": fence|wall|hedge, "pts", "h"}]; "site": optional plan polygon of the school's cleared grounds (general buildings inside are skipped); "replaces_replicas": older hand-made replica keys this campus stands in for (photoreal build only). Other keys: entrances [{"x", "y", "dir": [nx, ny] (outward), "w", "h", "canopy": depth}], signs [{"text", "x", "y",
+"per_block_ground": true puts each block on its own ground (big sites); "paving": [plan polygons or {"poly", "color"}]; "grounds": [{"poly", "kind": dirt|mulch|gravel}]; "rocks": [{"poly", "n", "size", "seed"}]; "pools": [{"poly"|"ellipse", "rim", "drop"}]; "cages": [{"centre", "r_out", "r_in", "sides", "h_out", "h_in"}]; "netyards": [{"poly", "h", "poles", "seed"}]; "gateways": [{"a", "b", "h"}]; "statues": [{"x", "y", "dir", "kind": cat|bear, "scale"}] (original generic forms only); "fences": [{"kind": fence|wall|hedge, "pts", "h"}]; "site": optional plan polygon of the school's cleared grounds (general buildings inside are skipped); "replaces_replicas": older hand-made replica keys this campus stands in for (photoreal build only). Other keys: entrances [{"x", "y", "dir": [nx, ny] (outward), "w", "h", "canopy": depth}], signs [{"text", "x", "y",
 "dir", "w", "h", "fg", "bg"}], flagpoles [[x, y]], bike_racks, lots handled by the general builder."""
 from PIL import Image as _CI, ImageDraw as _CD, ImageFont as _CF
 
@@ -271,6 +271,23 @@ def build_campus(C):
                 rx_, ry_ = a_[0] + (ia[0] - a_[0]) * t_, a_[1] + (ia[1] - a_[1]) * t_
         _flat(MAT_PLAZA, Point(cx_, cy_).buffer(ri - 0.1, 24), 0.12); _flat(plain_mat("cp_gnd_mulch", "coast_sand_01", (0.32, 0.2, 0.12), 0.95, 0.0, 1.5), Point(cx_, cy_).buffer(ro).difference(Point(cx_, cy_).buffer(ri)), 0.1)
         NOGRASS.append(Point(cx_, cy_).buffer(ro + 0.3))
+    for gw in C.get("gateways", []):                        # entrance gateways: stone piers either side, a lintel across, red tile caps; {"a", "b", "h"}
+        (ax_, ay_), (bx_, by_) = gw["a"], gw["b"]; L_ = math.hypot(bx_ - ax_, by_ - ay_); u_ = ((bx_ - ax_) / L_, (by_ - ay_) / L_); hh_ = gw.get("h", 5.5)
+        mst = plain_mat("cp_gatestone", "large_sandstone_blocks", (0.86, 0.8, 0.7), 0.85, 0.0, 1.5); mtl = plain_mat("cp_gatetile", "", _hexlin("#9a4a30"), 0.7, 0.0, 1.0)
+        zg = min(TZ(ax_, ay_), TZ(bx_, by_))
+        for (px_, py_), sg in (((ax_, ay_), -1), ((bx_, by_), 1)):
+            qx, qy = px_ + u_[0] * sg * 0.9, py_ + u_[1] * sg * 0.9
+            _c_box(B, mst, qx, qy, u_, 0.9, 0.9, zg - 0.3, zg + hh_)
+            _c_box(B, mtl, qx, qy, u_, 1.1, 1.1, zg + hh_, zg + hh_ + 0.25)
+        mx, my = (ax_ + bx_) / 2, (ay_ + by_) / 2
+        _c_box(B, mst, mx, my, u_, L_ / 2 + 0.05, 0.6, zg + hh_ - 1.3, zg + hh_ - 0.2)
+        _c_box(B, mtl, mx, my, u_, L_ / 2 + 0.3, 0.75, zg + hh_ - 0.2, zg + hh_ + 0.05)
+        mgate = plain_mat("cp_gateiron", "", (0.06, 0.06, 0.06), 0.5, 0.8, 1.0)
+        nb_ = int(L_ / 0.15)
+        for k in range(1, nb_):
+            x_, y_ = ax_ + u_[0] * L_ * k / nb_, ay_ + u_[1] * L_ * k / nb_
+            if k % 3 == 0: _cyl(mgate, x_, y_, 0.02, zg, zg + 2.4, 4)
+        _c_box(B, mgate, mx, my, u_, L_ / 2, 0.03, zg + 2.3, zg + 2.4); _c_box(B, mgate, mx, my, u_, L_ / 2, 0.03, zg + 0.15, zg + 0.25)
     for ny_ in C.get("netyards", []):                       # mesh-roofed outdoor yards (ape yards): {"poly", "h", "poles": n, "seed"}
         _np = Polygon(ny_["poly"]).buffer(0); hh_ = ny_.get("h", 8.0); cs = list(_np.exterior.coords); zmax = max(TZ(x, y) for x, y in cs) + hh_
         mesh_ = plain_mat("cp_cagemesh", "", (0.12, 0.13, 0.12), 0.9, 0.3, 1.0); mesh_.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.3
