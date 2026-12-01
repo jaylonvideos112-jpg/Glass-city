@@ -7,7 +7,7 @@ Block keys: poly (plan metres) or circle [cx, cy, r]; h (wall top above ground);
 WALLS' names or {"tex", "tint", "size"}); windows {"style": punched | ribbon | curtain | none, "bay", "u", "v", Block option "arcade" {w,h,spacing,trim,minlen}: arched openings on long walls.
 "gf"}; base {"h", "wall"} (a proud split-face / stone plinth); parapet (m) and cap colour; roof {"type": flat |
 barrel | gable | hip | shed, "rise", "axis": [ux, uy], "rtu": count, "color"}.
-"per_block_ground": true puts each block on its own ground (big sites); "paving": [plan polygons or {"poly", "color"}]; "grounds": [{"poly", "kind": dirt|mulch|gravel}]; "rocks": [{"poly", "n", "size", "seed"}]; "pools": [{"poly"|"ellipse", "rim", "drop"}]; "cages": [{"centre", "r_out", "r_in", "sides", "h_out", "h_in"}]; "netyards": [{"poly", "h", "poles", "seed"}]; "vehicle_lots": [{"poly", "kind": overmark|fleet|trailer, "fill", "dir", "seed"}]; "lot_lights": [{"poly", "spacing"}]; block "joints": spacing (panel joints); block "docks": {"w", "h", "spacing", "minlen", "trailers"} on walls along "outline" (plan polygons); "gateways": [{"a", "b", "h"}]; "props": {"lamp", "bench", "can": spacing m} along paved walks; block "bands": [z, ...] limestone belt courses (negative = down from the top); roof "glazed": true, "ribs": spacing (glasshouse); roof "mottle": [hex colours], "tile": m (multicolour glazed tile); arcade "z": base height; "roses": [{"x", "y", "dir", "z", "r"}] rose windows; "statues": [{"x", "y", "dir", "kind": cat|bear, "scale"}] (original generic forms only); "fences": [{"kind": fence|wall|hedge, "pts", "h"}]; "site": optional plan polygon of the school's cleared grounds (general buildings inside are skipped); "replaces_replicas": older hand-made replica keys this campus stands in for (photoreal build only). Other keys: entrances [{"x", "y", "dir": [nx, ny] (outward), "w", "h", "canopy": depth}], signs [{"text", "x", "y",
+"per_block_ground": true puts each block on its own ground (big sites); "paving": [plan polygons or {"poly", "color"}]; "grounds": [{"poly", "kind": dirt|mulch|gravel}]; "rocks": [{"poly", "n", "size", "seed"}]; "pools": [{"poly"|"ellipse", "rim", "drop"}]; "cages": [{"centre", "r_out", "r_in", "sides", "h_out", "h_in"}]; "netyards": [{"poly", "h", "poles", "seed"}]; "vehicle_lots": [{"poly", "kind": overmark|fleet|trailer, "fill", "dir", "seed"}]; "lot_lights": [{"poly", "spacing"}]; block "joints": spacing (panel joints); block "merlons": {"h", "w", "gap", "wall"} battlements; block "docks": {"w", "h", "spacing", "minlen", "trailers"} on walls along "outline" (plan polygons); "gateways": [{"a", "b", "h"}]; "props": {"lamp", "bench", "can": spacing m} along paved walks; block "bands": [z, ...] limestone belt courses (negative = down from the top); roof "glazed": true, "ribs": spacing (glasshouse); roof "mottle": [hex colours], "tile": m (multicolour glazed tile); arcade "z": base height; "roses": [{"x", "y", "dir", "z", "r"}] rose windows; "statues": [{"x", "y", "dir", "kind": cat|bear, "scale"}] (original generic forms only); "fences": [{"kind": fence|wall|hedge, "pts", "h"}]; "site": optional plan polygon of the school's cleared grounds (general buildings inside are skipped); "replaces_replicas": older hand-made replica keys this campus stands in for (photoreal build only). Other keys: entrances [{"x", "y", "dir": [nx, ny] (outward), "w", "h", "canopy": depth}], signs [{"text", "x", "y",
 "dir", "w", "h", "fg", "bg"}], flagpoles [[x, y]], bike_racks, lots handled by the general builder."""
 from PIL import Image as _CI, ImageDraw as _CD, ImageFont as _CF
 
@@ -89,6 +89,17 @@ def build_campus(C):
                     nx_, ny_ = (by_ - ay_) / L_ * 0.06, -(bx_ - ax_) / L_ * 0.06
                     B.add(mbd, [(ax_ + nx_, ay_ + ny_, z0b), (bx_ + nx_, by_ + ny_, z0b), (bx_ + nx_, by_ + ny_, z1b), (ax_ + nx_, ay_ + ny_, z1b)], [[3, 2, 1, 0]])
                     B.add(mbd, [(ax_, ay_, z1b), (bx_, by_, z1b), (bx_ + nx_, by_ + ny_, z1b), (ax_ + nx_, ay_ + ny_, z1b)], [[0, 1, 2, 3]])
+            MR = b.get("merlons")                             # battlemented parapet: merlons along the wall head, raised above the parapet
+            if MR:
+                mmr = plain_mat("cp_merlon_%s_%d" % (key, i), *(_c_wall_mat(MR.get("wall", b.get("wall")), key)[:2]), 0.9, 0.0, 2.0)
+                ztop = G + h + b.get("parapet", 0.0)
+                for (ax_, ay_), (bx_, by_) in zip(list(pg.exterior.coords), list(pg.exterior.coords)[1:]):
+                    L_ = math.hypot(bx_ - ax_, by_ - ay_)
+                    if L_ < 1.5: continue
+                    ux, uy = (bx_ - ax_) / L_, (by_ - ay_) / L_; pit = MR.get("w", 0.6) + MR.get("gap", 0.6); n_ = int(L_ / pit)
+                    for k in range(n_):
+                        t_ = (L_ - n_ * pit) / 2 + k * pit + MR.get("w", 0.6) / 2
+                        _c_box(B, mmr, ax_ + ux * t_ + uy * 0.15, ay_ + uy * t_ - ux * 0.15, (ux, uy), MR.get("w", 0.6) / 2, 0.2, ztop - 0.05, ztop + MR.get("h", 0.9))
             JS = b.get("joints")                              # precast / panel joints: thin dark vertical lines every JS metres
             if JS:
                 mj = plain_mat("cp_joint", "", (0.25, 0.24, 0.22), 0.9, 0.0, 1.0)

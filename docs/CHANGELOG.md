@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Hold On High (Waite) built by hand: battlemented Collegiate Gothic H plan, raised centre block, Gothic entrance pavilion; campus block option `merlons`.
 * Overmark Glass City Assembly (the Jeep plant): new `tools/photoreal/industrial_layers.py` (LiDAR height bands to roof-level blocks for huge industrial footprints) and `landmarks/jeep_campus.json`; campus builder gained `docks` (with trailers), `vehicle_lots` (overmark / fleet / trailer), `lot_lights`, panel `joints`, `outline`; build_downtown places lot cars and lot lights from the campus queue.
 * Cathedral second pass: twin front towers, limestone portal frame with arched entry, rose window, Plateresque multicolour tile roofs, buttress pinnacles, arched stained-glass windows, tiled apse cone, forecourt. Campus builder: `roses`, roof `mottle`/`tile`, arcade `z`/`qs`, block `band_tint`; belt-course faces drawn one-sided (two-sided coplanar faces rendered black).
 * Zoo final pass: glass conservatory and greenhouse roofs with white ribs (roof `glazed`, `ribs`); limestone belt courses on the WPA brick buildings (block `bands`); mock rockwork in the bear/Arctic yards beside Polar Chill; red tile coping and glass pyramid skylights on the building west of the Carnivore Cafe; smoother boulders.
