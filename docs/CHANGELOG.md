@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Ohio Turnpike (I-80/90) Maumee bridge built by hand (`landmarks/turnpike_bridge.json`, viaduct, NBI figures + LiDAR profile).
 * Bridge names from Jay: Craig = Crane Memorial Bridge, DiSalle = DeSoto Bridge, MLK = Glass City Memorial Bridge, Fort Meigs = Fort Kingsferry Bridge (street_names.json `_fixed`, bridge JSON `game_name`).
 * I-475 twin bridges and the Fort Meigs Memorial (Conant St) bridge built by hand; `build_viaduct()` gained single decks, haunched girders and river `ruins` (the 1905 interurban piers).
 * DiSalle (I-75) bridge built by hand: `landmarks/disalle_bridge.json` + generic `build_viaduct()` (twin decks on steel plate girders, hammerhead piers, barriers, poles, paint).
