@@ -44,6 +44,9 @@ def _arena_mats(seat):
             "bglass": _clear_glass("ar_backboard"),
             "cooler": plain_mat("ar_cooler", "", (0.9, 0.9, 0.88), 0.4, 0.0, 1.0),
             "ball": plain_mat("ar_ball", "leather_white", (0.95, 0.38, 0.1), 0.6, 0.0, 0.15, bump=0.8),
+            "vomwall": plain_mat("ar_vomwall", "concrete_block_wall", (0.32, 0.33, 0.36), 0.8, 0.0, 1.5),
+            "tunnel": plain_mat("ar_tunnel", "", (0.01, 0.01, 0.012), 0.9, 0.0, 1.0),
+            "exit": _led_mat(),
             "alum": plain_mat("ar_alum", "", (0.7, 0.72, 0.74), 0.3, 0.9, 1.0),
             "std": plain_mat("ar_std", "", (0.03, 0.03, 0.035), 0.4, 0.7, 1.0),
             "chair": plain_mat("ar_chair", "leather_white", (0.03, 0.06, 0.18), 0.6, 0.0, 0.35, bump=0.6)}
@@ -204,6 +207,10 @@ def _board_images(A):
     _BOARD["side"] = _img_emit("ar_board_side", board(1320, 800, os.path.join(out, "arena_board_side.png")), 1.6)
     _BOARD["end"] = _img_emit("ar_board_end", board(920, 800, os.path.join(out, "arena_board_end.png")), 1.6)
     _BOARD["ribbon"] = _img_emit("ar_ribbon", ribbon(os.path.join(out, "arena_ribbon.png")), 1.4)
+    def under(path):
+        w, h = 1400, 260; im = _I.new("RGB", (w, h), (6, 18, 70)); d = _D.Draw(im); f = _F.truetype(fb, 150)
+        d.text((w / 2, h / 2), "FISHMEN", font=f, fill=(240, 244, 255), anchor="mm"); im.save(path); return path
+    _BOARD["under"] = _img_emit("ar_under", under(os.path.join(out, "arena_under.png")), 1.4)
     return _BOARD
 
 
@@ -532,7 +539,25 @@ def _seating(A, MA, c, u, v, G, W_, rink, inner, L, W):
     # vomitory tunnel walls through the lower rows
     for g in vom:
         g2 = g.intersection(rink.buffer(gap + 8 * rd, quad_segs=10)).difference(rink.buffer(gap, quad_segs=10)).intersection(inner)
-        for p in polys(g2): _flat_poly(MA["floor"], p, G + 0.05)                          # tunnel floor (open to the bowl)
+        for p in polys(g2):
+            _flat_poly(MA["floor"], p, G + 0.05)                                       # tunnel floor (open to the bowl)
+            # side walls stepping up with the rows, a pipe rail on top, the dark tunnel mouth under row 9
+            cs = list(p.exterior.coords)
+            for (ax, ay), (bx, by) in zip(cs, cs[1:]):
+                da = rink.exterior.distance(_APt(ax, ay)); db = rink.exterior.distance(_APt(bx, by))
+                if abs(da - db) < 0.5: continue                                         # only the walls running outward
+                za = G + 1.2 + max(0.0, (da - gap) / rd) * rh; zb_ = G + 1.2 + max(0.0, (db - gap) / rd) * rh
+                SP.add(MA["vomwall"], [(ax, ay, G + 0.05), (bx, by, G + 0.05), (bx, by, zb_), (ax, ay, za)], [[0, 1, 2, 3]])
+                SP.add(MA["rail"], [(ax, ay, za + 0.95), (bx, by, zb_ + 0.95), (bx, by, zb_ + 1.0), (ax, ay, za + 1.0)], [[0, 1, 2, 3]])
+                for t_ in (0.15, 0.5, 0.85):
+                    px_, py_ = ax + (bx - ax) * t_, ay + (by - ay) * t_; pz = za + (zb_ - za) * t_
+                    _cyl(MA["rail"], px_, py_, 0.022, pz, pz + 0.97, 6)
+            far = [q for q in cs if rink.exterior.distance(_APt(q)) > gap + 8 * rd - 0.3]
+            if len(far) >= 2:
+                (ax, ay), (bx, by) = far[0], far[-1]
+                SP.add(MA["tunnel"], [(ax, ay, G + 0.05), (bx, by, G + 0.05), (bx, by, G + 1.2 + 8 * rh), (ax, ay, G + 1.2 + 8 * rh)], [[0, 1, 2, 3]])
+                _box(MA["exit"], (ax + bx) / 2, (ay + by) / 2, ((bx - ax) / (math.hypot(bx - ax, by - ay) or 1), (by - ay) / (math.hypot(bx - ax, by - ay) or 1)),
+                     (0, 0), 0.35, 0.0, G + 2.45, G + 2.7)                                # lit sign over the tunnel mouth
     # concourse floor from the last row out to the walls, and a glass rail along the top row
     conc = inner.difference(rink.buffer(gap + rows * rd, quad_segs=10))
     _flat_poly(MA["tread"], conc, z_top)
@@ -558,21 +583,31 @@ def _seating(A, MA, c, u, v, G, W_, rink, inner, L, W):
             _box(MA["suite"], *W_(x, s * (y0 + dep)), u, v, sw / 2 - 0.1, 0.1, zs0, zs1)                   # back wall
     # centre-hung video board (four LED faces, dark frame) and catwalk trusses
     bz = G + A.get("board_z", 15.5)
-    _box(MA["dark"], *W_(0, 0), u, v, 3.6, 2.6, bz - 0.3, bz + 4.6)
+    # main box: four big screens (side 8.4 x 4.8 m, end 5.6 x 4.8 m), a top ring and an angled underbelly ring of LEDs,
+    # a black frame and a cap, like a current NBA board
+    BW, BD, BH = 4.4, 3.0, 4.8
+    _box(MA["dark"], *W_(0, 0), u, v, BW, BD, bz - 0.2, bz + BH + 0.2)
     imgs = _board_images(A)
     for s_ in (-1, 1):
-        _quad_uv(imgs["side"], W_(0, s_ * 2.63), (s_ * v[0], s_ * v[1]), 3.3, bz, bz + 4.0)
-        _quad_uv(imgs["end"], W_(s_ * 3.63, 0), (s_ * u[0], s_ * u[1]), 2.3, bz, bz + 4.0)
-    _box(MA["dark"], *W_(0, 0), u, v, 3.4, 2.4, bz - 1.0, bz - 0.3)                                      # under-ring
-    for s_ in (-1, 1):                                                                                     # its LED band
-        _quad_uv(imgs["ribbon"], W_(0, s_ * 2.42), (s_ * v[0], s_ * v[1]), 3.35, bz - 0.95, bz - 0.35)
-        _quad_uv(imgs["ribbon"], W_(s_ * 3.42, 0), (s_ * u[0], s_ * u[1]), 2.35, bz - 0.95, bz - 0.35)
+        _quad_uv(imgs["side"], W_(0, s_ * (BD + 0.02)), (s_ * v[0], s_ * v[1]), BW - 0.15, bz, bz + BH)
+        _quad_uv(imgs["end"], W_(s_ * (BW + 0.02), 0), (s_ * u[0], s_ * u[1]), BD - 0.15, bz, bz + BH)
+        _quad_uv(imgs["ribbon"], W_(0, s_ * (BD + 0.32)), (s_ * v[0], s_ * v[1]), BW + 0.25, bz + BH + 0.3, bz + BH + 0.95)
+        _quad_uv(imgs["ribbon"], W_(s_ * (BW + 0.32), 0), (s_ * u[0], s_ * u[1]), BD + 0.25, bz + BH + 0.3, bz + BH + 0.95)
+    _box(MA["dark"], *W_(0, 0), u, v, BW + 0.3, BD + 0.3, bz + BH + 0.2, bz + BH + 1.05)                  # top ring
+    _box(MA["dark"], *W_(0, 0), u, v, BW - 0.6, BD - 0.6, bz + BH + 1.05, bz + BH + 1.6)                  # cap
+    for s_ in (-1, 1):                                                                                     # underbelly: screens tilted down toward the court
+        for (cx_, cy_), n_, hw_ in ((W_(0, s_ * (BD - 0.45)), (s_ * v[0], s_ * v[1]), BW - 0.5), (W_(s_ * (BW - 0.45), 0), (s_ * u[0], s_ * u[1]), BD - 0.5)):
+            r_ = (-n_[1], n_[0]); a_ = (cx_ - r_[0] * hw_, cy_ - r_[1] * hw_); b_ = (cx_ + r_[0] * hw_, cy_ + r_[1] * hw_)
+            V = [(a_[0] - n_[0] * 0.5, a_[1] - n_[1] * 0.5, bz - 1.4), (b_[0] - n_[0] * 0.5, b_[1] - n_[1] * 0.5, bz - 1.4),
+                 (b_[0] + n_[0] * 0.4, b_[1] + n_[1] * 0.4, bz - 0.2), (a_[0] + n_[0] * 0.4, a_[1] + n_[1] * 0.4, bz - 0.2)]
+            SP.add(imgs["under"], V, [[0, 1, 2, 3]], [[(0, 0), (1, 0), (1, 1), (0, 1)]])
+    _box(MA["dark"], *W_(0, 0), u, v, BW - 1.0, BD - 1.0, bz - 1.45, bz - 0.2)                             # underbelly core
     roof_z = G + A.get("roof_z", 23.6)
     for k in range(-4, 5):
         _box(MA["dark"], *W_(k * 8.0, 0), u, v, 0.25, W / 2 + 20, roof_z - 1.6, roof_z - 1.3)
         _box(MA["dark"], *W_(k * 8.0, 0), u, v, 0.25, W / 2 + 20, roof_z - 0.3, roof_z)
     for s in (-1, 1): _box(MA["rail"], *W_(0, s * 9), u, v, L / 2 + 8, 0.6, roof_z - 2.4, roof_z - 2.3)     # catwalks
-    _cyl(MA["rail"], *W_(0, 0), 0.04, bz + 4.6, roof_z - 1.3, 4)                                         # board hoist
+    _cyl(MA["rail"], *W_(0, 0), 0.04, bz + 6.4, roof_z - 1.3, 4)                                         # board hoist
     # house lights: area lights over the ice and the bowl
     nl = A.get("lights", 12)
     for i in range(nl):
