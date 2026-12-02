@@ -1,7 +1,7 @@
 {
  "key": "huntington",
  "name": "Huntington Center, 500 Jefferson Ave (Lucas County Arena, 2009; HNTB with The Collaborative)",
- "game_name": "[ARENA NAME]",
+ "game_name": "The Glasshouse",
  "_research": "8,000-seat arena opened Oct 2009 (Wikipedia), 82 ft high and joined to the SeaGate Convention Centre (Toledo Blade, Aug 2009). Masonry: about 40,000 sq ft of Prairie Stone at the base and 60,000 sq ft of utility brick above (IMI case study). Main entrance glass-enclosed, at the Huron St / Jefferson Ave corner, shaded by a 900 sq ft green screen (steel mesh with Virginia creeper, ENR), with an outdoor plaza for suite and club patrons above it. Footprint OSM w182059793; heights from the 2016 LiDAR: outer ring parapet 18.5-19.5 m, raised bowl roof 24.2-25 m (a 74 x 67 m rectangle), the lobby wing on the east side 13 m. Brick and stone colours, window rhythm and the curtain-wall mullions are estimates. The Art Tatum statue on the plaza is not modelled (no copying of art). The glass corner is the Huron / Jefferson corner (west in plan), its height from the ring (19-21 m); the east wing at 13 m faces Superior St and the CitiWalk link.",
  "centre": [
   95,
@@ -517,7 +517,7 @@
  ],
  "signs": [
   {
-   "text": "[ARENA NAME]",
+   "text": "THE GLASSHOUSE",
    "x": 42.45,
    "y": -212.48,
    "dir": [
