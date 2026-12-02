@@ -35,6 +35,15 @@ HWALL = {}; HTRIM = {}; HROOF = {}
 WALK = plain_mat("front_walk", "concrete_pavement", (0.8, 0.78, 0.74), 0.85, 0.0, 1.8)
 
 
+try:                                    # Toledo city limits (plan metres): outside them, houses with no county record are post-war
+    import json as _hj
+    from shapely.geometry import shape as _hshape
+    from shapely.prepared import prep as _hprep
+    _HLIM = _hprep(_hshape(_hj.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "source_data", "toledo_city_limits.geojson")))))
+except Exception:
+    _HLIM = None
+
+
 def _era(y): return "old" if y < 1915 else "mid" if y < 1946 else "post" if y < 1980 else "new"
 
 
@@ -203,12 +212,16 @@ def _rect_axes(rect):
     return (cx, cy), (a[0] / la, a[1] / la), (b[0] / lb, b[1] / lb), la / 2, lb / 2
 
 
-def _style(lab, main_shape, two, rnd, want_porch):
+def _style(lab, main_shape, two, rnd, want_porch, era="mid"):
     if lab:
         return {"porch": lab[0], "dormer": lab[1] == "1", "shutters": lab[2] == "1", "roof": lab[3],
                 "awning": lab[4] == "1", "piers": lab[5] == "1"}
     hip = main_shape == "hip"
     r = lambda k: (rnd * (7.13 + k * 3.71)) % 1.0
+    if era in ("post", "new"):          # ranches, split-levels, 70s-90s colonials: a stoop or small portico, shutters common
+        porch = "N" if r(1) < 0.55 else ("P" if r(1) < 0.9 else "F")
+        return {"porch": porch, "dormer": False, "shutters": r(3) < (0.45 if era == "new" else 0.3), "awning": r(4) < 0.04,
+                "piers": False, "roof": "X"}
     if not want_porch: porch = "N" if r(1) < 0.6 else "P"
     elif hip and two: porch = "F" if r(1) < 0.8 else ("E" if r(1) < 0.9 else "P")
     else: porch = "F" if r(1) < 0.55 else ("E" if r(1) < 0.75 else "P")
@@ -221,11 +234,15 @@ def real_house(b, pg, L_, ground):
     key = b["id"]; t = b["tags"]; look = b.get("look", {})
     rnd = (shash(key) % 10007) / 10007.0
     hsh = lambda k: ((shash((key, k)) % 100003) / 100003.0)
-    year = int(float(t.get("c:year") or 0) or 0); era = _era(year) if year > 1700 else "mid"
+    year = int(float(t.get("c:year") or 0) or 0)
+    if year <= 1700 and _HLIM is not None and not _HLIM.contains(pg.centroid):
+        year = 1950 + int(hsh(7) * 46)        # no county record, outside the old city: post-war suburb or township house
+    era = _era(year) if year > 1700 else "mid"
     try: st = float(t.get("c:stories") or 0)
     except ValueError: st = 0.0
     wallk = t.get("c:wall", "")
     kind = {"brick": "brick", "partbrick": "brick", "stone": "stone", "stucco": "stucco", "block": "block", "wood": "wood"}.get(wallk, "vinyl")
+    if not wallk and era in ("post", "new") and hsh(8) < 0.22: kind = "brick"      # brick ranches
     paint = look.get("wall") or ERA_PAINT[era][int(rnd * 997) % 8]
     trim_hex = look.get("trim") or ("#ece9e0" if hsh(1) < 0.8 else "#3a3632")
     wm = wall_mat(kind); tm = TRIM_SH; rm = ROOF_SH
@@ -251,7 +268,7 @@ def real_house(b, pg, L_, ground):
     need = {1: 2.9, 1.3: 3.1, 1.5: 3.6, 2: 5.6, 2.5: 5.9, 3: 8.4}.get(st, 0.0)
     if need and ws[0][2] < need: ws[0][2] = need; ws[0][3] = max(ws[0][3], need + 2.0)
     lab = look.get("lab")
-    st_ = _style(lab, ws[0][4], ws[0][2] > 4.6, rnd, look.get("p", -1) != 0)
+    st_ = _style(lab, ws[0][4], ws[0][2] > 4.6, rnd, look.get("p", -1) != 0, era)
     if st_["roof"] in ("H", "G", "S"):
         rf = {"H": "hip", "G": "gable", "S": "gable"}[st_["roof"]]
         tot = sum(w[1].area for w in ws)
