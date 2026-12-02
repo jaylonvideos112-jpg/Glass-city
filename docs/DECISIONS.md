@@ -41,3 +41,5 @@ Changes to the development bible made by the project owner. The latest explicit 
 - 2026-12-01 (owner): "I want map finished before I bring it into godot": the photoreal map is finished in Blender area by area first; the Godot conversion waits until the whole map is done.
 
 - 2026-12-01 (owner): the Huntington Center (the Fishmen arena) is **The Glasshouse** in the game. Owner also chose: landmark facades that cannot be confirmed from text, aerial and LiDAR are estimated and every guess is noted in the landmark JSON `_research`.
+
+- 2026-12-02 (owner): players on the arena court are skipped for now (the add-on's JERSEY top is a sleeved tee; a sleeveless basketball uniform would need a new outfit). The arena keeps the seated crowd.
