@@ -40,7 +40,9 @@ def _arena_mats(seat):
             "ceiling": plain_mat("ar_ceiling", "", (0.015, 0.015, 0.017), 0.8, 0.2, 1.0),
             "line": plain_mat("ar_line", "", (0.93, 0.93, 0.92), 0.35, 0.0, 1.0),
             "pad": plain_mat("ar_pad", "leather_white", (0.02, 0.06, 0.3), 0.6, 0.0, 0.5, bump=0.5),
-            "rim": plain_mat("ar_rim", "", (0.85, 0.28, 0.04), 0.35, 0.6, 1.0),
+            "rim": plain_mat("ar_rim", "", (0.62, 0.1, 0.005), 0.3, 0.15, 1.0),
+            "rimdark": plain_mat("ar_rimdark", "", (0.04, 0.04, 0.04), 0.5, 0.6, 1.0),
+            "cord": plain_mat("ar_cord", "", (0.93, 0.93, 0.92), 0.85, 0.0, 1.0),
             "bglass": _clear_glass("ar_backboard"),
             "cooler": plain_mat("ar_cooler", "", (0.9, 0.9, 0.88), 0.4, 0.0, 1.0),
             "ball": plain_mat("ar_ball", "leather_white", (0.95, 0.38, 0.1), 0.6, 0.0, 0.15, bump=0.8),
@@ -338,6 +340,29 @@ def _beam(m, p0, p1, side, hw, hh):
     SP.add(m, V, [[0, 1, 2, 3], [4, 7, 6, 5], [0, 4, 5, 1], [1, 5, 6, 2], [2, 6, 7, 3], [3, 7, 4, 0]])
 
 
+def _tube(m, p0, p1, r, n=8):
+    """a round tube from p0 to p1 (3D), n sides, open ends"""
+    dx, dy, dz = p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]; L = math.sqrt(dx * dx + dy * dy + dz * dz)
+    if L < 1e-6: return
+    a = (dx / L, dy / L, dz / L)
+    h = (1.0, 0.0, 0.0) if abs(a[0]) < 0.9 else (0.0, 1.0, 0.0)
+    e1 = (a[1] * h[2] - a[2] * h[1], a[2] * h[0] - a[0] * h[2], a[0] * h[1] - a[1] * h[0]); l1 = math.sqrt(sum(q * q for q in e1)); e1 = tuple(q / l1 for q in e1)
+    e2 = (a[1] * e1[2] - a[2] * e1[1], a[2] * e1[0] - a[0] * e1[2], a[0] * e1[1] - a[1] * e1[0])
+    V = []
+    for p in (p0, p1):
+        for k in range(n):
+            t = 2 * math.pi * k / n; c_, s_ = math.cos(t) * r, math.sin(t) * r
+            V.append((p[0] + e1[0] * c_ + e2[0] * s_, p[1] + e1[1] * c_ + e2[1] * s_, p[2] + e1[2] * c_ + e2[2] * s_))
+    SP.add(m, V, [[k, (k + 1) % n, n + (k + 1) % n, n + k] for k in range(n)])
+
+
+def _knot(m, p, r):
+    """a small knot: an octahedron-ish blob"""
+    x, y, z = p
+    V = [(x + r, y, z), (x - r, y, z), (x, y + r, z), (x, y - r, z), (x, y, z + r * 0.8), (x, y, z - r * 0.8)]
+    SP.add(m, V, [[0, 2, 4], [2, 1, 4], [1, 3, 4], [3, 0, 4], [2, 0, 5], [1, 2, 5], [3, 1, 5], [0, 3, 5]])
+
+
 def _ring(m, cx, cy, z, r, tube, n=24):
     """a torus-like rim: n short tube segments round a circle"""
     for k in range(n):
@@ -380,25 +405,53 @@ def _basket(A, MA, W_, u, v, G, s_, hl):
     _quad_uv(T["clock"], W_(X(board_x - 0.075), 0), (-ex[0], -ex[1]), 0.58, G + gz1 + 0.06, G + gz1 + 0.3)
     _quad_uv(T["clock"], W_(X(board_x + 0.175), 0), ex, 0.58, G + gz1 + 0.06, G + gz1 + 0.3)
     _box(MA["red"], *W_(X(board_x - 0.02), 0), u, v, 0.02, 0.9, G + gz1 + 0.34, G + gz1 + 0.37)          # red light strip
-    # rim: flange plate on the glass, the ring, net hooks
-    _box(MA["rim"], *W_(X(board_x - 0.04), 0), u, v, 0.03, 0.12, G + 3.0, G + 3.12)
-    _beam(MA["rim"], P3(board_x - 0.05, 0, 3.05), P3(bx + 0.23, 0, 3.05), (v[0], v[1]), 0.04, 0.012)
-    cx, cy = W_(X(bx), 0)
-    _ring(MA["rim"], cx, cy, G + 3.05, 0.2286, 0.009)
-    for k in range(12):
-        a = 2 * math.pi * k / 12
-        _box(MA["rim"], cx + 0.23 * math.cos(a), cy + 0.23 * math.sin(a), (math.cos(a), math.sin(a)), (-math.sin(a), math.cos(a)), 0.012, 0.004, G + 3.0, G + 3.05)
-    # net: tapered nylon mesh tube with a slight bulge
-    n = 16; rows_ = [(3.04, 0.226), (2.88, 0.205), (2.72, 0.17), (2.6, 0.15)]
-    V, F, UV = [], [], []
-    for (z_, r_) in rows_:
-        for k in range(n + 1):
-            a = 2 * math.pi * k / n; V.append((cx + r_ * math.cos(a), cy + r_ * math.sin(a), G + z_))
-    for j in range(len(rows_) - 1):
-        for k in range(n):
-            a0 = j * (n + 1) + k; F.append([a0, a0 + 1, a0 + n + 2, a0 + n + 1])
-            UV.append([(k / n * 6, 1 - j / 3), ((k + 1) / n * 6, 1 - j / 3), ((k + 1) / n * 6, 1 - (j + 1) / 3), (k / n * 6, 1 - (j + 1) / 3)])
-    SP.add(T["net"], V, F, UV)
+    # breakaway rim (NBA spec): 18 in inside diameter ring of 5/8 in steel rod, 10 ft up, front of the ring 6 in off the
+    # glass; a bolted mounting plate on the board, the spring-loaded breakaway housing with its cover, two support
+    # braces under the ring, twelve welded net hooks, and a real corded net (12 loops, diamond mesh, tapered)
+    cx, cy = W_(X(bx), 0); zr = G + 3.05; R_in = 0.2286; tr = 0.0079
+    tb = (-ex[0], -ex[1])                                                           # board -> court direction
+    _box(MA["rim"], *W_(X(board_x - 0.018), 0), u, v, 0.008, 0.15, zr - 0.13, zr + 0.06)      # mounting plate
+    for a_ in (-0.1, 0.1):
+        for z_ in (zr - 0.09, zr + 0.02):
+            bx_, by_ = W_(X(board_x - 0.024), a_); _tube(MA["std"], (bx_, by_, z_), (bx_ + tb[0] * 0.012, by_ + tb[1] * 0.012, z_), 0.009, 8)   # bolts
+    _box(MA["rim"], *W_(X(board_x - 0.085), 0), u, v, 0.06, 0.085, zr - 0.075, zr + 0.025)     # breakaway housing
+    _box(MA["rimdark"], *W_(X(board_x - 0.085), 0), u, v, 0.062, 0.06, zr - 0.08, zr - 0.07)    # spring cover seam
+    _box(MA["rim"], *W_(X(board_x - 0.16), 0), u, v, 0.03, 0.06, zr - 0.012, zr + 0.012)       # ring yoke
+    for s_ in (-1, 1):                                                              # support braces under the ring
+        p0 = (*W_(X(board_x - 0.12), s_ * 0.06), zr - 0.07); p1 = (*W_(X(bx + 0.12), s_ * 0.17), zr - tr)
+        _tube(MA["rim"], p0, p1, 0.006, 8)
+    n_ = 48
+    ring = [(cx + (R_in + tr) * math.cos(2 * math.pi * k / n_), cy + (R_in + tr) * math.sin(2 * math.pi * k / n_), zr) for k in range(n_ + 1)]
+    for p0, p1 in zip(ring, ring[1:]): _tube(MA["rim"], p0, p1, tr, 8)
+    hooks = []
+    for k in range(12):                                                             # net hooks: small loops under the ring
+        a = 2 * math.pi * (k + 0.5) / 12; hx, hy = cx + (R_in + tr) * math.cos(a), cy + (R_in + tr) * math.sin(a)
+        ca, sa = math.cos(a), math.sin(a); tx, ty = -sa, ca
+        loop = [(hx + tx * 0.012 * math.cos(t) + ca * 0.004, hy + ty * 0.012 * math.cos(t) + sa * 0.004, zr - tr - 0.012 - 0.012 * math.sin(t)) for t in [math.pi * q / 6 for q in range(7)]]
+        for p0, p1 in zip(loop, loop[1:]): _tube(MA["rim"], p0, p1, 0.0025, 5)
+        hooks.append((hx, hy, zr - tr - 0.02))
+    # the net, NBA pattern: 12 loops on the hooks; from each loop two cords run down and are knotted to the neighbours'
+    # cords, making rows of diamonds that shrink as the net tapers (18 in across at the rim, about 11 in at the bottom,
+    # about 18 in long); seven knot rows, a small knot at every crossing, cords sagging slightly between knots, and
+    # an open bottom: the last row of diamonds hangs as a zigzag of free loops (no hem)
+    levels = [(zr - 0.022, R_in + 0.004), (zr - 0.085, 0.218), (zr - 0.155, 0.203), (zr - 0.23, 0.186), (zr - 0.305, 0.17), (zr - 0.375, 0.156), (zr - 0.44, 0.145), (zr - 0.49, 0.14)]
+    pts = []
+    for j, (z_, r_) in enumerate(levels):
+        off = 0.5 if j % 2 == 0 else 0.0
+        pts.append([(cx + r_ * math.cos(2 * math.pi * (k + off) / 12), cy + r_ * math.sin(2 * math.pi * (k + off) / 12), z_) for k in range(12)])
+    def cord(p, q):                                                     # a cord with a little sag in the middle
+        mid = ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2 - 0.004)
+        _tube(MA["cord"], p, mid, 0.0026, 5); _tube(MA["cord"], mid, q, 0.0026, 5)
+    for k in range(12):                                                 # loops round the hooks down to the first knots
+        hx, hy, hz = hooks[k]; cord((hx, hy, hz + 0.008), pts[0][k])
+    for j in range(len(levels) - 1):
+        for k in range(12):
+            a0 = pts[j][k]
+            if j % 2 == 0: b1, b2 = pts[j + 1][k], pts[j + 1][(k + 1) % 12]
+            else: b1, b2 = pts[j + 1][k], pts[j + 1][(k - 1) % 12]
+            cord(a0, b1); cord(a0, b2)
+    for j in range(1, len(levels) - 1):                                 # knots at every crossing
+        for p in pts[j]: _knot(MA["cord"], p, 0.0065)
 
 
 def build_court(A, MA, c, u, v, G, W_):
