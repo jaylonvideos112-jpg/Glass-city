@@ -1553,7 +1553,7 @@ LM = {k: flat_mat(k, *v) for k, v in {
     "leaf_brown": ((0.22, 0.12, 0.04), 0.8), "leaf_yellow": ((0.45, 0.3, 0.05), 0.8), "bag_black": ((0.012, 0.012, 0.014), 0.25),
     "bag_white": ((0.6, 0.6, 0.58), 0.35), "dumpster_green": ((0.03, 0.12, 0.05), 0.55, 0.3), "dumpster_blue": ((0.02, 0.06, 0.2), 0.55, 0.3),
     "lid_black": ((0.015, 0.015, 0.015), 0.5), "manhole": ((0.04, 0.035, 0.03), 0.5, 0.7), "drain": ((0.02, 0.02, 0.02), 0.5, 0.7),
-    "patch": ((0.085, 0.085, 0.082), 0.8), "puddle": ((0.02, 0.02, 0.02), 0.02), "grime": ((0.03, 0.028, 0.022), 0.6), "stain": ((0.05, 0.045, 0.035), 0.5)}.items()}
+    "patch": ((0.1, 0.1, 0.097), 0.8), "puddle": ((0.02, 0.02, 0.02), 0.02), "grime": ((0.03, 0.028, 0.022), 0.6), "stain": ((0.05, 0.045, 0.035), 0.5)}.items()}
 dirt(LM["dumpster_green"], 2.0, 0.4, 0.7, 0.8, (0.2, 0.1, 0.04)); dirt(LM["dumpster_blue"], 2.0, 0.4, 0.7, 0.8, (0.2, 0.1, 0.04))
 dirt(LM["manhole"], 4.0, 0.4, 0.7, 0.6, (0.15, 0.07, 0.03))
 dirt(LM["patch"], 0.8, 0.5, 0.7, 0.5, (0.02, 0.02, 0.02))
@@ -1729,13 +1729,26 @@ for ax, ay, bx, by, g in GWALL:
         if on_walk(px, py): put(bag_c, px, py, rng.uniform(0, 6.28), "trash_bag", s=rng.uniform(0.8, 1.15)); nbag += 1
 print("dumpsters", nd, "bags out front", nbag)
 
+_RZ_DG = None
+def road_z(x, y):
+    """height of the draped road mesh at x, y (ray cast down onto the "roads" objects); terrain height if missed"""
+    global _RZ_DG
+    if _RZ_DG is None: bpy.context.view_layer.update(); _RZ_DG = bpy.context.evaluated_depsgraph_get()
+    z0 = TZ(x, y)
+    hit, loc, _n, _i, ob, _m = bpy.context.scene.ray_cast(_RZ_DG, (x, y, z0 + 3.0), (0, 0, -1), distance=8.0)
+    while hit and not ob.name.startswith("roads"):
+        hit, loc, _n, _i, ob, _m = bpy.context.scene.ray_cast(_RZ_DG, (x, y, loc.z - 0.001), (0, 0, -1), distance=8.0)
+    return loc.z if hit else z0
+
+
 # road furniture: manholes on the centre lines, storm drains at the curbs with puddles, patched utility cuts
 RB = MB()
 
 
 def disc(m, x, y, r, dz, n=16):
     if not NEAR(x, y): return
-    V = [(x, y, TZ(x, y) + dz)] + [(x + r * math.cos(2 * math.pi * i / n), y + r * math.sin(2 * math.pi * i / n), TZ(x, y) + dz) for i in range(n)]
+    z_ = road_z(x, y) + dz * 0.5          # on the road mesh, not the raw terrain (2026-12-02)
+    V = [(x, y, z_)] + [(x + r * math.cos(2 * math.pi * i / n), y + r * math.sin(2 * math.pi * i / n), z_) for i in range(n)]
     RB.add(m, V, [[0, i + 1, (i + 1) % n + 1] for i in range(n)])
 
 
@@ -1743,7 +1756,7 @@ def rect(m, x, y, a, hx, hy, dz):
     if not NEAR(x, y): return
     ca, sa = math.cos(a), math.sin(a)
     V = [(x + ca * u - sa * v, y + sa * u + ca * v) for u, v in ((-hx, -hy), (hx, -hy), (hx, hy), (-hx, hy))]
-    RB.add(m, [(px, py, TZ(px, py) + dz) for px, py in V], [[0, 1, 2, 3]])
+    RB.add(m, [(px, py, road_z(px, py) + dz * 0.5) for px, py in V], [[0, 1, 2, 3]])
 
 
 nm = ndr = 0
@@ -1763,8 +1776,12 @@ for ls, w, hw in named:
             aa = a + rng.choice((0, math.pi / 2)); hx_, hy_ = rng.uniform(0.6, 3.0), rng.uniform(0.5, 1.5)
             ca, sa = math.cos(aa), math.sin(aa)
             pq = Polygon([(px + ca * u - sa * v, py + sa * u + ca * v) for u, v in ((-hx_, -hy_), (hx_, -hy_), (hx_, hy_), (-hx_, hy_))]).intersection(roads.buffer(-0.4))
-            for qq in polys(pq):
-                for t in tris(qq): RB.add(LM["patch"], [(x, y, TZ(x, y) + 0.012) for x, y in t], [[0, 1, 2]])
+            for qq in polys(pq):     # cut on a 1 m grid and laid on the road mesh itself (the road drape is 16 m
+                bx0, by0, bx1, by1 = qq.bounds   # triangles, so terrain heights left patches floating or buried)
+                for gx in np.arange(math.floor(bx0), bx1, 1.0):
+                    for gy in np.arange(math.floor(by0), by1, 1.0):
+                        for q3 in polys(qq.intersection(sbox(gx, gy, gx + 1, gy + 1))):
+                            for t in tris(q3): RB.add(LM["patch"], [(x, y, road_z(x, y) + 0.006) for x, y in t], [[0, 1, 2]])
         d += rng.uniform(20, 70)
 for pgk in polys(roads):
     ring = pgk.exterior; Lr = ring.length; d = rng.uniform(0, 30)

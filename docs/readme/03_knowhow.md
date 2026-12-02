@@ -71,6 +71,7 @@
 - **Vertex bloat** (217M verts): trim boxes were about 50% of it. Trim now uses faces-only boxes (`cbox(..., trim=True)`) and one downspout per gutter. Now about 186M verts.
 
 ### Terrain
+- **Decals on roads:** the road drape is 16 m triangles, so anything placed at `TZ(x, y) + dz` floats or sinks on curved ground (a 3 m utility patch read as a black slab). Use `road_z(x, y)` (ray cast onto the roads mesh) for road decals.
 - **Shores are not lawns (2026-12-02):** the LiDAR ground runs smoothly into the hydro-flattened lake, so a plain drape gives grass slopes into the water. Real Toledo shores are riprap or seawall; shore.py armours big water. Keep stones on the terrain (`TZ` on land, a shallow shelf in the water), not on an interpolated slope, or they sink into the bank.
 - **Units:** the DEM is uint16 cm above 150 m on a 4 m grid in 500 m tiles (`lidar/dem/<cx>_<cy>.npz`, 125×125, row 0 = north). Game datum = 176 m; water = 174.4 m (game y −1.6).
 - **Placement:** buildings sit level at their lowest footprint ground point.

@@ -7,7 +7,8 @@ meets the water on a grass slope. The shore is armoured with quarried limestone 
 the lawns simply ran down into the water.
 
 What it builds, along every shore of a big water body (lake or river reach over 15 ha in the cell; small ponds keep their
-natural banks; skipped within 2.5 km of downtown, where the Maumee has docks and walls built by the landmark code):
+natural banks; skipped within 2.5 km of downtown, where the Maumee has docks and walls built by the landmark code; only where houses or roads
+are within about 60 m, so wooded islands and marsh keep their natural edge):
   * a stone bed (gray_rocks texture) from 4 m out in the water to 2.6 m up the bank, following the LiDAR ground on
     land, so gaps show stone; no grass is grown on it (SHORE_BAND, cut from the lawn by build_downtown);
   * angular armour stones (jittered 12-vertex blocks, 6 variants) in staggered rows across the slope, dry pale grey above
@@ -44,6 +45,7 @@ def build_shore():
     if not big: return 0
     land_bad = _sh_prep(roads.buffer(0.6).union(foot.buffer(0.4)))
     WP_ = _sh_prep(water)
+    DEV_ = _sh_prep(foot.buffer(60).union(roads.buffer(40)))   # developed shore only: wooded islands and marsh stay natural
     rocks, F = _shore_rock_variants()
     m_dry = plain_mat("riprap_dry", "gray_rocks", (0.92, 0.9, 0.86), 0.85, 0.0, 1.4)
     m_wet = plain_mat("riprap_wet", "gray_rocks", (0.42, 0.44, 0.36), 0.35, 0.0, 1.4)
@@ -62,7 +64,7 @@ def build_shore():
                     tx, ty = b.x - a.x, b.y - a.y; tl = math.hypot(tx, ty) or 1; tx, ty = tx / tl, ty / tl
                     nx, ny = -ty, tx                                     # pick the normal that points onto land
                     if WP_.contains(Point(pt.x + nx * 2, pt.y + ny * 2)): nx, ny = -nx, -ny
-                    if math.hypot(pt.x, pt.y) < 2500: prev = None; continue
+                    if math.hypot(pt.x, pt.y) < 2500 or not DEV_.contains(Point(pt.x + nx * 8, pt.y + ny * 8)): prev = None; continue
                     def zat(x, y, d):                                     # stone bed height: terrain on land, a shelf in the water
                         return (WATER_Z - 0.3 - 0.3 * abs(d)) if d < 0 else max(WATER_Z + 0.1, TZ(x, y) + 0.05)
                     pts_ = [(pt.x + nx * d, pt.y + ny * d, d) for d in (-4.0, -1.5, 0.0, 1.3, 2.6)]

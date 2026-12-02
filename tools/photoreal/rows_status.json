@@ -949,8 +949,8 @@
   "pools": 0,
   "previews": false,
   "row": 2,
-  "trees": 2662,
-  "water_polys": 0,
+  "trees": 2615,
+  "water_polys": 1,
   "with_wings": 742
  },
  "r02_c+04": {
@@ -967,8 +967,8 @@
   "pools": 0,
   "previews": false,
   "row": 2,
-  "trees": 2108,
-  "water_polys": 0,
+  "trees": 2035,
+  "water_polys": 1,
   "with_wings": 841
  },
  "r02_c+05": {
@@ -1004,7 +1004,7 @@
   "previews": false,
   "row": 2,
   "trees": 0,
-  "water_polys": 0,
+  "water_polys": 1,
   "with_wings": 0
  },
  "r02_c+07": {
@@ -1022,7 +1022,7 @@
   "previews": false,
   "row": 2,
   "trees": 0,
-  "water_polys": 0,
+  "water_polys": 1,
   "with_wings": 0
  },
  "r02_c+08": {
@@ -1040,7 +1040,7 @@
   "previews": false,
   "row": 2,
   "trees": 0,
-  "water_polys": 0,
+  "water_polys": 1,
   "with_wings": 0
  },
  "r02_c+09": {
@@ -1057,8 +1057,8 @@
   "pools": 0,
   "previews": false,
   "row": 2,
-  "trees": 4,
-  "water_polys": 2,
+  "trees": 1,
+  "water_polys": 3,
   "with_wings": 0
  },
  "r02_c+10": {
@@ -1075,8 +1075,8 @@
   "pools": 0,
   "previews": false,
   "row": 2,
-  "trees": 3,
-  "water_polys": 0,
+  "trees": 0,
+  "water_polys": 1,
   "with_wings": 0
  },
  "r02_c+11": {
@@ -1094,7 +1094,7 @@
   "previews": false,
   "row": 2,
   "trees": 0,
-  "water_polys": 0,
+  "water_polys": 1,
   "with_wings": 0
  },
  "r02_c+12": {
@@ -1112,7 +1112,7 @@
   "previews": false,
   "row": 2,
   "trees": 0,
-  "water_polys": 0,
+  "water_polys": 1,
   "with_wings": 0
  },
  "r02_c+13": {
@@ -1130,7 +1130,7 @@
   "previews": false,
   "row": 2,
   "trees": 0,
-  "water_polys": 0,
+  "water_polys": 1,
   "with_wings": 0
  },
  "r02_c+14": {
@@ -1148,7 +1148,7 @@
   "previews": false,
   "row": 2,
   "trees": 0,
-  "water_polys": 0,
+  "water_polys": 1,
   "with_wings": 0
  },
  "r02_c+15": {
@@ -1166,7 +1166,7 @@
   "previews": false,
   "row": 2,
   "trees": 0,
-  "water_polys": 0,
+  "water_polys": 1,
   "with_wings": 0
  },
  "r02_c+16": {
@@ -1184,7 +1184,7 @@
   "previews": false,
   "row": 2,
   "trees": 0,
-  "water_polys": 0,
+  "water_polys": 1,
   "with_wings": 0
  },
  "r02_c+17": {
@@ -1202,7 +1202,7 @@
   "previews": false,
   "row": 2,
   "trees": 0,
-  "water_polys": 0,
+  "water_polys": 1,
   "with_wings": 0
  },
  "r02_c+18": {
@@ -1220,7 +1220,7 @@
   "previews": false,
   "row": 2,
   "trees": 0,
-  "water_polys": 0,
+  "water_polys": 1,
   "with_wings": 0
  },
  "r02_c+19": {
@@ -1238,7 +1238,7 @@
   "previews": false,
   "row": 2,
   "trees": 0,
-  "water_polys": 0,
+  "water_polys": 1,
   "with_wings": 0
  },
  "r02_c+20": {
@@ -1256,7 +1256,7 @@
   "previews": false,
   "row": 2,
   "trees": 0,
-  "water_polys": 0,
+  "water_polys": 1,
   "with_wings": 0
  },
  "r02_c+21": {
@@ -1274,7 +1274,7 @@
   "previews": false,
   "row": 2,
   "trees": 0,
-  "water_polys": 0,
+  "water_polys": 1,
   "with_wings": 0
  },
  "r02_c+22": {
@@ -1292,7 +1292,7 @@
   "previews": false,
   "row": 2,
   "trees": 0,
-  "water_polys": 0,
+  "water_polys": 1,
   "with_wings": 0
  },
  "r02_c-01": {
@@ -1762,5 +1762,293 @@
   "trees": 1879,
   "water_polys": 2,
   "with_wings": 81
+ },
+ "r03_c-10": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -10000.0,
+   5520.2,
+   -9000.0,
+   6495.8
+  ],
+  "buildings": 349,
+  "col": -10,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 3,
+  "trees": 7020,
+  "water_polys": 1,
+  "with_wings": 337
+ },
+ "r03_c-11": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -11000.0,
+   5520.2,
+   -10000.0,
+   6495.8
+  ],
+  "buildings": 533,
+  "col": -11,
+  "date": "2026-12-02",
+  "pools": 1,
+  "previews": false,
+  "row": 3,
+  "trees": 6165,
+  "water_polys": 0,
+  "with_wings": 514
+ },
+ "r03_c-12": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -12000.0,
+   5520.2,
+   -11000.0,
+   6495.8
+  ],
+  "buildings": 174,
+  "col": -12,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 3,
+  "trees": 8870,
+  "water_polys": 2,
+  "with_wings": 147
+ },
+ "r03_c-13": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -13000.0,
+   5520.2,
+   -12000.0,
+   6495.8
+  ],
+  "buildings": 185,
+  "col": -13,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 3,
+  "trees": 6758,
+  "water_polys": 6,
+  "with_wings": 178
+ },
+ "r03_c-14": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -14000.0,
+   5520.2,
+   -13000.0,
+   6495.8
+  ],
+  "buildings": 337,
+  "col": -14,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 3,
+  "trees": 5635,
+  "water_polys": 1,
+  "with_wings": 291
+ },
+ "r03_c-15": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -15000.0,
+   5520.2,
+   -14000.0,
+   6495.8
+  ],
+  "buildings": 497,
+  "col": -15,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 3,
+  "trees": 7438,
+  "water_polys": 1,
+  "with_wings": 483
+ },
+ "r03_c-16": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -16000.0,
+   5520.2,
+   -15000.0,
+   6495.8
+  ],
+  "buildings": 488,
+  "col": -16,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 3,
+  "trees": 6232,
+  "water_polys": 4,
+  "with_wings": 488
+ },
+ "r03_c-17": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -17000.0,
+   5520.2,
+   -16000.0,
+   6495.8
+  ],
+  "buildings": 276,
+  "col": -17,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 3,
+  "trees": 6718,
+  "water_polys": 2,
+  "with_wings": 272
+ },
+ "r03_c-18": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -18000.0,
+   5520.2,
+   -17000.0,
+   6495.8
+  ],
+  "buildings": 58,
+  "col": -18,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 3,
+  "trees": 3913,
+  "water_polys": 7,
+  "with_wings": 32
+ },
+ "r03_c-19": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -19000.0,
+   5520.2,
+   -18000.0,
+   6495.8
+  ],
+  "buildings": 279,
+  "col": -19,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 3,
+  "trees": 881,
+  "water_polys": 17,
+  "with_wings": 125
+ },
+ "r03_c-21": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -21000.0,
+   5520.2,
+   -20000.0,
+   6495.8
+  ],
+  "buildings": 70,
+  "col": -21,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 3,
+  "trees": 4779,
+  "water_polys": 14,
+  "with_wings": 48
+ },
+ "r03_c-22": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -22000.0,
+   5520.2,
+   -21000.0,
+   6495.8
+  ],
+  "buildings": 18,
+  "col": -22,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 3,
+  "trees": 1808,
+  "water_polys": 5,
+  "with_wings": 16
+ },
+ "r03_c-23": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -23000.0,
+   5520.2,
+   -22000.0,
+   6495.8
+  ],
+  "buildings": 13,
+  "col": -23,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 3,
+  "trees": 166,
+  "water_polys": 2,
+  "with_wings": 12
+ },
+ "r03_c-24": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -24000.0,
+   5520.2,
+   -23000.0,
+   6495.8
+  ],
+  "buildings": 6,
+  "col": -24,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 3,
+  "trees": 1097,
+  "water_polys": 5,
+  "with_wings": 6
+ },
+ "r03_c-25": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -25000.0,
+   5520.2,
+   -24000.0,
+   6495.8
+  ],
+  "buildings": 2,
+  "col": -25,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 3,
+  "trees": 101,
+  "water_polys": 1,
+  "with_wings": 2
+ },
+ "r03_c-26": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -26000.0,
+   5520.2,
+   -25000.0,
+   6495.8
+  ],
+  "buildings": 16,
+  "col": -26,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 3,
+  "trees": 205,
+  "water_polys": 2,
+  "with_wings": 15
  }
 }
