@@ -520,7 +520,7 @@ for cx, cy, crop, ang in CSP["fields"]:
     if not area.intersects(sq): continue
     g = sq.intersection(area).difference(_block)
     if g.is_empty or g.area < 400: continue
-    NOGRASS.append(g); drape("cs_field", g, crop_mat(crop, ang), "ground", dz=0.07); nf += 1
+    NOGRASS.append(g); drape("cs_field", g, crop_mat(crop, ang), "ground", dz=0.07); nf += 1; CS_FIELDS.append((g, crop, ang))
 
 # transmission lines: lattice towers and three pairs of sagging conductors
 def _tower(x, y, ang):

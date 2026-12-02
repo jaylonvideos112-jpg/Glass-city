@@ -282,6 +282,7 @@ for it in [i for i in ITEMS if i["k"] == "farmstead"]:
         x, y = it["x"] + d * math.cos(a), it["y"] + d * math.sin(a)
         c = chunk_of(x, y)
         if c in FC and ok(x, y, 30, 10):
+            if rng.random() < 0.6 and FC[c][2] not in ("hay", "wheat", "fallow"): continue   # bales only on cut hay / wheat ground
             if rng.random() < 0.6: add("bales", x, y, FC[c][3], 30, n=rng.randint(6, 22), kind=rng.choice(["round", "round", "square"]))
             else: add("tractor", x, y, FC[c][3] + rng.choice([0, math.pi]), 10, col=rng.choice(["green", "red", "red", "blue"]))
 

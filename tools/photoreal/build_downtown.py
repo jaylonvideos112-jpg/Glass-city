@@ -1854,6 +1854,8 @@ if CAMS and OPT.get("grass", "1") != "0":
                     put(rng.choice(tufts), x, y, rng.uniform(0, 6.28), "grass_tuft", col="grass3d", s=rng.uniform(0.6, 0.9), z=TZ(x, y) + 0.1)
     print("grass blades ~", nb_)
 
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "crops3d.py")).read())       # 3D crops in the fields near the cameras
+
 # ------------------------------------------------------------------ sky, sun, save, render
 w = bpy.data.worlds.new("sky"); SC.world = w; w.use_nodes = True
 env = w.node_tree.nodes.new("ShaderNodeTexEnvironment")
