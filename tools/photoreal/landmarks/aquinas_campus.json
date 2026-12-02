@@ -1,0 +1,173 @@
+{
+ "key": "aquinas",
+ "name": "St. Thomas Aquinas school, 1430 Idaho St (1923)",
+ "game_name": "[ST. THOMAS AQUINAS SCHOOL]",
+ "_research": "Replica notes: two-storey buff tapestry brick school, Prairie style, big grouped classroom windows framed in white, white belt and sill courses, low hipped red clay-tile roof with deep eaves, a tall brick chimney, a plain flat-roofed brick gym behind. School taken as OSM w1365650079 (11.5 m LiDAR) and the gym as w1365650080 (7 m); which footprint is which is inferred from the notes. Game name pending.",
+ "centre": [
+  2312,
+  -1665
+ ],
+ "replaces_buildings": [
+  "w1365650079",
+  "w1365650080"
+ ],
+ "replaces_replicas": [
+  "w8000149502"
+ ],
+ "blocks": [
+  {
+   "name": "school: buff brick, grouped white-framed windows, hipped clay-tile roof",
+   "poly": [
+    [
+     2329.94,
+     -1635.48
+    ],
+    [
+     2330.43,
+     -1660.85
+    ],
+    [
+     2320.0,
+     -1661.05
+    ],
+    [
+     2319.96,
+     -1659.24
+    ],
+    [
+     2304.89,
+     -1659.54
+    ],
+    [
+     2304.93,
+     -1661.05
+    ],
+    [
+     2294.71,
+     -1661.25
+    ],
+    [
+     2294.21,
+     -1636.08
+    ],
+    [
+     2304.43,
+     -1635.88
+    ],
+    [
+     2304.45,
+     -1637.29
+    ],
+    [
+     2319.71,
+     -1636.99
+    ],
+    [
+     2319.68,
+     -1635.68
+    ]
+   ],
+   "h": 8.6,
+   "floor": 4.3,
+   "wall": {
+    "tex": "brick_wall_003",
+    "tint": [
+     1.05,
+     0.88,
+     0.66
+    ],
+    "size": 2.0
+   },
+   "base": {
+    "h": 0.9,
+    "wall": {
+     "tex": "concrete_wall_008",
+     "tint": [
+      0.9,
+      0.88,
+      0.84
+     ],
+     "size": 2.0
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.6,
+    "u": [
+     0.1,
+     0.9
+    ],
+    "v": [
+     0.25,
+     0.82
+    ]
+   },
+   "parapet": 0.0,
+   "bands": [
+    0.9,
+    4.3
+   ],
+   "band_tint": [
+    0.95,
+    0.94,
+    0.9
+   ],
+   "roof": {
+    "type": "hip",
+    "rise": 2.6,
+    "axis": [
+     1.0,
+     0.019
+    ],
+    "color": "#9a4a30"
+   }
+  },
+  {
+   "name": "gym: plain flat-roofed brick",
+   "poly": [
+    [
+     2299.0,
+     -1702.03
+    ],
+    [
+     2298.55,
+     -1682.94
+    ],
+    [
+     2329.31,
+     -1682.2
+    ],
+    [
+     2329.77,
+     -1701.28
+    ]
+   ],
+   "h": 7.0,
+   "floor": 7.0,
+   "wall": {
+    "tex": "brick_wall_003",
+    "tint": [
+     1.05,
+     0.88,
+     0.66
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "ribbon",
+    "bay": 3.0,
+    "v": [
+     0.65,
+     0.85
+    ]
+   },
+   "parapet": 0.6,
+   "cap": "#cfc6b4",
+   "roof": {
+    "type": "flat",
+    "rtu": 1,
+    "color": "#6a6763"
+   }
+  }
+ ]
+}

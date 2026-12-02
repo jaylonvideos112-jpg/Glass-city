@@ -1,0 +1,115 @@
+{
+ "key": "eastgate",
+ "name": "Eastwood Theater, 815 E Broadway St (1919): EASTGATE in the game (owner's name, 2026-11-21)",
+ "game_name": "EASTGATE",
+ "_research": "Replica notes: neighbourhood movie house, a two-storey painted brick front (repainted light grey) with five tall round-arched windows, a pressed-metal parapet with a raised centre, a projecting marquee over the entrance (yellow, red EASTGATE letters, white letter boards on its ends), a long plain brick auditorium behind. 2016 LiDAR 7.4-10.1 m.",
+ "centre": [
+  1876,
+  -1893
+ ],
+ "replaces_buildings": [
+  "w761332296"
+ ],
+ "replaces_replicas": [
+  "w8000119498"
+ ],
+ "blocks": [
+  {
+   "name": "auditorium and grey-painted front",
+   "poly": [
+    [
+     1858.17,
+     -1885.94
+    ],
+    [
+     1859.24,
+     -1885.99
+    ],
+    [
+     1885.52,
+     -1885.27
+    ],
+    [
+     1894.27,
+     -1885.08
+    ],
+    [
+     1894.62,
+     -1899.76
+    ],
+    [
+     1879.8,
+     -1900.1
+    ],
+    [
+     1858.52,
+     -1900.61
+    ]
+   ],
+   "h": 9.0,
+   "floor": 4.5,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.78,
+     0.78,
+     0.78
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "arcade": {
+    "w": 1.4,
+    "h": 3.2,
+    "spacing": 2.6,
+    "minlen": 9,
+    "z": 4.2
+   },
+   "parapet": 1.4,
+   "cap": "#d8d8d4",
+   "bands": [
+    4.0
+   ],
+   "band_tint": [
+    0.92,
+    0.92,
+    0.9
+   ],
+   "roof": {
+    "type": "flat",
+    "rtu": 2,
+    "color": "#5d5955"
+   }
+  }
+ ],
+ "entrances": [
+  {
+   "x": 1858.35,
+   "y": -1893.28,
+   "dir": [
+    -1.0,
+    -0.024
+   ],
+   "w": 5.0,
+   "h": 3.0,
+   "canopy": 3.0
+  }
+ ],
+ "signs": [
+  {
+   "text": "EASTGATE",
+   "x": 1855.44,
+   "y": -1893.34,
+   "dir": [
+    -1.0,
+    -0.024
+   ],
+   "w": 7.0,
+   "z": 3.4,
+   "fg": "#c81e1e",
+   "bg": "#f2c425"
+  }
+ ]
+}

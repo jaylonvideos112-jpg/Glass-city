@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Memorial UCC, the EASTGATE theater and St. Thomas Aquinas school by hand.
 * St. Louis Catholic and Euclid UMC by hand.
 * St. Mark's Lutheran and Salem UMC by hand; church spires as true pyramids.
 * Hungarian Club and Birmingham Branch Library by hand.

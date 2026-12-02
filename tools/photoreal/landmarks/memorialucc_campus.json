@@ -1,0 +1,160 @@
+{
+ "key": "memorialucc",
+ "name": "Memorial United Church of Christ, 367 Plymouth St (1921, 1960s wing)",
+ "game_name": "[MEMORIAL UCC]",
+ "_research": "Replica notes: grey rock-faced limestone church with steep gabled fronts, tall narrow mullioned windows and a gabled entrance, joined to a 1960s wing of aqua glass curtain wall with a limestone-framed entry bay and a cross. 2016 LiDAR: walls about 8 m, gable peaks 12.8 m. The split between the stone church and the glass wing within the single OSM footprint is estimated (half and half along its length). Game name pending.",
+ "centre": [
+  2150,
+  -1000
+ ],
+ "replaces_buildings": [
+  "w634367765"
+ ],
+ "replaces_replicas": [
+  "w8000146620"
+ ],
+ "blocks": [
+  {
+   "name": "stone church: rock-faced grey limestone, steep gables",
+   "poly": [
+    [
+     2137.75,
+     -984.39
+    ],
+    [
+     2163.41,
+     -983.91
+    ],
+    [
+     2163.78,
+     -1000.28
+    ],
+    [
+     2138.06,
+     -1000.28
+    ]
+   ],
+   "h": 8.0,
+   "floor": 8.0,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     0.82,
+     0.82,
+     0.8
+    ],
+    "size": 1.8
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 2.2,
+    "u": [
+     0.4,
+     0.6
+    ],
+    "v": [
+     0.12,
+     0.88
+    ]
+   },
+   "parapet": 0.0,
+   "roof": {
+    "type": "gable",
+    "rise": 4.8,
+    "axis": [
+     -0.02,
+     1.0
+    ],
+    "color": "#45484d"
+   }
+  },
+  {
+   "name": "1960s wing: aqua glass curtain wall, limestone entry frame",
+   "poly": [
+    [
+     2138.06,
+     -1000.38
+    ],
+    [
+     2163.78,
+     -1000.38
+    ],
+    [
+     2163.78,
+     -1000.38
+    ],
+    [
+     2163.94,
+     -1007.42
+    ],
+    [
+     2155.42,
+     -1007.59
+    ],
+    [
+     2155.38,
+     -1005.86
+    ],
+    [
+     2152.71,
+     -1005.92
+    ],
+    [
+     2153.0,
+     -1020.72
+    ],
+    [
+     2138.47,
+     -1021.01
+    ]
+   ],
+   "h": 7.0,
+   "floor": 3.5,
+   "wall": {
+    "tex": "concrete_wall_008",
+    "tint": [
+     0.5,
+     0.7,
+     0.68
+    ],
+    "size": 2.0
+   },
+   "base": {
+    "h": 0.6,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.82,
+      0.82,
+      0.8
+     ],
+     "size": 1.8
+    }
+   },
+   "windows": {
+    "style": "curtain",
+    "bay": 1.4
+   },
+   "parapet": 0.6,
+   "cap": "#cfcfcc",
+   "roof": {
+    "type": "flat",
+    "rtu": 1,
+    "color": "#7a7a76"
+   }
+  }
+ ],
+ "entrances": [
+  {
+   "x": 2138.11,
+   "y": -1002.7,
+   "dir": [
+    -1.0,
+    -0.02
+   ],
+   "w": 2.6,
+   "h": 3.2,
+   "canopy": 1.2
+  }
+ ]
+}
