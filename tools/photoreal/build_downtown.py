@@ -1413,21 +1413,41 @@ for st in STOPS:
     if on_walk(cx, cy): put(can_c, cx, cy, rng.uniform(0, 6.28), "litter_bin")
 print("FARTA stops", nst, "shelters", nsh)
 
-# trees: LiDAR positions and heights; three species models mixed; sidewalk trees get a cast-iron grate
+# trees: LiDAR positions, heights and crown widths. Ohio mix (owner: "make everything photo real"): procedural maples,
+# oaks and elms / ashes, spruces and white pines for the yard and windbreak conifers (narrow tall crowns), all grown
+# in broadleaf.py; Poly Haven tree_small_02 for some small trees; sidewalk trees get a cast-iron grate
 TT = json.load(open(os.path.join(WORK, "lidar", "trees.json")))["trees"]
-TT = TT + [(t[0], t[1], t[2], t[2] * 0.5) for t in globals().get("CS_TREES", [])]   # countryside tree lines, woodlots, yards
-species = [gltf_coll(n) for n in ("tree_small_02", "island_tree_02")
-           if os.path.exists(os.path.join(ASSET, n, n + ".gltf"))]
+TT = TT + [(t[0], t[1], t[2], t[2] * 0.8) for t in globals().get("CS_TREES", [])]   # countryside tree lines, woodlots, yards
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "broadleaf.py")).read())     # BROADLEAF variants
+small_tree = gltf_coll("tree_small_02") if os.path.exists(os.path.join(ASSET, "tree_small_02", "tree_small_02.gltf")) else None
+conifers = [(c_, th_) for c_, th_, k_ in CONIFERS]       # procedural spruces and white pines (Poly Haven's are 7-17 M tris)
+BL_KIND = {}
+for c_, th_, wr_, k_ in BROADLEAF: BL_KIND.setdefault(k_, []).append((c_, th_, wr_))
+
+
+def pick_tree(x, y, h, d):
+    """(collection, model height, xy stretch) for a LiDAR crown"""
+    r = shash((round(x), round(y))) % 100; r2 = shash((round(y), round(x), 7)) % 100
+    ratio = d / max(h, 0.1)
+    if conifers and (r < 8 or (h > 7 and ratio < 0.5 and r < 45)):
+        c_, th_ = conifers[r2 % len(conifers)]; return c_, th_, 1.0
+    if small_tree and h < 5.5 and r < 50: return small_tree[0], small_tree[1], 1.0
+    kind = "maple" if r2 < 45 else "oak" if r2 < 70 else "elm"
+    if kind == "oak" and h < 6: kind = "maple"
+    c_, th_, wr_ = min(BL_KIND[kind], key=lambda v: abs(v[2] - ratio) + 0.02 * ((r + v[1] * 10) % 3))
+    return c_, th_, max(0.8, min(1.25, ratio / wr_)) if d > 0 else 1.0
+
+
 nt = ng = 0
 for x, y, h, d in TT:
     if not (X0 <= x <= X1 and Y0 <= y <= Y1): continue
     if FOOT_P.contains(Point(x, y)) or WATER_P.contains(Point(x, y)) or ROADS_P.contains(Point(x, y)): continue
     if globals().get("CS_FOOT_P") and CS_FOOT_P.contains(Point(x, y)): continue
     if any(sf_.contains(Point(x, y)) for sf_ in STADIUM_FOOT): continue          # LiDAR "trees" on stands / light towers
-    c, th = species[shash((round(x), round(y))) % len(species)]
+    c, th, sw = pick_tree(x, y, h, d)
     s = max(0.35, min(2.8, h / th))
     if not clear_of_cams(x, y, 3.5): continue
-    put(c, x, y, rng.uniform(0, 6.28), "tree", col="trees", s=s, z=TZ(x, y) + 0.05); nt += 1
+    e_ = put(c, x, y, rng.uniform(0, 6.28), "tree", col="trees", s=s, z=TZ(x, y) + 0.05); e_.scale = (s * sw, s * sw, s); nt += 1
     if SIDE_P.contains(Point(x, y)):
         put(grate, x, y, math.atan2(*reversed((1, 0))), "grate", col="street", z=TZ(x, y) + 0.16); ng += 1
 print("trees", nt, "grates", ng)

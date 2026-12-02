@@ -57,3 +57,5 @@ Changes to the development bible made by the project owner. The latest explicit 
 - 2026-12-02 (owner): "I need them at the level of handmade ones in city" and "From now on, every model you make has to be a photorealistic one": no blockout models anywhere. Every new model gets real detail (frames, trim, boards, ribs, hardware, wear), built at the level of the hand-made city houses (`houses.py` with its 3D house parts) or better. Countryside farmhouses use the city house builder itself.
 
 - 2026-12-02 (owner): the photoreal pass now goes **row by row, north to south** over 30 map rows ("start at the top of the map and go down from there making everything photo real, study the land, I want this to look like real life as close as we can make it").
+
+- 2026-12-02: trees are grown procedurally (broadleaf.py), not Poly Haven models: Poly Haven has no Midwest shade trees, island_tree_02 reads tropical, and its conifers are 7-17 million triangles each (out of memory in the build).

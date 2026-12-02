@@ -18,7 +18,7 @@ The cell folder (GCWORK/rows/NAME) keeps area.json (the studied build input) and
 aerial are deleted once studied (disk), and any cell is re-studied with one command. Progress and counts per cell go to
 tools/photoreal/rows_status.json (committed).
 
-usage: python3 tools/photoreal/row_cell.py ROW COL [GCWORK=/home/claude/gcwork] [--no-render]
+usage: python3 tools/photoreal/row_cell.py ROW COL [GCWORK=/home/claude/gcwork] [--no-render] [--render-only] [--keep]
        COL is the 1 km column index (x from COL*1000 to COL*1000+1000)."""
 import sys, os, json, math, pickle, subprocess, glob, random, struct, zlib, time
 import numpy as np, cv2
@@ -46,6 +46,43 @@ for f_ in ("lidar/water.pkl", "lidar/downtown_exact.pkl"):
     if not os.path.exists(os.path.join(GCW, f_)): pickle.dump([] if "water" in f_ else {}, open(os.path.join(GCW, f_), "wb"))
 T0 = time.time()
 def log(*a): print("[%s %4.0fs]" % (NAME, time.time() - T0), *a, flush=True)
+
+
+# ---------------------------------------------------------------- 10: previews (also: --render-only, from the saved area.json)
+def previews(roads, gz_at, gmed):
+    rr = random.Random(ROW * 1000 + COL)
+    named = [r_ for r_ in roads if r_["tags"].get("highway") in ("residential", "tertiary", "secondary", "unclassified", "primary") and len(r_["pts"]) > 1]
+    cams = []
+    for k in range(3):
+        if not named: break
+        r_ = rr.choice(named); pts = r_["pts"]; i = rr.randrange(len(pts) - 1)
+        (ax, ay), (bx_, by_) = pts[i], pts[i + 1]
+        if not (X0 + 60 < ax < X1 - 60 and Y0 + 60 < ay < Y1 - 60): continue
+        L = math.hypot(bx_ - ax, by_ - ay) or 1; ux, uy = (bx_ - ax) / L, (by_ - ay) / L
+        gz = gz_at(ax, ay)
+        cams.append("%.1f,%.1f,%.1f:%.1f,%.1f,%.1f" % (ax - uy * 4, ay + ux * 4, gz + 1.7, ax + ux * 60, ay + uy * 60, gz + 2.0))
+    cx_, cy_ = (X0 + X1) / 2, (Y0 + Y1) / 2
+    cams.append("%.1f,%.1f,%.1f:%.1f,%.1f,%.1f" % (cx_ - 380, cy_ - 380, gmed + 220, cx_, cy_, gmed))
+    outs = [os.path.join(CD, "view_%d.png" % k) for k in range(len(cams))]
+    env = dict(os.environ, GC_NO_CROWD="1")
+    subprocess.run(["/home/claude/bpyenv/bin/python", os.path.join(HERE, "build_downtown.py"), "--", os.path.join(CD, "area.json"), GCW,
+                    os.path.join(CD, "tmp.blend"), "render=" + ";".join(outs), "cam=" + ";".join(cams), "lens=32", "res=960x540", "samples=24"],
+                   env=env, stdout=open(os.path.join(CD, "build.log"), "w"), stderr=subprocess.STDOUT, timeout=6000)
+    for f in glob.glob(os.path.join(CD, "tmp*.blend*")): os.remove(f)
+    log("views", sum(os.path.exists(o) for o in outs), "of", len(outs))
+    for f in glob.glob(os.path.join(CD, "view_*.png")):
+        cv2.imwrite(f[:-4] + ".jpg", cv2.imread(f), [cv2.IMWRITE_JPEG_QUALITY, 85]); os.remove(f)
+
+
+if "--render-only" in sys.argv:                          # re-render a studied cell after builder changes
+    A_ = json.load(open(os.path.join(CD, "area.json")))
+    def dem_z(x, y):
+        ci, cj = math.floor(x / 4.0 - 0.5), math.floor(y / 4.0 - 0.5)
+        f = os.path.join(GCW, "lidar", "dem", "%d_%d.npz" % (ci // 125, cj // 125))
+        if not os.path.exists(f): return 0.0
+        return float(np.load(f)["h"][124 - cj % 125, ci % 125]) / 100.0 + 150.0 - DATUM
+    previews(A_["roads"], dem_z, dem_z((X0 + X1) / 2, (Y0 + Y1) / 2))
+    sys.exit(0)
 
 
 # ---------------------------------------------------------------- 1-2: fetch
@@ -301,32 +338,9 @@ json.dump({"cell": NAME, "bbox": [X0, Y0, X1, Y1],
           open(os.path.join(CD, "study.json"), "w"), separators=(",", ":"))
 log("study saved")
 
-# ---------------------------------------------------------------- 10: previews
-if RENDER:
-    rr = random.Random(ROW * 1000 + COL)
-    named = [r_ for r_ in D["roads"] if r_["tags"].get("highway") in ("residential", "tertiary", "secondary", "unclassified", "primary") and len(r_["pts"]) > 1]
-    cams = []
-    for k in range(3):
-        if not named: break
-        r_ = rr.choice(named); pts = r_["pts"]; i = rr.randrange(len(pts) - 1)
-        (ax, ay), (bx_, by_) = pts[i], pts[i + 1]
-        if not (X0 + 60 < ax < X1 - 60 and Y0 + 60 < ay < Y1 - 60): continue
-        L = math.hypot(bx_ - ax, by_ - ay) or 1; ux, uy = (bx_ - ax) / L, (by_ - ay) / L
-        gz = float(gf[ij(ax, ay)]) - DATUM
-        cams.append("%.1f,%.1f,%.1f:%.1f,%.1f,%.1f" % (ax - uy * 4, ay + ux * 4, gz + 1.7, ax + ux * 60, ay + uy * 60, gz + 2.0))
-    cx_, cy_ = (X0 + X1) / 2, (Y0 + Y1) / 2; gz = float(np.nanmedian(gf)) - DATUM
-    cams.append("%.1f,%.1f,%.1f:%.1f,%.1f,%.1f" % (cx_ - 380, cy_ - 380, gz + 220, cx_, cy_, gz))
-    outs = [os.path.join(CD, "view_%d.png" % k) for k in range(len(cams))]
-    env = dict(os.environ, GC_NO_CROWD="1")
-    subprocess.run(["/home/claude/bpyenv/bin/python", os.path.join(HERE, "build_downtown.py"), "--", os.path.join(CD, "area.json"), GCW,
-                    os.path.join(CD, "tmp.blend"), "render=" + ";".join(outs), "cam=" + ";".join(cams), "lens=32", "res=960x540", "samples=24"],
-                   env=env, stdout=open(os.path.join(CD, "build.log"), "w"), stderr=subprocess.STDOUT, timeout=6000)
-    for f in glob.glob(os.path.join(CD, "tmp*.blend*")): os.remove(f)
-    log("views", sum(os.path.exists(o) for o in outs), "of", len(outs))
+if RENDER: previews(D["roads"], lambda x, y: float(gf[ij(x, y)]) - DATUM, float(np.nanmedian(gf)) - DATUM)
 for f in ("hag.npz", "ov.jpg", "ov_grid.jpg", "nodes.json", "ept.json"):
     if os.path.exists(os.path.join(CD, f)) and "--keep" not in sys.argv: os.remove(os.path.join(CD, f))
-for f in glob.glob(os.path.join(CD, "view_*.png")):
-    cv2.imwrite(f[:-4] + ".jpg", cv2.imread(f), [cv2.IMWRITE_JPEG_QUALITY, 85]); os.remove(f)
 SP = os.path.join(HERE, "rows_status.json"); ST = json.load(open(SP)) if os.path.exists(SP) else {}
 ST[NAME] = {"row": ROW, "col": COL, "bbox": [X0, round(Y0, 1), X1, round(Y1, 1)], "buildings": nb, "with_wings": nw, "added_from_lidar": added,
             "trees": len(trees), "pools": npool, "water_polys": len(wpolys), "previews": RENDER, "date": time.strftime("%Y-%m-%d")}
