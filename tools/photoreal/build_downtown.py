@@ -531,6 +531,7 @@ GWALL = []      # ground-floor wall segments (graffiti, bags against the wall)
 
 
 NPITCH = [0]
+SILO_FAC = None
 
 
 def hip_roof(B, p, z, rise, r):
@@ -552,13 +553,13 @@ def hip_roof(B, p, z, rise, r):
           [[0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7], [3, 2, 1, 0]])      # fascia and soffit
 
 
-def building(key, tiers, ground, shop=True, pitch=0.0):
+def building(key, tiers, ground, shop=True, pitch=0.0, fac=None):
     """tiers: [(z0_above_ground, z1_above_ground, polygon)]; ground = base z; pitch > 0: a shingled hip roof of that
     rise over the footprint's rectangle instead of the flat roof, parapet and rooftop units (apartments, condos)"""
     B = MB()
     top = max(t[1] for t in tiers)
     area_ = max(t[2].area for t in tiers)
-    fm = facade_for(key, top, area_, shop)
+    fm = fac or facade_for(key, top, area_, shop)
     r = random.Random(shash(key) & 0xffffffff)
     for z0, z1, pg in tiers:
         for p in polys(shapely.geometry.polygon.orient(pg.buffer(0), 1.0)):
@@ -629,6 +630,7 @@ def house_mat(r):
 
 
 SHINGLE = plain_mat("shingles", "grey_roof_01", (0.55, 0.53, 0.52), 0.9, 0.0, 3.0)
+SILO_FAC = plain_mat("silo_concrete", "concrete_wall_008", (0.8, 0.78, 0.73), 0.85, 0.0, 4.0)
 SHINGLE_B = plain_mat("shingles_brown", "grey_roof_01", (0.5, 0.38, 0.3), 0.9, 0.0, 3.0)
 TRIM = plain_mat("trim", "", (0.78, 0.78, 0.75), 0.6, 0.0, 1.0)
 FOUND = plain_mat("foundation", "concrete_wall_008", (0.6, 0.58, 0.55), 0.9, 0.0, 1.5)
@@ -850,6 +852,9 @@ for b in D["buildings"]:
                 or tg.get("amenity") in ("restaurant", "fast_food", "bar", "cafe", "pharmacy", "bank") or CORE_T.contains(pg.centroid))
         if tg.get("building") in ("apartments", "residential", "school", "church", "industrial", "warehouse", "hospital") or luc[:1] in ("5", "3", "6"):
             shop = bool(luc[:1] == "4" or tg.get("shop"))
+        # grain elevators / silo banks: a scalloped outline of many arcs and tall (no windows, bare stained concrete)
+        if h > 18 and len(b["ring"]) > 60 and pg.length > 1.12 * pg.convex_hull.length:
+            building(b["id"], [(0.0, h, pg)], ground, False, fac=SILO_FAC); BLOCKS.append(pg); foot_all.append(pg); nb += 1; continue
         eave_ = float(L_.get("eave", h))   # LiDAR shows a pitched roof (apartments, condos, offices outside the core)
         if not shop and 3.0 < eave_ < 12 and h - eave_ > 1.2 and not CORE_T.contains(pg.centroid) and pg.area < 4000 \
                 and pg.area / max(1.0, pg.minimum_rotated_rectangle.area) > 0.8:
