@@ -53,3 +53,5 @@ Changes to the development bible made by the project owner. The latest explicit 
 - 2026-12-02 (owner): Pythian Castle is just **the Castle** (no name), the Toledo Club = **The Glass City Club**, the Hylant (LOF) Building = **Glassmaker Tower**.
 
 - 2026-12-02 (owner): the bare land stays bare but gets dressed so it does not look empty: farms, ponds, abandoned barns, landfills, junkyards, old trailers and shacks, grain elevators, wind turbines and power lines, hay bales and tractors, tree lines and woodlots, gravel pits, billboards and roadside stands. **None of it inside the Toledo city limits.** Billboards carry generic ads only (no business names).
+
+- 2026-12-02 (owner): "I need them at the level of handmade ones in city" and "From now on, every model you make has to be a photorealistic one": no blockout models anywhere. Every new model gets real detail (frames, trim, boards, ribs, hardware, wear), built at the level of the hand-made city houses (`houses.py` with its 3D house parts) or better. Countryside farmhouses use the city house builder itself.

@@ -23,7 +23,7 @@ def _cm(name, tex, tint, rough=0.85, metal=0.0, size=2.0):
 
 M_SIDING = {c: _cm("siding_" + c, "exterior_wall_cladding", t, 0.8, 0.0, 1.6) for c, t in
             (("white", (0.95, 0.94, 0.9)), ("cream", (0.95, 0.88, 0.72)), ("grey", (0.7, 0.72, 0.72)), ("yellow", (0.95, 0.85, 0.55)), ("blue", (0.62, 0.7, 0.8)))}
-M_BARN = {"red": _cm("barn_red", "plywood", (0.5, 0.06, 0.045), 0.85, 0.0, 1.6), "white": _cm("barn_white", "plywood", (0.92, 0.9, 0.85), 0.85, 0.0, 1.6),
+M_BARN = {"red": _cm("barn_red", "beige_wall_001", (0.62, 0.09, 0.07), 0.85, 0.0, 2.0), "white": _cm("barn_white", "beige_wall_001", (1.0, 1.0, 0.97), 0.85, 0.0, 2.0),
           "grey": _cm("barn_grey", "wood_planks_grey", (0.75, 0.72, 0.68), 0.9, 0.0, 2.0)}
 M_OLDWOOD = _cm("oldwood", "wood_planks_grey", (0.62, 0.58, 0.52), 0.95, 0.0, 2.0)
 M_TRIM = _cm("trim", "", (0.92, 0.92, 0.9), 0.7)
@@ -495,6 +495,7 @@ def gravelpit(it):
     CS_FOOT.append(base.buffer(5))
 
 
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "countryside_models.py")).read())   # detailed farm models (override the simple ones above)
 KINDS = {"farmstead": (farmstead, 50), "abandoned_barn": (abandoned_barn, 16), "trailer": (trailer, 12), "shack": (shack, 6),
          "junkyard": (junkyard, 40), "gas_station": (gas_station, 14), "elevator": (elevator, 25), "stand": (stand, 4),
          "billboard": (billboard, 6), "pond": (pond, 10), "bales": (bales, 10), "tractor": (tractor, 4), "turbine": (turbine, 8),
