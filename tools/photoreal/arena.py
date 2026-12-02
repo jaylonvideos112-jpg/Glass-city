@@ -34,13 +34,44 @@ def _arena_mats(seat):
             "dark": plain_mat("ar_dark", "", (0.04, 0.04, 0.045), 0.6, 0.3, 1.0),
             "suite": plain_mat("ar_suite", "", (0.55, 0.5, 0.44), 0.8, 0.0, 1.0),
             "led": _led_mat(),
-            "maple": plain_mat("ar_maple", "laminate_floor_02", (1.05, 0.86, 0.6), 0.16, 0.0, 1.6),
-            "paint": plain_mat("ar_paint", "laminate_floor_02", (0.03, 0.1, 0.55), 0.35, 0.0, 2.2),
+            "maple": _uv_mat("ar_maple", "laminate_floor_02", (1.08, 0.88, 0.6), 0.35, 0.5, coat=0.5),
+            "paint": _uv_mat("ar_paint", "laminate_floor_02", (0.035, 0.11, 0.6), 0.4, 0.5, coat=0.5),
+            "liner": plain_mat("ar_liner", "concrete_block_wall", (0.62, 0.62, 0.6), 0.85, 0.0, 2.0),
+            "ceiling": plain_mat("ar_ceiling", "", (0.015, 0.015, 0.017), 0.8, 0.2, 1.0),
             "line": plain_mat("ar_line", "", (0.93, 0.93, 0.92), 0.35, 0.0, 1.0),
             "pad": plain_mat("ar_pad", "", (0.01, 0.04, 0.2), 0.7, 0.0, 1.0),
             "rim": plain_mat("ar_rim", "", (0.85, 0.28, 0.04), 0.35, 0.6, 1.0),
             "bglass": glass("ar_backboard", (0.75, 0.8, 0.82), 0.01),
             "chair": plain_mat("ar_chair", "", (0.03, 0.05, 0.12), 0.55, 0.0, 1.0)}
+
+
+def _uv_mat(name, tex, tint, rough_k, bump=0.6, coat=0.0):
+    """textured material read through the mesh UVs (planks follow the court), roughness map scaled by rough_k"""
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt_ = m.node_tree; b = nt_.nodes["Principled BSDF"]
+    col, rs, nrm = surface(nt_, tex, tint, 1.0, 0.5, 0.0, uv=True, bump=bump)
+    mul = nt_.nodes.new("ShaderNodeMath"); mul.operation = "MULTIPLY"; mul.inputs[1].default_value = rough_k
+    nt_.links.new(rs, mul.inputs[0]); nt_.links.new(mul.outputs[0], b.inputs["Roughness"])
+    nt_.links.new(col, b.inputs["Base Color"])
+    if nrm: nt_.links.new(nrm, b.inputs["Normal"])
+    if coat: b.inputs["Coat Weight"].default_value = coat; b.inputs["Coat Roughness"].default_value = 0.05
+    return m
+
+
+def _img_emit(name, path, strength=1.2):
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt_ = m.node_tree; b = nt_.nodes["Principled BSDF"]
+    tx = nt_.nodes.new("ShaderNodeTexImage"); tx.image = bpy.data.images.load(path)
+    nt_.links.new(tx.outputs["Color"], b.inputs["Base Color"]); nt_.links.new(tx.outputs["Color"], b.inputs["Emission Color"])
+    b.inputs["Emission Strength"].default_value = strength; b.inputs["Roughness"].default_value = 0.4
+    return m
+
+
+def _flat_poly_uv(m, geom, z, c, u, v, scale):
+    for p in polys(geom):
+        for t in tris(p):
+            (ax, ay), (bx, by), (cx_, cy_) = t
+            if (bx - ax) * (cy_ - ay) - (by - ay) * (cx_ - ax) < 0: t = [t[0], t[2], t[1]]
+            UV = [(((x - c[0]) * u[0] + (y - c[1]) * u[1]) / scale, ((x - c[0]) * v[0] + (y - c[1]) * v[1]) / scale) for x, y in t]
+            SP.add(m, [(x, y, z) for x, y in t], [[0, 1, 2]], [UV])
 
 
 def _led_mat():
@@ -106,6 +137,49 @@ def _line_geom(g, w=0.05):
     return g.buffer(w / 2, cap_style="flat") if g.geom_type in ("LineString", "MultiLineString", "LinearRing") else (g.exterior.buffer(w / 2) if hasattr(g, "exterior") else g.buffer(w / 2))
 
 
+def _quad_uv(m, p, n, hw, z0, z1):
+    """a picture quad centred on p facing outward normal n (reads the right way round from the front)"""
+    r = (-n[1], n[0]); a = (p[0] - r[0] * hw, p[1] - r[1] * hw); b = (p[0] + r[0] * hw, p[1] + r[1] * hw)
+    SP.add(m, [(a[0], a[1], z0), (b[0], b[1], z0), (b[0], b[1], z1), (a[0], a[1], z1)], [[0, 1, 2, 3]], [[(0, 0), (1, 0), (1, 1), (0, 1)]])
+
+
+_BOARD = {}
+
+
+def _board_images(A):
+    """the video board and ribbon pictures: team logo, a pre-game score line, game-night messages (no sponsors:
+    real or made-up brand names are the owner's to pick)"""
+    if _BOARD: return _BOARD
+    from PIL import Image as _I, ImageDraw as _D, ImageFont as _F
+    out = os.path.join(WORK, "photoreal", "signs"); os.makedirs(out, exist_ok=True)
+    fb = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    lp = os.path.join(REPO, "assets", "logos", A.get("logo", "glasscity_fishmen.png"))
+    logo = _I.open(lp).convert("RGBA") if os.path.exists(lp) else None
+    def board(w, h, path):
+        im = _I.new("RGB", (w, h), (4, 10, 30)); d = _D.Draw(im)
+        for y in range(h): d.line([(0, y), (w, y)], fill=(4 + y * 14 // h, 12 + y * 30 // h, 40 + y * 60 // h))
+        if logo:
+            L_ = logo.resize((int(h * 0.55), int(h * 0.55))); im.paste(L_, ((w - L_.width) // 2, int(h * 0.06)), L_)
+        f1 = _F.truetype(fb, int(h * 0.11)); f2 = _F.truetype(fb, int(h * 0.16))
+        d.rectangle([0, int(h * 0.66), w, h], fill=(2, 6, 18))
+        d.text((w * 0.22, h * 0.7), "FISHMEN", font=f1, fill=(235, 240, 250), anchor="ma")
+        d.text((w * 0.78, h * 0.7), "VISITORS", font=f1, fill=(235, 240, 250), anchor="ma")
+        d.text((w * 0.22, h * 0.82), "0", font=f2, fill=(255, 200, 40), anchor="ma")
+        d.text((w * 0.78, h * 0.82), "0", font=f2, fill=(255, 200, 40), anchor="ma")
+        d.text((w * 0.5, h * 0.74), "1ST", font=f1, fill=(200, 210, 230), anchor="ma")
+        d.text((w * 0.5, h * 0.86), "12:00", font=f1, fill=(255, 80, 60), anchor="ma")
+        im.save(path); return path
+    def ribbon(path):
+        w, h = 1800, 200; im = _I.new("RGB", (w, h), (8, 30, 110)); d = _D.Draw(im); f = _F.truetype(fb, 96)
+        d.text((40, h / 2), "LET'S GO FISH", font=f, fill=(240, 244, 255), anchor="lm")
+        d.text((w - 40, h / 2), "GLASS CITY", font=f, fill=(190, 200, 215), anchor="rm")
+        im.save(path); return path
+    _BOARD["side"] = _img_emit("ar_board_side", board(1320, 800, os.path.join(out, "arena_board_side.png")), 1.6)
+    _BOARD["end"] = _img_emit("ar_board_end", board(920, 800, os.path.join(out, "arena_board_end.png")), 1.6)
+    _BOARD["ribbon"] = _img_emit("ar_ribbon", ribbon(os.path.join(out, "arena_ribbon.png")), 1.4)
+    return _BOARD
+
+
 def build_court(A, MA, c, u, v, G, W_):
     """basketball floor (the Fishmen's): maple hardwood with a royal-blue apron and keys, white lines (NBA sizes: 94 x 50 ft,
     16 ft lane, 23 ft 9 in arc, 22 ft corners), the team logo at centre court, stanchion baskets with glass backboards,
@@ -114,15 +188,15 @@ def build_court(A, MA, c, u, v, G, W_):
     P_ = lambda pts: _AP([W_(a, b) for a, b in pts])
     rect = lambda x0, y0, x1, y1: P_([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])
     floor = rect(-hl - 4.0, -hw - 4.0, hl + 4.0, hw + 4.0)
-    _flat_poly(MA["maple"], floor, G + 0.08)
+    _flat_poly_uv(MA["maple"], floor, G + 0.08, c, u, v, 3.0)
     apron = floor.difference(rect(-hl, -hw, hl, hw))
-    _flat_poly(MA["paint"], apron, G + 0.085)
+    _flat_poly_uv(MA["paint"], apron, G + 0.085, c, u, v, 3.0)
     lines = [rect(-hl, -hw, hl, hw).exterior, _AL([W_(0, -hw), W_(0, hw)]), _APt(*W_(0, 0)).buffer(1.83, quad_segs=24).exterior,
              _APt(*W_(0, 0)).buffer(0.61, quad_segs=16).exterior]
     for s_ in (-1, 1):
         bx = s_ * (hl - 1.575)                                   # basket centre 5 ft 3 in from the baseline
         key = rect(s_ * hl, -2.44, s_ * (hl - 5.79), 2.44)
-        _flat_poly(MA["paint"], key, G + 0.087)
+        _flat_poly_uv(MA["paint"], key, G + 0.087, c, u, v, 3.0)
         lines.append(key.exterior)
         lines.append(_APt(*W_(s_ * (hl - 5.79), 0)).buffer(1.83, quad_segs=24).exterior.intersection(rect(s_ * (hl - 5.79), -3, s_ * (hl - 5.79 - 2), 3)))
         arc = _APt(*W_(bx, 0)).buffer(7.24, quad_segs=48).exterior.intersection(rect(s_ * (hl - 4.27), -6.71, -s_ * 2, 6.71))
@@ -288,12 +362,14 @@ def _seating(A, MA, c, u, v, G, W_, rink, inner, L, W):
     # centre-hung video board (four LED faces, dark frame) and catwalk trusses
     bz = G + A.get("board_z", 15.5)
     _box(MA["dark"], *W_(0, 0), u, v, 3.6, 2.6, bz - 0.3, bz + 4.6)
-    for s in (-1, 1):
-        a_, b_ = W_(-3.3, s * 2.62), W_(3.3, s * 2.62)
-        SP.add(MA["led"], [(a_[0], a_[1], bz), (b_[0], b_[1], bz), (b_[0], b_[1], bz + 4.0), (a_[0], a_[1], bz + 4.0)][::(1 if s > 0 else -1)], [[0, 1, 2, 3]])
-        a_, b_ = W_(s * 3.62, -2.3), W_(s * 3.62, 2.3)
-        SP.add(MA["led"], [(a_[0], a_[1], bz), (b_[0], b_[1], bz), (b_[0], b_[1], bz + 4.0), (a_[0], a_[1], bz + 4.0)][::(-1 if s > 0 else 1)], [[0, 1, 2, 3]])
-    _box(MA["led"], *W_(0, 0), u, v, 3.4, 2.4, bz - 1.0, bz - 0.3)                                       # under-ring
+    imgs = _board_images(A)
+    for s_ in (-1, 1):
+        _quad_uv(imgs["side"], W_(0, s_ * 2.63), (s_ * v[0], s_ * v[1]), 3.3, bz, bz + 4.0)
+        _quad_uv(imgs["end"], W_(s_ * 3.63, 0), (s_ * u[0], s_ * u[1]), 2.3, bz, bz + 4.0)
+    _box(MA["dark"], *W_(0, 0), u, v, 3.4, 2.4, bz - 1.0, bz - 0.3)                                      # under-ring
+    for s_ in (-1, 1):                                                                                     # its LED band
+        _quad_uv(imgs["ribbon"], W_(0, s_ * 2.42), (s_ * v[0], s_ * v[1]), 3.35, bz - 0.95, bz - 0.35)
+        _quad_uv(imgs["ribbon"], W_(s_ * 3.42, 0), (s_ * u[0], s_ * u[1]), 2.35, bz - 0.95, bz - 0.35)
     roof_z = G + A.get("roof_z", 23.6)
     for k in range(-4, 5):
         _box(MA["dark"], *W_(k * 8.0, 0), u, v, 0.25, W / 2 + 20, roof_z - 1.6, roof_z - 1.3)
@@ -314,8 +390,21 @@ def _seating(A, MA, c, u, v, G, W_, rink, inner, L, W):
             lo = bpy.data.objects.new("arena_fill", ld); lo.location = (lx, ly, roof_z - 2.5); bpy.context.scene.collection.objects.link(lo)
     # LED ribbon board along the fascia below the suites
     rb = rink.buffer(gap + rows * rd + 0.15, quad_segs=10).exterior.intersection(inner)
+    rib = _board_images(A)["ribbon"]
     for ln in getattr(rb, "geoms", [rb]):
-        if ln.geom_type == "LineString" and ln.length > 2: _wall_line(MA["led"], list(ln.coords)[::-1], z_top + 2.0, z_top + 2.9)
+        if ln.geom_type == "LineString" and ln.length > 2:
+            P_ = list(ln.coords)[::-1]; acc = 0.0
+            for (ax, ay), (bx, by) in zip(P_, P_[1:]):
+                dl = math.hypot(bx - ax, by - ay)
+                SP.add(rib, [(ax, ay, z_top + 2.0), (bx, by, z_top + 2.0), (bx, by, z_top + 2.9), (ax, ay, z_top + 2.9)], [[0, 1, 2, 3]],
+                       [[(acc / 7.2, 0), ((acc + dl) / 7.2, 0), ((acc + dl) / 7.2, 1), (acc / 7.2, 1)]])
+                acc += dl
+    # inner liner wall (painted block) all round, and the black ceiling deck under the roofs
+    for p in polys(inner): _wall_line(MA["liner"], list(p.exterior.coords), G - 0.1, G + A.get("liner_h", 18.8))
+    for cl in A.get("ceiling", []):
+        g = _AP(cl["poly"]).buffer(0)
+        if cl.get("minus"): g = g.difference(_AP(cl["minus"]).buffer(0))
+        _flat_poly(MA["ceiling"], g, G + cl["z"])
     print("arena bowl rows", rows, "top", round(z_top - G, 1))
 
 
