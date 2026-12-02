@@ -1,7 +1,7 @@
 {
  "key": "tma",
  "name": "Toledo Museum of Art, 2445 Monroe St (Green Building 1912, wings 1926 and 1933), with the Glass Pavilion (SANAA, 2006) and UT's Center for the Visual Arts (Frank Gehry, 1992)",
- "game_name": "[ART MUSEUM]",
+ "game_name": "Museum of Fine Glass & Art",
  "_research": "White Vermont marble, Greek Ionic of the Periclean period, 200 ft frontage, a granite and marble terrace in front (1912 inaugural catalogue); a 16-column Ionic facade (grokipedia) up a grand staircase; wings of 1926 and 1933 in the same classical style; the Peristyle concert hall (1933) in the east wing. Footprint OSM w233893958, 13-14.5 m in the 2016 LiDAR; the copper-clad clerestory band and skylights over the galleries from the 0.12 m aerial. Glass Pavilion (OSM r10581471) one storey, 4.8 m, curved glass walls under a flat white roof. Center for the Visual Arts (OSM w25589623), 13 m, lead-coated copper and brick. Column spacing, the plain (no pediment) entablature, steps and the marble tone are estimates. Sculptures in the sculpture garden are not modelled (no copying of art). Game names to be picked by the owner.",
  "centre": [
   -1770,

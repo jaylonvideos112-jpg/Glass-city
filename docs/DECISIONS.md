@@ -44,4 +44,6 @@ Changes to the development bible made by the project owner. The latest explicit 
 
 - 2026-12-02 (owner): players on the arena court are skipped for now (the add-on's JERSEY top is a sleeved tee; a sleeveless basketball uniform would need a new outfit). The arena keeps the seated crowd.
 
-- 2026-12-02 (owner): parody names: Tony Packo's = **Tommy Paprika's**, Hollywood Casino = **Silver Screen Casino**, Owens Corning HQ = **Pinkwool HQ**. The Toledo Museum of Art name is still open (owner turned down Glass City / Maumee / Libbey Museum of Art and wants different options).
+- 2026-12-02 (owner): parody names: Tony Packo's = **Tommy Paprika's**, Hollywood Casino = **Silver Screen Casino**, Owens Corning HQ = **Pinkwool HQ**. The Toledo Museum of Art is the **Museum of Fine Glass & Art** (picked from a second set of options).
+
+- 2026-12-02 (owner): more names: The Blade (newspaper) = **The Glass City Razor**, Savage Arena = **The Flight Deck**, Imagination Station = **The Big Idea Factory**.

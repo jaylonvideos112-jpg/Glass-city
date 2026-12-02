@@ -1,7 +1,7 @@
 {
  "key": "imagination",
  "name": "Imagination Station science center, 1 Discovery Way",
- "game_name": "[SCIENCE CENTER]",
+ "game_name": "The Big Idea Factory",
  "_research": "Replica notes: the former COSI building re-skinned in 2022, perforated silver metal screen panels over the upper level, dark grey brick and floor-to-ceiling glass at street level. OSM w189303388, LiDAR 9-17 m. The diagonal perforation pattern is approximated by the metal sheet texture. Game name pending.",
  "replicas": [
   "w189303388"
