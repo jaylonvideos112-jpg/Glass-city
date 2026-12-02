@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Row-by-row photoreal pass: row_cell.py studies each 1 km cell (LiDAR terrain, measured buildings and roofs, aerial roof colours, tree crowns, water); row 1 done. Streets: crosswalks only at arterials, no centre line on residential streets, fewer parked cars and less litter in the suburbs.
 * 3D crops near the cameras: corn (young or grown), soybeans, wheat, hay, weeds; bales only on hay / wheat ground.
 * Countryside detail pass 3: ponds, landfills, gravel pits, wind turbines, hay bales.
 * Countryside detail pass 2: car hulks, tractors, dump trucks, dozers, loaders, gas stations, stands, billboards, elevators, lattice towers.

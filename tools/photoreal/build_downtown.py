@@ -1013,14 +1013,23 @@ for r in D["roads"]:
     named.append((ls, w, hw))
     if r["tags"].get("oneway") == "yes":
         if w >= 12: strip(PB, MAT_PAINT_W, ls, 0, 0.12, 3.0, 9.0)
-    else:
+    elif hw not in ("residential", "unclassified"):       # side streets carry no centre line (real Toledo / suburbs)
         strip(PB, MAT_PAINT_Y, ls, 0.12, 0.1); strip(PB, MAT_PAINT_Y, ls, -0.12, 0.1)
         if w >= 14: strip(PB, MAT_PAINT_W, ls, w / 4, 0.12, 3.0, 9.0); strip(PB, MAT_PAINT_W, ls, -w / 4, 0.12, 3.0, 9.0)
-# crosswalks: ladder stripes across every approach of each intersection of two through streets
+# suburbs vs the city: painted crosswalks, curbside parking and litter follow the real pattern (owner, 2026-12-02:
+# "look like real life as close as we can"): marked crosswalks only where an arterial meets another through street,
+# fewer cars at the curb and far less litter outside the Toledo city limits
+from shapely.geometry import shape as _shape
+_LIM = prep(_shape(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "source_data", "toledo_city_limits.geojson")))))
+def in_city(x, y): return _LIM.contains(Point(x, y))
+ART = ("primary", "secondary", "trunk", "primary_link", "secondary_link")
+# crosswalks: ladder stripes across the approaches of intersections of an arterial with another through street
 xs = set(); XP = []
 for i, (a, wa, _) in enumerate(named):
     for b, wb_, _ in named[i + 1:]:
         if not a.intersects(b): continue
+        _ha = [h_ for l_, w_, h_ in named if l_ is a][0]; _hb = [h_ for l_, w_, h_ in named if l_ is b][0]
+        if not (_ha in ART or _hb in ART or (_ha == "tertiary" and _hb == "tertiary") or sbox(-150, -520, 520, 470).intersects(a.intersection(b))): continue
         for pt in getattr(a.intersection(b), "geoms", [a.intersection(b)]):
             if pt.geom_type != "Point": continue
             k = (round(pt.x / 6), round(pt.y / 6))
@@ -1338,7 +1347,7 @@ for ls, w, hw in named:
             while d < line.length:
                 pt = line.interpolate(d)
                 busy = any(Point(pt).distance(o) < (wo / 2 + 9) for o, wo, _ in named if o is not ls and o.distance(pt) < 40)
-                if rng.random() < 0.55 and not busy and NEAR_HOMES is not None and NEAR_HOMES.contains(pt) and clear_of_cams(pt.x, pt.y, 6.0) and not STOP_Z.contains(pt) and Point(pt).within(roads) and not Point(pt).within(water):
+                if rng.random() < (0.55 if (hw not in ('residential', 'unclassified') or CORE_P.contains(pt)) else (0.3 if in_city(pt.x, pt.y) else 0.08)) and not busy and NEAR_HOMES is not None and NEAR_HOMES.contains(pt) and clear_of_cams(pt.x, pt.y, 6.0) and not STOP_Z.contains(pt) and Point(pt).within(roads) and not Point(pt).within(water):
                     c, rot0, L, _ = rng.choices(fleet, weights=[q[3] for q in fleet])[0]
                     q = line.interpolate(min(line.length, d + 1)); ang = math.atan2(q.y - pt.y, q.x - pt.x)
                     e = bpy.data.objects.new("car", None); e.instance_type = "COLLECTION"; e.instance_collection = c
@@ -1557,6 +1566,7 @@ def lflat(m, x, y, a, hx, hy, z, curl=0.01):
 
 
 def litter(x, y, z, kind=None):
+    if not in_city(x, y) and rng.random() < 0.85: return              # suburbs are kept far cleaner
     if not NEAR(x, y): return
     a = rng.uniform(0, 6.28)
     k = kind or rng.choices(["paper", "news", "cup", "can", "bottle", "butt", "leaf", "bag", "wrapper"],

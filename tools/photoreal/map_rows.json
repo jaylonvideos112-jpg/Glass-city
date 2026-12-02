@@ -1,0 +1,7 @@
+{
+ "_about": "The 30 map rows for the row-by-row photoreal pass (owner, 2026-12-02), north (1) to south (30), plan metres. Row k spans y from north-(k-1)*band down to north-k*band; columns are 1 km (x from COL*1000).",
+ "north": 8447.0,
+ "south": -20821.0,
+ "band": 975.6,
+ "rows": 30
+}
