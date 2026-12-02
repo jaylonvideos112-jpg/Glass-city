@@ -500,3 +500,263 @@ def elevator(it):
 
 def hulk(F, a, b, z, rot, r):
     car_hulk(F, a, b, z, rot, r)
+
+
+# ---------------------------------------------------------------- ponds, landfills, gravel pits, turbines, bales in detail
+M_MUD = _cm("mud", "brown_mud_02", (0.6, 0.5, 0.4), 0.6, 0.0, 2.0)
+M_REED = _cm("reed", "", (0.32, 0.36, 0.14), 0.8)
+M_REEDHEAD = _cm("reedhead", "", (0.25, 0.14, 0.06), 0.8)
+M_ROCK = _cm("rock", "rocks_ground_02", (0.8, 0.78, 0.74), 0.9, 0.0, 2.0)
+M_PITWALL = _cm("pitwall", "rocky_gravel", (0.9, 0.84, 0.74), 0.95, 0.0, 3.0)
+M_SAND = _cm("sandpile", "gravel_stones", (1.0, 0.92, 0.78), 0.95, 0.0, 1.5)
+M_STONE = _cm("stonepile", "gravel", (0.85, 0.85, 0.85), 0.95, 0.0, 1.2)
+M_WRAP = _cm("balewrap", "", (0.92, 0.92, 0.9), 0.35)
+M_GULLY = _cm("gully", "dirt", (0.7, 0.62, 0.5), 0.95, 0.0, 2.0)
+
+
+def _see_through(name, rgb, alpha):
+    m = bpy.data.materials.new("cs_" + name); m.use_nodes = True; b_ = m.node_tree.nodes["Principled BSDF"]
+    b_.inputs["Base Color"].default_value = (*rgb, 1); b_.inputs["Alpha"].default_value = alpha; b_.inputs["Metallic"].default_value = 0.6
+    b_.inputs["Roughness"].default_value = 0.5
+    try: m.blend_method = "BLEND"
+    except Exception: pass
+    return m
+
+
+M_CHAIN = _see_through("chainlink", (0.45, 0.47, 0.48), 0.28)
+M_NET = _see_through("litternet", (0.06, 0.08, 0.06), 0.55)
+
+
+def _reeds(F, a, b, n, r):
+    for k in range(n):
+        u, v = a + r.gauss(0, 1.2), b + r.gauss(0, 1.2); h = r.uniform(1.0, 2.0); t = r.uniform(0, 3.14)
+        ca, sa = math.cos(t) * 0.04, math.sin(t) * 0.04; lx, ly = r.uniform(-0.15, 0.15), r.uniform(-0.15, 0.15)
+        CS.add(M_REED, [F.P(u - ca, v - sa, -0.2), F.P(u + ca, v + sa, -0.2), F.P(u + lx, v + ly, h)], [[0, 1, 2], [2, 1, 0]])
+        if r.random() < 0.35: cyl(F, M_REEDHEAD, u + lx * 0.9, v + ly * 0.9, 0.035, h * 0.82, h * 0.95, n=5)
+
+
+def pond(it):
+    r = random.Random(it["s"]); R = it["rad"]; F = Fr(it["x"], it["y"], it["r"])
+    ph = [r.uniform(0, 6.28) for _ in range(3)]
+    def rad(t): return R * (1 + 0.18 * math.sin(3 * t + ph[0]) + 0.1 * math.sin(5 * t + ph[1]) + 0.05 * math.sin(9 * t + ph[2]))
+    N = 48; ang = [2 * math.pi * k / N for k in range(N)]
+    shore = [F.xy(rad(t) * math.cos(t), rad(t) * 0.72 * math.sin(t)) for t in ang]
+    if _ROAD_PP.intersects(Polygon(shore).buffer(R * 0.45 + 4)) or (_FOOT_PP and _FOOT_PP.intersects(Polygon(shore).buffer(R * 0.4))): return   # keep clear of roads and buildings
+    zw = min(TZ(x, y) for x, y in shore) - 0.45
+    # banks: rings sloping from the land down under the water (mud at the waterline, grass above)
+    rings = [(1.35, 0.0, M_CAP), (1.12, None, M_MUD), (1.0, -0.05, M_MUD), (0.85, -0.9, M_MUD)]
+    pts = []
+    for s_, dz, m in rings:
+        row = []
+        for t in ang:
+            x, y = F.xy(rad(t) * s_ * math.cos(t), rad(t) * s_ * 0.72 * math.sin(t))
+            z = TZ(x, y) + 0.04 if dz == 0.0 else (zw + 0.15 if dz is None else zw + dz)
+            row.append((x, y, z))
+        pts.append((row, m))
+    for (r0, m0), (r1, _) in zip(pts, pts[1:]):
+        CS.add(m0, r0 + r1, [[i, (i + 1) % N, N + (i + 1) % N, N + i] for i in range(N)])
+    pg = Polygon(shore).buffer(0)
+    NOGRASS.append(Polygon([(p[0], p[1]) for p in pts[0][0]]).buffer(0).intersection(area))
+    g = pg.buffer(R * 0.08).intersection(area)
+    if not g.is_empty: drape("cs_pond", g, MAT_WATER, "ground", flat=zw)
+    for k in range(r.randint(3, 8)):                       # cattail clumps at the edge
+        t = r.uniform(0, 6.28); s_ = r.uniform(0.95, 1.08)
+        _reeds(F, rad(t) * s_ * math.cos(t), rad(t) * s_ * 0.72 * math.sin(t), r.randint(15, 40), r)
+    for k in range(r.randint(2, 6)):                       # rocks on the bank
+        t = r.uniform(0, 6.28); u, v = rad(t) * 1.15 * math.cos(t), rad(t) * 1.15 * 0.72 * math.sin(t)
+        cyl(F, M_ROCK, u, v, r.uniform(0.3, 0.8), TZ(*F.xy(u, v)) - F.z - 0.2, TZ(*F.xy(u, v)) - F.z + 0.1, n=7, top=("dome", r.uniform(0.2, 0.5)))
+    if r.random() < 0.35:                                  # a small wooden dock
+        t = r.uniform(0, 6.28); u0, v0 = rad(t) * 1.15 * math.cos(t), rad(t) * 1.15 * 0.72 * math.sin(t)
+        D = Fr(*F.xy(u0, v0), math.atan2(-v0, -u0) + F_rot(F), zw)
+        for k in range(10): bx(D, M_OLDWOOD, 0, 0.6 + k * 0.5, 1.6, 0.42, 0.42, 0.5)
+        for sg in (-0.7, 0.7):
+            for k in range(3): bx(D, M_FRAME, sg, 1.0 + k * 2, 0.15, 0.15, -1.2, 0.5)
+        bx(D, M_FRAME, 0, 0.8, 1.7, 0.12, 0.3, 0.42); bx(D, M_FRAME, 0, 5.2, 1.7, 0.12, 0.3, 0.42)
+    for k in range(r.randint(0, 3)): CS_TREES.append((*F.xy(R * 1.5 * math.cos(k * 2.1 + ph[0]), R * 1.1 * math.sin(k * 2.1 + ph[0])), r.uniform(8, 15)))
+
+
+def bales(it):
+    r = random.Random(it["s"]); F = Fr(it["x"], it["y"], it["r"])
+    wrapped = it.get("kind") == "round" and r.random() < 0.3
+    for k in range(it.get("n", 10)):
+        a_, b_ = r.uniform(-25, 25), (k % 5) * 18 - 36 + r.uniform(-2, 2)
+        if it.get("kind") == "square":
+            for lv in range(r.choice([1, 2, 3])):
+                bx(F, M_HAY, a_, b_, 1.2, 2.4, lv * 0.9, lv * 0.9 + 0.88, rot=r.uniform(-0.1, 0.1))
+                for tw in (-0.35, 0.35): bx(F, M_DARK, a_ + tw, b_, 0.02, 2.42, lv * 0.9 + 0.86, lv * 0.9 + 0.89, rot=0)
+        else:
+            t = r.uniform(0, 3.14)
+            hcyl(F, M_WRAP if wrapped else M_HAY, a_, b_, 0.86, 0.86, 1.5, t, n=18)
+            if not wrapped:                               # net wrap bands and a darker weathered top
+                for e in (-0.6, -0.2, 0.2, 0.6): hcyl(F, _cm("balenet", "", (0.72, 0.62, 0.42), 0.9), a_ + math.cos(t) * e, b_ + math.sin(t) * e, 0.86, 0.875, 0.03, t, n=18)
+
+
+def turbine(it):
+    r = random.Random(it["s"]); F = Fr(it["x"], it["y"], it["r"]); h = it.get("h", 85)
+    cyl(F, M_WHITE, 0, 0, 2.2, -0.5, h, n=28, r1=1.35)
+    for k in range(1, 4):                                 # flange rings between tower sections
+        z = h * k / 4; rr = 2.2 - (2.2 - 1.35) * z / h
+        cyl(F, M_WHITE, 0, 0, rr + 0.04, z - 0.08, z + 0.08, n=28)
+    panel(F, M_STEEL, 0, 2.2, 1.0, 0.4, 2.6)                                       # door, steps, platform
+    bx(F, M_STEEL, 0, 3.0, 1.6, 1.4, 0.0, 0.4); bx(F, M_STEEL, 0, 2.7, 1.6, 0.05, 0.4, 1.4)
+    bx(F, M_CONC, 0, 0, 7, 7, -0.6, 0.05)
+    bx(F, _cm("xfmr", "", (0.35, 0.42, 0.35), 0.5, 0.3), 5.5, 0, 1.6, 2.0, 0.0, 1.8)   # pad transformer
+    # nacelle: rounded housing, spinner, three tapered blades with a twist
+    N_ = Fr(F.x, F.y, it["r"], F.z + h)
+    _extrude_profile(N_, M_WHITE, [(-8.0, 0.4), (2.6, 0.2), (3.2, 1.2), (3.0, 3.4), (-7.4, 3.6), (-8.2, 2.6)], 0, -1.6, 0, 1.75, math.pi / 2)
+    cyl(Fr(*N_.xy(0, 3.4), 0, N_.z), M_DARK, 0, 0, 0.12, 3.6, 3.9, n=6)       # aviation light
+    hub = (0, 4.4); hz = 1.9
+    S = []
+    for k in range(10):                                   # spinner cone toward the wind
+        t = k / 9; rr = 1.5 * math.sqrt(max(0.0, 1 - t)); S.append((t * 2.6, rr))
+    for (b0, r0), (b1, r1) in zip(S, S[1:]):
+        n = 16
+        V = [N_.P(r0 * math.cos(2 * math.pi * i / n), hub[1] + b0, hz + r0 * math.sin(2 * math.pi * i / n)) for i in range(n)] + \
+            [N_.P(r1 * math.cos(2 * math.pi * i / n), hub[1] + b1, hz + r1 * math.sin(2 * math.pi * i / n)) for i in range(n)]
+        CS.add(M_WHITE, V, [[i, (i + 1) % n, n + (i + 1) % n, n + i] for i in range(n)])
+    ph = r.uniform(0, 2 * math.pi); L = 42.0
+    for k in range(3):
+        t = ph + 2 * math.pi * k / 3; ca, sa = math.cos(t), math.sin(t)
+        sta = [(1.2, 0.9, 0.0), (4.0, 1.9, 0.25), (9.0, 2.6, 0.18), (20.0, 2.0, 0.1), (32.0, 1.3, 0.05), (L, 0.35, 0.0)]
+        for (e0, c0, tw0), (e1, c1, tw1) in zip(sta, sta[1:]):
+            def Pb(e, c, tw, side): return N_.P(ca * e - sa * c * 0.5 * side, hub[1] + 0.6 + tw * side, hz + sa * e + ca * c * 0.5 * side)
+            V = [Pb(e0, c0, tw0, -1), Pb(e1, c1, tw1, -1), Pb(e1, c1, tw1, 1), Pb(e0, c0, tw0, 1)]
+            CS.add(M_WHITE, V, [[0, 1, 2, 3], [3, 2, 1, 0]])
+    ground(Point(F.x, F.y).buffer(14), M_GRAVEL)
+    CS_FOOT.append(Point(F.x, F.y).buffer(8))
+
+
+def landfill(it):
+    """terraced mound: grassed cap with benches and down-drains, gas wells with header pipes, a raw working face with
+    heaped refuse, a compactor and a dozer, litter fences, haul road, scale house and truck scale, leachate tanks"""
+    r = random.Random(it["s"]); F = Fr(it["x"], it["y"], it["r"]); W_, D_, H_ = it["w"], it["d"], it["h"]
+    cell = 6.0; na, nb = int(W_ / cell), int(D_ / cell)
+    def hgt(a, b):
+        e = min(W_ / 2 - abs(a), D_ / 2 - abs(b))
+        if e <= 0: return 0.0
+        z = H_ * (0.5 - 0.5 * math.cos(math.pi * min(1.0, e / 80.0)))
+        return z - 1.2 * (1 - abs(math.cos(math.pi * z / 6.0))) if z < H_ - 2 else z   # benches every 6 m
+    def Z(a, b): return TZ(*F.xy(a, b)) - F.z + hgt(a, b)
+    face = r.uniform(-0.25, 0.25)
+    def raw(a, b): return b > D_ * (0.08 + face) and a > -W_ * 0.12
+    for i in range(na):
+        for j in range(nb):
+            a0, b0 = -W_ / 2 + i * cell, -D_ / 2 + j * cell
+            q = [(a0, b0), (a0 + cell, b0), (a0 + cell, b0 + cell), (a0, b0 + cell)]
+            V = [F.P(a, b, Z(a, b) + 0.05) for a, b in q]
+            rw = raw(a0 + cell / 2, b0 + cell / 2)
+            m = M_DIRT if rw else (M_GULLY if (abs(a0 + cell / 2) < 3.5 and hgt(a0, b0) > 0.5) else M_CAP)   # a down-drain swale
+            CS.add(m, V, [[0, 1, 2, 3]])
+            if rw:                                        # heaped refuse: bags, boards, scraps
+                for k in range(r.randint(6, 16)):
+                    a, b = a0 + r.uniform(0, cell), b0 + r.uniform(0, cell); z = Z(a, b)
+                    if r.random() < 0.55: cyl(F, r.choice(M_LITTER), a, b, r.uniform(0.25, 0.5), z - 0.1, z + 0.1, n=7, top=("dome", r.uniform(0.15, 0.4)))
+                    else: bx(F, r.choice(M_LITTER + [M_PLY, M_RUST]), a, b, r.uniform(0.2, 1.4), r.uniform(0.2, 0.9), z, z + r.uniform(0.05, 0.4), rot=r.uniform(0, 3))
+    NOGRASS.append(Polygon([F.xy(-W_ / 2, -D_ / 2), F.xy(W_ / 2, -D_ / 2), F.xy(W_ / 2, D_ / 2), F.xy(-W_ / 2, D_ / 2)]).intersection(area))
+    # gas wells on the cap, joined by header pipes
+    wells = []
+    for a in range(int(-W_ / 2 + 40), int(W_ / 2 - 30), 45):
+        for b in range(int(-D_ / 2 + 40), int(D_ / 2 - 30), 45):
+            if raw(a, b): continue
+            z = Z(a, b); cyl(F, M_WHITE, a, b, 0.15, z - 0.2, z + 1.3, n=8); bx(F, M_DARK, a, b, 0.5, 0.2, z + 1.0, z + 1.2)
+            cyl(F, M_CONC, a, b, 0.6, z - 0.1, z + 0.15, n=10); wells.append((a, b, z))
+    for (a0, b0, z0), (a1, b1, z1) in zip(wells, wells[1:]):
+        if abs(a0 - a1) > 50 or abs(b0 - b1) > 50: continue
+        p0, p1 = F.P(a0, b0, z0 + 0.3), F.P(a1, b1, z1 + 0.3); dx, dy = p1[0] - p0[0], p1[1] - p0[1]; L = math.hypot(dx, dy) or 1
+        px, py = -dy / L * 0.12, dx / L * 0.12
+        CS.add(M_WHITE, [(p0[0] - px, p0[1] - py, p0[2]), (p0[0] + px, p0[1] + py, p0[2]), (p1[0] + px, p1[1] + py, p1[2]), (p1[0] - px, p1[1] - py, p1[2])], [[0, 1, 2, 3], [3, 2, 1, 0]])
+    # machines on the face, litter fences downwind
+    a, b = W_ * 0.18, D_ * 0.32; dozer(F, a, b, r.uniform(0, 6.28), z=Z(a, b))
+    a2, b2 = W_ * 0.28, D_ * 0.36; Fc = Fr(*F.xy(a2, b2), F_rot(F) + 1.0, F.z + Z(a2, b2))
+    bx(Fc, M_YEL, 0, 0, 2.4, 4.0, 0.9, 2.6); bx(Fc, M_GLASS, 0, -0.6, 1.4, 1.3, 2.6, 3.7); bx(Fc, M_YEL, 0, -0.6, 1.7, 1.6, 3.7, 3.85)
+    for t in (-1.9, 1.9): hcyl(Fc, M_STEEL, 0, t, 0.85, 0.85, 2.6, 0.0, n=14)   # compactor drums
+    for k in range(6):
+        a, b = -W_ / 2 + 60 + k * 12, D_ / 2 - 8; z = Z(a, b) if hgt(a, b) else TZ(*F.xy(a, b)) - F.z
+        for sg in (-6, 6): bx(F, M_STEEL, a + sg, b, 0.12, 0.12, z, z + 5.0)
+        CS.add(M_NET, [F.P(a - 6, b, z + 0.3), F.P(a + 6, b, z + 0.3), F.P(a + 6, b, z + 5.0), F.P(a - 6, b, z + 5.0)], [[0, 1, 2, 3], [3, 2, 1, 0]])
+    # haul road, scale house with truck scale, leachate tanks, trucks
+    road = LineString([F.xy(-W_ / 2 - 60, -D_ / 2 - 30), F.xy(-W_ / 2 - 10, -D_ / 2 - 15), F.xy(0, -D_ / 2 + 10)]).buffer(5)
+    ground(road, M_GRAVEL)
+    S_ = Fr(*F.xy(-W_ / 2 - 45, -D_ / 2 - 38), F_rot(F), F.z)
+    barn_body(S_, 4.5, 7, 3.0, 0.5, M_RIBWALL["tan"], M_TIN, M_TRIMC["charcoal"], gambrel=False, boards=False, ribs=True, r=r)
+    x_, y_ = S_.xy(2.27, 1.5); part("hp_win2", "#4a4a46", x_, y_, S_.z + 1.3, S_.s[0], S_.s[1])
+    bx(S_, M_CONC, 7, 0, 3.4, 18, -0.1, 0.25); bx(S_, M_STEEL, 7, 0, 3.0, 17.6, 0.25, 0.3)
+    for k in range(2): cyl(F, M_STEEL, -W_ / 2 - 25 + k * 13, D_ / 2 + 12, 5.0, -0.2, 6.0, n=24, top=("cone", 0.8))
+    for k in range(3): dump_truck(F, -W_ / 2 - 30 + k * 14, -D_ / 2 - 22, 0.3, r)
+    peri = [(-W_ / 2 - 70, -D_ / 2 - 55), (W_ / 2 + 25, -D_ / 2 - 55), (W_ / 2 + 25, D_ / 2 + 30), (-W_ / 2 - 70, D_ / 2 + 30)]
+    for (a0, b0), (a1, b1) in zip(peri, peri[1:] + peri[:1]):     # chain-link fence: posts, top rail, fabric
+        n = int(math.hypot(a1 - a0, b1 - b0) / 3)
+        for k in range(n):
+            pa, pb = a0 + (a1 - a0) * k / n, b0 + (b1 - b0) * k / n; qa, qb = a0 + (a1 - a0) * (k + 1) / n, b0 + (b1 - b0) * (k + 1) / n
+            za, zb = TZ(*F.xy(pa, pb)) - F.z, TZ(*F.xy(qa, qb)) - F.z
+            bx(F, M_STEEL, pa, pb, 0.07, 0.07, za, za + 2.2)
+            CS.add(M_CHAIN, [F.P(pa, pb, za), F.P(qa, qb, zb), F.P(qa, qb, zb + 2.1), F.P(pa, pb, za + 2.1)], [[0, 1, 2, 3], [3, 2, 1, 0]])
+    CS_FOOT.append(Polygon([F.xy(a, b) for a, b in peri]))
+
+
+def gravelpit(it):
+    """stepped pit: rocky bench faces, gravel benches, a haul ramp down to the floor, water in the bottom with a muddy
+    edge, a screening plant feeding a trussed conveyor onto sand and stone stockpiles, a loader and trucks"""
+    r = random.Random(it["s"]); F = Fr(it["x"], it["y"], it["r"]); W_, D_ = it["w"], it["d"]
+    base = Polygon([F.xy(-W_ / 2, -D_ / 2), F.xy(W_ / 2, -D_ / 2), F.xy(W_ / 2, D_ / 2), F.xy(-W_ / 2, D_ / 2)]).buffer(20, join_style=1).buffer(-20)
+    z0 = TZ(F.x, F.y)
+    steps = [(0, 0.0), (14, -4.0), (28, -8.0), (42, -12.0)]
+    R = [base.buffer(-ins) for ins, _ in steps]
+    for k, (ins, dz) in enumerate(steps):
+        if R[k].is_empty: break
+        nxt = R[k + 1] if k + 1 < len(R) and not R[k + 1].is_empty else None
+        terrace = R[k].difference(nxt) if nxt is not None else R[k].difference(R[k].buffer(-8))   # the floor keeps a hole for the water
+        for p in polys(terrace.intersection(area)):
+            for t in tris(p): CS.add(M_GRAVEL if k % 2 else M_DIRT2, [(x, y, z0 + dz + 0.05) for x, y in t], [[0, 1, 2]])
+        if nxt is not None:
+            for ring in polys(nxt):
+                cs_ = list(ring.exterior.coords)
+                for (ax_, ay_), (bx_, by_) in zip(cs_, cs_[1:]):
+                    CS.add(M_PITWALL, [(ax_, ay_, z0 + dz + 0.05), (bx_, by_, z0 + dz + 0.05), (bx_, by_, z0 + steps[k + 1][1] + 0.05), (ax_, ay_, z0 + steps[k + 1][1] + 0.05)], [[0, 1, 2, 3], [3, 2, 1, 0]])
+    floor = R[-1]
+    if not floor.is_empty:
+        wat = floor.buffer(-8)
+        if not wat.is_empty:
+            for ring in polys(wat):                       # the muddy bank down to the water
+                cs_ = list(ring.exterior.coords)
+                for (ax_, ay_), (bx_, by_) in zip(cs_, cs_[1:]):
+                    CS.add(M_MUD, [(ax_, ay_, z0 - 12.0 + 0.05), (bx_, by_, z0 - 12.0 + 0.05), (bx_, by_, z0 - 13.5), (ax_, ay_, z0 - 13.5)], [[0, 1, 2, 3], [3, 2, 1, 0]])
+            drape("cs_pitwater", wat.intersection(area), MAT_WATER, "ground", flat=z0 - 12.4)
+            for k in range(r.randint(2, 5)):
+                c_ = wat.exterior.interpolate(r.uniform(0, wat.exterior.length)); _reeds(Fr(c_.x, c_.y, 0, z0 - 12.3), 0, 0, r.randint(10, 25), r)
+    # haul ramp down the near end
+    for k in range(3):
+        a0 = -W_ / 2 + 4 + k * 14
+        CS.add(M_GRAVEL, [F.P(a0, -6, 0.1 + steps[k][1] + z0 - F.z), F.P(a0, 6, 0.1 + steps[k][1] + z0 - F.z), F.P(a0 + 16, 6, 0.1 + steps[k + 1][1] + z0 - F.z), F.P(a0 + 16, -6, 0.1 + steps[k + 1][1] + z0 - F.z)], [[0, 1, 2, 3]])
+    NOGRASS.append(base.intersection(area))
+    # plant beside the pit: screening tower, trussed conveyor, stockpiles
+    pa = -W_ / 2 - 30
+    for k, m in enumerate([M_SAND, M_STONE, M_SAND, M_STONE]):
+        cyl(F, m, pa - 6, -D_ / 2 + 18 + k * 22, r.uniform(8, 11), -0.2, 0.0, n=24, top=("cone", r.uniform(6, 8.5)))
+    Sc = Fr(*F.xy(pa + 14, -D_ / 2 + 25), F_rot(F), F.z)
+    for sa_ in (-1.8, 1.8):
+        for sb_ in (-2.5, 2.5): bx(Sc, M_STEEL, sa_, sb_, 0.25, 0.25, 0, 7.0)
+    bx(Sc, M_RUST, 0, 0, 4.2, 5.6, 7.0, 9.5); bx(Sc, M_STEEL, 0, 0, 4.6, 6.0, 9.5, 9.7)
+    for k in range(3):
+        CS.add(M_RUST, [Sc.P(-1.0 + k * 1.0 - 0.4, -2.8, 7.0), Sc.P(-1.0 + k * 1.0 + 0.4, -2.8, 7.0), Sc.P(-1.0 + k * 1.0 + 0.2, -4.5, 5.0), Sc.P(-1.0 + k * 1.0 - 0.2, -4.5, 5.0)], [[0, 1, 2, 3], [3, 2, 1, 0]])
+    def conveyor(p0, p1):
+        dx, dy, dz = p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]; L = math.hypot(dx, dy); ux, uy = dx / L, dy / L; px, py = -uy * 0.55, ux * 0.55
+        for sg in (-1, 1):                                # side trusses: chords and diagonals
+            for dz_ in (0.0, 0.9):
+                CS.add(M_STEEL, [(p0[0] + px * sg, p0[1] + py * sg, p0[2] + dz_), (p1[0] + px * sg, p1[1] + py * sg, p1[2] + dz_), (p1[0] + px * sg, p1[1] + py * sg, p1[2] + dz_ + 0.08), (p0[0] + px * sg, p0[1] + py * sg, p0[2] + dz_ + 0.08)], [[0, 1, 2, 3], [3, 2, 1, 0]])
+            n = int(L / 1.5)
+            for k in range(n):
+                t0, t1 = k / n, (k + 1) / n
+                a_ = (p0[0] + dx * t0 + px * sg, p0[1] + dy * t0 + py * sg, p0[2] + dz * t0); b_ = (p0[0] + dx * t1 + px * sg, p0[1] + dy * t1 + py * sg, p0[2] + dz * t1 + 0.9)
+                CS.add(M_STEEL, [a_, (a_[0], a_[1], a_[2] + 0.06), (b_[0], b_[1], b_[2] + 0.06), b_], [[0, 1, 2, 3], [3, 2, 1, 0]])
+        CS.add(M_DARK, [(p0[0] - px * 0.8, p0[1] - py * 0.8, p0[2] + 0.95), (p0[0] + px * 0.8, p0[1] + py * 0.8, p0[2] + 0.95), (p1[0] + px * 0.8, p1[1] + py * 0.8, p1[2] + 0.95), (p1[0] - px * 0.8, p1[1] - py * 0.8, p1[2] + 0.95)], [[0, 1, 2, 3], [3, 2, 1, 0]])
+        for t in (0.33, 0.66):                            # A-frame supports
+            x_, y_, z_ = p0[0] + dx * t, p0[1] + dy * t, p0[2] + dz * t; zg = TZ(x_, y_)
+            for sg in (-1, 1): CS.add(M_STEEL, [(x_ + px * sg * 2.2, y_ + py * sg * 2.2, zg), (x_ + px * sg * 2.2 + ux * 0.15, y_ + py * sg * 2.2 + uy * 0.15, zg), (x_ + ux * 0.15, y_ + uy * 0.15, z_), (x_, y_, z_)], [[0, 1, 2, 3], [3, 2, 1, 0]])
+    p_top = F.P(pa - 6, -D_ / 2 + 18, 9.0); p_low = Sc.P(0, -3.5, 4.0)
+    conveyor(p_low, p_top)
+    conveyor(F.P(-W_ / 2 + 50, 0, z0 - F.z - 11.0), Sc.P(0, 3.2, 9.6))
+    loader(F, -W_ / 2 + 22, -D_ / 2 + 22, 0.8, z=-4.0 + z0 - F.z)
+    dump_truck(F, pa + 30, -D_ / 2 - 12, 0.4, r)
+    ground(Polygon([F.xy(-W_ / 2 - 48, -D_ / 2 - 5), F.xy(-W_ / 2 - 2, -D_ / 2 - 5), F.xy(-W_ / 2 - 2, D_ / 2), F.xy(-W_ / 2 - 48, D_ / 2)]), M_GRAVEL)
+    CS_FOOT.append(base.buffer(5))
