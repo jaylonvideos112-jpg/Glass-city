@@ -1,0 +1,14 @@
+{"key": "dt_towers", "name": "Downtown towers: Tower on the Maumee (Fiberglas Tower, 1969), PNC Bank Building (Ohio Bank Building, 1930), Ohio Building (1930), Commodore Perry Hotel (1927)",
+ "game_name": "[DOWNTOWN TOWERS]",
+ "_research": "Tower on the Maumee (former Fiberglas Tower): 1969, 30 floors, 400 ft, International style, glass, concrete and aluminium (Wikipedia, Emporis), Harrison and Abramovitz (SkyscraperPage); modelled as light concrete piers between tall dark glass strips. PNC Bank Building (Ohio Bank Building, 1930, Mills, Rhines, Bellman & Nordhoff): Art Deco, Indiana limestone above a base of Wisconsin black granite, 44 ft entrance arch (Wikipedia); setbacks from the 2016 LiDAR. Ohio Building and Commodore Perry Hotel: materials estimated (buff and red-brown brick, limestone trim). All tiers from the 2016 LiDAR (tower_campus.py); window rhythm estimated. Game names to be picked by the owner.",
+ "buildings": [
+  {"id": "w429957698", "style": {"wall": {"tex": "concrete_wall_008", "tint": [0.92, 0.91, 0.88], "size": 3.0}, "base": {"h": 5.0, "wall": {"tex": "concrete_wall_008", "tint": [0.6, 0.6, 0.6], "size": 2.0}},
+    "windows": {"style": "punched", "bay": 1.55, "u": [0.22, 0.78], "v": [0.04, 0.96]}, "floor": 3.9, "parapet": 1.2, "cap": "#e4e2dc", "roof": {"type": "flat", "rtu": 4, "color": "#8c8c88"}}},
+  {"id": "w429957793", "style": {"wall": {"tex": "white_sandstone_bricks", "tint": [0.93, 0.88, 0.78], "size": 3.5}, "base": {"h": 7.0, "wall": {"tex": "concrete_wall_008", "tint": [0.12, 0.12, 0.13], "size": 2.0}},
+    "windows": {"style": "punched", "bay": 1.7, "u": [0.2, 0.8], "v": [0.22, 0.82]}, "floor": 3.8, "parapet": 1.0, "cap": "#d8cfbd", "bands": [7.0], "band_tint": [0.85, 0.8, 0.7], "roof": {"type": "flat", "rtu": 2, "color": "#7f7a72"}},
+   "crown": {"windows": {"style": "punched", "bay": 2.4, "u": [0.35, 0.65], "v": [0.1, 0.9]}}},
+  {"id": "w429955308", "style": {"wall": {"tex": "brick_wall_003", "tint": [1.05, 0.95, 0.78], "size": 2.0}, "base": {"h": 4.5, "wall": {"tex": "white_sandstone_bricks", "tint": [0.9, 0.86, 0.78], "size": 3.0}},
+    "windows": {"style": "punched", "bay": 2.0, "u": [0.22, 0.78], "v": [0.25, 0.8]}, "floor": 3.7, "parapet": 1.0, "cap": "#d6cdb9", "bands": [4.5, -2.0], "band_tint": [0.9, 0.86, 0.78], "roof": {"type": "flat", "rtu": 2, "color": "#6e6a64"}}},
+  {"id": "w429963556", "style": {"wall": {"tex": "red_brick_03", "tint": [0.82, 0.58, 0.48], "size": 2.0}, "base": {"h": 6.0, "wall": {"tex": "white_sandstone_bricks", "tint": [0.9, 0.86, 0.78], "size": 3.0}},
+    "windows": {"style": "punched", "bay": 1.9, "u": [0.24, 0.76], "v": [0.28, 0.8]}, "floor": 3.2, "parapet": 1.4, "cap": "#d6cdb9", "bands": [6.0, -3.0], "band_tint": [0.9, 0.86, 0.78], "roof": {"type": "flat", "rtu": 3, "color": "#5f5b56"}}}
+ ]}
