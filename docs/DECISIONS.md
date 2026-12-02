@@ -51,3 +51,5 @@ Changes to the development bible made by the project owner. The latest explicit 
 - 2026-12-02 (owner): the Main Library = **Glass City Public Library**, the Park Inn hotel = **Bark Inn**, the Stranahan Theater = **The Spark Plug Theater**. The convention centre is the **Glass City Convention Center** (owner's own wording).
 
 - 2026-12-02 (owner): Pythian Castle is just **the Castle** (no name), the Toledo Club = **The Glass City Club**, the Hylant (LOF) Building = **Glassmaker Tower**.
+
+- 2026-12-02 (owner): the bare land stays bare but gets dressed so it does not look empty: farms, ponds, abandoned barns, landfills, junkyards, old trailers and shacks, grain elevators, wind turbines and power lines, hay bales and tractors, tree lines and woodlots, gravel pits, billboards and roadside stands. **None of it inside the Toledo city limits.** Billboards carry generic ads only (no business names).

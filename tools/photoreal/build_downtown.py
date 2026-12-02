@@ -956,6 +956,7 @@ for a_ in D["areas"]:
 SP.done("sports", "ground")
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "bridges.py")).read())       # hand-built bridges (Skyway ...)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rails.py")).read())         # railways: ballast, ties, rails, crossings
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "countryside.py")).read())   # farms, ponds, barns, landfills ... outside the city limits
 NOGRASS_U = unary_union(NOGRASS) if NOGRASS else Polygon()
 rest = rest.difference(NOGRASS_U)
 drape("grass", rest, MAT_GRASS, "ground", dz=0.1)
@@ -1313,6 +1314,7 @@ if WIRES:
                 sp.points[j].co = (x, y, z, 1)
     wo = bpy.data.objects.new("wires", cu); wo.data.materials.append(MAT_POLE); coll("street").objects.link(wo)
 print("wire spans", len(WIRES))
+NEAR_HOMES = prep(foot.buffer(60)) if not foot.is_empty else None   # no curbside parking on open country roads
 for ls, w, hw in named:
     for sgn in (-1, 1):
         # meters: one per parking space on core streets, at the kerb
@@ -1336,7 +1338,7 @@ for ls, w, hw in named:
             while d < line.length:
                 pt = line.interpolate(d)
                 busy = any(Point(pt).distance(o) < (wo / 2 + 9) for o, wo, _ in named if o is not ls and o.distance(pt) < 40)
-                if rng.random() < 0.55 and not busy and clear_of_cams(pt.x, pt.y, 6.0) and not STOP_Z.contains(pt) and Point(pt).within(roads) and not Point(pt).within(water):
+                if rng.random() < 0.55 and not busy and NEAR_HOMES is not None and NEAR_HOMES.contains(pt) and clear_of_cams(pt.x, pt.y, 6.0) and not STOP_Z.contains(pt) and Point(pt).within(roads) and not Point(pt).within(water):
                     c, rot0, L, _ = rng.choices(fleet, weights=[q[3] for q in fleet])[0]
                     q = line.interpolate(min(line.length, d + 1)); ang = math.atan2(q.y - pt.y, q.x - pt.x)
                     e = bpy.data.objects.new("car", None); e.instance_type = "COLLECTION"; e.instance_collection = c
@@ -1404,12 +1406,14 @@ print("FARTA stops", nst, "shelters", nsh)
 
 # trees: LiDAR positions and heights; three species models mixed; sidewalk trees get a cast-iron grate
 TT = json.load(open(os.path.join(WORK, "lidar", "trees.json")))["trees"]
+TT = TT + [(t[0], t[1], t[2], t[2] * 0.5) for t in globals().get("CS_TREES", [])]   # countryside tree lines, woodlots, yards
 species = [gltf_coll(n) for n in ("tree_small_02", "island_tree_02")
            if os.path.exists(os.path.join(ASSET, n, n + ".gltf"))]
 nt = ng = 0
 for x, y, h, d in TT:
     if not (X0 <= x <= X1 and Y0 <= y <= Y1): continue
     if FOOT_P.contains(Point(x, y)) or WATER_P.contains(Point(x, y)) or ROADS_P.contains(Point(x, y)): continue
+    if globals().get("CS_FOOT_P") and CS_FOOT_P.contains(Point(x, y)): continue
     if any(sf_.contains(Point(x, y)) for sf_ in STADIUM_FOOT): continue          # LiDAR "trees" on stands / light towers
     c, th = species[shash((round(x), round(y))) % len(species)]
     s = max(0.35, min(2.8, h / th))
