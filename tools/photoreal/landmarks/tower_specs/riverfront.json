@@ -1,0 +1,249 @@
+{
+ "key": "riverfront",
+ "name": "Riverfront and Summit St: Riverfront Apartments (Second National Bank, 1913), Edison Plaza, Summit Center (1989), Four SeaGate (1984), Renaissance hotel, the Steam Plant (Toledo Edison Water Street Station, 1896, now ProMedica HQ) and the Junction building",
+ "game_name": "[RIVERFRONT BUILDINGS]",
+ "_research": "Riverfront Apartments: built 1912-13 as the Second National Bank Building, 21 floors, 289 ft, D. H. Burnham & Company (Wikipedia); modelled with a granite base and pale terra cotta above (estimate). Summit Center (333 N Summit, 1989, 16 floors, post-modern, Pilkington Eclipse Silver glass). Four SeaGate (1984, 10 floors). Steam Plant: Daniel Burnham's Toledo Edison Water Street Station of 1896, Romanesque Revival red brick, two tall steam stacks kept, a glassed three-storey addition toward the river (Dezeen, ENR, Metal Architecture); the existing photo-matched replica (w8000130030: round-arched bays, corbelled cornice, dark monitor roof, two tapering stacks of 58 and 70 m) is kept for it. Junction building: five storeys, triangular, brutalist (Metal Architecture, Architect). Edison Plaza and the hotel: materials estimated. Tiers from the 2016 LiDAR; window rhythm estimated; game names pending.",
+ "buildings": [
+  {
+   "id": "w429962019",
+   "style": {
+    "wall": {
+     "tex": "white_sandstone_bricks",
+     "tint": [
+      0.95,
+      0.92,
+      0.86
+     ],
+     "size": 3.0
+    },
+    "base": {
+     "h": 9.0,
+     "wall": {
+      "tex": "large_sandstone_blocks",
+      "tint": [
+       0.62,
+       0.6,
+       0.58
+      ],
+      "size": 2.5
+     }
+    },
+    "windows": {
+     "style": "punched",
+     "bay": 1.7,
+     "u": [
+      0.18,
+      0.82
+     ],
+     "v": [
+      0.2,
+      0.84
+     ]
+    },
+    "floor": 3.8,
+    "parapet": 1.6,
+    "cap": "#ddd5c6",
+    "bands": [
+     9.0,
+     -4.0
+    ],
+    "band_tint": [
+     0.9,
+     0.87,
+     0.8
+    ],
+    "roof": {
+     "type": "flat",
+     "rtu": 2,
+     "color": "#6a6763"
+    }
+   }
+  },
+  {
+   "id": "w580662591",
+   "style": {
+    "wall": {
+     "tex": "concrete_wall_008",
+     "tint": [
+      0.55,
+      0.5,
+      0.46
+     ],
+     "size": 3.0
+    },
+    "base": {
+     "h": 6.0,
+     "wall": {
+      "tex": "concrete_wall_008",
+      "tint": [
+       0.32,
+       0.3,
+       0.29
+      ],
+      "size": 2.0
+     }
+    },
+    "windows": {
+     "style": "ribbon",
+     "bay": 3.0,
+     "v": [
+      0.3,
+      0.85
+     ]
+    },
+    "floor": 3.9,
+    "parapet": 1.0,
+    "cap": "#5c5650",
+    "roof": {
+     "type": "flat",
+     "rtu": 3,
+     "color": "#5d5955"
+    }
+   }
+  },
+  {
+   "id": "w429787172",
+   "style": {
+    "wall": {
+     "tex": "concrete_wall_008",
+     "tint": [
+      0.82,
+      0.8,
+      0.76
+     ],
+     "size": 3.0
+    },
+    "base": {
+     "h": 7.0,
+     "wall": {
+      "tex": "large_sandstone_blocks",
+      "tint": [
+       0.7,
+       0.66,
+       0.62
+      ],
+      "size": 2.5
+     }
+    },
+    "windows": {
+     "style": "curtain",
+     "bay": 1.6
+    },
+    "floor": 4.0,
+    "parapet": 1.2,
+    "cap": "#d0cdc6",
+    "roof": {
+     "type": "flat",
+     "rtu": 3,
+     "color": "#8a8782"
+    }
+   }
+  },
+  {
+   "id": "w189372081",
+   "style": {
+    "wall": {
+     "tex": "concrete_wall_008",
+     "tint": [
+      0.78,
+      0.74,
+      0.68
+     ],
+     "size": 3.0
+    },
+    "windows": {
+     "style": "ribbon",
+     "bay": 3.0,
+     "v": [
+      0.28,
+      0.86
+     ]
+    },
+    "floor": 4.0,
+    "parapet": 1.0,
+    "cap": "#cfc8bb",
+    "roof": {
+     "type": "flat",
+     "rtu": 3,
+     "color": "#7a766f"
+    }
+   }
+  },
+  {
+   "id": "w171964340",
+   "style": {
+    "wall": {
+     "tex": "concrete_wall_008",
+     "tint": [
+      0.6,
+      0.55,
+      0.5
+     ],
+     "size": 3.0
+    },
+    "base": {
+     "h": 6.0,
+     "wall": {
+      "tex": "concrete_wall_008",
+      "tint": [
+       0.4,
+       0.38,
+       0.36
+      ],
+      "size": 2.0
+     }
+    },
+    "windows": {
+     "style": "punched",
+     "bay": 1.8,
+     "u": [
+      0.15,
+      0.85
+     ],
+     "v": [
+      0.28,
+      0.8
+     ]
+    },
+    "floor": 3.2,
+    "parapet": 1.0,
+    "cap": "#8a8178",
+    "roof": {
+     "type": "flat",
+     "rtu": 4,
+     "color": "#6a6763"
+    }
+   }
+  },
+  {
+   "id": "w191008905",
+   "style": {
+    "wall": {
+     "tex": "concrete_wall_008",
+     "tint": [
+      0.7,
+      0.68,
+      0.64
+     ],
+     "size": 2.5
+    },
+    "windows": {
+     "style": "ribbon",
+     "bay": 3.0,
+     "v": [
+      0.35,
+      0.8
+     ]
+    },
+    "floor": 4.6,
+    "parapet": 1.0,
+    "cap": "#a6a29b",
+    "roof": {
+     "type": "flat",
+     "rtu": 3,
+     "color": "#6e6a64"
+    }
+   }
+  }
+ ]
+}

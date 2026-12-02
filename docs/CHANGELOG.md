@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Riverfront and Summit St towers by hand: Riverfront Apartments, Edison Plaza, Summit Center, Four SeaGate, the hotel, the Junction building.
 * Madison Avenue landmarks by hand: Nicholas, Spitzer, Huntington National Bank and Gardner buildings; tower specs kept in `landmarks/tower_specs/`.
 * Downtown towers by hand (`tower_campus.py`, LiDAR setback tiers): Tower on the Maumee, PNC Bank Building, Ohio Building, Commodore Perry Hotel.
 * The art museum (Toledo Museum of Art), Glass Pavilion and Center for the Visual Arts built by hand, first pass; campus porticos gained Ionic capitals, column radius and grand stairs.

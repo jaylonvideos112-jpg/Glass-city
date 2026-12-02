@@ -68,6 +68,7 @@ def main():
         print(spec["id"], b["tags"].get("name"), "top", round(top, 1), "tiers", [(round(g.area), round(h, 1)) for g, h in T])
         for k, (g, h) in enumerate(T):
             if k > 0: g = g.intersection(pg.buffer(-0.2 * k, join_style=2))     # upper tiers sit just inside: no coplanar walls
+            g = g.buffer(1.0, join_style=2).buffer(-1.0, join_style=2)           # close slits between touching parts (black seams)
             for p in (getattr(g, "geoms", None) or [g]):
                 if p.geom_type != "Polygon" or p.area < spec.get("min_area", 30.0): continue
                 st = dict(spec["style"])
