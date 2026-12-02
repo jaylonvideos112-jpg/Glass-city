@@ -309,3 +309,194 @@ def shack(it):
     foot_add(F, w + 1, d + 1)
     for k in range(r.randint(1, 5)): bx(F, r.choice(M_LITTER + M_HULKS), r.uniform(-6, 6), r.uniform(-6, 6), r.uniform(0.3, 1.2), r.uniform(0.3, 1.2), 0, r.uniform(0.2, 0.8), rot=r.uniform(0, 3))
     CS_TREES.extend((*F.xy(r.uniform(-9, 9), r.uniform(-14, -7)), r.uniform(7, 14)) for _ in range(r.randint(1, 3)))
+
+
+# ---------------------------------------------------------------- vehicles and machines
+def _extrude_profile(F, m, prof, a, b, z, half_w, rot):
+    """side profile [(along, up)] extruded across half_w each way; local direction rot"""
+    ca, sa = math.cos(rot), math.sin(rot); n = len(prof)
+    def P(t, w, h): return F.P(a + ca * t - sa * w, b + sa * t + ca * w, z + h)
+    V = [P(t, -half_w, h) for t, h in prof] + [P(t, half_w, h) for t, h in prof]
+    Fc = [list(range(n))[::-1], list(range(n, 2 * n))] + [[i, (i + 1) % n, n + (i + 1) % n, n + i] for i in range(n)]
+    CS.add(m, V, Fc)
+
+
+def car_hulk(F, a, b, z, rot, r, wrecked=True):
+    paint = r.choice(M_HULKS)
+    prof = [(-2.3, 0.32), (2.3, 0.32), (2.32, 0.72), (2.2, 0.88), (1.15, 0.96), (0.62, 1.38), (-0.85, 1.42), (-1.55, 1.0), (-2.32, 0.94)]
+    lift = 0.0 if (wrecked and r.random() < 0.5) else 0.0
+    _extrude_profile(F, paint, prof, a, b, z + lift, 0.86, rot)
+    ca, sa = math.cos(rot), math.sin(rot)
+    def P(t, w, h): return F.P(a + ca * t - sa * w, b + sa * t + ca * w, z + lift + h)
+    for sg in (-1, 1):                                    # side windows, dark (some smashed: no glass, darker)
+        CS.add(M_DARK, [P(0.55, sg * 0.87, 1.0), P(-0.8, sg * 0.87, 1.0), P(-0.82, sg * 0.87, 1.36), P(0.58, sg * 0.87, 1.33)], [[0, 1, 2, 3], [3, 2, 1, 0]])
+    CS.add(M_DARK, [P(1.12, -0.75, 0.98), P(1.12, 0.75, 0.98), P(0.66, 0.72, 1.35), P(0.66, -0.72, 1.35)], [[0, 1, 2, 3], [3, 2, 1, 0]])
+    CS.add(M_DARK, [P(-1.5, -0.75, 1.02), P(-1.5, 0.75, 1.02), P(-0.9, 0.72, 1.38), P(-0.9, -0.72, 1.38)], [[0, 1, 2, 3], [3, 2, 1, 0]])
+    for t in (-1.45, 1.4):
+        for sg in (-1, 1):
+            if wrecked and r.random() < 0.35: continue    # wheel gone: the hulk sits on its rims
+            hcyl(F, M_TIRE, a + ca * t - sa * sg * 0.72, b + sa * t + ca * sg * 0.72, z + 0.33, 0.33, 0.22, rot + math.pi / 2, n=12)
+    if wrecked and r.random() < 0.3:                      # hood up / gone
+        CS.add(paint, [P(2.2, -0.8, 0.9), P(2.2, 0.8, 0.9), P(1.3, 0.8, 1.7), P(1.3, -0.8, 1.7)], [[0, 1, 2, 3], [3, 2, 1, 0]])
+
+
+def tractor_model(F, a, b, rot, m, r):
+    ca, sa = math.cos(rot), math.sin(rot)
+    Fl = Fr(*F.xy(a, b), F_rot(F) + rot, F.z)
+    bx(Fl, M_DARK, 0, 0.2, 0.7, 3.4, 0.55, 0.9)                                      # frame
+    _extrude_profile(Fl, m, [(0.2, 0.9), (2.0, 0.9), (2.05, 1.55), (1.9, 1.75), (0.2, 1.85)], 0, 0, 0, 0.42, math.pi / 2)   # hood
+    bx(Fl, m, 0, -0.9, 1.0, 1.4, 0.9, 1.6)
+    for sg in (-1, 1):                                                               # fenders
+        CS.add(m, [Fl.P(sg * 0.65, -1.9, 1.5), Fl.P(sg * 1.35, -1.9, 1.5), Fl.P(sg * 1.35, -0.2, 1.5), Fl.P(sg * 0.65, -0.2, 1.5)], [[0, 1, 2, 3], [3, 2, 1, 0]])
+    for sa_ in (-0.75, 0.75):
+        for sb_ in (-1.6, -0.2): bx(Fl, M_DARK, sa_, sb_, 0.07, 0.07, 1.6, 3.0)       # cab posts
+    bx(Fl, M_GLASS, 0, -0.9, 1.45, 1.35, 1.6, 2.95); bx(Fl, m, 0, -0.9, 1.75, 1.75, 2.95, 3.12)
+    cyl(Fl, M_DARK, 0.25, 1.4, 0.06, 1.8, 2.9, n=8)                                  # exhaust stack
+    for sg in (-1, 1):
+        hcyl(Fl, M_TIRE, sg * 1.0, -1.05, 0.88, 0.88, 0.5, 0.0, n=20); hcyl(Fl, M_YEL if r.random() < 0.5 else m, sg * 1.0, -1.05, 0.88, 0.45, 0.52, 0.0, n=12)
+        hcyl(Fl, M_TIRE, sg * 0.85, 1.55, 0.5, 0.5, 0.32, 0.0, n=16)
+
+
+def F_rot(F): return math.atan2(F.f[1], F.f[0])
+
+
+def dump_truck(F, a, b, rot, r):
+    Fl = Fr(*F.xy(a, b), F_rot(F) + rot, F.z)
+    cm = r.choice([M_WHITE, M_TRAC["red"], M_YEL])
+    bx(Fl, M_DARK, 0, 0, 1.1, 7.6, 0.6, 1.0)
+    _extrude_profile(Fl, cm, [(2.3, 1.0), (3.6, 1.0), (3.7, 1.7), (3.2, 1.9), (2.3, 1.95)], 0, 0, 0, 1.1, math.pi / 2)
+    bx(Fl, cm, 0, 1.75, 2.4, 1.7, 1.0, 3.1); bx(Fl, M_GLASS, 0, 2.62, 2.1, 0.06, 2.0, 2.95)
+    _extrude_profile(Fl, M_RUST2, [(-3.8, 1.05), (1.0, 1.05), (1.1, 2.6), (-3.9, 2.4)], 0, 0, 0, 1.2, math.pi / 2)
+    for t in (2.6, -1.4, -2.8):
+        for sg in (-1, 1): hcyl(Fl, M_TIRE, sg * 1.05, t, 0.55, 0.55, 0.42 if t > 0 else 0.7, 0.0, n=16)
+
+
+def dozer(F, a, b, rot, z=0.0):
+    Fl = Fr(*F.xy(a, b), F_rot(F) + rot, F.z + z)
+    for sg in (-1, 1):                                                               # tracks
+        bx(Fl, M_DARK, sg * 1.25, 0, 0.6, 3.2, 0.0, 0.95)
+        for t in (-1.6, 1.6): hcyl(Fl, M_DARK, sg * 1.25, t, 0.475, 0.475, 0.6, 0.0, n=12)
+    bx(Fl, M_YEL, 0, -0.2, 1.9, 3.0, 0.95, 2.0); bx(Fl, M_YEL, 0, 0.9, 1.6, 1.6, 2.0, 2.3)
+    for sa_ in (-0.7, 0.7):
+        for sb_ in (-1.4, -0.2): bx(Fl, M_DARK, sa_, sb_, 0.08, 0.08, 2.0, 3.4)
+    bx(Fl, M_GLASS, 0, -0.8, 1.3, 1.1, 2.0, 3.3); bx(Fl, M_YEL, 0, -0.8, 1.6, 1.4, 3.35, 3.5)
+    CS.add(M_YEL, [Fl.P(-1.8, 2.3, 0.0), Fl.P(1.8, 2.3, 0.0), Fl.P(1.8, 2.55, 1.3), Fl.P(-1.8, 2.55, 1.3)], [[0, 1, 2, 3], [3, 2, 1, 0]])
+    for sg in (-1, 1): bx(Fl, M_YEL, sg * 1.0, 1.85, 0.15, 1.2, 0.5, 0.8)
+    cyl(Fl, M_DARK, 0.5, 0.9, 0.07, 2.3, 3.4, n=8)
+
+
+def loader(F, a, b, rot, z=0.0):
+    Fl = Fr(*F.xy(a, b), F_rot(F) + rot, F.z + z)
+    bx(Fl, M_YEL, 0, -0.8, 2.0, 3.0, 0.8, 2.2); bx(Fl, M_YEL, 0, 1.4, 1.6, 1.6, 0.8, 1.8)
+    for sa_ in (-0.8, 0.8):
+        for sb_ in (-1.2, 0.2): bx(Fl, M_DARK, sa_, sb_, 0.08, 0.08, 2.2, 3.6)
+    bx(Fl, M_GLASS, 0, -0.5, 1.5, 1.3, 2.2, 3.5); bx(Fl, M_YEL, 0, -0.5, 1.9, 1.7, 3.55, 3.7)
+    for sg in (-1, 1):
+        bx(Fl, M_YEL, sg * 0.7, 2.6, 0.2, 1.8, 1.0, 1.4)
+        for t in (-1.4, 1.4): hcyl(Fl, M_TIRE, sg * 1.15, t, 0.8, 0.8, 0.6, 0.0, n=18)
+    CS.add(M_YEL, [Fl.P(-1.3, 3.4, 0.05), Fl.P(1.3, 3.4, 0.05), Fl.P(1.3, 3.9, 1.1), Fl.P(-1.3, 3.9, 1.1)], [[0, 1, 2, 3], [3, 2, 1, 0]])
+    CS.add(M_YEL, [Fl.P(-1.3, 2.9, 0.05), Fl.P(1.3, 2.9, 0.05), Fl.P(1.3, 3.4, 0.05), Fl.P(-1.3, 3.4, 0.05)], [[0, 1, 2, 3], [3, 2, 1, 0]])
+
+
+def tractor(it):
+    r = random.Random(it["s"]); F = Fr(it["x"], it["y"], it["r"])
+    tractor_model(F, 0, 0, 0, M_TRAC[it.get("col", "green")], r)
+    if r.random() < 0.6:                                  # a disc harrow or wagon behind it
+        bx(F, M_RUST, 0, -4.6, 3.6, 1.6, 0.5, 0.65)
+        for k in range(7): hcyl(F, M_STEEL, -1.6 + k * 0.53, -4.6, 0.45, 0.42, 0.04, 0.0, n=10)
+    foot_add(F, 3, 7)
+
+
+# ---------------------------------------------------------------- roadside buildings in detail
+def gas_station(it):
+    r = random.Random(it["s"]); F = Fr(it["x"], it["y"], it["r"])
+    # the small block building: painted block, parapet with a faded band, boarded windows, a door
+    B_ = Fr(*F.xy(-6, -9), it["r"], F.z)
+    bx(B_, _cm("paintblock", "concrete_block_wall", (0.95, 0.94, 0.9), 0.85, 0.0, 1.2), 0, 0, 11, 8, -0.2, 4.2)
+    bx(B_, M_TRIMC["white"], 0, 0, 11.3, 8.3, 4.2, 4.9); bx(B_, _cm("fadedband", "", (0.55, 0.22, 0.18), 0.8), 0, 4.16, 11.32, 0.04, 4.35, 4.65)
+    for u in (-3.6, -1.2, 3.2):
+        panel(B_, M_PLY, u, 4.0, 2.0, 0.9, 2.7); bx(B_, M_TRIMC["white"], u, 4.03, 2.2, 0.08, 0.8, 0.9)
+    x_, y_ = B_.xy(1.2, 4.02); part("hp_door_k", "#6a6a66", x_, y_, B_.z, B_.f[0], B_.f[1])
+    # canopy on steel columns with a fascia and soffit lights, two pump islands with dead pumps
+    for u in (-6, 6):
+        for v in (2.5, 9.5): cyl(F, M_STEEL, u, v, 0.18, -0.1, 4.8, n=10)
+    bx(F, M_WHITE, 0, 6, 16, 10, 4.8, 5.0); bx(F, M_WHITE, 0, 6, 16.4, 10.4, 5.0, 5.7)
+    bx(F, _cm("fadedband2", "", (0.5, 0.25, 0.2), 0.8), 0, 6, 16.45, 10.45, 5.25, 5.45)
+    for u in (-5, -1.7, 1.7, 5):
+        for v in (3, 6, 9): bx(F, _cm("soffit", "", (0.95, 0.95, 0.92), 0.3), u, v, 1.2, 0.6, 4.75, 4.8)
+    for u in (-3, 3):
+        bx(F, M_CONC, u, 6, 1.4, 6.0, -0.1, 0.25)
+        for v in (4.2, 7.8):
+            bx(F, M_RUST2, u, v, 0.9, 0.55, 0.25, 1.9); panel(Fr(*F.xy(u, v), it["r"], F.z), M_DARK, 0, 0.28, 0.5, 1.2, 1.55)
+            cyl(F, M_DARK, u + 0.46, v, 0.025, 0.6, 1.5, n=6)
+        cyl(F, M_TRAC["red"], u, 2.8, 0.22, 0.25, 1.1, n=10)       # bollard
+    # tall roadside sign: one pole, a blank weathered cabinet
+    cyl(F, M_STEEL, 9, 12, 0.22, -0.2, 8.0, n=12); bx(F, _cm("signbox", "", (0.82, 0.82, 0.78), 0.6), 9, 12, 3.2, 0.5, 6.0, 8.6)
+    bx(F, M_STEEL, 9, 12, 3.4, 0.6, 5.9, 6.0)
+    ground(Polygon([F.xy(-15, -15), F.xy(15, -15), F.xy(15, 17), F.xy(-15, 17)]), _cm("oldasphalt", "asphalt_02", (0.75, 0.74, 0.7), 0.9, 0.0, 3.0), 0.05)
+    foot_add(F, 17, 30)
+    for k in range(r.randint(1, 4)): CS_TREES.append((*F.xy(r.uniform(-14, 14), r.uniform(-16, -12)), r.uniform(3, 7)))
+
+
+def stand(it):
+    r = random.Random(it["s"]); F = Fr(it["x"], it["y"], it["r"])
+    barn_body(Fr(*F.xy(0, -0.8), it["r"], F.z), 4.4, 2.4, 2.3, 0.9, M_OLDWOOD, M_TIN, M_TRIMC["white"], gambrel=False, r=r)
+    bx(F, M_OLDWOOD, 0, 0.9, 4.6, 1.2, 0.85, 0.95)
+    for u in (-2.1, 2.1):
+        for v in (0.4, 1.4): bx(F, M_OLDWOOD, u, v, 0.08, 0.08, 0, 0.85)
+    for k in range(7):                                    # crates heaped with produce
+        cu = -1.8 + k * 0.6; bx(F, M_PLY, cu, 0.9, 0.5, 0.4, 0.95, 1.15)
+        for j in range(5): cyl(F, r.choice(M_PRODUCE), cu + r.uniform(-0.17, 0.17), 0.9 + r.uniform(-0.12, 0.12), 0.07, 1.1, 1.2, n=6, top=("dome", 0.06))
+    for k in range(r.randint(3, 8)): cyl(F, _cm("pumpkin", "", (0.85, 0.38, 0.04), 0.7), r.uniform(-3, 3), r.uniform(2, 3.5), r.uniform(0.18, 0.3), -0.05, 0.2, n=10, top=("dome", 0.2))
+    _sign(F, "FRESH PRODUCE", 0, 1.5, 3.0, 2.6, "#ffffff", "#2c6b2f", both=True)
+    for u in (-1.4, 1.4): bx(F, M_OLDWOOD, u, 1.4, 0.08, 0.08, 0, 2.6)
+
+
+def billboard(it):
+    r = random.Random(it["s"]); F = Fr(it["x"], it["y"], it["r"] + math.pi / 2)
+    for u in (-3.6, 3.6):
+        bx(F, M_STEEL, u, 0, 0.36, 0.25, -0.3, 6.0); bx(F, M_STEEL, u, 0, 0.08, 0.6, -0.3, 6.0)     # I-beam posts
+        CS.add(M_STEEL, [F.P(u - 0.05, 0, 0.4), F.P(u + 0.05, 0, 0.4), F.P(u + 0.05, -1.6, 0.0), F.P(u - 0.05, -1.6, 0.0)], [[0, 1, 2, 3], [3, 2, 1, 0]])
+    for z in (1.5, 3.2, 4.9): bx(F, M_STEEL, 0, 0, 7.4, 0.12, z, z + 0.15)
+    bx(F, M_STEEL, 0, 0.75, 14.8, 1.1, 5.85, 5.95)                                       # catwalk with a rail
+    for k in range(9): bx(F, M_STEEL, -7.2 + k * 1.8, 1.28, 0.05, 0.05, 5.95, 6.95)
+    bx(F, M_STEEL, 0, 1.28, 14.6, 0.05, 6.9, 6.95)
+    bx(F, M_RUST2, 0, -0.1, 14.9, 0.12, 6.0, 10.4); bx(F, M_STEEL, 0, -0.03, 15.0, 0.18, 10.4, 10.55)
+    for k in range(3):                                    # flood lights on arms
+        u = -5 + k * 5; bx(F, M_STEEL, u, 1.6, 0.06, 1.2, 6.0, 6.06); bx(F, M_DARK, u, 2.2, 0.45, 0.3, 6.06, 6.35)
+    if r.random() < 0.18: return
+    t, s_, fg, bg = ADS[it.get("ad", 0) % len(ADS)]
+    _sign(F, t, 0, 0.02, 14.6, 6.05, fg, bg, sub=s_, weathered=r.choice([0.0, 0.0, 0.3, 0.6]), both=True)
+
+
+def elevator(it):
+    r = random.Random(it["s"]); F = Fr(it["x"], it["y"], it["r"]); h = r.uniform(28, 36)
+    n = r.choice([4, 6, 8]); half = n // 2
+    for k in range(n):
+        a_ = -9 + (k % half) * 8.4; b_ = -8 + (k // half) * 8.4
+        cyl(F, M_CONC, a_, b_, 4.1, -0.3, h, n=28)
+        if k % half == 0:
+            for j in range(int(h / 0.4)): bx(F, M_STEEL, a_ - 4.2, b_, 0.05, 0.5, 0.6 + j * 0.4, 0.64 + j * 0.4)
+    a_end = -9 + half * 8.4
+    bx(F, M_CONC, -9 + (half - 1) * 4.2, -3.8, half * 8.4, 2.6, h, h + 3.2)                  # gallery over the silos
+    for k in range(half * 3): panel(Fr(*F.xy(-12 + k * 2.8, -2.5), F_rot(F), F.z), M_DARK, 0, 0, 0.9, h + 1.4, h + 2.4)
+    bx(F, M_CONC, a_end, -3.8, 8, 10, -0.3, h + 10); bx(F, M_TIN, a_end, -3.8, 8.4, 10.4, h + 10, h + 11.5)   # headhouse
+    for z in range(4, int(h + 9), 6):
+        x_, y_ = F.xy(a_end + 4.02, -3.8); part("hp_attic", "#8a8a86", x_, y_, F.z + z, F.s[0], F.s[1])
+    for k in range(3):
+        bc = (a_end + 16, -18 + k * 16)
+        grain_bin(Fr(*F.xy(*bc), 0, F.z), 0, 0, r, rad=7.5, h=13)
+        p0 = F.P(a_end + 4, -3.8, h + 8); p1 = F.P(bc[0], bc[1], 13 + 4.6)        # spout pipes from the headhouse
+        dx, dy = p1[0] - p0[0], p1[1] - p0[1]; L = math.hypot(dx, dy); px, py = -dy / L * 0.18, dx / L * 0.18
+        CS.add(M_STEEL, [(p0[0] - px, p0[1] - py, p0[2]), (p0[0] + px, p0[1] + py, p0[2]), (p1[0] + px, p1[1] + py, p1[2]), (p1[0] - px, p1[1] - py, p1[2])], [[0, 1, 2, 3], [3, 2, 1, 0]])
+    dshed = Fr(*F.xy(a_end + 2, 12), F_rot(F), F.z)                 # truck dump shed with its drive-through
+    barn_body(dshed, 7, 12, 5.5, 1.2, M_RIBWALL["grey"], M_TIN, M_TRIMC["charcoal"], gambrel=False, boards=False, ribs=True, r=r)
+    panel(dshed, M_INSIDE, 0, 6.0, 4.8, 0.55, 5.0)
+    ground(Polygon([F.xy(-22, -30), F.xy(44, -30), F.xy(44, 26), F.xy(-22, 26)]), M_GRAVEL)
+    if globals().get("CAMPUS_PROPS") is not None:
+        for k in range(r.randint(1, 3)): CAMPUS_PROPS.append(("fleet", *F.xy(-16 + k * 5, 20), F_rot(F)))
+    CS_FOOT.append(Polygon([F.xy(-22, -30), F.xy(44, -30), F.xy(44, 26), F.xy(-22, 26)]))
+
+
+def hulk(F, a, b, z, rot, r):
+    car_hulk(F, a, b, z, rot, r)

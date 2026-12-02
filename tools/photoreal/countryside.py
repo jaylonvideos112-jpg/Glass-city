@@ -447,10 +447,9 @@ def landfill(it):
                 cyl(F, M_WHITE, a, b, 0.12, z, z + 1.6, n=6)
     NOGRASS.append(Polygon([F.xy(-W_ / 2, -D_ / 2), F.xy(W_ / 2, -D_ / 2), F.xy(W_ / 2, D_ / 2), F.xy(-W_ / 2, D_ / 2)]).intersection(area))
     a, b = W_ * 0.15, D_ * 0.3; z = TZ(*F.xy(a, b)) - F.z + hgt(a, b)
-    bx(F, M_YEL, a, b, 3.4, 5.0, z, z + 2.0); bx(F, M_YEL, a, b + 3.0, 4.2, 0.4, z, z + 1.5); bx(F, M_GLASS, a, b - 0.8, 2.0, 2.0, z + 2.0, z + 3.2)
+    dozer(F, a, b, r.uniform(0, 6.28), z=z)
     for k in range(3):                                    # dump trucks on the haul road
-        a, b = -W_ / 2 - 20 + k * 16, -D_ / 2 - 15
-        bx(F, M_WHITE, a, b, 2.5, 3, 0, 3.2); bx(F, M_YEL, a, b - 4.5, 2.5, 6, 1.0, 3.0)
+        dump_truck(F, -W_ / 2 - 20 + k * 16, -D_ / 2 - 15, 0.0, r)
     ground(Polygon([F.xy(-W_ / 2 - 30, -D_ / 2 - 25), F.xy(W_ / 2, -D_ / 2 - 25), F.xy(W_ / 2, -D_ / 2 - 5), F.xy(-W_ / 2 - 30, -D_ / 2 - 5)]), M_GRAVEL)
     o = Fr(*F.xy(-W_ / 2 - 15, -D_ / 2 - 35), it["r"], F.z); gable(o, M_SIDING["grey"], M_TIN, 0, 0, 6, 12, 3, 0.6)
     peri = [(-W_ / 2 - 40, -D_ / 2 - 45), (W_ / 2 + 25, -D_ / 2 - 45), (W_ / 2 + 25, D_ / 2 + 25), (-W_ / 2 - 40, D_ / 2 + 25)]
@@ -490,7 +489,7 @@ def gravelpit(it):
     P0, P1 = F.P(a + 6, b, 6.0), F.P(-W_ / 2 + 45, b + 15, -9.5)
     dx, dy = P1[0] - P0[0], P1[1] - P0[1]; L = math.hypot(dx, dy); px, py = -dy / L * 0.6, dx / L * 0.6
     CS.add(M_STEEL, [(P0[0] - px, P0[1] - py, z0 + P0[2] - F.z), (P0[0] + px, P0[1] + py, z0 + P0[2] - F.z), (P1[0] + px, P1[1] + py, z0 + P1[2] - F.z), (P1[0] - px, P1[1] - py, z0 + P1[2] - F.z)], [[0, 1, 2, 3], [3, 2, 1, 0]])
-    bx(F, M_YEL, -W_ / 2 + 50, 0, 3, 6, -10.5 + z0 - F.z, -10.5 + z0 - F.z + 3.2)
+    loader(F, -W_ / 2 + 50, 0, 0.6, z=-10.5 + z0 - F.z)
     ground(Polygon([F.xy(-W_ / 2 - 45, -D_ / 2), F.xy(-W_ / 2 - 5, -D_ / 2), F.xy(-W_ / 2 - 5, D_ / 2), F.xy(-W_ / 2 - 45, D_ / 2)]), M_GRAVEL)
     CS_FOOT.append(base.buffer(5))
 
@@ -518,14 +517,33 @@ for cx, cy, crop, ang in CSP["fields"]:
 
 # transmission lines: lattice towers and three pairs of sagging conductors
 def _tower(x, y, ang):
-    F = Fr(x, y, ang)
+    """lattice transmission tower: four tapering legs, horizontal girts and X bracing on every face, braced cross-arms,
+    insulator strings hanging from the arm tips, an earth-wire peak"""
+    F = Fr(x, y, ang); H = 30.0
+    def leg(z): k = 4.0 - (4.0 - 0.9) * z / H; return k
     for sa_ in (-1, 1):
         for sb_ in (-1, 1):
-            CS.add(M_STEEL, [F.P(sa_ * 4.0 - 0.15, sb_ * 4.0, 0), F.P(sa_ * 4.0 + 0.15, sb_ * 4.0, 0), F.P(sa_ * 0.9 + 0.1, sb_ * 0.9, 30), F.P(sa_ * 0.9 - 0.1, sb_ * 0.9, 30)], [[0, 1, 2, 3], [3, 2, 1, 0]])
-    for z, w in ((22, 7.0), (27, 5.5), (31, 1.5)): bx(F, M_STEEL, 0, 0, w * 2, 0.5, z, z + 0.4)
-    for z in (6, 12, 18):
-        k = 4.0 - (4.0 - 0.9) * z / 30
-        for sb_ in (-1, 1): CS.add(M_STEEL, [F.P(-k, sb_ * k, z - 3), F.P(k, sb_ * k, z + 3), F.P(k, sb_ * k + 0.12, z + 3), F.P(-k, sb_ * k + 0.12, z - 3)], [[0, 1, 2, 3], [3, 2, 1, 0]])
+            CS.add(M_STEEL, [F.P(sa_ * 4.0 - 0.12, sb_ * 4.0, 0), F.P(sa_ * 4.0 + 0.12, sb_ * 4.0, 0), F.P(sa_ * 0.9 + 0.08, sb_ * 0.9, H), F.P(sa_ * 0.9 - 0.08, sb_ * 0.9, H)], [[0, 1, 2, 3], [3, 2, 1, 0]])
+    levels = [0.6, 4.5, 8.5, 12.5, 16.0, 19.5, 22.0, 24.5, 27.0, 29.5]
+    for z0, z1 in zip(levels, levels[1:]):
+        k0, k1 = leg(z0), leg(z1)
+        for face in range(4):                              # girt + X brace on each face
+            ca, sa = [(1, 0), (0, 1), (-1, 0), (0, -1)][face]
+            def Pt(t, z, k): return F.P(ca * k + (-sa) * t * k, sa * k + ca * t * k, z)
+            CS.add(M_STEEL, [Pt(-1, z0, k0), Pt(1, z0, k0), Pt(1, z0 + 0.08, k0), Pt(-1, z0 + 0.08, k0)], [[0, 1, 2, 3], [3, 2, 1, 0]])
+            for s0, s1 in ((-1, 1), (1, -1)):
+                pa, pb = Pt(s0, z0, k0), Pt(s1, z1, k1)
+                CS.add(M_STEEL, [pa, (pa[0], pa[1], pa[2] + 0.07), (pb[0], pb[1], pb[2] + 0.07), pb], [[0, 1, 2, 3], [3, 2, 1, 0]])
+    for z, w in ((22, 7.0), (27, 5.5)):                    # cross-arms (top and bottom chords, diagonals)
+        for sb_ in (-0.6, 0.6): bx(F, M_STEEL, 0, sb_, w * 2, 0.1, z, z + 0.12); bx(F, M_STEEL, 0, sb_, w * 2 - 1.5, 0.1, z + 1.2, z + 1.3)
+        for sg in (-1, 1):
+            for t in range(int(w / 1.2)):
+                u0, u1 = sg * (1 + t * 1.2), sg * (1 + (t + 1) * 1.2)
+                CS.add(M_STEEL, [F.P(u0, 0, z), F.P(u1, 0, z + 1.2), F.P(u1, 0, z + 1.28), F.P(u0, 0, z + 0.08)], [[0, 1, 2, 3], [3, 2, 1, 0]])
+            cyl(F, _cm("insulator", "", (0.55, 0.5, 0.45), 0.3), sg * (w - 0.3), 0, 0.12, z - 1.6, z, n=8)
+    CS.add(M_STEEL, [F.P(-0.9, 0, H), F.P(0.9, 0, H), F.P(0, 0, H + 3.0)], [[0, 1, 2], [2, 1, 0]])
+    for sa_ in (-1, 1):
+        for sb_ in (-1, 1): cyl(F, M_CONC, sa_ * 4.0, sb_ * 4.0, 0.5, -0.3, 0.6, n=10)     # footings
     return F
 
 
@@ -547,8 +565,9 @@ for run in CSP["powerlines"]:
             _tower(x, y, ang); npw += 1; CS_FOOT.append(Point(x, y).buffer(5))
         if i + 1 < len(run) and (inside or area.buffer(200).contains(Point(*run[i + 1]))):
             Fa, Fb = Fr(x, y, ang), Fr(*run[i + 1], ang)
-            for a_, z in ((-6.8, 22), (6.8, 22), (-5.3, 27), (5.3, 27), (-1.3, 31), (1.3, 31)):
+            for a_, z in ((-6.7, 20.4), (6.7, 20.4), (-5.2, 25.4), (5.2, 25.4)):
                 _wire(Fa.P(a_, 0, z), Fb.P(a_, 0, z))
+            _wire(Fa.P(0, 0, 33.0), Fb.P(0, 0, 33.0), sag=4.0)
 CS.done("countryside", "buildings")
 CS_TREES += [tuple(t) for t in CSP["trees"] if X0 <= t[0] <= X1 and Y0 <= t[1] <= Y1]
 CS_FOOT_P = prep(unary_union(CS_FOOT)) if CS_FOOT else None

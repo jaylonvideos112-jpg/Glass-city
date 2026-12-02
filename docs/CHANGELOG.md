@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Countryside detail pass 2: car hulks, tractors, dump trucks, dozers, loaders, gas stations, stands, billboards, elevators, lattice towers.
 * Countryside detail pass: farmhouses from the city house builder; detailed barns, sheds, silos, grain bins, ruined barns, trailers, shacks. Owner rule: every model photoreal.
 * Countryside dressing outside the Toledo city limits: crop fields, farmsteads, ruined barns, trailers, junkyards, elevators, landfills, gravel pits, ponds, bales, tractors, billboards, stands, turbines, power lines, tree lines.
 * Names from Jay: Tommy Paprika's (Packo's), Silver Screen Casino, Pinkwool HQ (Owens Corning), Museum of Fine Glass & Art, The Glass City Razor (the Blade), The Flight Deck (Savage Arena), The Big Idea Factory (Imagination Station), Glass City Public Library, Bark Inn (Park Inn), The Spark Plug Theater (Stranahan), Glass City Convention Center, the Castle (Pythian), The Glass City Club, Glassmaker Tower (Hylant).
