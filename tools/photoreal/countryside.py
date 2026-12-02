@@ -323,7 +323,7 @@ def stand(it):
 _SIGNI = 0
 
 
-def _sign(F, text, a, b, w, z, fg, bg, sub=None, weathered=0.0):
+def _sign(F, text, a, b, w, z, fg, bg, sub=None, weathered=0.0, both=False):
     global _SIGNI
     _SIGNI += 1
     f_ = os.path.join(WORK, "photoreal", "assets", "field_numbers", "cs_sign_%d.png" % (shash((text, sub, fg, bg, round(weathered, 1))) % 1000000))
@@ -350,8 +350,9 @@ def _sign(F, text, a, b, w, z, fg, bg, sub=None, weathered=0.0):
     tx = nt_.nodes.new("ShaderNodeTexImage"); tx.image = img(f_); b_ = nt_.nodes["Principled BSDF"]
     nt_.links.new(tx.outputs["Color"], b_.inputs["Base Color"]); b_.inputs["Roughness"].default_value = 0.7
     h_ = w * (600 / 2048 if sub else 400 / 2048)
-    for face in (1,):
-        CS.add(m, [F.P(a - w / 2, b + 0.08, z), F.P(a + w / 2, b + 0.08, z), F.P(a + w / 2, b + 0.08, z + h_), F.P(a - w / 2, b + 0.08, z + h_)], [[0, 1, 2, 3]], [[(0, 0), (1, 0), (1, 1), (0, 1)]])
+    CS.add(m, [F.P(a + w / 2, b + 0.08, z), F.P(a - w / 2, b + 0.08, z), F.P(a - w / 2, b + 0.08, z + h_), F.P(a + w / 2, b + 0.08, z + h_)], [[0, 1, 2, 3]], [[(0, 0), (1, 0), (1, 1), (0, 1)]])
+    if both:                                               # double-faced (billboards read from both directions)
+        CS.add(m, [F.P(a - w / 2, b - 0.2, z), F.P(a + w / 2, b - 0.2, z), F.P(a + w / 2, b - 0.2, z + h_), F.P(a - w / 2, b - 0.2, z + h_)], [[0, 1, 2, 3]], [[(0, 0), (1, 0), (1, 1), (0, 1)]])
     bx(F, M_OLDWOOD, a, b, w + 0.2, 0.12, z - 0.1, z + h_ + 0.1)
 
 
@@ -370,7 +371,7 @@ def billboard(it):
     bx(F, M_RUST2, 0, -0.05, 14.8, 0.1, 6.0, 10.4)
     if r.random() < 0.18: return                           # an empty, rusting frame
     t, s_, fg, bg = ADS[it.get("ad", 0) % len(ADS)]
-    _sign(F, t, 0, 0.02, 14.6, 6.05, fg, bg, sub=s_, weathered=r.choice([0.0, 0.0, 0.3, 0.6]))
+    _sign(F, t, 0, 0.02, 14.6, 6.05, fg, bg, sub=s_, weathered=r.choice([0.0, 0.0, 0.3, 0.6]), both=True)
 
 
 def pond(it):
