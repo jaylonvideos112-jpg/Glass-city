@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Rows 1-7 studied (rows_status.json); row 8 on.
 * Jay: "like gta, the water is infinite around the island" and "make barren land all around map": sea.py lays open Lake Erie out to 60 km round every cell build (outside the island coastline in island.json), carries the river and inland water out 35 km, and covers the rest of the island round the cell with barren land (dormant grass and bare soil). Camera far clip 80 km. DEM fix: cells with no ground returns at all (open lake) wrote 65535 (a 600 m wall); now the lake bed, and 237 bad tiles repaired.
 * Residential sidewalks: an odd leaf or wrapper instead of a piece every half metre. A dark soil underlay under the ground layers hides hairline cracks that showed the sky (blue line along the walks).
 * Residential gutters: mostly leaves, about one piece per 2 m (it read as a dotted line of cups); dense gutter trash stays downtown. Worn lawn patches are dark soil (the pale tan read as snow from the air). Landfills (Hoffman Road) get a rough olive meadow cap with raw-soil patches instead of mown lawn.
