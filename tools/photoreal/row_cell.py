@@ -134,14 +134,17 @@ log("dem tiles", len(tiles))
 # county DEM as water, so it is not used here)
 wm = cv2.morphologyEx(bad.astype(np.uint8), cv2.MORPH_OPEN, np.ones((7, 7), np.uint8))
 # the 2020s USGS ground is hydro-flattened: lakes, the bay and wide rivers are filled with flat planar triangles, so water
-# is also any big region with zero curvature (a 2500 m2+ component that is at least 80% planar cells; land never is)
+# is also any big region with zero curvature (a 2500 m2+ component that is at least 80% planar cells) that is level
 _g = np.where(np.isfinite(GRD), GRD, np.nanmedian(GRD) if np.isfinite(GRD).any() else 0).astype(np.float64)
 _m0 = np.abs(ndimage.laplace(_g)) < 0.004
 _m = ndimage.binary_opening(ndimage.binary_closing(_m0, np.ones((5, 5))), np.ones((5, 5)))
 _lab, _n = ndimage.label(_m)
 if _n:
     _ix = np.arange(1, _n + 1); _sz = ndimage.sum(_m, _lab, _ix) * hc * hc; _dn = ndimage.mean(_m0, _lab, _ix)
-    _flat = np.isin(_lab, _ix[(_sz > 2500) & (_dn > 0.8)])
+    _mu = ndimage.mean(_g, _lab, _ix); _sd = ndimage.standard_deviation(_g, _lab, _ix)
+    # sparse ground (e.g. over the state line) interpolates fields into planar triangles too: water must also be level
+    # (a pond or river reach, std < 6 cm) or sit at Lake Erie's level (the lake, the bay, the lower Maumee)
+    _flat = np.isin(_lab, _ix[(_sz > 2500) & (_dn > 0.8) & ((_sd < 0.06) | (_mu < 175.4))])
     _flat = ndimage.binary_fill_holes(ndimage.binary_closing(_flat, np.ones((9, 9))))
     wm = np.maximum(wm, _flat.astype(np.uint8))
 wpolys = []
@@ -178,7 +181,7 @@ elif bad.mean() > 0.97 and not D["buildings"]:
     wpolys.append(reg)                                   # open lake, no shore in the cell
 WP = os.path.join(GCW, "lidar", "water.pkl"); W_ = pickle.load(open(WP, "rb"))
 cellbox = box(X0, Y0, X1, Y1)
-W_ = [g for g in W_ if not g.within(cellbox)] + [g.intersection(cellbox.buffer(20)) for g in wpolys if not g.intersection(cellbox.buffer(20)).is_empty]
+W_ = [g for g in W_ if not cellbox.contains(g.representative_point())] + [g.intersection(cellbox.buffer(20)) for g in wpolys if not g.intersection(cellbox.buffer(20)).is_empty]
 pickle.dump(W_, open(WP, "wb"))
 WATER = unary_union(wpolys) if wpolys else Polygon()
 log("water polys", len(wpolys))

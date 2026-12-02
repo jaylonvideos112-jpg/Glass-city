@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Water test tightened (level or at lake level); stale water polygons are now replaced per cell. Session handoff note in the brief.
 * Row 2 studied. Lake Erie and ponds found from the hydro-flattened LiDAR and OSM coastlines (no more wall at the shore); roofs capped at 45 degrees; gutter grime only downtown.
 * Suburban houses with no county record get post-war looks (stoops, porticos, shutters, brick ranches) outside the city limits.
 * Real sidewalks: walks.py measures each street side in the aerial; streets with no walks get lawn to the curb.
