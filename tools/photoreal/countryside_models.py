@@ -511,6 +511,19 @@ M_PITWALL = _cm("pitwall", "rocky_gravel", (0.9, 0.84, 0.74), 0.95, 0.0, 3.0)
 M_SAND = _cm("sandpile", "gravel_stones", (1.0, 0.92, 0.78), 0.95, 0.0, 1.5)
 M_STONE = _cm("stonepile", "gravel", (0.85, 0.85, 0.85), 0.95, 0.0, 1.2)
 M_WRAP = _cm("balewrap", "", (0.92, 0.92, 0.9), 0.35)
+def _straw():
+    m = bpy.data.materials.new("cs_straw"); m.use_nodes = True; N, Lk = m.node_tree.nodes, m.node_tree.links; b_ = N["Principled BSDF"]
+    tc = N.new("ShaderNodeTexCoord"); n1 = N.new("ShaderNodeTexNoise"); n1.inputs["Scale"].default_value = 9.0; n1.inputs["Detail"].default_value = 12
+    n1.inputs["Distortion"].default_value = 2.5; Lk.new(tc.outputs["Object"], n1.inputs["Vector"])
+    cr = N.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (0.36, 0.25, 0.09, 1); cr.color_ramp.elements[1].color = (0.72, 0.55, 0.22, 1)
+    Lk.new(n1.outputs["Fac"], cr.inputs["Fac"]); Lk.new(cr.outputs["Color"], b_.inputs["Base Color"])
+    n2 = N.new("ShaderNodeTexNoise"); n2.inputs["Scale"].default_value = 60.0; n2.inputs["Detail"].default_value = 8; n2.inputs["Distortion"].default_value = 4
+    Lk.new(tc.outputs["Object"], n2.inputs["Vector"]); bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.8
+    Lk.new(n2.outputs["Fac"], bp.inputs["Height"]); Lk.new(bp.outputs["Normal"], b_.inputs["Normal"]); b_.inputs["Roughness"].default_value = 0.95
+    return m
+
+
+M_HAY = _straw()
 M_GULLY = _cm("gully", "dirt", (0.7, 0.62, 0.5), 0.95, 0.0, 2.0)
 
 
@@ -586,9 +599,7 @@ def bales(it):
                 for tw in (-0.35, 0.35): bx(F, M_DARK, a_ + tw, b_, 0.02, 2.42, lv * 0.9 + 0.86, lv * 0.9 + 0.89, rot=0)
         else:
             t = r.uniform(0, 3.14)
-            hcyl(F, M_WRAP if wrapped else M_HAY, a_, b_, 0.86, 0.86, 1.5, t, n=18)
-            if not wrapped:                               # net wrap bands and a darker weathered top
-                for e in (-0.6, -0.2, 0.2, 0.6): hcyl(F, _cm("balenet", "", (0.72, 0.62, 0.42), 0.9), a_ + math.cos(t) * e, b_ + math.sin(t) * e, 0.86, 0.875, 0.03, t, n=18)
+            hcyl(F, M_WRAP if wrapped else M_HAY, a_, b_, 0.86, 0.86, 1.5, t, n=40)
 
 
 def turbine(it):

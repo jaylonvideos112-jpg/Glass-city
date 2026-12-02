@@ -55,9 +55,9 @@ def crop_mat(crop, ang, _cache={}):
     """soil texture with procedural crop rows (Wave texture bands along the field direction)"""
     k = (crop, int(round(ang / (math.pi / 16))) % 16)
     if k in _cache: return _cache[k]
-    sp, plant, cover, soil = {"corn": (0.76, (0.09, 0.2, 0.04), 0.62, (0.5, 0.4, 0.3)), "soy": (0.38, (0.12, 0.24, 0.05), 0.72, (0.5, 0.4, 0.3)),
+    sp, plant, cover, soil = {"corn": (0.76, (0.05, 0.16, 0.02), 0.6, (0.42, 0.32, 0.22)), "soy": (0.38, (0.07, 0.19, 0.03), 0.7, (0.42, 0.32, 0.22)),
                               "wheat": (0.19, (0.55, 0.44, 0.18), 0.86, (0.55, 0.45, 0.33)), "plowed": (0.9, (0.3, 0.22, 0.15), 0.35, (0.42, 0.32, 0.24)),
-                              "hay": (5.5, (0.38, 0.44, 0.17), 0.88, (0.3, 0.36, 0.14)), "fallow": (1.4, (0.36, 0.35, 0.2), 0.92, (0.45, 0.42, 0.3))}[crop]
+                              "hay": (5.5, (0.3, 0.36, 0.1), 0.88, (0.22, 0.28, 0.1)), "fallow": (1.4, (0.36, 0.35, 0.2), 0.92, (0.45, 0.42, 0.3))}[crop]
     m = bpy.data.materials.new("cs_crop_%s_%d" % k); m.use_nodes = True; nt = m.node_tree; N, Lk = nt.nodes, nt.links
     bsdf = N["Principled BSDF"]
     col, rs, nrm = surface(nt, "brown_mud_02", soil, 3.0, 0.95, 0.0)
@@ -74,9 +74,16 @@ def crop_mat(crop, ang, _cache={}):
     mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"
     if col is not None: Lk.new(col, mx.inputs["A"])
     else: mx.inputs["A"].default_value = (*soil, 1)
-    Lk.new(pm.outputs["Result"], mx.inputs["B"]); Lk.new(mr.outputs["Result"], mx.inputs["Factor"])
+    nz2 = N.new("ShaderNodeTexNoise"); nz2.inputs["Scale"].default_value = 1.6; nz2.inputs["Detail"].default_value = 6; nz2.inputs["Roughness"].default_value = 0.7
+    Lk.new(tc.outputs["Object"], nz2.inputs["Vector"])
+    gate = N.new("ShaderNodeMapRange"); gate.inputs["From Min"].default_value = 0.3; gate.inputs["From Max"].default_value = 0.55
+    Lk.new(nz2.outputs["Fac"], gate.inputs["Value"])                       # plants break up along the row (gaps, clumps)
+    mul = N.new("ShaderNodeMath"); mul.operation = "MULTIPLY"; Lk.new(mr.outputs["Result"], mul.inputs[0]); Lk.new(gate.outputs["Result"], mul.inputs[1])
+    pm2 = N.new("ShaderNodeMix"); pm2.data_type = "RGBA"; pm2.blend_type = "MULTIPLY"; pm2.inputs["Factor"].default_value = 0.6
+    Lk.new(pm.outputs["Result"], pm2.inputs["A"]); Lk.new(nz2.outputs["Color"], pm2.inputs["B"])
+    Lk.new(pm2.outputs["Result"], mx.inputs["B"]); Lk.new(mul.outputs["Value"], mx.inputs["Factor"])
     Lk.new(mx.outputs["Result"], bsdf.inputs["Base Color"]); bsdf.inputs["Roughness"].default_value = 0.95
-    bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.35; Lk.new(wv.outputs["Fac"], bp.inputs["Height"]); Lk.new(bp.outputs["Normal"], bsdf.inputs["Normal"])
+    bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.5; Lk.new(mul.outputs["Value"], bp.inputs["Height"]); Lk.new(bp.outputs["Normal"], bsdf.inputs["Normal"])
     _cache[k] = m
     return m
 
