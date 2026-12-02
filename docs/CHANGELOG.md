@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Trinity Episcopal Church and the Valentine Theatre built by hand.
 * Great Lakes museum built by hand with the moored freighter Schoonmaker and the tug Ohio (`ships.py`).
 * Lucas County Courthouse (dome, portico) and the Government Center built by hand; porticos take a texture and tint; lidar_hag keeps dense high-noise roof returns.
 * One SeaGate (Fifth Third Center) built by hand from its published height (the LiDAR misses it).

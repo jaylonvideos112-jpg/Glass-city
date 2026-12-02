@@ -1,0 +1,367 @@
+{
+ "key": "adamsst",
+ "name": "Adams St: Trinity Episcopal Church (1863-66, C. C. Miller) and the Valentine Theatre (1895, E. O. Fallis)",
+ "game_name": "[TRINITY CHURCH / VALENTINE THEATRE]",
+ "_research": "Trinity: English Gothic Revival, 1863-1866 by C. C. Miller, an English parish-church form (a single rectangular hall with a square corner tower), corner buttresses, Gothic windows; the spire was never built because of Civil War inflation (Downtown Toledo Architecture 101 Part II). Ridge 17.9 m in the 2016 LiDAR; tower corner (on Adams St) and stone colour estimated. Valentine Theatre: opened Christmas 1895, E. O. Fallis, 901 seats (valentinetheatre.com); 21-31 m in the LiDAR (stage house the tallest part); brick colour and the marquee are estimates, and the marquee carries no name until the owner picks one. Game names pending.",
+ "centre": [
+  370,
+  20
+ ],
+ "replaces_buildings": [
+  "w302977793",
+  "w189371987"
+ ],
+ "replaces_replicas": [
+  "w302977793",
+  "w189371987"
+ ],
+ "blocks": [
+  {
+   "name": "Trinity nave: stone hall, steep gable, buttresses",
+   "poly": [
+    [
+     391.69,
+     -37.7
+    ],
+    [
+     381.97,
+     -31.56
+    ],
+    [
+     383.58,
+     -27.91
+    ],
+    [
+     382.26,
+     -27.05
+    ],
+    [
+     369.48,
+     -19.35
+    ],
+    [
+     368.55,
+     -21.38
+    ],
+    [
+     367.22,
+     -20.55
+    ],
+    [
+     370.51,
+     -15.34
+    ],
+    [
+     370.52,
+     -15.33
+    ],
+    [
+     370.52,
+     -15.32
+    ],
+    [
+     370.52,
+     -15.31
+    ],
+    [
+     370.53,
+     -15.3
+    ],
+    [
+     370.53,
+     -15.29
+    ],
+    [
+     370.53,
+     -15.28
+    ],
+    [
+     370.53,
+     -15.27
+    ],
+    [
+     370.52,
+     -15.26
+    ],
+    [
+     370.52,
+     -15.25
+    ],
+    [
+     370.52,
+     -15.24
+    ],
+    [
+     370.51,
+     -15.23
+    ],
+    [
+     370.51,
+     -15.23
+    ],
+    [
+     370.5,
+     -15.22
+    ],
+    [
+     370.5,
+     -15.21
+    ],
+    [
+     370.49,
+     -15.21
+    ],
+    [
+     370.48,
+     -15.2
+    ],
+    [
+     364.06,
+     -11.14
+    ],
+    [
+     364.06,
+     -11.14
+    ],
+    [
+     364.07,
+     -11.12
+    ],
+    [
+     367.85,
+     -13.46
+    ],
+    [
+     384.86,
+     13.97
+    ],
+    [
+     388.22,
+     11.88
+    ],
+    [
+     391.29,
+     16.82
+    ],
+    [
+     399.28,
+     11.87
+    ],
+    [
+     398.02,
+     15.48
+    ],
+    [
+     400.14,
+     19.39
+    ],
+    [
+     403.74,
+     19.9
+    ],
+    [
+     420.88,
+     8.69
+    ]
+   ],
+   "h": 10.5,
+   "floor": 10.5,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     0.95,
+     0.88,
+     0.75
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 4.2,
+    "u": [
+     0.38,
+     0.62
+    ],
+    "v": [
+     0.12,
+     0.86
+    ]
+   },
+   "parapet": 0.0,
+   "roof": {
+    "type": "gable",
+    "rise": 7.4,
+    "axis": [
+     0.534,
+     0.845
+    ],
+    "color": "#4a4d52"
+   },
+   "joints": 4.2
+  },
+  {
+   "name": "Trinity square corner tower, battlemented (no spire)",
+   "poly": [
+    [
+     366.37,
+     -21.71
+    ],
+    [
+     370.43,
+     -15.28
+    ],
+    [
+     364.0,
+     -11.23
+    ],
+    [
+     359.95,
+     -17.65
+    ]
+   ],
+   "h": 22.0,
+   "floor": 5.5,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     0.95,
+     0.88,
+     0.75
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.8,
+    "u": [
+     0.38,
+     0.62
+    ],
+    "v": [
+     0.2,
+     0.75
+    ]
+   },
+   "parapet": 0.4,
+   "cap": "#cdbf9f",
+   "merlons": {
+    "h": 0.9,
+    "w": 0.7,
+    "gap": 0.6
+   },
+   "roof": {
+    "type": "flat",
+    "color": "#4a4d52"
+   }
+  },
+  {
+   "name": "Valentine Theatre: brick front block and stage house",
+   "poly": [
+    [
+     340.04,
+     79.4
+    ],
+    [
+     351.47,
+     72.28
+    ],
+    [
+     358.6,
+     83.72
+    ],
+    [
+     388.94,
+     64.29
+    ],
+    [
+     343.34,
+     -7.16
+    ],
+    [
+     312.91,
+     12.27
+    ],
+    [
+     321.12,
+     25.14
+    ],
+    [
+     314.66,
+     29.27
+    ],
+    [
+     321.77,
+     40.4
+    ],
+    [
+     317.06,
+     43.4
+    ]
+   ],
+   "h": 24.0,
+   "floor": 5.0,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.86,
+     0.6,
+     0.48
+    ],
+    "size": 2.0
+   },
+   "base": {
+    "h": 4.5,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.85,
+      0.78,
+      0.66
+     ],
+     "size": 2.2
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.0,
+    "u": [
+     0.25,
+     0.75
+    ],
+    "v": [
+     0.25,
+     0.8
+    ]
+   },
+   "parapet": 1.4,
+   "cap": "#c8b89a",
+   "bands": [
+    4.5,
+    -2.0
+   ],
+   "band_tint": [
+    0.88,
+    0.8,
+    0.68
+   ],
+   "roof": {
+    "type": "flat",
+    "rtu": 2,
+    "color": "#5d5955"
+   }
+  }
+ ],
+ "entrances": [
+  {
+   "x": 322.54,
+   "y": 6.12,
+   "dir": [
+    -0.582,
+    -0.813
+   ],
+   "w": 9.0,
+   "h": 3.6,
+   "canopy": 3.2
+  }
+ ]
+}
