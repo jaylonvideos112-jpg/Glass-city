@@ -53,7 +53,7 @@ for wid, (q, tg) in ways.items():
         out["roads"].append({"id": "w" + wid, "pts": rd(q), "tags": tg})
     elif closed(q) and any(k in tg for k in AREA_KEYS):
         out["areas"].append({"id": "w" + wid, "ring": rd(q), "tags": tg})
-    elif tg.get("barrier") or tg.get("railway") or tg.get("waterway"):
+    elif tg.get("barrier") or tg.get("railway") or tg.get("waterway") or tg.get("natural") == "coastline":
         out["lines"].append({"id": "w" + wid, "pts": rd(q), "tags": tg})
 # multipolygon buildings / areas: the outer rings, each as its own entry
 for rel in root.iter("relation"):

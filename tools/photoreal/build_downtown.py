@@ -1666,6 +1666,7 @@ for pgk in polys(roads.intersection(NEAR_G)):
             litter(q.x + ox, q.y + oy, TZ(q.x, q.y) + 0.033, rng.choices(["leaf", "butt", "paper", "cup", "can", "wrapper", "bottle"], [40, 20, 10, 6, 6, 12, 3])[0]); nlit += 1
         strip_ = ring.buffer(0.45, cap_style="flat").intersection(pgk)
         for q in polys(strip_):
+            if not CORE_T.buffer(900).contains(q.centroid): continue     # grime only in and around downtown (it read as a black band on residential streets)
             for t in tris(q): GB.add(LM["grime"], [(x, y, TZ(x, y) + 0.03) for x, y in t], [[0, 1, 2]])
 GB.done("gutter_grime", "ground")
 dirt(LM["grime"], 1.5, 0.35, 0.65, 1.0, (0.12, 0.11, 0.09))

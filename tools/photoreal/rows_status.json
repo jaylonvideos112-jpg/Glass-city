@@ -83,7 +83,7 @@
   "col": 4,
   "date": "2026-12-02",
   "pools": 0,
-  "previews": true,
+  "previews": false,
   "row": 1,
   "trees": 2420,
   "water_polys": 1,
@@ -824,7 +824,7 @@
   "previews": false,
   "row": 1,
   "trees": 721,
-  "water_polys": 5,
+  "water_polys": 6,
   "with_wings": 7
  },
  "r01_c-25": {
@@ -841,8 +841,8 @@
   "pools": 0,
   "previews": false,
   "row": 1,
-  "trees": 1114,
-  "water_polys": 0,
+  "trees": 1109,
+  "water_polys": 1,
   "with_wings": 0
  },
  "r01_c-26": {
@@ -860,7 +860,889 @@
   "previews": false,
   "row": 1,
   "trees": 527,
-  "water_polys": 0,
+  "water_polys": 1,
   "with_wings": 2
+ },
+ "r02_c+00": {
+  "added_from_lidar": 0,
+  "bbox": [
+   0.0,
+   6495.8,
+   1000.0,
+   7471.4
+  ],
+  "buildings": 66,
+  "col": 0,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 2986,
+  "water_polys": 0,
+  "with_wings": 57
+ },
+ "r02_c+01": {
+  "added_from_lidar": 0,
+  "bbox": [
+   1000.0,
+   6495.8,
+   2000.0,
+   7471.4
+  ],
+  "buildings": 61,
+  "col": 1,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 3145,
+  "water_polys": 1,
+  "with_wings": 36
+ },
+ "r02_c+02": {
+  "added_from_lidar": 0,
+  "bbox": [
+   2000.0,
+   6495.8,
+   3000.0,
+   7471.4
+  ],
+  "buildings": 24,
+  "col": 2,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 2448,
+  "water_polys": 2,
+  "with_wings": 19
+ },
+ "r02_c+03": {
+  "added_from_lidar": 0,
+  "bbox": [
+   3000.0,
+   6495.8,
+   4000.0,
+   7471.4
+  ],
+  "buildings": 755,
+  "col": 3,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 2662,
+  "water_polys": 0,
+  "with_wings": 742
+ },
+ "r02_c+04": {
+  "added_from_lidar": 0,
+  "bbox": [
+   4000.0,
+   6495.8,
+   5000.0,
+   7471.4
+  ],
+  "buildings": 859,
+  "col": 4,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 2108,
+  "water_polys": 0,
+  "with_wings": 841
+ },
+ "r02_c+05": {
+  "added_from_lidar": 0,
+  "bbox": [
+   5000.0,
+   6495.8,
+   6000.0,
+   7471.4
+  ],
+  "buildings": 943,
+  "col": 5,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 1752,
+  "water_polys": 1,
+  "with_wings": 936
+ },
+ "r02_c+06": {
+  "added_from_lidar": 0,
+  "bbox": [
+   6000.0,
+   6495.8,
+   7000.0,
+   7471.4
+  ],
+  "buildings": 0,
+  "col": 6,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 0,
+  "water_polys": 0,
+  "with_wings": 0
+ },
+ "r02_c+07": {
+  "added_from_lidar": 0,
+  "bbox": [
+   7000.0,
+   6495.8,
+   8000.0,
+   7471.4
+  ],
+  "buildings": 0,
+  "col": 7,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 0,
+  "water_polys": 0,
+  "with_wings": 0
+ },
+ "r02_c+08": {
+  "added_from_lidar": 0,
+  "bbox": [
+   8000.0,
+   6495.8,
+   9000.0,
+   7471.4
+  ],
+  "buildings": 0,
+  "col": 8,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 0,
+  "water_polys": 0,
+  "with_wings": 0
+ },
+ "r02_c+09": {
+  "added_from_lidar": 0,
+  "bbox": [
+   9000.0,
+   6495.8,
+   10000.0,
+   7471.4
+  ],
+  "buildings": 0,
+  "col": 9,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 4,
+  "water_polys": 2,
+  "with_wings": 0
+ },
+ "r02_c+10": {
+  "added_from_lidar": 0,
+  "bbox": [
+   10000.0,
+   6495.8,
+   11000.0,
+   7471.4
+  ],
+  "buildings": 0,
+  "col": 10,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 3,
+  "water_polys": 0,
+  "with_wings": 0
+ },
+ "r02_c+11": {
+  "added_from_lidar": 0,
+  "bbox": [
+   11000.0,
+   6495.8,
+   12000.0,
+   7471.4
+  ],
+  "buildings": 0,
+  "col": 11,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 0,
+  "water_polys": 0,
+  "with_wings": 0
+ },
+ "r02_c+12": {
+  "added_from_lidar": 0,
+  "bbox": [
+   12000.0,
+   6495.8,
+   13000.0,
+   7471.4
+  ],
+  "buildings": 0,
+  "col": 12,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 0,
+  "water_polys": 0,
+  "with_wings": 0
+ },
+ "r02_c+13": {
+  "added_from_lidar": 0,
+  "bbox": [
+   13000.0,
+   6495.8,
+   14000.0,
+   7471.4
+  ],
+  "buildings": 0,
+  "col": 13,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 0,
+  "water_polys": 0,
+  "with_wings": 0
+ },
+ "r02_c+14": {
+  "added_from_lidar": 0,
+  "bbox": [
+   14000.0,
+   6495.8,
+   15000.0,
+   7471.4
+  ],
+  "buildings": 0,
+  "col": 14,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 0,
+  "water_polys": 0,
+  "with_wings": 0
+ },
+ "r02_c+15": {
+  "added_from_lidar": 0,
+  "bbox": [
+   15000.0,
+   6495.8,
+   16000.0,
+   7471.4
+  ],
+  "buildings": 0,
+  "col": 15,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 0,
+  "water_polys": 0,
+  "with_wings": 0
+ },
+ "r02_c+16": {
+  "added_from_lidar": 0,
+  "bbox": [
+   16000.0,
+   6495.8,
+   17000.0,
+   7471.4
+  ],
+  "buildings": 0,
+  "col": 16,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 0,
+  "water_polys": 0,
+  "with_wings": 0
+ },
+ "r02_c+17": {
+  "added_from_lidar": 0,
+  "bbox": [
+   17000.0,
+   6495.8,
+   18000.0,
+   7471.4
+  ],
+  "buildings": 0,
+  "col": 17,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 0,
+  "water_polys": 0,
+  "with_wings": 0
+ },
+ "r02_c+18": {
+  "added_from_lidar": 0,
+  "bbox": [
+   18000.0,
+   6495.8,
+   19000.0,
+   7471.4
+  ],
+  "buildings": 0,
+  "col": 18,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 0,
+  "water_polys": 0,
+  "with_wings": 0
+ },
+ "r02_c+19": {
+  "added_from_lidar": 0,
+  "bbox": [
+   19000.0,
+   6495.8,
+   20000.0,
+   7471.4
+  ],
+  "buildings": 0,
+  "col": 19,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 0,
+  "water_polys": 0,
+  "with_wings": 0
+ },
+ "r02_c+20": {
+  "added_from_lidar": 0,
+  "bbox": [
+   20000.0,
+   6495.8,
+   21000.0,
+   7471.4
+  ],
+  "buildings": 0,
+  "col": 20,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 0,
+  "water_polys": 0,
+  "with_wings": 0
+ },
+ "r02_c+21": {
+  "added_from_lidar": 0,
+  "bbox": [
+   21000.0,
+   6495.8,
+   22000.0,
+   7471.4
+  ],
+  "buildings": 0,
+  "col": 21,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 0,
+  "water_polys": 0,
+  "with_wings": 0
+ },
+ "r02_c+22": {
+  "added_from_lidar": 0,
+  "bbox": [
+   22000.0,
+   6495.8,
+   23000.0,
+   7471.4
+  ],
+  "buildings": 0,
+  "col": 22,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 0,
+  "water_polys": 0,
+  "with_wings": 0
+ },
+ "r02_c-01": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -1000.0,
+   6495.8,
+   0.0,
+   7471.4
+  ],
+  "buildings": 399,
+  "col": -1,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 2608,
+  "water_polys": 1,
+  "with_wings": 379
+ },
+ "r02_c-02": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -2000.0,
+   6495.8,
+   -1000.0,
+   7471.4
+  ],
+  "buildings": 822,
+  "col": -2,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 4393,
+  "water_polys": 0,
+  "with_wings": 798
+ },
+ "r02_c-03": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -3000.0,
+   6495.8,
+   -2000.0,
+   7471.4
+  ],
+  "buildings": 489,
+  "col": -3,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 3011,
+  "water_polys": 1,
+  "with_wings": 466
+ },
+ "r02_c-04": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -4000.0,
+   6495.8,
+   -3000.0,
+   7471.4
+  ],
+  "buildings": 56,
+  "col": -4,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 4980,
+  "water_polys": 1,
+  "with_wings": 37
+ },
+ "r02_c-05": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -5000.0,
+   6495.8,
+   -4000.0,
+   7471.4
+  ],
+  "buildings": 777,
+  "col": -5,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 5419,
+  "water_polys": 0,
+  "with_wings": 760
+ },
+ "r02_c-06": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -6000.0,
+   6495.8,
+   -5000.0,
+   7471.4
+  ],
+  "buildings": 1084,
+  "col": -6,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 5879,
+  "water_polys": 0,
+  "with_wings": 1078
+ },
+ "r02_c-07": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -7000.0,
+   6495.8,
+   -6000.0,
+   7471.4
+  ],
+  "buildings": 707,
+  "col": -7,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 4729,
+  "water_polys": 0,
+  "with_wings": 685
+ },
+ "r02_c-08": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -8000.0,
+   6495.8,
+   -7000.0,
+   7471.4
+  ],
+  "buildings": 837,
+  "col": -8,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 4731,
+  "water_polys": 0,
+  "with_wings": 811
+ },
+ "r02_c-09": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -9000.0,
+   6495.8,
+   -8000.0,
+   7471.4
+  ],
+  "buildings": 1233,
+  "col": -9,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 5708,
+  "water_polys": 0,
+  "with_wings": 1227
+ },
+ "r02_c-10": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -10000.0,
+   6495.8,
+   -9000.0,
+   7471.4
+  ],
+  "buildings": 394,
+  "col": -10,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 9709,
+  "water_polys": 0,
+  "with_wings": 390
+ },
+ "r02_c-11": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -11000.0,
+   6495.8,
+   -10000.0,
+   7471.4
+  ],
+  "buildings": 446,
+  "col": -11,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 7353,
+  "water_polys": 0,
+  "with_wings": 433
+ },
+ "r02_c-12": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -12000.0,
+   6495.8,
+   -11000.0,
+   7471.4
+  ],
+  "buildings": 646,
+  "col": -12,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 4505,
+  "water_polys": 0,
+  "with_wings": 619
+ },
+ "r02_c-13": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -13000.0,
+   6495.8,
+   -12000.0,
+   7471.4
+  ],
+  "buildings": 305,
+  "col": -13,
+  "date": "2026-12-02",
+  "pools": 1,
+  "previews": false,
+  "row": 2,
+  "trees": 5198,
+  "water_polys": 4,
+  "with_wings": 293
+ },
+ "r02_c-14": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -14000.0,
+   6495.8,
+   -13000.0,
+   7471.4
+  ],
+  "buildings": 246,
+  "col": -14,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 4985,
+  "water_polys": 3,
+  "with_wings": 214
+ },
+ "r02_c-15": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -15000.0,
+   6495.8,
+   -14000.0,
+   7471.4
+  ],
+  "buildings": 337,
+  "col": -15,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 5840,
+  "water_polys": 3,
+  "with_wings": 327
+ },
+ "r02_c-16": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -16000.0,
+   6495.8,
+   -15000.0,
+   7471.4
+  ],
+  "buildings": 282,
+  "col": -16,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 5807,
+  "water_polys": 3,
+  "with_wings": 279
+ },
+ "r02_c-17": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -17000.0,
+   6495.8,
+   -16000.0,
+   7471.4
+  ],
+  "buildings": 444,
+  "col": -17,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 5611,
+  "water_polys": 0,
+  "with_wings": 436
+ },
+ "r02_c-18": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -18000.0,
+   6495.8,
+   -17000.0,
+   7471.4
+  ],
+  "buildings": 196,
+  "col": -18,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 4591,
+  "water_polys": 1,
+  "with_wings": 179
+ },
+ "r02_c-19": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -19000.0,
+   6495.8,
+   -18000.0,
+   7471.4
+  ],
+  "buildings": 265,
+  "col": -19,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 1719,
+  "water_polys": 14,
+  "with_wings": 242
+ },
+ "r02_c-20": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -20000.0,
+   6495.8,
+   -19000.0,
+   7471.4
+  ],
+  "buildings": 458,
+  "col": -20,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 709,
+  "water_polys": 27,
+  "with_wings": 394
+ },
+ "r02_c-21": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -21000.0,
+   6495.8,
+   -20000.0,
+   7471.4
+  ],
+  "buildings": 124,
+  "col": -21,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 946,
+  "water_polys": 10,
+  "with_wings": 65
+ },
+ "r02_c-22": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -22000.0,
+   6495.8,
+   -21000.0,
+   7471.4
+  ],
+  "buildings": 37,
+  "col": -22,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 3904,
+  "water_polys": 9,
+  "with_wings": 33
+ },
+ "r02_c-23": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -23000.0,
+   6495.8,
+   -22000.0,
+   7471.4
+  ],
+  "buildings": 26,
+  "col": -23,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 2545,
+  "water_polys": 3,
+  "with_wings": 19
+ },
+ "r02_c-24": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -24000.0,
+   6495.8,
+   -23000.0,
+   7471.4
+  ],
+  "buildings": 35,
+  "col": -24,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 2259,
+  "water_polys": 16,
+  "with_wings": 33
+ },
+ "r02_c-25": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -25000.0,
+   6495.8,
+   -24000.0,
+   7471.4
+  ],
+  "buildings": 35,
+  "col": -25,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 1261,
+  "water_polys": 3,
+  "with_wings": 35
+ },
+ "r02_c-26": {
+  "added_from_lidar": 0,
+  "bbox": [
+   -26000.0,
+   6495.8,
+   -25000.0,
+   7471.4
+  ],
+  "buildings": 83,
+  "col": -26,
+  "date": "2026-12-02",
+  "pools": 0,
+  "previews": false,
+  "row": 2,
+  "trees": 1879,
+  "water_polys": 2,
+  "with_wings": 81
  }
 }

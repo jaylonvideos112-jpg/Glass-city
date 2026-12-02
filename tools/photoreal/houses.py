@@ -265,6 +265,10 @@ def real_house(b, pg, L_, ground):
         e_ = float(L_.get("eave", 4.6)) if L_.get("eave") else (5.6 if st >= 2 else 3.2)
         ws = [[list(r.exterior.coords)[:4], r, max(2.6, min(e_, cap - 2.2)), min(float(L_.get("h", e_ + 2.6)), cap), "gable"]]
     ws.sort(key=lambda w: -w[1].area)
+    for w in ws:                # roof no steeper than 45 deg: LiDAR tops under street trees read high (A-frame look)
+        rr = Polygon(w[0]); ex = rr.exterior.coords
+        short = min(math.hypot(ex[1][0] - ex[0][0], ex[1][1] - ex[0][1]), math.hypot(ex[2][0] - ex[1][0], ex[2][1] - ex[1][1]))
+        w[3] = min(w[3], w[2] + max(0.6, short / 2 * (1.0 if w[4] != "hip" else 0.85)))
     need = {1: 2.9, 1.3: 3.1, 1.5: 3.6, 2: 5.6, 2.5: 5.9, 3: 8.4}.get(st, 0.0)
     if need and ws[0][2] < need: ws[0][2] = need; ws[0][3] = max(ws[0][3], need + 2.0)
     lab = look.get("lab")

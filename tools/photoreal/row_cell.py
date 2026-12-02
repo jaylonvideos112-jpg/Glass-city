@@ -108,7 +108,9 @@ D = json.load(open(os.path.join(CD, "osm.json")))
 # ---------------------------------------------------------------- 3: terrain into the DEM tiles
 gf = GRD.copy()
 bad = ~np.isfinite(gf)
-if bad.any():
+LAKE_BED = 172.5                    # no ground returns at all (open Lake Erie): a bed just under the lake level (174.2 m)
+if bad.all(): gf[:] = LAKE_BED
+elif bad.any():
     idx = ndimage.distance_transform_edt(bad, return_distances=False, return_indices=True); gf = gf[tuple(idx)]
 gf = ndimage.median_filter(gf, size=5)
 ci0, ci1 = math.floor(X0 / 4 - 0.5) - 1, math.floor(X1 / 4 - 0.5) + 1; cj0, cj1 = math.floor(Y0 / 4 - 0.5) - 1, math.floor(Y1 / 4 - 0.5) + 1
@@ -122,7 +124,8 @@ for ci in range(ci0, ci1 + 1):
         if tk not in tiles:
             f = os.path.join(GCW, "lidar", "dem", "%d_%d.npz" % tk)
             tiles[tk] = np.load(f)["h"].copy() if os.path.exists(f) else np.full((125, 125), int((DATUM - 150) * 100), np.uint16)
-        tiles[tk][124 - cj % 125, ci % 125] = int(max(0, min(65535, (float(gf[i, j]) - 150.0) * 100)))
+        gv = float(gf[i, j]); gv = LAKE_BED if not math.isfinite(gv) else gv
+        tiles[tk][124 - cj % 125, ci % 125] = int(max(0, min(65000, (gv - 150.0) * 100)))
 for tk, h in tiles.items(): np.savez_compressed(os.path.join(GCW, "lidar", "dem", "%d_%d.npz" % tk), h=h)
 log("dem tiles", len(tiles))
 
@@ -130,6 +133,17 @@ log("dem tiles", len(tiles))
 # water returns no LiDAR ground: big connected voids in the ground grid are water (the game terrain marks land past the
 # county DEM as water, so it is not used here)
 wm = cv2.morphologyEx(bad.astype(np.uint8), cv2.MORPH_OPEN, np.ones((7, 7), np.uint8))
+# the 2020s USGS ground is hydro-flattened: lakes, the bay and wide rivers are filled with flat planar triangles, so water
+# is also any big region with zero curvature (a 2500 m2+ component that is at least 80% planar cells; land never is)
+_g = np.where(np.isfinite(GRD), GRD, np.nanmedian(GRD) if np.isfinite(GRD).any() else 0).astype(np.float64)
+_m0 = np.abs(ndimage.laplace(_g)) < 0.004
+_m = ndimage.binary_opening(ndimage.binary_closing(_m0, np.ones((5, 5))), np.ones((5, 5)))
+_lab, _n = ndimage.label(_m)
+if _n:
+    _ix = np.arange(1, _n + 1); _sz = ndimage.sum(_m, _lab, _ix) * hc * hc; _dn = ndimage.mean(_m0, _lab, _ix)
+    _flat = np.isin(_lab, _ix[(_sz > 2500) & (_dn > 0.8)])
+    _flat = ndimage.binary_fill_holes(ndimage.binary_closing(_flat, np.ones((9, 9))))
+    wm = np.maximum(wm, _flat.astype(np.uint8))
 wpolys = []
 cnts, _ = cv2.findContours(wm, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
 for c in cnts:
@@ -141,6 +155,27 @@ for a in D["areas"]:
     if t.get("natural") == "water" or t.get("waterway") == "riverbank" or t.get("water"):
         try: wpolys.append(Polygon(a["ring"]).buffer(0))
         except Exception: pass
+# Lake Erie / Maumee Bay: OSM draws the lake as coastline ways (water on their right), not as a water area
+from shapely.ops import linemerge, polygonize
+from shapely.geometry import LineString as _LS
+cl = [_LS(l["pts"]) for l in D["lines"] if l["tags"].get("natural") == "coastline" and len(l["pts"]) > 1]
+reg = box(X0, Y0, X1, Y1).buffer(40, join_style=2)
+if cl:
+    lines = unary_union([c_.intersection(reg) for c_ in cl] + [reg.exterior])
+    faces = list(polygonize(lines))
+    wet = set()
+    for c_ in cl:
+        cs = list(c_.coords)
+        for (ax, ay), (bx_, by_) in zip(cs, cs[1:]):
+            L_ = math.hypot(bx_ - ax, by_ - ay)
+            if L_ < 0.5: continue
+            pr = Point((ax + bx_) / 2 + (by_ - ay) / L_ * 1.5, (ay + by_) / 2 - (bx_ - ax) / L_ * 1.5)
+            if not reg.contains(pr): continue
+            for k_, f_ in enumerate(faces):
+                if f_.contains(pr): wet.add(k_); break
+    wpolys += [faces[k_] for k_ in wet]
+elif bad.mean() > 0.97 and not D["buildings"]:
+    wpolys.append(reg)                                   # open lake, no shore in the cell
 WP = os.path.join(GCW, "lidar", "water.pkl"); W_ = pickle.load(open(WP, "rb"))
 cellbox = box(X0, Y0, X1, Y1)
 W_ = [g for g in W_ if not g.within(cellbox)] + [g.intersection(cellbox.buffer(20)) for g in wpolys if not g.intersection(cellbox.buffer(20)).is_empty]
