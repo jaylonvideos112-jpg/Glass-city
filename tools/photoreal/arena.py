@@ -138,6 +138,7 @@ def build_arena(C):
     # event floor across the whole bowl footprint
     _flat_poly(MA["floor"], inner, G + 0.02)
     rink = _rrect(c, u, v, L, W, R)
+    CHAIR_FILL[0] = A.get("crowd", 0.0)
     if A.get("mode", "hockey") == "basketball":
         build_court(A, MA, c, u, v, G, W_)
         # basketball set-up: the retractable lower rows roll out over the rink, so the bowl starts at the court
@@ -146,6 +147,7 @@ def build_arena(C):
     else:
         build_rink(A, MA, c, u, v, G, W_, rink, L, W, R)
         _seating(A, MA, c, u, v, G, W_, rink, inner, L, W)
+    if A.get("crowd", 0.0) > 0 and os.environ.get("GC_NO_CROWD") != "1": _place_crowd(G)
 
 
 def _line_geom(g, w=0.05):
@@ -215,6 +217,57 @@ def _board_images(A):
 
 
 _TEX2 = {}
+CROWD_SPOTS = []
+CHAIR_FILL = [0.0]                     # (x, y, floor z, facing x, facing y) of every occupied seat / chair
+
+
+def _crowd_sources():
+    """the game's twelve generated townspeople (assets/models/char_[mf]1-6.glb, from the owner's Schoolyard add-on),
+    each frozen at frame 30 of its own "sit" mocap clip and baked to one static mesh, so thousands of seated fans
+    can be instanced cheaply. Returns [(collection, pelvis xy offset)]"""
+    out = []
+    keep = set(bpy.data.objects)
+    for nm in ["char_m%d" % i for i in range(1, 7)] + ["char_f%d" % i for i in range(1, 7)]:
+        p = os.path.join(REPO, "assets", "models", nm + ".glb")
+        if not os.path.exists(p): continue
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=p)
+        new = [o for o in bpy.data.objects if o not in before]
+        arm = next((o for o in new if o.type == "ARMATURE"), None)
+        if arm is None or "sit" not in bpy.data.actions: continue
+        if not arm.animation_data: arm.animation_data_create()
+        arm.animation_data.action = bpy.data.actions["sit"]
+        bpy.context.scene.frame_set(30); bpy.context.view_layer.update()
+        pel = arm.matrix_world @ arm.pose.bones["pelvis"].head
+        dg = bpy.context.evaluated_depsgraph_get()
+        c = bpy.data.collections.new("src_fan_" + nm)
+        for o in new:
+            if o.type != "MESH" or o.name.startswith("Icosphere"): continue
+            ev = o.evaluated_get(dg); me = bpy.data.meshes.new_from_object(ev, preserve_all_data_layers=False, depsgraph=dg)
+            me.transform(o.matrix_world)
+            ob = bpy.data.objects.new("fan_" + nm + "_" + o.name, me); c.objects.link(ob)
+        for o in new:
+            for uc in list(o.users_collection): uc.objects.unlink(o)
+        out.append((c, (pel.x, pel.y, pel.z)))
+    bpy.context.scene.frame_set(1)
+    return out
+
+
+def _place_crowd(G):
+    if not CROWD_SPOTS: return
+    srcs = _crowd_sources()
+    if not srcs: print("crowd: no character models"); return
+    holder = bpy.data.collections.new("crowd"); bpy.context.scene.collection.children.link(holder)
+    for i, (x, y, z, fx, fy) in enumerate(CROWD_SPOTS):
+        h_ = shash((round(x, 2), round(y, 2), 7))
+        c, (px, py, pz) = srcs[h_ % len(srcs)]
+        rot = math.atan2(fy, fx) - math.pi / 2 + ((h_ >> 8) % 100 - 50) / 50.0 * 0.15
+        cr, sr = math.cos(rot), math.sin(rot); sc = 0.96 + ((h_ >> 4) % 9) * 0.01
+        ox, oy = cr * px * sc - sr * py * sc, sr * px * sc + cr * py * sc            # put the pelvis over the seat pan
+        e = bpy.data.objects.new("fan", None); e.instance_type = "COLLECTION"; e.instance_collection = c
+        e.location = (x - ox - fx * 0.05, y - oy - fy * 0.05, z + 0.62 - pz * sc); e.rotation_euler = (0, 0, rot); e.scale = (sc, sc, sc)
+        holder.objects.link(e)
+    print("crowd", len(CROWD_SPOTS), "fans from", len(srcs), "models")
 
 
 def _tex_images():
@@ -425,6 +478,7 @@ def _chair(MA, x, y, face, G, low=True):
         _beam(MA["rail"], p1, (p1[0] - fx * 0.03, p1[1] - fy * 0.03, zs + 0.24), s, 0.011, 0.011)
         _beam(MA["rail"], (p0[0], p0[1], zs + 0.22), (p1[0] - fx * 0.03, p1[1] - fy * 0.03, zs + 0.24), s, 0.02, 0.012)
     _cushion(MA["chair"], x, y, s, f, 0.23, 0.23, zs - 0.06, zs + 0.06, 0.03)
+    if low and (shash((round(x, 1), round(y, 1), 3)) % 1000) / 1000.0 < CHAIR_FILL[0]: CROWD_SPOTS.append((x, y, G + 0.02, fx, fy))
     _seat_back(MA["chair"], x - fx * 0.2, y - fy * 0.2, s, f, zs + 0.06, zs + 0.56, hw=0.23, rake=0.08, bow=0.025, th=0.07)
 
 
@@ -515,7 +569,12 @@ def _seating(A, MA, c, u, v, G, W_, rink, inner, L, W):
                 fx, fy = t_.x - p_.x, t_.y - p_.y; fl = math.hypot(fx, fy) or 1; fx, fy = fx / fl, fy / fl
                 sx, sy = -fy, fx
                 _seat_back(MA["seat"], p_.x - fx * 0.05, p_.y - fy * 0.05, (sx, sy), (fx, fy), zk + 0.22, zk + 0.8)            # back (raked, curved)
-                _box(MA["seat"], p_.x + fx * 0.12, p_.y + fy * 0.12, (sx, sy), (fx, fy), 0.21, 0.03, zk + 0.3, zk + 0.72)       # pan, folded up (empty house)
+                occ = (shash((round(p_.x, 1), round(p_.y, 1))) % 1000) / 1000.0 < A.get("crowd", 0.0)
+                if occ:
+                    _box(MA["seat"], p_.x + fx * 0.2, p_.y + fy * 0.2, (sx, sy), (fx, fy), 0.21, 0.21, zk + 0.4, zk + 0.46)    # pan down, someone in it
+                    CROWD_SPOTS.append((p_.x + fx * 0.2, p_.y + fy * 0.2, zk, fx, fy))
+                else:
+                    _box(MA["seat"], p_.x + fx * 0.12, p_.y + fy * 0.12, (sx, sy), (fx, fy), 0.21, 0.03, zk + 0.3, zk + 0.72)   # pan, folded up (empty seat)
                 _box(MA["dark"], p_.x + fx * 0.06, p_.y + fy * 0.06, (sx, sy), (fx, fy), 0.2, 0.015, zk + 0.06, zk + 0.3)       # bracket / shadow under the seat
                 _box(MA["std"], p_.x + sx * 0.25 + fx * 0.1, p_.y + sy * 0.25 + fy * 0.1, (sx, sy), (fx, fy), 0.018, 0.04, zk, zk + 0.58)    # standard
                 _box(MA["std"], p_.x + sx * 0.25 + fx * 0.14, p_.y + sy * 0.25 + fy * 0.14, (sx, sy), (fx, fy), 0.025, 0.2, zk + 0.58, zk + 0.62)  # armrest
