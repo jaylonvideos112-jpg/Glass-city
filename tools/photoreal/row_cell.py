@@ -107,7 +107,7 @@ D = json.load(open(os.path.join(CD, "osm.json")))
 
 # ---------------------------------------------------------------- 3: terrain into the DEM tiles
 gf = GRD.copy()
-bad = ~np.isfinite(gf)
+bad = ~np.isfinite(gf) | (gf > 1e6)          # lidar_hag leaves 1e9 where a whole box has no ground returns
 LAKE_BED = 172.5                    # no ground returns at all (open Lake Erie): a bed just under the lake level (174.2 m)
 if bad.all(): gf[:] = LAKE_BED
 elif bad.any():

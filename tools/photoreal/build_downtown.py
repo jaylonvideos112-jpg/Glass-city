@@ -897,6 +897,7 @@ park_g = parks.intersection(area).difference(roads).difference(foot).difference(
 rest = area.difference(roads).difference(foot).difference(water).difference(side_u).difference(lot_g).difference(plaza_g)
 drape("water", water_g, MAT_WATER, "ground", flat=WATER_Z)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "shore.py")).read())         # riprap on lake / river shores
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sea.py")).read())           # Lake Erie to the horizon round the island
 # a soil underlay a little below everything: hairline cracks between the separately draped ground layers showed the
 # sky through them (a thin blue line along the walks, 2026-12-02)
 drape("underlay", area.difference(water), plain_mat("underlay", "", (0.06, 0.055, 0.045), 1.0, 0.0, 1.0), "ground", dz=-0.15, cell=16.0)
@@ -1997,7 +1998,7 @@ for RENDER, CAM in zip(OPT.get("render", "").split(";") if OPT.get("norender") !
     (px, py, pz), (tx, ty, tz) = [tuple(map(float, q.split(","))) for q in CAM.split(":")]
     if OPT.get("cam_ground") == "1":        # camera heights given above the local ground
         pz += TZ(px, py); tz += TZ(tx, ty)
-    cd = bpy.data.cameras.new("cam"); cd.lens = float(OPT.get("lens", 28)); cd.clip_end = 6000
+    cd = bpy.data.cameras.new("cam"); cd.lens = float(OPT.get("lens", 28)); cd.clip_end = 80000
     co = bpy.data.objects.new("cam_%d" % len(VIEWS), cd); SC.collection.objects.link(co); co.location = (px, py, pz)
     co.rotation_euler = (Vector((tx, ty, tz)) - Vector((px, py, pz))).to_track_quat("-Z", "Y").to_euler()
     VIEWS.append((co.name, RENDER))

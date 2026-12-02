@@ -71,6 +71,7 @@
 - **Vertex bloat** (217M verts): trim boxes were about 50% of it. Trim now uses faces-only boxes (`cbox(..., trim=True)`) and one downspout per gutter. Now about 186M verts.
 
 ### Terrain
+- **Lake cells with no ground at all:** lidar_hag.py leaves 1e9 where a box has no ground returns; row_cell.py treats that as missing (lake bed 172.5 m). Before the fix those cells wrote 65535 into the DEM (a 600 m block on the horizon).
 - **BLOOK needs a wall:** `facade_for` only trusts a building look with a `wall` or `cls`; a roof colour alone (row_cell.py) must not pick the painted-wall facade (no windows).
 - **Previews while a study runs:** the builder reads lidar/trees.json and water.pkl, which the study rewrites; row_cell.py now writes both atomically (tmp + os.replace), so a preview no longer hits a half-written file.
 - **Decals on roads:** the road drape is 16 m triangles, so anything placed at `TZ(x, y) + dz` floats or sinks on curved ground (a 3 m utility patch read as a black slab). Use `road_z(x, y)` (ray cast onto the roads mesh) for road decals.
