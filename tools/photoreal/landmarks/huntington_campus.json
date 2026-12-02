@@ -1,0 +1,533 @@
+{
+ "key": "huntington",
+ "name": "Huntington Center, 500 Jefferson Ave (Lucas County Arena, 2009; HNTB with The Collaborative)",
+ "game_name": "[ARENA NAME]",
+ "_research": "8,000-seat arena opened Oct 2009 (Wikipedia), 82 ft high and joined to the SeaGate Convention Centre (Toledo Blade, Aug 2009). Masonry: about 40,000 sq ft of Prairie Stone at the base and 60,000 sq ft of utility brick above (IMI case study). Main entrance glass-enclosed, at the Huron St / Jefferson Ave corner, shaded by a 900 sq ft green screen (steel mesh with Virginia creeper, ENR), with an outdoor plaza for suite and club patrons above it. Footprint OSM w182059793; heights from the 2016 LiDAR: outer ring parapet 18.5-19.5 m, raised bowl roof 24.2-25 m (a 74 x 67 m rectangle), the lobby wing on the east side 13 m. Brick and stone colours, window rhythm and the curtain-wall mullions are estimates. The Art Tatum statue on the plaza is not modelled (no copying of art). The glass corner is the Huron / Jefferson corner (west in plan), its height from the ring (19-21 m); the east wing at 13 m faces Superior St and the CitiWalk link.",
+ "centre": [
+  95,
+  -195
+ ],
+ "replaces_buildings": [
+  "w182059793"
+ ],
+ "replaces_replicas": [
+  "w182059793"
+ ],
+ "blocks": [
+  {
+   "name": "arena ring: Prairie Stone base, brick body, light precast crown",
+   "poly": [
+    [
+     92.66,
+     -244.89
+    ],
+    [
+     95.83,
+     -240.09
+    ],
+    [
+     54.5,
+     -214.32
+    ],
+    [
+     52.09,
+     -218.45
+    ],
+    [
+     50.9,
+     -217.7
+    ],
+    [
+     56.42,
+     -210.91
+    ],
+    [
+     59.04,
+     -202.27
+    ],
+    [
+     58.15,
+     -193.28
+    ],
+    [
+     53.89,
+     -185.3
+    ],
+    [
+     46.91,
+     -179.58
+    ],
+    [
+     38.3,
+     -176.97
+    ],
+    [
+     29.01,
+     -177.96
+    ],
+    [
+     33.79,
+     -161.34
+    ],
+    [
+     42.05,
+     -164.91
+    ],
+    [
+     51.64,
+     -149.07
+    ],
+    [
+     61.46,
+     -139.92
+    ],
+    [
+     59.45,
+     -136.57
+    ],
+    [
+     67.71,
+     -123.41
+    ],
+    [
+     80.82,
+     -132.0
+    ],
+    [
+     80.2,
+     -134.79
+    ],
+    [
+     83.99,
+     -133.23
+    ],
+    [
+     99.6,
+     -138.36
+    ],
+    [
+     128.83,
+     -156.65
+    ],
+    [
+     135.3,
+     -146.61
+    ],
+    [
+     141.95,
+     -151.41
+    ],
+    [
+     138.83,
+     -156.09
+    ],
+    [
+     152.48,
+     -165.35
+    ],
+    [
+     148.69,
+     -171.38
+    ],
+    [
+     154.96,
+     -178.66
+    ],
+    [
+     159.2,
+     -198.5
+    ],
+    [
+     154.92,
+     -214.61
+    ],
+    [
+     143.44,
+     -230.91
+    ],
+    [
+     132.59,
+     -240.62
+    ],
+    [
+     124.08,
+     -243.52
+    ],
+    [
+     133.4,
+     -239.42
+    ],
+    [
+     141.95,
+     -231.88
+    ],
+    [
+     153.93,
+     -215.48
+    ],
+    [
+     157.35,
+     -201.69
+    ],
+    [
+     152.2,
+     -207.61
+    ],
+    [
+     146.55,
+     -205.77
+    ],
+    [
+     129.41,
+     -229.54
+    ],
+    [
+     114.11,
+     -234.6
+    ],
+    [
+     113.72,
+     -252.08
+    ],
+    [
+     116.17,
+     -252.63
+    ],
+    [
+     112.32,
+     -257.49
+    ]
+   ],
+   "h": 19.0,
+   "floor": 6.3,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.72,
+     0.5,
+     0.42
+    ],
+    "size": 2.0
+   },
+   "base": {
+    "h": 5.0,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.95,
+      0.88,
+      0.74
+     ],
+     "size": 2.5
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 9.0,
+    "u": [
+     0.35,
+     0.65
+    ],
+    "v": [
+     0.35,
+     0.7
+    ]
+   },
+   "parapet": 1.0,
+   "cap": "#d8d0c0",
+   "bands": [
+    5.0,
+    -1.6
+   ],
+   "band_tint": [
+    0.9,
+    0.86,
+    0.78
+   ],
+   "roof": {
+    "type": "flat",
+    "rtu": 6,
+    "color": "#d9d9d4"
+   },
+   "joints": 4.5
+  },
+  {
+   "name": "raised bowl roof (metal-clad clerestory)",
+   "poly": [
+    [
+     112.1,
+     -238.1
+    ],
+    [
+     49.4,
+     -198.4
+    ],
+    [
+     85.2,
+     -141.9
+    ],
+    [
+     147.8,
+     -181.6
+    ]
+   ],
+   "h": 24.6,
+   "floor": 5.6,
+   "wall": {
+    "tex": "exterior_wall_cladding",
+    "tint": [
+     0.82,
+     0.83,
+     0.84
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "parapet": 0.5,
+   "cap": "#cfcfcc",
+   "roof": {
+    "type": "flat",
+    "rtu": 0,
+    "color": "#e2e2de"
+   }
+  },
+  {
+   "name": "east lobby wing toward Superior St (stone base, brick, ribbon windows)",
+   "poly": [
+    [
+     114.25,
+     -234.74
+    ],
+    [
+     129.54,
+     -229.71
+    ],
+    [
+     146.69,
+     -205.91
+    ],
+    [
+     152.26,
+     -207.85
+    ],
+    [
+     157.25,
+     -201.86
+    ],
+    [
+     153.75,
+     -215.4
+    ],
+    [
+     141.78,
+     -231.76
+    ],
+    [
+     133.28,
+     -239.26
+    ],
+    [
+     120.71,
+     -244.78
+    ],
+    [
+     120.38,
+     -253.12
+    ],
+    [
+     113.92,
+     -252.06
+    ]
+   ],
+   "h": 13.0,
+   "floor": 4.3,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.72,
+     0.5,
+     0.42
+    ],
+    "size": 2.0
+   },
+   "base": {
+    "h": 4.0,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.95,
+      0.88,
+      0.74
+     ],
+     "size": 2.5
+    }
+   },
+   "windows": {
+    "style": "ribbon",
+    "bay": 2.0,
+    "v": [
+     0.45,
+     0.8
+    ]
+   },
+   "parapet": 1.1,
+   "cap": "#cfcfcc",
+   "roof": {
+    "type": "flat",
+    "rtu": 2,
+    "color": "#8a857c"
+   }
+  },
+  {
+   "name": "main entrance: glass-enclosed corner at Huron St and Jefferson Ave",
+   "poly": [
+    [
+     32.9,
+     -206.4
+    ],
+    [
+     36.25,
+     -201.71
+    ],
+    [
+     27.1,
+     -196.13
+    ],
+    [
+     28.97,
+     -178.12
+    ],
+    [
+     38.25,
+     -177.11
+    ],
+    [
+     46.84,
+     -179.72
+    ],
+    [
+     53.78,
+     -185.41
+    ],
+    [
+     58.01,
+     -193.32
+    ],
+    [
+     58.89,
+     -202.25
+    ],
+    [
+     56.28,
+     -210.84
+    ],
+    [
+     50.77,
+     -217.62
+    ]
+   ],
+   "h": 19.6,
+   "floor": 4.9,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     0.95,
+     0.88,
+     0.74
+    ],
+    "size": 2.5
+   },
+   "windows": {
+    "style": "curtain",
+    "bay": 1.5
+   },
+   "parapet": 1.2,
+   "cap": "#d8d0c0",
+   "roof": {
+    "type": "flat",
+    "rtu": 0,
+    "color": "#cfcfc8"
+   }
+  },
+  {
+   "name": "green screen (steel mesh with Virginia creeper) shading the glass entrance",
+   "poly": [
+    [
+     49.66,
+     -218.53
+    ],
+    [
+     49.45,
+     -218.87
+    ],
+    [
+     33.64,
+     -208.99
+    ],
+    [
+     33.85,
+     -208.65
+    ]
+   ],
+   "h": 12.0,
+   "wall": {
+    "tex": "forest_leaves_02",
+    "tint": [
+     0.55,
+     0.8,
+     0.45
+    ],
+    "size": 1.2
+   },
+   "windows": {
+    "style": "none"
+   },
+   "parapet": 0.0,
+   "roof": {
+    "type": "flat",
+    "color": "#4a5a3a"
+   }
+  }
+ ],
+ "entrances": [
+  {
+   "x": 30.5,
+   "y": -201.0,
+   "dir": [
+    -0.86,
+    -0.51
+   ],
+   "w": 10,
+   "h": 4.2,
+   "canopy": 0
+  },
+  {
+   "x": 42.5,
+   "y": -212.4,
+   "dir": [
+    -0.53,
+    -0.848
+   ],
+   "w": 12,
+   "h": 4.2,
+   "canopy": 0
+  }
+ ],
+ "signs": [
+  {
+   "text": "[ARENA NAME]",
+   "x": 42.45,
+   "y": -212.48,
+   "dir": [
+    -0.53,
+    -0.848
+   ],
+   "w": 18,
+   "z": 15.5,
+   "fg": "#ffffff",
+   "bg": "#1d3d6e"
+  }
+ ]
+}
