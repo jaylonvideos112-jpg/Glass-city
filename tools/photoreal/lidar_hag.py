@@ -23,6 +23,13 @@ def build(X0, Y0, X1, Y1, OUT):
     nx, ny = int((X1 - X0) / CELL), int((Y1 - Y0) / CELL)
     top = np.full((ny, nx), -1e9, np.float32); gmin = np.full((ny, nx), 1e9, np.float32)
     hn_cnt = np.zeros((ny, nx), np.int32); hn_top = np.full((ny, nx), -1e9, np.float32)
+    bad = []                    # a download cut off by the proxy leaves a truncated .laz: delete, fetch again, re-read
+    for f in glob.glob(os.path.join(OUT, "laz", "*.laz")):
+        try: laspy.read(f)
+        except Exception: bad.append(f); os.remove(f)
+    if bad:
+        print("refetching", len(bad), "truncated tiles")
+        subprocess.run(["python3", os.path.join(HERE, "..", "pipeline", "lidar_fetch.py"), str(s), str(w), str(n), str(e), os.environ.get("DEPTH", "10"), OUT], check=True)
     for f in glob.glob(os.path.join(OUT, "laz", "*.laz")):
         L = laspy.read(f)
         mx, my, z = np.asarray(L.x), np.asarray(L.y), np.asarray(L.z)

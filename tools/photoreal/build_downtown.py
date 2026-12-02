@@ -1386,6 +1386,8 @@ if WIRES:
     wo = bpy.data.objects.new("wires", cu); wo.data.materials.append(MAT_POLE); coll("street").objects.link(wo)
 print("wire spans", len(WIRES))
 NEAR_HOMES = prep(foot.buffer(60)) if not foot.is_empty else None   # no curbside parking on open country roads
+NEAR_FRONT = prep(foot.buffer(28)) if not foot.is_empty else None   # arterials: only where buildings front the street (2026-12-02:
+                                                                  # cars were parked along wooded stretches of Suder Ave)
 for ls, w, hw in named:
     for sgn in (-1, 1):
         # meters: one per parking space on core streets, at the kerb
@@ -1409,7 +1411,7 @@ for ls, w, hw in named:
             while d < line.length:
                 pt = line.interpolate(d)
                 busy = any(Point(pt).distance(o) < (wo / 2 + 9) for o, wo, _ in named if o is not ls and o.distance(pt) < 40)
-                if rng.random() < (0.55 if (hw not in ('residential', 'unclassified') or CORE_P.contains(pt)) else (0.3 if in_city(pt.x, pt.y) else 0.08)) and not busy and NEAR_HOMES is not None and NEAR_HOMES.contains(pt) and clear_of_cams(pt.x, pt.y, 6.0) and not STOP_Z.contains(pt) and Point(pt).within(roads) and not Point(pt).within(water):
+                if rng.random() < (0.55 if (hw not in ('residential', 'unclassified') or CORE_P.contains(pt)) else (0.3 if in_city(pt.x, pt.y) else 0.08)) and not busy and NEAR_HOMES is not None and NEAR_HOMES.contains(pt) and (hw in ('residential', 'unclassified') or CORE_P.contains(pt) or NEAR_FRONT.contains(pt)) and clear_of_cams(pt.x, pt.y, 6.0) and not STOP_Z.contains(pt) and Point(pt).within(roads) and not Point(pt).within(water):
                     c, rot0, L, _ = rng.choices(fleet, weights=[q[3] for q in fleet])[0]
                     q = line.interpolate(min(line.length, d + 1)); ang = math.atan2(q.y - pt.y, q.x - pt.x)
                     e = bpy.data.objects.new("car", None); e.instance_type = "COLLECTION"; e.instance_collection = c

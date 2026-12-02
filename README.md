@@ -3806,6 +3806,7 @@ Changes to the development bible made by the project owner. The latest explicit 
 ### Changelog
 
 #### Photoreal Blender map pilot (2026-11-28)
+* Curbside parking on arterials only where buildings front the street (no cars along wooded stretches). lidar_hag.py re-fetches LiDAR tiles cut off mid-download. Rows 1-3 re-studied with the new water test; rows 4-30 under way.
 * Non-house buildings in the row cells were blank grey boxes (row_cell's roof-only aerial look sent them down the county-photo wall path as flat paint): they now get brick / block walls with windows. Apartments, condos and offices outside the core with a pitched LiDAR roof get a shingled hip roof (60 in the Sylvania cell).
 * Road patches, manholes and drains are laid on the road mesh (road_z ray cast) instead of the raw terrain: no more floating dark slabs. Riprap only on developed shores (houses or roads within ~60 m); wooded islands stay natural.
 * Shores: limestone riprap revetments on Lake Erie and Maumee shores (shore.py); lake and river water turbid olive-brown with wind chop. New-machine setup notes (bpy 5.1).
