@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* The Glasshouse: thicker rims, hooks, braces, net cords and knots.
 * The Glasshouse rims to NBA spec (breakaway housing, braces, hooks) and real corded NBA-pattern nets with knots.
 * Trinity Episcopal Church and the Valentine Theatre built by hand.
 * Great Lakes museum built by hand with the moored freighter Schoonmaker and the tug Ohio (`ships.py`).

@@ -408,7 +408,7 @@ def _basket(A, MA, W_, u, v, G, s_, hl):
     # breakaway rim (NBA spec): 18 in inside diameter ring of 5/8 in steel rod, 10 ft up, front of the ring 6 in off the
     # glass; a bolted mounting plate on the board, the spring-loaded breakaway housing with its cover, two support
     # braces under the ring, twelve welded net hooks, and a real corded net (12 loops, diamond mesh, tapered)
-    cx, cy = W_(X(bx), 0); zr = G + 3.05; R_in = 0.2286; tr = 0.0079
+    cx, cy = W_(X(bx), 0); zr = G + 3.05; R_in = 0.2286; tr = 0.0115
     tb = (-ex[0], -ex[1])                                                           # board -> court direction
     _box(MA["rim"], *W_(X(board_x - 0.018), 0), u, v, 0.008, 0.15, zr - 0.13, zr + 0.06)      # mounting plate
     for a_ in (-0.1, 0.1):
@@ -419,16 +419,16 @@ def _basket(A, MA, W_, u, v, G, s_, hl):
     _box(MA["rim"], *W_(X(board_x - 0.16), 0), u, v, 0.03, 0.06, zr - 0.012, zr + 0.012)       # ring yoke
     for s_ in (-1, 1):                                                              # support braces under the ring
         p0 = (*W_(X(board_x - 0.12), s_ * 0.06), zr - 0.07); p1 = (*W_(X(bx + 0.12), s_ * 0.17), zr - tr)
-        _tube(MA["rim"], p0, p1, 0.006, 8)
+        _tube(MA["rim"], p0, p1, 0.009, 8)
     n_ = 48
     ring = [(cx + (R_in + tr) * math.cos(2 * math.pi * k / n_), cy + (R_in + tr) * math.sin(2 * math.pi * k / n_), zr) for k in range(n_ + 1)]
-    for p0, p1 in zip(ring, ring[1:]): _tube(MA["rim"], p0, p1, tr, 8)
+    for p0, p1 in zip(ring, ring[1:]): _tube(MA["rim"], p0, p1, tr, 10)
     hooks = []
     for k in range(12):                                                             # net hooks: small loops under the ring
         a = 2 * math.pi * (k + 0.5) / 12; hx, hy = cx + (R_in + tr) * math.cos(a), cy + (R_in + tr) * math.sin(a)
         ca, sa = math.cos(a), math.sin(a); tx, ty = -sa, ca
         loop = [(hx + tx * 0.012 * math.cos(t) + ca * 0.004, hy + ty * 0.012 * math.cos(t) + sa * 0.004, zr - tr - 0.012 - 0.012 * math.sin(t)) for t in [math.pi * q / 6 for q in range(7)]]
-        for p0, p1 in zip(loop, loop[1:]): _tube(MA["rim"], p0, p1, 0.0025, 5)
+        for p0, p1 in zip(loop, loop[1:]): _tube(MA["rim"], p0, p1, 0.004, 6)
         hooks.append((hx, hy, zr - tr - 0.02))
     # the net, NBA pattern: 12 loops on the hooks; from each loop two cords run down and are knotted to the neighbours'
     # cords, making rows of diamonds that shrink as the net tapers (18 in across at the rim, about 11 in at the bottom,
@@ -441,7 +441,7 @@ def _basket(A, MA, W_, u, v, G, s_, hl):
         pts.append([(cx + r_ * math.cos(2 * math.pi * (k + off) / 12), cy + r_ * math.sin(2 * math.pi * (k + off) / 12), z_) for k in range(12)])
     def cord(p, q):                                                     # a cord with a little sag in the middle
         mid = ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2 - 0.004)
-        _tube(MA["cord"], p, mid, 0.0026, 5); _tube(MA["cord"], mid, q, 0.0026, 5)
+        _tube(MA["cord"], p, mid, 0.0045, 6); _tube(MA["cord"], mid, q, 0.0045, 6)
     for k in range(12):                                                 # loops round the hooks down to the first knots
         hx, hy, hz = hooks[k]; cord((hx, hy, hz + 0.008), pts[0][k])
     for j in range(len(levels) - 1):
@@ -451,7 +451,7 @@ def _basket(A, MA, W_, u, v, G, s_, hl):
             else: b1, b2 = pts[j + 1][k], pts[j + 1][(k - 1) % 12]
             cord(a0, b1); cord(a0, b2)
     for j in range(1, len(levels) - 1):                                 # knots at every crossing
-        for p in pts[j]: _knot(MA["cord"], p, 0.0065)
+        for p in pts[j]: _knot(MA["cord"], p, 0.0095)
 
 
 def build_court(A, MA, c, u, v, G, W_):
