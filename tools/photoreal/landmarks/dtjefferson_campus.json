@@ -1,7 +1,7 @@
 {
  "key": "dt_jefferson",
  "name": "Jefferson Ave at Ontario St: Pythian Castle (1890), Burt's Theater (1898), the Ontario Building and the Broer-Freeman Building (1929)",
- "game_name": "[JEFFERSON AVE LANDMARKS]",
+ "game_name": "The Castle / [BURT'S THEATER] / [ONTARIO BUILDING] / [BROER-FREEMAN BUILDING]",
  "_research": "Replica notes. Pythian Castle (Bacon & Huber, NRHP): Richardsonian Romanesque, rough sandstone ground floor with big arches, red brick above, steep slate roof, a corner tower with a conical roof to 37 m (LiDAR 37.5 m at the Jefferson / Ontario corner); hand-built as a main block with a steep hipped roof and the square tower with a tall pyramid. Burt's Theater: Venetian Gothic front in cream terracotta, pointed-arch windows (drawn round), bracketed cornice; stage house at 26 m. Ontario Building: Chicago-school block in grey-painted brick and terracotta, storefronts, grouped tall windows between piers, heavy cornice. Broer-Freeman (OSM now 'Two Lake Erie Center'): three-storey Art Deco limestone front. Tiers from the 2016 LiDAR; window rhythm estimated; game names pending.",
  "replaces_buildings": [
   "w708650218",

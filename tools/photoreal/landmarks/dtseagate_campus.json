@@ -1,7 +1,7 @@
 {
  "key": "dt_seagate",
  "name": "Glass City Center (former SeaGate Convention Centre) and the Park Inn hotel tower (former Toledo Hilton)",
- "game_name": "[CONVENTION CENTER] / Bark Inn",
+ "game_name": "Glass City Convention Center / Bark Inn",
  "_research": "Replica notes. Convention centre: big tan precast box with scored panel joints, a glazed ground-floor band with loading doors and entrances, glass-walled pre-function bridges. The 2016 LiDAR still holds the Hotel SeaGate tower, demolished since, so tiers above 22 m are dropped (max_h). Park Inn: 1980s tan precast hotel slab on a low podium, tight grid of punched windows, plain corners, mechanical penthouse levels. Game names pending.",
  "blocks": [
   {

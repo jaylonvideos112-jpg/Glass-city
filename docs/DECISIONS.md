@@ -48,4 +48,6 @@ Changes to the development bible made by the project owner. The latest explicit 
 
 - 2026-12-02 (owner): more names: The Blade (newspaper) = **The Glass City Razor**, Savage Arena = **The Flight Deck**, Imagination Station = **The Big Idea Factory**.
 
-- 2026-12-02 (owner): the Main Library = **Glass City Public Library**, the Park Inn hotel = **Bark Inn**, the Stranahan Theater = **The Spark Plug Theater**. The convention centre name is still open (owner wants something other than Glass City Center / Lakegate / The Shard Center).
+- 2026-12-02 (owner): the Main Library = **Glass City Public Library**, the Park Inn hotel = **Bark Inn**, the Stranahan Theater = **The Spark Plug Theater**. The convention centre is the **Glass City Convention Center** (owner's own wording).
+
+- 2026-12-02 (owner): Pythian Castle is just **the Castle** (no name), the Toledo Club = **The Glass City Club**, the Hylant (LOF) Building = **Glassmaker Tower**.
