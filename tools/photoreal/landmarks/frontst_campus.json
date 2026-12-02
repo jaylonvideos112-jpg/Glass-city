@@ -1,0 +1,252 @@
+{
+ "key": "frontst",
+ "name": "Front St at Consaul, Birmingham: Toledo Fire Station #13 (1985) and Tony Packo's Cafe (1932) with the Front St row",
+ "game_name": "[FIRE STATION 13] / [PACKO'S]",
+ "_research": "Replica notes: Station 13 is a 1980s red brick fire station with white overhead apparatus doors facing Front St, standing-seam metal gable roofs and a radio mast (LiDAR peak 13.8 m); the doors are modelled along the long south wall, their count and spacing estimated. Packo's: two-storey corner building in painted cream siding with green and red trim and a bracketed cornice over storefront windows; OSM w752081067 covers Packo's and the attached Front St row (LiDAR walls 6-7.5 m). No real sign or trademark is copied. Game names pending (parody needed for Packo's).",
+ "centre": [
+  2900,
+  800
+ ],
+ "replaces_buildings": [
+  "w752081066",
+  "w752081067"
+ ],
+ "replaces_replicas": [
+  "w8000118273",
+  "w752081067",
+  "w8000128823"
+ ],
+ "outline": [
+  [
+   [
+    2855.53,
+    788.92
+   ],
+   [
+    2823.67,
+    774.12
+   ],
+   [
+    2823.4,
+    774.8
+   ],
+   [
+    2855.3,
+    789.6
+   ]
+  ]
+ ],
+ "blocks": [
+  {
+   "name": "Station 13: red brick, metal gable roof, white apparatus doors",
+   "poly": [
+    [
+     2823.67,
+     774.12
+    ],
+    [
+     2817.18,
+     788.14
+    ],
+    [
+     2821.34,
+     790.15
+    ],
+    [
+     2819.51,
+     794.15
+    ],
+    [
+     2831.66,
+     799.83
+    ],
+    [
+     2834.58,
+     796.29
+    ],
+    [
+     2836.73,
+     797.94
+    ],
+    [
+     2841.97,
+     812.41
+    ],
+    [
+     2861.52,
+     805.29
+    ],
+    [
+     2855.53,
+     788.92
+    ]
+   ],
+   "h": 5.0,
+   "floor": 5.0,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.62,
+     0.42,
+     0.32
+    ],
+    "size": 2.0
+   },
+   "base": {
+    "h": 0.6,
+    "wall": {
+     "tex": "concrete_wall_008",
+     "tint": [
+      0.9,
+      0.88,
+      0.84
+     ],
+     "size": 2.0
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 4.0,
+    "u": [
+     0.35,
+     0.65
+    ],
+    "v": [
+     0.35,
+     0.7
+    ]
+   },
+   "parapet": 0.0,
+   "bands": [
+    -0.4
+   ],
+   "band_tint": [
+    0.9,
+    0.88,
+    0.84
+   ],
+   "docks": {
+    "w": 3.8,
+    "h": 4.0,
+    "spacing": 7.5,
+    "minlen": 20,
+    "trailers": 0,
+    "z0": 0.0,
+    "bumpers": false,
+    "color": "#eeeeea"
+   },
+   "roof": {
+    "type": "hipgrid",
+    "rise": 2.2,
+    "pitch": 0.32,
+    "overhang": 0.4,
+    "cell": 0.5,
+    "color": "#8f9598",
+    "metal": 0.5
+   }
+  },
+  {
+   "name": "Packo's and the Front St row: cream siding, green and red trim, storefronts",
+   "poly": [
+    [
+     2956.02,
+     799.1
+    ],
+    [
+     2977.95,
+     820.66
+    ],
+    [
+     2991.27,
+     809.07
+    ],
+    [
+     2979.83,
+     796.97
+    ],
+    [
+     2982.16,
+     795.04
+    ],
+    [
+     2980.87,
+     793.76
+    ],
+    [
+     2985.47,
+     789.12
+    ],
+    [
+     2982.68,
+     786.31
+    ],
+    [
+     2981.44,
+     787.45
+    ],
+    [
+     2980.71,
+     786.65
+    ],
+    [
+     2956.64,
+     796.18
+    ]
+   ],
+   "h": 7.4,
+   "floor": 3.6,
+   "wall": {
+    "tex": "exterior_wall_cladding",
+    "tint": [
+     1.0,
+     0.95,
+     0.8
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 2.4,
+    "u": [
+     0.3,
+     0.7
+    ],
+    "v": [
+     0.2,
+     0.85
+    ],
+    "gf": 3.6,
+    "shop": true
+   },
+   "parapet": 0.6,
+   "cap": "#2f6b45",
+   "bands": [
+    3.6,
+    -0.6
+   ],
+   "band_tint": [
+    0.55,
+    0.18,
+    0.14
+   ],
+   "roof": {
+    "type": "flat",
+    "rtu": 2,
+    "color": "#5d5955"
+   }
+  }
+ ],
+ "entrances": [
+  {
+   "x": 2966.9,
+   "y": 809.9,
+   "dir": [
+    -0.701,
+    0.713
+   ],
+   "w": 2.0,
+   "h": 2.6,
+   "canopy": 1.4
+  }
+ ]
+}

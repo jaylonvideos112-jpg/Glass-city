@@ -1,0 +1,172 @@
+{
+ "key": "sportscenter",
+ "name": "Toledo Sports Center, 1516 Starr Ave (1963)",
+ "game_name": "[SPORTS CENTER]",
+ "_research": "Replica notes: long windowless 1960s red brick hall with a red standing-seam mansard fascia, a small entrance under a fabric canopy on Starr Ave, a low brick annex. OSM w187079136 split at the step in its outline into the hall (east) and the annex (west); the fascia is a raised metal band on the hall. Game name pending.",
+ "centre": [
+  2382,
+  -1061
+ ],
+ "replaces_buildings": [
+  "w187079136"
+ ],
+ "replaces_replicas": [
+  "w8000149897"
+ ],
+ "blocks": [
+  {
+   "name": "hall: windowless red brick",
+   "poly": [
+    [
+     2377.2,
+     -1038.6
+    ],
+    [
+     2413.48,
+     -1037.99
+    ],
+    [
+     2415.48,
+     -1090.86
+    ],
+    [
+     2380.01,
+     -1091.09
+    ],
+    [
+     2377.34,
+     -1080.82
+    ]
+   ],
+   "h": 4.2,
+   "floor": 4.2,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.62,
+     0.42,
+     0.32
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "parapet": 0.0,
+   "roof": {
+    "type": "flat",
+    "color": "#4f4d4b"
+   }
+  },
+  {
+   "name": "red standing-seam mansard fascia",
+   "poly": [
+    [
+     2376.8,
+     -1038.2
+    ],
+    [
+     2413.9,
+     -1037.6
+    ],
+    [
+     2415.9,
+     -1091.3
+    ],
+    [
+     2379.7,
+     -1091.5
+    ],
+    [
+     2376.9,
+     -1080.8
+    ]
+   ],
+   "z0": 4.0,
+   "h": 5.4,
+   "floor": 5.4,
+   "wall": {
+    "tex": "box_profile_metal_sheet",
+    "tint": [
+     0.8,
+     0.3,
+     0.26
+    ],
+    "size": 1.5
+   },
+   "windows": {
+    "style": "none"
+   },
+   "parapet": 0.0,
+   "roof": {
+    "type": "flat",
+    "rtu": 3,
+    "color": "#4f4d4b"
+   }
+  },
+  {
+   "name": "annex: low red brick",
+   "poly": [
+    [
+     2341.86,
+     -1039.32
+    ],
+    [
+     2377.2,
+     -1038.6
+    ],
+    [
+     2377.11,
+     -1071.0
+    ],
+    [
+     2342.53,
+     -1071.46
+    ]
+   ],
+   "h": 3.8,
+   "floor": 3.8,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.62,
+     0.42,
+     0.32
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 5.0,
+    "u": [
+     0.4,
+     0.6
+    ],
+    "v": [
+     0.45,
+     0.75
+    ]
+   },
+   "parapet": 0.4,
+   "cap": "#8a8682",
+   "roof": {
+    "type": "flat",
+    "rtu": 1,
+    "color": "#4f4d4b"
+   }
+  }
+ ],
+ "entrances": [
+  {
+   "x": 2395.0,
+   "y": -1037.7,
+   "dir": [
+    0,
+    1
+   ],
+   "w": 2.4,
+   "h": 2.6,
+   "canopy": 2.0
+  }
+ ]
+}

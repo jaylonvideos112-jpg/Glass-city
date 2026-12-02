@@ -1,0 +1,211 @@
+{
+ "key": "holyrosary",
+ "name": "Holy Rosary (historical), 2565 York St (1901)",
+ "game_name": "[HOLY ROSARY]",
+ "_research": "Replica notes: red brick Romanesque hall, broad front gable with a round wheel window, round-arched side windows, stone base, slate roof. OSM w931822348; LiDAR walls about 7 m and the ridge 11.9 m. The front is taken as the south-east gable toward the York / N Wheeling corner (estimate). Game name pending.",
+ "centre": [
+  4142,
+  1488
+ ],
+ "replaces_buildings": [
+  "w931822348"
+ ],
+ "replaces_replicas": [
+  "w8000128729"
+ ],
+ "blocks": [
+  {
+   "name": "Holy Rosary: red brick Romanesque hall, slate gable",
+   "poly": [
+    [
+     4122.74,
+     1497.09
+    ],
+    [
+     4124.36,
+     1498.93
+    ],
+    [
+     4125.31,
+     1498.05
+    ],
+    [
+     4132.01,
+     1505.33
+    ],
+    [
+     4131.2,
+     1506.0
+    ],
+    [
+     4132.6,
+     1507.61
+    ],
+    [
+     4133.77,
+     1506.29
+    ],
+    [
+     4135.47,
+     1507.98
+    ],
+    [
+     4137.09,
+     1506.29
+    ],
+    [
+     4138.78,
+     1508.13
+    ],
+    [
+     4145.7,
+     1501.58
+    ],
+    [
+     4142.83,
+     1498.42
+    ],
+    [
+     4155.86,
+     1485.76
+    ],
+    [
+     4156.74,
+     1486.64
+    ],
+    [
+     4160.12,
+     1483.41
+    ],
+    [
+     4159.32,
+     1482.6
+    ],
+    [
+     4162.78,
+     1479.29
+    ],
+    [
+     4152.47,
+     1468.33
+    ],
+    [
+     4148.79,
+     1471.71
+    ],
+    [
+     4147.91,
+     1470.9
+    ],
+    [
+     4144.74,
+     1473.99
+    ],
+    [
+     4145.7,
+     1475.02
+    ],
+    [
+     4132.45,
+     1487.23
+    ],
+    [
+     4129.43,
+     1483.92
+    ],
+    [
+     4124.87,
+     1488.41
+    ],
+    [
+     4126.27,
+     1489.88
+    ],
+    [
+     4122.0,
+     1493.93
+    ],
+    [
+     4124.06,
+     1495.84
+    ]
+   ],
+   "h": 7.2,
+   "floor": 7.2,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.78,
+     0.48,
+     0.38
+    ],
+    "size": 2.0
+   },
+   "base": {
+    "h": 1.0,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.95,
+      0.9,
+      0.8
+     ],
+     "size": 2.0
+    }
+   },
+   "windows": {
+    "style": "none"
+   },
+   "arcade": {
+    "w": 1.4,
+    "h": 3.6,
+    "spacing": 3.6,
+    "minlen": 8,
+    "z": 1.8
+   },
+   "parapet": 0.0,
+   "bands": [
+    -0.4
+   ],
+   "band_tint": [
+    0.95,
+    0.9,
+    0.8
+   ],
+   "roof": {
+    "type": "gable",
+    "rise": 4.6,
+    "axis": [
+     -0.726,
+     0.687
+    ],
+    "color": "#4a4c50"
+   }
+  }
+ ],
+ "roses": [
+  {
+   "x": 4157.6,
+   "y": 1473.8,
+   "dir": [
+    0.726,
+    -0.687
+   ],
+   "z": 8.4,
+   "r": 1.7
+  }
+ ],
+ "entrances": [
+  {
+   "x": 4157.6,
+   "y": 1473.8,
+   "dir": [
+    0.726,
+    -0.687
+   ],
+   "w": 2.4,
+   "h": 3.0,
+   "canopy": 0
+  }
+ ]
+}

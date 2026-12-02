@@ -1,0 +1,191 @@
+{
+ "key": "ecc",
+ "name": "Early Childhood Center (former school), 255 Heffner St (1920)",
+ "game_name": "[EARLY CHILDHOOD CENTER]",
+ "_research": "Replica notes: one-storey red brick school on a raised basement, long fronts of big grouped windows, a central stone-trimmed entrance bay with a name band, flat roof with a stone coping, a tall square brick chimney. OSM w577881841, LiDAR 5.8-6 m. Front taken on Kelsey Ave (south), estimated. Game name pending. The chimney position is estimated.",
+ "centre": [
+  3071,
+  -719
+ ],
+ "replaces_buildings": [
+  "w577881841"
+ ],
+ "replaces_replicas": [
+  "w8000113710"
+ ],
+ "blocks": [
+  {
+   "name": "school: red brick on a raised basement, grouped windows",
+   "poly": [
+    [
+     3051.08,
+     -705.54
+    ],
+    [
+     3058.74,
+     -705.35
+    ],
+    [
+     3058.93,
+     -709.33
+    ],
+    [
+     3082.79,
+     -708.84
+    ],
+    [
+     3082.74,
+     -704.67
+    ],
+    [
+     3090.4,
+     -704.47
+    ],
+    [
+     3090.93,
+     -732.22
+    ],
+    [
+     3083.31,
+     -732.16
+    ],
+    [
+     3083.22,
+     -728.73
+    ],
+    [
+     3074.93,
+     -728.92
+    ],
+    [
+     3074.07,
+     -730.71
+    ],
+    [
+     3068.43,
+     -730.67
+    ],
+    [
+     3067.28,
+     -729.12
+    ],
+    [
+     3059.33,
+     -729.32
+    ],
+    [
+     3059.61,
+     -732.94
+    ],
+    [
+     3051.95,
+     -733.04
+    ]
+   ],
+   "h": 6.0,
+   "floor": 6.0,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.7,
+     0.44,
+     0.34
+    ],
+    "size": 2.0
+   },
+   "base": {
+    "h": 1.3,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.95,
+      0.9,
+      0.8
+     ],
+     "size": 2.0
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 4.2,
+    "u": [
+     0.08,
+     0.92
+    ],
+    "v": [
+     0.32,
+     0.86
+    ]
+   },
+   "parapet": 0.5,
+   "cap": "#e6dcc6",
+   "bands": [
+    1.3
+   ],
+   "band_tint": [
+    0.95,
+    0.9,
+    0.8
+   ],
+   "roof": {
+    "type": "flat",
+    "rtu": 2,
+    "color": "#55524f"
+   }
+  },
+  {
+   "name": "tall square brick chimney",
+   "poly": [
+    [
+     3086.0,
+     -712.0
+    ],
+    [
+     3088.0,
+     -712.0
+    ],
+    [
+     3088.0,
+     -710.0
+    ],
+    [
+     3086.0,
+     -710.0
+    ]
+   ],
+   "h": 12.0,
+   "floor": 12.0,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.7,
+     0.44,
+     0.34
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "parapet": 0.0,
+   "cap": "#e6dcc6",
+   "roof": {
+    "type": "flat",
+    "color": "#2a2a2a"
+   }
+  }
+ ],
+ "entrances": [
+  {
+   "x": 3071.2,
+   "y": -730.7,
+   "dir": [
+    0,
+    -1
+   ],
+   "w": 2.6,
+   "h": 2.8,
+   "canopy": 0
+  }
+ ]
+}
