@@ -2,7 +2,7 @@
  "key": "birmingham",
  "name": "Birmingham (East Toledo) landmarks: St. Stephen Catholic Church (1914), Calvin United Church of Christ (1903), Eagle Academy (former St. Stephen school)",
  "game_name": "[BIRMINGHAM LANDMARKS]",
- "_research": "From the photo-matched replica notes: St. Stephen (Hungarian, 1914) is Romanesque Revival in dark brown tapestry brick with cream terra cotta, twin square front towers with low caps, a wheel window in the front gable, a triple round-arched entrance under a red tile canopy, round-arched nave windows; the towers stand at the LiDAR peaks (3064.8, 724.8) and (3078.2, 719.2), 28.7 m, the nave ridge about 17 m. Calvin UCC (Hungarian Reformed, 1903): buff-and-brown brick Gothic church with a central square bell tower rising through the front gable to a louvred belfry and a tall slender spire, pointed-arch openings, a low hall behind (the 2016 LiDAR shows the hall at 8.9 m and misses the spire; spire height estimated, tower end estimated). Eagle Academy: three-storey dark brown tapestry brick school, wide grouped windows, a carved cream terra-cotta entrance bay, stone base and belt course, green copper cornice (15.5 m LiDAR). Game names pending.",
+ "_research": "From the photo-matched replica notes: St. Stephen (Hungarian, 1914) is Romanesque Revival in dark brown tapestry brick with cream terra cotta, twin square front towers flush with the north front under green copper domes (aerial), a red tile roof over a cross plan with a round apse at the south end, a wheel window in the front gable, a triple round-arched entrance under a red tile canopy, round-arched nave windows; the towers stand at the LiDAR peaks (3064.8, 724.8) and (3078.2, 719.2), 28.7 m, the nave ridge about 17 m. Calvin UCC (Hungarian Reformed, 1903): buff-and-brown brick Gothic church with a central square bell tower rising through the front gable to a louvred belfry and a tall slender spire, pointed-arch openings, a low hall behind (the 2016 LiDAR shows the hall at 8.9 m and misses the spire; spire height estimated, tower end estimated). Eagle Academy: three-storey dark brown tapestry brick school, wide grouped windows, a carved cream terra-cotta entrance bay, stone base and belt course, green copper cornice (15.5 m LiDAR). Game names pending.",
  "centre": [
   3110,
   720
@@ -70,156 +70,204 @@
      706.89
     ],
     [
-     3062.65,
-     728.86
+     3060.6,
+     723.41
     ],
     [
-     3081.13,
-     721.7
+     3060.6,
+     723.4
     ],
     [
-     3080.83,
-     720.89
+     3060.6,
+     723.39
     ],
     [
-     3076.35,
-     722.55
+     3060.61,
+     723.39
     ],
     [
-     3076.34,
-     722.56
+     3060.62,
+     723.38
     ],
     [
-     3076.33,
-     722.56
+     3060.63,
+     723.38
     ],
     [
-     3076.32,
-     722.56
+     3060.63,
+     723.37
     ],
     [
-     3076.31,
-     722.56
+     3060.64,
+     723.37
     ],
     [
-     3076.3,
-     722.56
+     3066.04,
+     721.26
     ],
     [
-     3076.29,
-     722.56
+     3066.05,
+     721.25
     ],
     [
-     3076.28,
-     722.55
+     3066.06,
+     721.25
     ],
     [
-     3076.27,
-     722.55
+     3066.07,
+     721.25
     ],
     [
-     3076.26,
-     722.55
+     3066.08,
+     721.25
     ],
     [
-     3076.26,
-     722.54
+     3066.09,
+     721.25
     ],
     [
-     3076.25,
-     722.54
+     3066.1,
+     721.25
     ],
     [
-     3076.24,
-     722.53
+     3066.11,
+     721.26
     ],
     [
-     3076.24,
-     722.52
+     3066.12,
+     721.26
     ],
     [
-     3076.23,
-     722.51
+     3066.13,
+     721.26
     ],
     [
-     3076.23,
-     722.5
+     3066.14,
+     721.27
     ],
     [
-     3076.22,
-     722.5
+     3066.15,
+     721.27
     ],
     [
-     3074.2,
-     717.05
+     3066.15,
+     721.28
     ],
     [
-     3074.2,
-     717.05
+     3066.16,
+     721.29
     ],
     [
-     3074.2,
-     717.04
+     3066.17,
+     721.3
     ],
     [
-     3074.2,
-     717.03
+     3066.17,
+     721.31
     ],
     [
-     3074.2,
-     717.02
+     3066.17,
+     721.32
     ],
     [
-     3074.2,
-     717.01
+     3068.18,
+     726.72
     ],
     [
-     3074.2,
-     717.0
+     3075.6,
+     723.84
     ],
     [
-     3074.2,
-     716.99
+     3073.59,
+     718.4
     ],
     [
-     3074.21,
-     716.98
+     3073.58,
+     718.4
     ],
     [
-     3074.21,
-     716.97
+     3073.58,
+     718.39
     ],
     [
-     3074.22,
-     716.96
+     3073.58,
+     718.38
     ],
     [
-     3074.22,
-     716.95
+     3073.58,
+     718.37
     ],
     [
-     3074.23,
-     716.95
+     3073.58,
+     718.36
     ],
     [
-     3074.24,
-     716.94
+     3073.58,
+     718.35
     ],
     [
-     3074.24,
-     716.93
+     3073.59,
+     718.34
     ],
     [
-     3074.25,
-     716.93
+     3073.59,
+     718.33
     ],
     [
-     3074.26,
-     716.93
+     3073.59,
+     718.32
     ],
     [
-     3078.76,
-     715.26
+     3073.6,
+     718.31
+    ],
+    [
+     3073.6,
+     718.3
+    ],
+    [
+     3073.61,
+     718.3
+    ],
+    [
+     3073.62,
+     718.29
+    ],
+    [
+     3073.63,
+     718.29
+    ],
+    [
+     3073.63,
+     718.28
+    ],
+    [
+     3073.64,
+     718.28
+    ],
+    [
+     3079.04,
+     716.17
+    ],
+    [
+     3079.05,
+     716.16
+    ],
+    [
+     3079.06,
+     716.16
+    ],
+    [
+     3079.07,
+     716.16
+    ],
+    [
+     3079.08,
+     716.16
+    ],
+    [
+     3079.09,
+     716.16
     ],
     [
      3070.21,
@@ -275,30 +323,30 @@
      -0.348,
      -0.938
     ],
-    "color": "#6b3a2a"
+    "color": "#8a4a35"
    }
   },
   {
    "name": "St. Stephen west tower",
    "poly": [
     [
-     3062.91,
-     728.06
+     3062.7,
+     728.9
     ],
     [
-     3060.9,
-     722.62
+     3068.1,
+     726.79
     ],
     [
-     3066.34,
-     720.6
+     3066.08,
+     721.35
     ],
     [
-     3068.36,
-     726.04
+     3060.68,
+     723.46
     ]
    ],
-   "h": 26.6,
+   "h": 24.0,
    "floor": 4.4,
    "wall": {
     "tex": "red_brick_03",
@@ -332,34 +380,35 @@
    ],
    "roof": {
     "type": "hipgrid",
-    "rise": 2.1,
-    "pitch": 0.8,
-    "overhang": 0.2,
-    "cell": 0.6,
-    "color": "#6b3a2a"
+    "profile": "dome",
+    "radius": 2.9,
+    "rise": 3.4,
+    "cell": 0.4,
+    "color": "#6f9a8a",
+    "metal": 0.5
    }
   },
   {
    "name": "St. Stephen east tower",
    "poly": [
     [
-     3076.31,
-     722.46
+     3075.7,
+     723.81
     ],
     [
-     3074.3,
-     717.02
+     3081.1,
+     721.7
     ],
     [
-     3079.74,
-     715.0
+     3079.08,
+     716.26
     ],
     [
-     3081.76,
-     720.44
+     3073.68,
+     718.37
     ]
    ],
-   "h": 26.6,
+   "h": 24.0,
    "floor": 4.4,
    "wall": {
     "tex": "red_brick_03",
@@ -393,11 +442,12 @@
    ],
    "roof": {
     "type": "hipgrid",
-    "rise": 2.1,
-    "pitch": 0.8,
-    "overhang": 0.2,
-    "cell": 0.6,
-    "color": "#6b3a2a"
+    "profile": "dome",
+    "radius": 2.9,
+    "rise": 3.4,
+    "cell": 0.4,
+    "color": "#6f9a8a",
+    "metal": 0.5
    }
   },
   {
@@ -810,20 +860,20 @@
  ],
  "roses": [
   {
-   "x": 3072.02,
-   "y": 723.41,
+   "x": 3071.97,
+   "y": 725.49,
    "dir": [
     0.348,
     0.938
    ],
-   "z": 10.5,
-   "r": 1.6
+   "z": 11.5,
+   "r": 1.8
   }
  ],
  "entrances": [
   {
-   "x": 3072.02,
-   "y": 723.41,
+   "x": 3071.97,
+   "y": 725.49,
    "dir": [
     0.348,
     0.938

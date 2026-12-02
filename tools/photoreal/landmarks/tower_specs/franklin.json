@@ -1,0 +1,6 @@
+{"key": "franklin", "name": "Franklin School, 310 Steadman St (1924)", "game_name": "[FRANKLIN SCHOOL]",
+ "_research": "Replica notes: three-storey Collegiate Gothic school in brown tapestry brick with limestone trim, a limestone-faced entrance bay with a Tudor-arched doorway and carved panels rising to a battlemented top, grouped classroom windows, limestone belt and sill courses, raised parapet panels, hollow-square plan. Tiers from the 2016 LiDAR (main roof 13.8 m, the entrance bay 20.7 m). Game name pending.",
+ "replicas": ["w8000118336"],
+ "buildings": [{"id": "w91978349", "style": {"wall": {"tex": "red_brick_03", "tint": [0.62, 0.42, 0.32], "size": 2.0}, "base": {"h": 1.4, "wall": {"tex": "large_sandstone_blocks", "tint": [0.95, 0.9, 0.8], "size": 2.0}},
+   "windows": {"style": "punched", "bay": 3.4, "u": [0.1, 0.9], "v": [0.25, 0.82]}, "floor": 4.2, "parapet": 1.0, "cap": "#e6dcc6", "bands": [1.4, 5.6, -1.2], "band_tint": [0.95, 0.9, 0.8], "roof": {"type": "flat", "rtu": 2, "color": "#5d5955"}},
+  "crown": {"wall": {"tex": "large_sandstone_blocks", "tint": [0.95, 0.9, 0.8], "size": 2.0}, "windows": {"style": "punched", "bay": 2.2, "u": [0.3, 0.7], "v": [0.15, 0.9]}, "merlons": {"h": 0.9, "w": 0.8, "gap": 0.6}}}]}

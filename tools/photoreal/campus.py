@@ -5,7 +5,7 @@ research. The OSM / county footprints a campus replaces are listed in "replaces_
 general building loop.
 Block keys: poly (plan metres) or circle [cx, cy, r]; holes; z0 (walls start this high: a raised roof drum);
 open_holes (no walls round the holes, e.g. a ring roof over an arena bowl); h (wall top above ground); floor (storey height); wall (one of
-WALLS' names or {"tex", "tint", "size"}); windows {"style": punched | ribbon | curtain | none, "bay", "u", "v", Block option "arcade" {w,h,spacing,trim,minlen}: arched openings on long walls.
+WALLS' names or {"tex", "tint", "size"}); windows {"style": punched | ribbon | curtain | none, "bay", "u", "v", "shop" (glazed shopfront below gf), Block option "arcade" {w,h,spacing,trim,minlen}: arched openings on long walls.
 "gf"}; base {"h", "wall"} (a proud split-face / stone plinth); parapet (m) and cap colour; roof {"type": flat |
 barrel | gable | hip | shed, "rise", "axis": [ux, uy], "rtu": count, "color"}.
 "per_block_ground": true puts each block on its own ground (big sites); "paving": [plan polygons or {"poly", "color"}]; "grounds": [{"poly", "kind": dirt|mulch|gravel}]; "rocks": [{"poly", "n", "size", "seed"}]; "pools": [{"poly"|"ellipse", "rim", "drop"}]; "cages": [{"centre", "r_out", "r_in", "sides", "h_out", "h_in"}]; "netyards": [{"poly", "h", "poles", "seed"}]; "vehicle_lots": [{"poly", "kind": overmark|fleet|trailer, "fill", "dir", "seed"}]; "lot_lights": [{"poly", "spacing"}]; block "joints": spacing (panel joints); block "merlons": {"h", "w", "gap", "wall"} battlements; block "docks": {"w", "h", "spacing", "minlen", "trailers"} on walls along "outline" (plan polygons); "gateways": [{"a", "b", "h"}]; "props": {"lamp", "bench", "can": spacing m} along paved walks; block "bands": [z, ...] limestone belt courses (negative = down from the top); roof "glazed": true, "ribs": spacing (glasshouse); roof "mottle": [hex colours], "tile": m (multicolour glazed tile); arcade "z": base height; "roses": [{"x", "y", "dir", "z", "r"}] rose windows; "porticos": [{"x", "y", "dir", "w", "depth", "h", "n", "rise"}] columned entrance porticos; "statues": [{"x", "y", "dir", "kind": cat|bear, "scale"}] (original generic forms only); "fences": [{"kind": fence|wall|hedge, "pts", "h"}]; "site": optional plan polygon of the school's cleared grounds (general buildings inside are skipped); "replaces_replicas": older hand-made replica keys this campus stands in for (photoreal build only). Other keys: entrances [{"x", "y", "dir": [nx, ny] (outward), "w", "h", "canopy": depth}], signs [{"text", "x", "y",
@@ -77,7 +77,7 @@ def build_campus(C):
         else:
             u_ = tuple(W_.get("u", (0.02, 0.98) if st == "ribbon" else (0.25, 0.75))); v_ = tuple(W_.get("v", (0.38, 0.78) if st == "ribbon" else (0.3, 0.8)))
             fm = facade_mat("cp_%s_%d" % (key, i), tex, tint, size, W_.get("bay", 3.0), b.get("floor", 4.2), W_.get("gf", 0.0),
-                            curtain=(st == "curtain"), shop=False, win_u=u_, win_v=v_)
+                            curtain=(st == "curtain"), shop=bool(W_.get("shop")), win_u=u_, win_v=v_)
         for p in polys(pg):
             zb_ = G + b["z0"] if b.get("z0") else G - 0.4          # "z0": walls start above the ground (a raised roof drum)
             for ring in [p.exterior] + ([] if b.get("open_holes") else list(p.interiors)):   # "open_holes": no walls round the holes

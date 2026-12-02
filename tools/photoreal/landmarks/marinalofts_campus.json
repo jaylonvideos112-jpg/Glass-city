@@ -1,0 +1,266 @@
+{
+ "key": "marinalofts",
+ "name": "Marina Lofts, 1001 Front St / Riverside Dr (2020)",
+ "game_name": "[MARINA LOFTS]",
+ "_research": "Replica notes: a three-storey 2020 apartment building on the real footprint (OSM w1123085171; newer than the 2016 LiDAR, so heights are from the storey count): brown brick, cream stucco and charcoal panel sections, ground-floor shopfront glass, a taller corner tower with a curved dark roof. The corner is the one nearest the street corner; the real sign is left off until the owner names the building.",
+ "centre": [
+  1058,
+  -156
+ ],
+ "replaces_buildings": [
+  "w1123085171"
+ ],
+ "replaces_replicas": [
+  "w8000161978"
+ ],
+ "blocks": [
+  {
+   "name": "apartments: brown brick and cream stucco over shopfront glass",
+   "poly": [
+    [
+     1043.01,
+     -133.92
+    ],
+    [
+     1061.13,
+     -152.26
+    ],
+    [
+     1069.36,
+     -144.14
+    ],
+    [
+     1075.94,
+     -150.8
+    ],
+    [
+     1084.77,
+     -142.08
+    ],
+    [
+     1093.19,
+     -150.59
+    ],
+    [
+     1071.94,
+     -171.58
+    ],
+    [
+     1068.97,
+     -168.57
+    ],
+    [
+     1064.05,
+     -173.44
+    ],
+    [
+     1064.05,
+     -172.57
+    ],
+    [
+     1064.05,
+     -172.56
+    ],
+    [
+     1064.05,
+     -172.55
+    ],
+    [
+     1064.04,
+     -172.55
+    ],
+    [
+     1064.04,
+     -172.54
+    ],
+    [
+     1064.04,
+     -172.53
+    ],
+    [
+     1064.03,
+     -172.52
+    ],
+    [
+     1064.02,
+     -172.51
+    ],
+    [
+     1064.02,
+     -172.5
+    ],
+    [
+     1064.01,
+     -172.5
+    ],
+    [
+     1064.0,
+     -172.49
+    ],
+    [
+     1063.99,
+     -172.49
+    ],
+    [
+     1063.99,
+     -172.48
+    ],
+    [
+     1063.98,
+     -172.48
+    ],
+    [
+     1063.97,
+     -172.48
+    ],
+    [
+     1063.96,
+     -172.47
+    ],
+    [
+     1063.95,
+     -172.47
+    ],
+    [
+     1056.69,
+     -172.47
+    ],
+    [
+     1056.68,
+     -172.47
+    ],
+    [
+     1056.67,
+     -172.48
+    ],
+    [
+     1056.66,
+     -172.48
+    ],
+    [
+     1056.66,
+     -172.48
+    ],
+    [
+     1056.65,
+     -172.49
+    ],
+    [
+     1056.64,
+     -172.49
+    ],
+    [
+     1056.63,
+     -172.5
+    ],
+    [
+     1056.62,
+     -172.5
+    ],
+    [
+     1054.93,
+     -170.79
+    ],
+    [
+     1050.3,
+     -175.36
+    ],
+    [
+     1037.71,
+     -162.6
+    ],
+    [
+     1025.98,
+     -150.73
+    ]
+   ],
+   "h": 11.6,
+   "floor": 3.6,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.6,
+     0.42,
+     0.33
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 2.6,
+    "u": [
+     0.18,
+     0.82
+    ],
+    "v": [
+     0.22,
+     0.82
+    ],
+    "gf": 4.2,
+    "shop": true
+   },
+   "parapet": 1.0,
+   "cap": "#3a3b3d",
+   "bands": [
+    4.2
+   ],
+   "band_tint": [
+    0.92,
+    0.88,
+    0.8
+   ],
+   "roof": {
+    "type": "flat",
+    "rtu": 4,
+    "color": "#6a6763"
+   }
+  },
+  {
+   "name": "corner tower: charcoal panels, curved dark roof",
+   "poly": [
+    [
+     1063.95,
+     -173.54
+    ],
+    [
+     1060.76,
+     -176.69
+    ],
+    [
+     1056.69,
+     -172.57
+    ],
+    [
+     1063.95,
+     -172.57
+    ]
+   ],
+   "h": 15.0,
+   "floor": 3.6,
+   "wall": {
+    "tex": "exterior_wall_cladding",
+    "tint": [
+     0.28,
+     0.29,
+     0.3
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "curtain",
+    "bay": 1.4
+   },
+   "parapet": 0.0,
+   "roof": {
+    "type": "barrel",
+    "rise": 1.8,
+    "axis": [
+     -0.712,
+     -0.703
+    ],
+    "color": "#2c2e30",
+    "metal": 0.6
+   }
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "key": "navarre",
+ "name": "Navarre Elementary School, 800 Kingston Ave (2007)",
+ "game_name": "[NAVARRE ELEMENTARY]",
+ "_research": "Replica notes: two-storey 2000s TPS school in red brick with buff cast-stone bands and base, buff entrance pavilions with gabled roofs, ribbon windows, low-pitched roofs. Walls 10 m in the 2016 LiDAR, roof peaks 11.6 m; the roof is a low hip over the whole plan (hipgrid). Game name pending.",
+ "centre": [
+  1122,
+  -1962
+ ],
+ "replaces_buildings": [
+  "w91978306"
+ ],
+ "replaces_replicas": [
+  "w8000147972"
+ ],
+ "blocks": [
+  {
+   "name": "classroom wings: red brick, buff bands and base, ribbon windows",
+   "poly": [
+    [
+     1108.6,
+     -1912.59
+    ],
+    [
+     1135.96,
+     -1912.13
+    ],
+    [
+     1137.19,
+     -1984.89
+    ],
+    [
+     1129.27,
+     -1985.03
+    ],
+    [
+     1129.83,
+     -2018.62
+    ],
+    [
+     1110.4,
+     -2018.95
+    ]
+   ],
+   "h": 9.0,
+   "floor": 4.4,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.86,
+     0.56,
+     0.45
+    ],
+    "size": 2.0
+   },
+   "base": {
+    "h": 1.0,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      1.0,
+      0.92,
+      0.76
+     ],
+     "size": 2.0
+    }
+   },
+   "windows": {
+    "style": "ribbon",
+    "bay": 2.8,
+    "v": [
+     0.3,
+     0.78
+    ]
+   },
+   "parapet": 0.0,
+   "bands": [
+    1.0,
+    4.4
+   ],
+   "band_tint": [
+    0.96,
+    0.9,
+    0.76
+   ],
+   "roof": {
+    "type": "hipgrid",
+    "rise": 2.2,
+    "pitch": 0.32,
+    "overhang": 0.6,
+    "cell": 1.5,
+    "color": "#565a5f",
+    "metal": 0.4
+   }
+  },
+  {
+   "name": "buff entrance pavilion",
+   "poly": [
+    [
+     1117.28,
+     -1912.64
+    ],
+    [
+     1127.28,
+     -1912.48
+    ],
+    [
+     1127.23,
+     -1909.28
+    ],
+    [
+     1117.23,
+     -1909.44
+    ]
+   ],
+   "h": 10.0,
+   "floor": 5.0,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     1.0,
+     0.92,
+     0.76
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "curtain",
+    "bay": 1.6
+   },
+   "parapet": 0.0,
+   "roof": {
+    "type": "gable",
+    "rise": 2.6,
+    "axis": [
+     -0.017,
+     1.0
+    ],
+    "color": "#565a5f"
+   }
+  }
+ ],
+ "entrances": [
+  {
+   "x": 1122.23,
+   "y": -1909.36,
+   "dir": [
+    -0.017,
+    1.0
+   ],
+   "w": 3.4,
+   "h": 3.0,
+   "canopy": 0
+  }
+ ]
+}

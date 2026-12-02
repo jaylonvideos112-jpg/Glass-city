@@ -1,0 +1,125 @@
+{
+ "key": "locke",
+ "name": "Locke Branch Library, 703 Miami St (2006)",
+ "game_name": "[LOCKE LIBRARY]",
+ "_research": "Replica notes: modern branch library, red brick walls on a buff split-face base, steep crossing gables clad in tan siding with a big arched-glass gable end, standing-seam / shingle roofs, curved entrance canopy. 2016 LiDAR walls 5.7 m, gable peaks 11.4 m. The crossing gables are modelled as one steep hip-and-gable roof over the plan (hipgrid). Game name pending.",
+ "centre": [
+  613,
+  -1698
+ ],
+ "replaces_buildings": [
+  "w1364776697"
+ ],
+ "replaces_replicas": [
+  "w8000118339"
+ ],
+ "blocks": [
+  {
+   "name": "red brick on a buff split-face base, steep roofs",
+   "poly": [
+    [
+     625.83,
+     -1716.72
+    ],
+    [
+     601.94,
+     -1717.49
+    ],
+    [
+     601.5,
+     -1703.52
+    ],
+    [
+     599.72,
+     -1703.58
+    ],
+    [
+     599.39,
+     -1693.53
+    ],
+    [
+     601.46,
+     -1693.46
+    ],
+    [
+     601.0,
+     -1679.0
+    ],
+    [
+     624.6,
+     -1678.24
+    ]
+   ],
+   "h": 5.6,
+   "floor": 5.6,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.86,
+     0.56,
+     0.45
+    ],
+    "size": 2.0
+   },
+   "base": {
+    "h": 1.1,
+    "wall": {
+     "tex": "concrete_block_wall",
+     "tint": [
+      1.0,
+      0.9,
+      0.72
+     ],
+     "size": 1.6
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.0,
+    "u": [
+     0.25,
+     0.75
+    ],
+    "v": [
+     0.15,
+     0.85
+    ]
+   },
+   "parapet": 0.0,
+   "roof": {
+    "type": "hipgrid",
+    "rise": 5.6,
+    "pitch": 0.85,
+    "overhang": 0.5,
+    "cell": 1.0,
+    "color": "#5a5e5c",
+    "metal": 0.3
+   }
+  }
+ ],
+ "roses": [
+  {
+   "x": 613.88,
+   "y": -1717.11,
+   "dir": [
+    0.032,
+    -0.999
+   ],
+   "z": 7.6,
+   "r": 2.0
+  }
+ ],
+ "entrances": [
+  {
+   "x": 613.88,
+   "y": -1717.11,
+   "dir": [
+    0.032,
+    -0.999
+   ],
+   "w": 3.2,
+   "h": 3.0,
+   "canopy": 2.4
+  }
+ ]
+}

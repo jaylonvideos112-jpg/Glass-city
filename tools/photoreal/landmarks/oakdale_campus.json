@@ -1,0 +1,157 @@
+{
+ "key": "oakdale",
+ "name": "Oakdale Elementary School, 1650 Milroy Ave (2005)",
+ "game_name": "[OAKDALE ELEMENTARY]",
+ "_research": "Replica notes: Y-plan 2000s TPS school, two storeys of red brick over a buff base with buff bands, hipped roofs, a raised gabled buff entrance block at the hub. 2016 LiDAR walls 7.5-10 m, the hub 16.3 m at (1851.2, -3517.2). Game name pending.",
+ "centre": [
+  1845,
+  -3524
+ ],
+ "replaces_buildings": [
+  "w91851755"
+ ],
+ "replaces_replicas": [
+  "w8000130336"
+ ],
+ "blocks": [
+  {
+   "name": "Y-plan wings: red brick over buff base, hipped roofs",
+   "poly": [
+    [
+     1853.59,
+     -3482.72
+    ],
+    [
+     1878.12,
+     -3494.33
+    ],
+    [
+     1865.63,
+     -3517.99
+    ],
+    [
+     1891.51,
+     -3558.16
+    ],
+    [
+     1865.63,
+     -3572.45
+    ],
+    [
+     1840.64,
+     -3529.6
+    ],
+    [
+     1789.78,
+     -3529.6
+    ],
+    [
+     1789.78,
+     -3502.37
+    ],
+    [
+     1841.53,
+     -3502.37
+    ]
+   ],
+   "h": 8.6,
+   "floor": 4.3,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.86,
+     0.56,
+     0.45
+    ],
+    "size": 2.0
+   },
+   "base": {
+    "h": 1.0,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      1.0,
+      0.92,
+      0.76
+     ],
+     "size": 2.0
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.2,
+    "u": [
+     0.15,
+     0.85
+    ],
+    "v": [
+     0.28,
+     0.8
+    ]
+   },
+   "parapet": 0.0,
+   "bands": [
+    1.0,
+    4.3
+   ],
+   "band_tint": [
+    0.96,
+    0.9,
+    0.76
+   ],
+   "roof": {
+    "type": "hipgrid",
+    "rise": 2.8,
+    "pitch": 0.4,
+    "overhang": 0.6,
+    "cell": 1.5,
+    "color": "#55595e"
+   }
+  },
+  {
+   "name": "raised buff entrance block at the hub",
+   "poly": [
+    [
+     1857.7,
+     -3510.7
+    ],
+    [
+     1857.7,
+     -3523.7
+    ],
+    [
+     1844.7,
+     -3523.7
+    ],
+    [
+     1844.7,
+     -3510.7
+    ]
+   ],
+   "h": 12.4,
+   "floor": 4.1,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     1.0,
+     0.92,
+     0.76
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "curtain",
+    "bay": 1.6
+   },
+   "parapet": 0.0,
+   "roof": {
+    "type": "hipgrid",
+    "rise": 3.6,
+    "pitch": 0.7,
+    "overhang": 0.5,
+    "cell": 0.8,
+    "color": "#55595e"
+   }
+  }
+ ]
+}

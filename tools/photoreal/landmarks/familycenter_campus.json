@@ -1,0 +1,290 @@
+{
+ "key": "familycenter",
+ "name": "East Toledo Family Center (Warren Densmore Building), 1001 White Ave",
+ "game_name": "[EAST TOLEDO FAMILY CENTER]",
+ "_research": "Replica notes: mid-century community centre, two storeys of brown-red brick with a deep white precast fascia band, a ground floor of big aluminium-framed windows between brick piers, a taller plain brick gym / hall block in the middle with its own precast band, a low one-storey wing. Tiers from the 2016 LiDAR (4.2 / 8.2 / 13 m). Game name pending.",
+ "blocks": [
+  {
+   "name": "East Toledo Family Center tier 0",
+   "poly": [
+    [
+     1903.65,
+     -2431.94
+    ],
+    [
+     1940.05,
+     -2417.25
+    ],
+    [
+     1952.88,
+     -2449.07
+    ],
+    [
+     1959.74,
+     -2446.3
+    ],
+    [
+     1965.79,
+     -2461.31
+    ],
+    [
+     1922.54,
+     -2478.76
+    ]
+   ],
+   "h": 3.0,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.7,
+     0.46,
+     0.36
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.0,
+    "u": [
+     0.08,
+     0.92
+    ],
+    "v": [
+     0.12,
+     0.78
+    ]
+   },
+   "floor": 4.0,
+   "parapet": 1.2,
+   "cap": "#ecebe6",
+   "bands": [
+    -1.2
+   ],
+   "band_tint": [
+    0.95,
+    0.95,
+    0.93
+   ],
+   "roof": {
+    "type": "flat",
+    "rtu": 2,
+    "color": "#6a6763"
+   }
+  },
+  {
+   "name": "East Toledo Family Center tier 1",
+   "poly": [
+    [
+     1916.25,
+     -2461.75
+    ],
+    [
+     1917.75,
+     -2460.25
+    ],
+    [
+     1917.75,
+     -2457.75
+    ],
+    [
+     1913.75,
+     -2448.75
+    ],
+    [
+     1913.75,
+     -2446.25
+    ],
+    [
+     1938.75,
+     -2435.75
+    ],
+    [
+     1942.75,
+     -2435.25
+    ],
+    [
+     1944.25,
+     -2433.75
+    ],
+    [
+     1944.25,
+     -2429.75
+    ],
+    [
+     1944.87,
+     -2429.75
+    ],
+    [
+     1947.75,
+     -2436.88
+    ],
+    [
+     1947.75,
+     -2441.25
+    ],
+    [
+     1953.25,
+     -2453.75
+    ],
+    [
+     1956.18,
+     -2464.97
+    ],
+    [
+     1923.64,
+     -2478.1
+    ],
+    [
+     1922.75,
+     -2478.25
+    ],
+    [
+     1919.85,
+     -2471.55
+    ],
+    [
+     1916.25,
+     -2462.64
+    ]
+   ],
+   "h": 6.0,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.7,
+     0.46,
+     0.36
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.0,
+    "u": [
+     0.08,
+     0.92
+    ],
+    "v": [
+     0.12,
+     0.78
+    ]
+   },
+   "floor": 4.0,
+   "parapet": 1.2,
+   "cap": "#ecebe6",
+   "bands": [
+    -1.2
+   ],
+   "band_tint": [
+    0.95,
+    0.95,
+    0.93
+   ],
+   "roof": {
+    "type": "flat",
+    "rtu": 2,
+    "color": "#6a6763"
+   }
+  },
+  {
+   "name": "East Toledo Family Center tier 2",
+   "poly": [
+    [
+     1922.25,
+     -2469.75
+    ],
+    [
+     1913.75,
+     -2446.75
+    ],
+    [
+     1922.25,
+     -2442.75
+    ],
+    [
+     1927.75,
+     -2443.25
+    ],
+    [
+     1931.75,
+     -2438.75
+    ],
+    [
+     1940.25,
+     -2436.25
+    ],
+    [
+     1949.25,
+     -2457.75
+    ],
+    [
+     1949.25,
+     -2460.75
+    ],
+    [
+     1942.75,
+     -2463.25
+    ],
+    [
+     1939.75,
+     -2467.75
+    ],
+    [
+     1935.25,
+     -2467.25
+    ],
+    [
+     1933.25,
+     -2470.25
+    ],
+    [
+     1927.75,
+     -2471.25
+    ],
+    [
+     1923.25,
+     -2470.75
+    ]
+   ],
+   "h": 10.5,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.7,
+     0.46,
+     0.36
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "floor": 4.0,
+   "parapet": 1.2,
+   "cap": "#ecebe6",
+   "bands": [
+    -1.2
+   ],
+   "band_tint": [
+    0.95,
+    0.95,
+    0.93
+   ],
+   "roof": {
+    "type": "flat",
+    "rtu": 2,
+    "color": "#6a6763"
+   }
+  }
+ ],
+ "replaces_buildings": [
+  "w186955373"
+ ],
+ "replaces_replicas": [
+  "w8000118290"
+ ],
+ "centre": [
+  1932.9,
+  -2448.4
+ ]
+}
