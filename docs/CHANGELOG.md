@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* The Glasshouse basketball set-up: hardwood court, Fishmen centre-court logo (`fishmen_logo.py`), baskets, scorer's table, courtside chairs, retractable rows; individual seats and an LED ribbon board in every arena.
 * The Glasshouse inside: rink, seating bowl, suites, centre-hung video board, roof trusses and lights (`arena.py`); campus blocks gained `z0` and `open_holes`.
 * The arena (Huntington Center) built by hand, exterior first pass (`landmarks/huntington_campus.json`).
 * Freight-car graffiti: original procedural pieces, tags and throw-ups (`graffiti.py`) painted as decals on about half the parked freight cars.

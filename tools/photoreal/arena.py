@@ -33,7 +33,14 @@ def _arena_mats(seat):
             "rail": plain_mat("ar_rail", "", (0.6, 0.62, 0.64), 0.3, 0.9, 1.0),
             "dark": plain_mat("ar_dark", "", (0.04, 0.04, 0.045), 0.6, 0.3, 1.0),
             "suite": plain_mat("ar_suite", "", (0.55, 0.5, 0.44), 0.8, 0.0, 1.0),
-            "led": _led_mat()}
+            "led": _led_mat(),
+            "maple": plain_mat("ar_maple", "laminate_floor_02", (1.05, 0.86, 0.6), 0.16, 0.0, 1.6),
+            "paint": plain_mat("ar_paint", "laminate_floor_02", (0.03, 0.1, 0.55), 0.35, 0.0, 2.2),
+            "line": plain_mat("ar_line", "", (0.93, 0.93, 0.92), 0.35, 0.0, 1.0),
+            "pad": plain_mat("ar_pad", "", (0.01, 0.04, 0.2), 0.7, 0.0, 1.0),
+            "rim": plain_mat("ar_rim", "", (0.85, 0.28, 0.04), 0.35, 0.6, 1.0),
+            "bglass": glass("ar_backboard", (0.75, 0.8, 0.82), 0.01),
+            "chair": plain_mat("ar_chair", "", (0.03, 0.05, 0.12), 0.55, 0.0, 1.0)}
 
 
 def _led_mat():
@@ -85,6 +92,92 @@ def build_arena(C):
     # event floor across the whole bowl footprint
     _flat_poly(MA["floor"], inner, G + 0.02)
     rink = _rrect(c, u, v, L, W, R)
+    if A.get("mode", "hockey") == "basketball":
+        build_court(A, MA, c, u, v, G, W_)
+        # basketball set-up: the retractable lower rows roll out over the rink, so the bowl starts at the court
+        A2 = dict(A); A2["rows"] = A.get("rows", 20) + 4; A2["aisle"] = 1.2
+        _seating(A2, MA, c, u, v, G, W_, _rrect(c, u, v, 38.0, 24.5, 3.0), inner, 38.0, 24.5)
+    else:
+        build_rink(A, MA, c, u, v, G, W_, rink, L, W, R)
+        _seating(A, MA, c, u, v, G, W_, rink, inner, L, W)
+
+
+def _line_geom(g, w=0.05):
+    return g.buffer(w / 2, cap_style="flat") if g.geom_type in ("LineString", "MultiLineString", "LinearRing") else (g.exterior.buffer(w / 2) if hasattr(g, "exterior") else g.buffer(w / 2))
+
+
+def build_court(A, MA, c, u, v, G, W_):
+    """basketball floor (the Fishmen's): maple hardwood with a royal-blue apron and keys, white lines (NBA sizes: 94 x 50 ft,
+    16 ft lane, 23 ft 9 in arc, 22 ft corners), the team logo at centre court, stanchion baskets with glass backboards,
+    the scorer's table and team chairs on one side, two rows of courtside chairs round the rest"""
+    CL, CW = 28.65, 15.24; hl, hw = CL / 2, CW / 2
+    P_ = lambda pts: _AP([W_(a, b) for a, b in pts])
+    rect = lambda x0, y0, x1, y1: P_([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])
+    floor = rect(-hl - 4.0, -hw - 4.0, hl + 4.0, hw + 4.0)
+    _flat_poly(MA["maple"], floor, G + 0.08)
+    apron = floor.difference(rect(-hl, -hw, hl, hw))
+    _flat_poly(MA["paint"], apron, G + 0.085)
+    lines = [rect(-hl, -hw, hl, hw).exterior, _AL([W_(0, -hw), W_(0, hw)]), _APt(*W_(0, 0)).buffer(1.83, quad_segs=24).exterior,
+             _APt(*W_(0, 0)).buffer(0.61, quad_segs=16).exterior]
+    for s_ in (-1, 1):
+        bx = s_ * (hl - 1.575)                                   # basket centre 5 ft 3 in from the baseline
+        key = rect(s_ * hl, -2.44, s_ * (hl - 5.79), 2.44)
+        _flat_poly(MA["paint"], key, G + 0.087)
+        lines.append(key.exterior)
+        lines.append(_APt(*W_(s_ * (hl - 5.79), 0)).buffer(1.83, quad_segs=24).exterior.intersection(rect(s_ * (hl - 5.79), -3, s_ * (hl - 5.79 - 2), 3)))
+        arc = _APt(*W_(bx, 0)).buffer(7.24, quad_segs=48).exterior.intersection(rect(s_ * (hl - 4.27), -6.71, -s_ * 2, 6.71))
+        lines.append(arc)
+        for t in (-1, 1): lines.append(_AL([W_(s_ * hl, t * 6.71), W_(s_ * (hl - 4.27), t * 6.71)]))
+        lines.append(_APt(*W_(bx, 0)).buffer(1.22, quad_segs=24).exterior.intersection(rect(bx, -1.3, bx - s_ * 1.3, 1.3)))
+        for k in (2.13, 3.05, 3.96, 4.88):                           # lane-space marks
+            for t in (-1, 1): lines.append(_AL([W_(s_ * (hl - k), t * 2.44), W_(s_ * (hl - k), t * 2.6)]))
+        # basket: stanchion base behind the baseline, padded arm, glass backboard, orange rim, white net
+        sbx = s_ * (hl + 2.6)
+        _box(MA["pad"], *W_(sbx, 0), u, v, 1.0, 0.75, G + 0.08, G + 1.1)
+        _box(MA["pad"], *W_(sbx - s_ * 0.2, 0), u, v, 0.35, 0.3, G + 1.1, G + 3.6)
+        _box(MA["pad"], *W_(s_ * (hl + 0.55), 0), u, v, 2.05, 0.18, G + 3.45, G + 3.75)
+        _box(MA["dark"], *W_(s_ * (hl - 1.17), 0), u, v, 0.05, 0.12, G + 2.85, G + 3.7)
+        _box(MA["bglass"], *W_(s_ * (hl - 1.22), 0), u, v, 0.02, 0.915, G + 2.9, G + 3.97)
+        _box(MA["pad"], *W_(s_ * (hl - 1.22), 0), u, v, 0.05, 0.93, G + 2.84, G + 2.9)
+        rim = [W_(bx + 0.23 * math.cos(2 * math.pi * k / 20), 0.23 * math.sin(2 * math.pi * k / 20)) for k in range(21)]
+        for (ax_, ay_), (bx_, by_) in zip(rim, rim[1:]):
+            mx, my = (ax_ + bx_) / 2, (ay_ + by_) / 2; dx, dy = bx_ - ax_, by_ - ay_; dl = math.hypot(dx, dy)
+            _box(MA["rim"], mx, my, (dx / dl, dy / dl), (-dy / dl, dx / dl), dl / 2, 0.01, G + 3.04, G + 3.06)
+        net = [W_(bx + r_ * math.cos(2 * math.pi * k / 12), r_ * math.sin(2 * math.pi * k / 12)) for r_ in (0.23, 0.15) for k in range(12)]
+        V = [(x, y, G + 3.04) for x, y in net[:12]] + [(x, y, G + 2.6) for x, y in net[12:]]
+        SP.add(MA["net"], V, [[k, (k + 1) % 12, 12 + (k + 1) % 12, 12 + k] for k in range(12)])
+    for g in lines:
+        if not g.is_empty: _flat_poly(MA["line"], _line_geom(g), G + 0.09)
+    # centre-court logo
+    lp = os.path.join(REPO, "assets", "logos", A.get("logo", "glasscity_fishmen.png"))
+    if os.path.exists(lp):
+        m = bpy.data.materials.new("ar_logo"); m.use_nodes = True; nt_ = m.node_tree
+        tx = nt_.nodes.new("ShaderNodeTexImage"); tx.image = bpy.data.images.load(lp); b_ = nt_.nodes["Principled BSDF"]
+        nt_.links.new(tx.outputs["Color"], b_.inputs["Base Color"]); nt_.links.new(tx.outputs["Alpha"], b_.inputs["Alpha"])
+        b_.inputs["Roughness"].default_value = 0.3
+        r_ = 2.3; Q = [W_(-r_, -r_), W_(r_, -r_), W_(r_, r_), W_(-r_, r_)]
+        SP.add(m, [(x, y, G + 0.095) for x, y in Q], [[0, 1, 2, 3]], [[(0, 0), (1, 0), (1, 1), (0, 1)]])
+    # scorer's table and team chairs on the -v side, courtside chairs round the rest
+    _box(MA["dark"], *W_(0, -hw - 2.2), u, v, 5.0, 0.45, G + 0.08, G + 0.85)
+    a_, b_ = W_(-5.0, -hw - 1.74), W_(5.0, -hw - 1.74)
+    SP.add(MA["led"], [(b_[0], b_[1], G + 0.15), (a_[0], a_[1], G + 0.15), (a_[0], a_[1], G + 0.8), (b_[0], b_[1], G + 0.8)], [[0, 1, 2, 3]])
+    def chair(x, y, face):
+        fx, fy = face; sx, sy = -fy, fx
+        _box(MA["chair"], x, y, (sx, sy), (fx, fy), 0.24, 0.22, G + 0.08, G + 0.5)
+        _box(MA["chair"], x - fx * 0.2, y - fy * 0.2, (sx, sy), (fx, fy), 0.24, 0.04, G + 0.5, G + 0.95)
+    for s_ in (-1, 1):
+        for k in range(14):                                       # team chairs
+            x = s_ * (6.0 + k * 0.6); ch = W_(x, -hw - 3.2); chair(*ch, (v[0], v[1]))
+    for row, off in ((0, 1.4), (1, 2.3)):
+        for k in range(int(CL / 0.6)):
+            x = -hl + 0.3 + k * 0.6; ch = W_(x, hw + off); chair(*ch, (-v[0], -v[1]))
+        for s_ in (-1, 1):
+            for k in range(-7, 8):
+                if abs(k) < 2: continue                             # gap behind the stanchion
+                ch = W_(s_ * (hl + 1.2 + row * 0.9), k * 0.6); chair(*ch, (-s_ * u[0], -s_ * u[1]))
+
+
+def build_rink(A, MA, c, u, v, G, W_, rink, L, W, R):
     _flat_poly(MA["ice"], rink, G + 0.06)
     # markings (stripes across the width, clipped to the rink)
     def stripe(mat, x, w):
@@ -124,6 +217,9 @@ def build_arena(C):
     for x0, x1, k in ((-12, -3, "board"), (3, 12, "board"), (-2.2, -0.3, "dark"), (0.3, 2.2, "dark")):
         side = 1 if k == "board" else -1
         _box(MA["dark"], *W_((x0 + x1) / 2, side * (W / 2 + 1.0)), u, v, (x1 - x0) / 2, 0.8, G + 0.05, G + 0.5)
+
+
+def _seating(A, MA, c, u, v, G, W_, rink, inner, L, W):
     # seating bowl
     rows = A.get("rows", 20); rd = A.get("row_d", 0.85); rh = A.get("row_h", 0.42); gap = A.get("aisle", 1.6)
     z_prev = G + 1.2
@@ -146,15 +242,20 @@ def build_arena(C):
             for run in _on(bnd, list(p.exterior.coords)):
                 _wall_line(MA["tread"], run, z_prev if k else G + 0.05, zk)
         seat_line = rink.buffer(d1 - 0.18, quad_segs=10).exterior.intersection(inner).difference(vom_u if k < 8 else _AP())
-        for ln in getattr(seat_line, "geoms", [seat_line]):
+        aisles = unary_union([_AL([W_(k_ * 6.5, -80), W_(k_ * 6.5, 80)]).buffer(0.55, cap_style="flat") for k_ in range(-8, 9)] +
+                             [_AL([W_(-80, k_ * 6.5), W_(80, k_ * 6.5)]).buffer(0.55, cap_style="flat") for k_ in (-1, 0, 1)])
+        sl = seat_line.difference(aisles) if not seat_line.is_empty else seat_line
+        for ln in getattr(sl, "geoms", [sl]):
             if ln.geom_type != "LineString" or ln.length < 0.6: continue
-            pts = list(ln.coords)
-            _wall_line(MA["seat"], pts, zk, zk + 0.48)                       # seat backs
-            off = ln.parallel_offset(0.42, "left")
-            if off.is_empty: continue
-            for o_ in getattr(off, "geoms", [off]):
-                q = list(o_.coords)
-                if len(q) > 1: _wall_line(MA["seat"], q, zk + 0.4, zk + 0.42)  # cushion line (thin)
+            ns_ = int(ln.length / 0.51)
+            for q_ in range(ns_):                                            # one seat every 0.51 m: back and pan, facing the floor
+                p_ = ln.interpolate((q_ + 0.5) * ln.length / ns_)
+                t_ = rink.exterior.interpolate(rink.exterior.project(p_))
+                fx, fy = t_.x - p_.x, t_.y - p_.y; fl = math.hypot(fx, fy) or 1; fx, fy = fx / fl, fy / fl
+                sx, sy = -fy, fx
+                _box(MA["seat"], p_.x - fx * 0.05, p_.y - fy * 0.05, (sx, sy), (fx, fy), 0.22, 0.03, zk + 0.2, zk + 0.78)       # back
+                _box(MA["seat"], p_.x + fx * 0.2, p_.y + fy * 0.2, (sx, sy), (fx, fy), 0.22, 0.2, zk + 0.4, zk + 0.46)          # pan
+                _box(MA["rail"], p_.x + sx * 0.25 + fx * 0.15, p_.y + sy * 0.25 + fy * 0.15, (sx, sy), (fx, fy), 0.015, 0.2, zk, zk + 0.62)  # standard / armrest
         z_prev = zk
     z_top = zk
     # vomitory tunnel walls through the lower rows
@@ -204,14 +305,18 @@ def build_arena(C):
     for i in range(nl):
         x = -L / 2 + (i % 6 + 0.5) * L / 6; y = (-1 if i < 6 else 1) * W / 4
         lx, ly = W_(x, y)
-        ld = bpy.data.lights.new("arena_light_%d" % i, "AREA"); ld.energy = 7000; ld.size = 5.0; ld.color = (1.0, 0.97, 0.92)
+        ld = bpy.data.lights.new("arena_light_%d" % i, "AREA"); ld.energy = 2600; ld.size = 4.0; ld.color = (1.0, 0.97, 0.92)
         lo = bpy.data.objects.new("arena_light_%d" % i, ld); lo.location = (lx, ly, roof_z - 2.0); bpy.context.scene.collection.objects.link(lo)
     for s in (-1, 1):
         for t in (-1, 1):
             lx, ly = W_(s * (L / 2 + 6), t * (W / 2 + 8))
-            ld = bpy.data.lights.new("arena_fill", "AREA"); ld.energy = 4500; ld.size = 8.0
+            ld = bpy.data.lights.new("arena_fill", "AREA"); ld.energy = 700; ld.size = 8.0
             lo = bpy.data.objects.new("arena_fill", ld); lo.location = (lx, ly, roof_z - 2.5); bpy.context.scene.collection.objects.link(lo)
-    print("arena bowl", C["key"], "rows", rows, "top", round(z_top - G, 1))
+    # LED ribbon board along the fascia below the suites
+    rb = rink.buffer(gap + rows * rd + 0.15, quad_segs=10).exterior.intersection(inner)
+    for ln in getattr(rb, "geoms", [rb]):
+        if ln.geom_type == "LineString" and ln.length > 2: _wall_line(MA["led"], list(ln.coords)[::-1], z_top + 2.0, z_top + 2.9)
+    print("arena bowl rows", rows, "top", round(z_top - G, 1))
 
 
 for C_ in CAMPUSES:
