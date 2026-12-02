@@ -39,9 +39,12 @@ def _arena_mats(seat):
             "liner": plain_mat("ar_liner", "concrete_block_wall", (0.62, 0.62, 0.6), 0.85, 0.0, 2.0),
             "ceiling": plain_mat("ar_ceiling", "", (0.015, 0.015, 0.017), 0.8, 0.2, 1.0),
             "line": plain_mat("ar_line", "", (0.93, 0.93, 0.92), 0.35, 0.0, 1.0),
-            "pad": plain_mat("ar_pad", "", (0.01, 0.04, 0.2), 0.7, 0.0, 1.0),
+            "pad": plain_mat("ar_pad", "leather_white", (0.02, 0.06, 0.3), 0.6, 0.0, 0.5, bump=0.5),
             "rim": plain_mat("ar_rim", "", (0.85, 0.28, 0.04), 0.35, 0.6, 1.0),
-            "bglass": glass("ar_backboard", (0.75, 0.8, 0.82), 0.01),
+            "bglass": _clear_glass("ar_backboard"),
+            "cooler": plain_mat("ar_cooler", "", (0.9, 0.9, 0.88), 0.4, 0.0, 1.0),
+            "ball": plain_mat("ar_ball", "leather_white", (0.95, 0.38, 0.1), 0.6, 0.0, 0.15, bump=0.8),
+            "alum": plain_mat("ar_alum", "", (0.7, 0.72, 0.74), 0.3, 0.9, 1.0),
             "std": plain_mat("ar_std", "", (0.03, 0.03, 0.035), 0.4, 0.7, 1.0),
             "chair": plain_mat("ar_chair", "leather_white", (0.03, 0.06, 0.18), 0.6, 0.0, 0.35, bump=0.6)}
 
@@ -73,6 +76,14 @@ def _flat_poly_uv(m, geom, z, c, u, v, scale):
             if (bx - ax) * (cy_ - ay) - (by - ay) * (cx_ - ax) < 0: t = [t[0], t[2], t[1]]
             UV = [(((x - c[0]) * u[0] + (y - c[1]) * u[1]) / scale, ((x - c[0]) * v[0] + (y - c[1]) * v[1]) / scale) for x, y in t]
             SP.add(m, [(x, y, z) for x, y in t], [[0, 1, 2]], [UV])
+
+
+def _clear_glass(name):
+    """tempered glass you can see through (backboards)"""
+    m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (0.9, 0.96, 0.95, 1); b.inputs["Roughness"].default_value = 0.02
+    b.inputs["Transmission Weight"].default_value = 1.0; b.inputs["IOR"].default_value = 1.52
+    return m
 
 
 def _led_mat():
@@ -196,6 +207,129 @@ def _board_images(A):
     return _BOARD
 
 
+_TEX2 = {}
+
+
+def _tex_images():
+    """small pictures the arena props use: net mesh, backboard markings, shot clock, scorer's table LED face"""
+    if _TEX2: return _TEX2
+    from PIL import Image as _I, ImageDraw as _D, ImageFont as _F
+    out = os.path.join(WORK, "photoreal", "signs"); os.makedirs(out, exist_ok=True)
+    fb = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    # net: white nylon diamond mesh on transparent
+    im = _I.new("RGBA", (256, 256), (0, 0, 0, 0)); d = _D.Draw(im)
+    for k in range(-4, 5):
+        d.line([(k * 64, 0), (k * 64 + 256, 256)], fill=(245, 245, 245, 255), width=7)
+        d.line([(k * 64 + 256, 0), (k * 64, 256)], fill=(245, 245, 245, 255), width=7)
+    im.save(os.path.join(out, "ar_net.png"))
+    # backboard: 2 in white border and the 24 x 18 in shooter's square, transparent elsewhere (72 x 42 in board)
+    W, H = 1440, 840; im = _I.new("RGBA", (W, H), (0, 0, 0, 0)); d = _D.Draw(im); px = W / 72.0
+    d.rectangle([0, 0, W - 1, H - 1], outline=(250, 250, 250, 255), width=int(2 * px))
+    sq_l, sq_r = (W - 24 * px) / 2, (W + 24 * px) / 2; sq_b = H - 6 * px; sq_t = sq_b - 18 * px
+    d.rectangle([sq_l, sq_t, sq_r, sq_b], outline=(250, 250, 250, 255), width=int(2 * px))
+    im.save(os.path.join(out, "ar_backboard.png"))
+    # shot clock: red 24 and the game clock in amber on black
+    im = _I.new("RGB", (800, 260), (6, 6, 8)); d = _D.Draw(im)
+    d.text((140, 130), "24", font=_F.truetype(fb, 200), fill=(255, 40, 30), anchor="mm")
+    d.text((560, 130), "12:00", font=_F.truetype(fb, 120), fill=(255, 170, 30), anchor="mm")
+    im.save(os.path.join(out, "ar_shotclock.png"))
+    # scorer's table face: navy LED with the team name either side of the logo
+    im = _I.new("RGB", (2400, 180), (6, 18, 70)); d = _D.Draw(im); f = _F.truetype(fb, 96)
+    for x in range(0, 2400, 4): d.line([(x, 0), (x, 180)], fill=(4, 14, 58))
+    d.text((600, 90), "GLASS CITY", font=f, fill=(235, 240, 255), anchor="mm"); d.text((1800, 90), "FISHMEN", font=f, fill=(235, 240, 255), anchor="mm")
+    lp = os.path.join(REPO, "assets", "logos", "glasscity_fishmen.png")
+    if os.path.exists(lp):
+        L_ = _I.open(lp).convert("RGBA").resize((170, 170)); im.paste(L_, (1115, 5), L_)
+    im.save(os.path.join(out, "ar_table.png"))
+    def alpha_mat(name, path, rough=0.5):
+        m = bpy.data.materials.new(name); m.use_nodes = True; nt_ = m.node_tree; b = nt_.nodes["Principled BSDF"]
+        tx = nt_.nodes.new("ShaderNodeTexImage"); tx.image = bpy.data.images.load(path)
+        nt_.links.new(tx.outputs["Color"], b.inputs["Base Color"]); nt_.links.new(tx.outputs["Alpha"], b.inputs["Alpha"])
+        b.inputs["Roughness"].default_value = rough
+        return m
+    _TEX2["net"] = alpha_mat("ar_netmesh", os.path.join(out, "ar_net.png"), 0.8)
+    _TEX2["board"] = alpha_mat("ar_bbmark", os.path.join(out, "ar_backboard.png"), 0.3)
+    _TEX2["clock"] = _img_emit("ar_shotclock", os.path.join(out, "ar_shotclock.png"), 2.0)
+    _TEX2["table"] = _img_emit("ar_tableled", os.path.join(out, "ar_table.png"), 1.5)
+    return _TEX2
+
+
+def _beam(m, p0, p1, side, hw, hh):
+    """a straight box beam from p0 to p1 (3D points); side = horizontal unit vector across the beam"""
+    dx, dy, dz = p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]; L = math.sqrt(dx * dx + dy * dy + dz * dz) or 1
+    a = (dx / L, dy / L, dz / L); sx, sy = side
+    up = (a[1] * 0 - a[2] * sy, a[2] * sx - a[0] * 0, a[0] * sy - a[1] * sx)      # a x side
+    un = math.sqrt(sum(c_ * c_ for c_ in up)) or 1; up = tuple(c_ / un for c_ in up)
+    V = []
+    for p in (p0, p1):
+        for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+            V.append((p[0] + sx * hw * i + up[0] * hh * j, p[1] + sy * hw * i + up[1] * hh * j, p[2] + up[2] * hh * j))
+    SP.add(m, V, [[0, 1, 2, 3], [4, 7, 6, 5], [0, 4, 5, 1], [1, 5, 6, 2], [2, 6, 7, 3], [3, 7, 4, 0]])
+
+
+def _ring(m, cx, cy, z, r, tube, n=24):
+    """a torus-like rim: n short tube segments round a circle"""
+    for k in range(n):
+        a0, a1 = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
+        p0 = (cx + r * math.cos(a0), cy + r * math.sin(a0), z); p1 = (cx + r * math.cos(a1), cy + r * math.sin(a1), z)
+        am = (a0 + a1) / 2
+        _beam(m, p0, p1, (math.cos(am), math.sin(am)), tube, tube)
+
+
+def _basket(A, MA, W_, u, v, G, s_, hl):
+    """a portable arena basket unit, NBA-style: wheeled base with wraparound padding, padded upright, a raked boom out
+    over the court, glass backboard 72 x 42 in with its white border and shooter's square, padded bottom and side
+    edges, breakaway rim with a flange plate and net hooks, a nylon net, and the shot clock / game clock unit on top"""
+    T = _tex_images()
+    X = lambda x: s_ * x                                   # court frame: +x toward this baseline
+    P3 = lambda x, y, z: (*W_(X(x), y), G + z)
+    ex = (s_ * u[0], s_ * u[1])                            # toward the baseline
+    board_x = hl - 1.22; bx = hl - 1.575
+    # base: wheeled steel carriage under a padded shell (navy pad, team colour)
+    _box(MA["pad"], *W_(X(hl + 3.1), 0), u, v, 1.45, 1.05, G + 0.12, G + 1.05)
+    _box(MA["pad"], *W_(X(hl + 1.55), 0), u, v, 0.25, 0.95, G + 0.12, G + 0.75)                        # sloped nose (front pad)
+    for wx in (hl + 2.0, hl + 4.2):
+        for wy in (-0.85, 0.85): _cyl(MA["dark"], *W_(X(wx), wy), 0.09, G + 0.08, G + 0.16, 10)          # casters
+    _box(MA["std"], *W_(X(hl + 3.1), 0), u, v, 1.4, 1.0, G + 0.08, G + 0.13)                           # carriage plate
+    # upright and raked boom, both padded
+    _box(MA["pad"], *W_(X(hl + 2.55), 0), u, v, 0.22, 0.22, G + 1.05, G + 3.25)
+    _beam(MA["pad"], P3(hl + 2.55, 0, 3.15), P3(board_x + 0.4, 0, 3.5), (v[0], v[1]), 0.17, 0.17)      # boom (pad wrapped)
+    _beam(MA["std"], P3(board_x + 0.4, 0, 3.5), P3(board_x + 0.03, 0, 3.45), (v[0], v[1]), 0.05, 0.05)  # bracket to the board
+    _beam(MA["std"], P3(hl + 2.55, 0, 2.2), P3(board_x + 0.45, 0, 3.32), (v[0], v[1]), 0.035, 0.035)    # diagonal brace
+    # backboard: tempered glass in a thin aluminium frame, markings decal, padded bottom and lower sides
+    gz0, gz1 = 2.9, 3.97
+    _box(MA["bglass"], *W_(X(board_x), 0), u, v, 0.012, 0.915, G + gz0, G + gz1)
+    _box(MA["alum"], *W_(X(board_x - 0.02), 0), u, v, 0.02, 0.93, G + gz1, G + gz1 + 0.02)
+    face = W_(X(board_x - 0.014), 0)
+    _quad_uv(T["board"], face, (-ex[0], -ex[1]), 0.915, G + gz0, G + gz1)
+    _box(MA["pad"], *W_(X(board_x), 0), u, v, 0.05, 0.95, G + gz0 - 0.07, G + gz0 + 0.03)                # bottom pad
+    for sy in (-1, 1): _box(MA["pad"], *W_(X(board_x), sy * 0.94), u, v, 0.05, 0.03, G + gz0, G + gz0 + 0.38)
+    # shot clock / game clock unit on top of the board, a face toward each end of the court
+    _box(MA["dark"], *W_(X(board_x + 0.05), 0), u, v, 0.12, 0.62, G + gz1 + 0.03, G + gz1 + 0.33)
+    _quad_uv(T["clock"], W_(X(board_x - 0.075), 0), (-ex[0], -ex[1]), 0.58, G + gz1 + 0.06, G + gz1 + 0.3)
+    _quad_uv(T["clock"], W_(X(board_x + 0.175), 0), ex, 0.58, G + gz1 + 0.06, G + gz1 + 0.3)
+    _box(MA["red"], *W_(X(board_x - 0.02), 0), u, v, 0.02, 0.9, G + gz1 + 0.34, G + gz1 + 0.37)          # red light strip
+    # rim: flange plate on the glass, the ring, net hooks
+    _box(MA["rim"], *W_(X(board_x - 0.04), 0), u, v, 0.03, 0.12, G + 3.0, G + 3.12)
+    _beam(MA["rim"], P3(board_x - 0.05, 0, 3.05), P3(bx + 0.23, 0, 3.05), (v[0], v[1]), 0.04, 0.012)
+    cx, cy = W_(X(bx), 0)
+    _ring(MA["rim"], cx, cy, G + 3.05, 0.2286, 0.009)
+    for k in range(12):
+        a = 2 * math.pi * k / 12
+        _box(MA["rim"], cx + 0.23 * math.cos(a), cy + 0.23 * math.sin(a), (math.cos(a), math.sin(a)), (-math.sin(a), math.cos(a)), 0.012, 0.004, G + 3.0, G + 3.05)
+    # net: tapered nylon mesh tube with a slight bulge
+    n = 16; rows_ = [(3.04, 0.226), (2.88, 0.205), (2.72, 0.17), (2.6, 0.15)]
+    V, F, UV = [], [], []
+    for (z_, r_) in rows_:
+        for k in range(n + 1):
+            a = 2 * math.pi * k / n; V.append((cx + r_ * math.cos(a), cy + r_ * math.sin(a), G + z_))
+    for j in range(len(rows_) - 1):
+        for k in range(n):
+            a0 = j * (n + 1) + k; F.append([a0, a0 + 1, a0 + n + 2, a0 + n + 1])
+            UV.append([(k / n * 6, 1 - j / 3), ((k + 1) / n * 6, 1 - j / 3), ((k + 1) / n * 6, 1 - (j + 1) / 3), (k / n * 6, 1 - (j + 1) / 3)])
+    SP.add(T["net"], V, F, UV)
+
+
 def build_court(A, MA, c, u, v, G, W_):
     """basketball floor (the Fishmen's): maple hardwood with a royal-blue apron and keys, white lines (NBA sizes: 94 x 50 ft,
     16 ft lane, 23 ft 9 in arc, 22 ft corners), the team logo at centre court, stanchion baskets with glass backboards,
@@ -221,21 +355,7 @@ def build_court(A, MA, c, u, v, G, W_):
         lines.append(_APt(*W_(bx, 0)).buffer(1.22, quad_segs=24).exterior.intersection(rect(bx, -1.3, bx - s_ * 1.3, 1.3)))
         for k in (2.13, 3.05, 3.96, 4.88):                           # lane-space marks
             for t in (-1, 1): lines.append(_AL([W_(s_ * (hl - k), t * 2.44), W_(s_ * (hl - k), t * 2.6)]))
-        # basket: stanchion base behind the baseline, padded arm, glass backboard, orange rim, white net
-        sbx = s_ * (hl + 2.6)
-        _box(MA["pad"], *W_(sbx, 0), u, v, 1.0, 0.75, G + 0.08, G + 1.1)
-        _box(MA["pad"], *W_(sbx - s_ * 0.2, 0), u, v, 0.35, 0.3, G + 1.1, G + 3.6)
-        _box(MA["pad"], *W_(s_ * (hl + 0.55), 0), u, v, 2.05, 0.18, G + 3.45, G + 3.75)
-        _box(MA["dark"], *W_(s_ * (hl - 1.17), 0), u, v, 0.05, 0.12, G + 2.85, G + 3.7)
-        _box(MA["bglass"], *W_(s_ * (hl - 1.22), 0), u, v, 0.02, 0.915, G + 2.9, G + 3.97)
-        _box(MA["pad"], *W_(s_ * (hl - 1.22), 0), u, v, 0.05, 0.93, G + 2.84, G + 2.9)
-        rim = [W_(bx + 0.23 * math.cos(2 * math.pi * k / 20), 0.23 * math.sin(2 * math.pi * k / 20)) for k in range(21)]
-        for (ax_, ay_), (bx_, by_) in zip(rim, rim[1:]):
-            mx, my = (ax_ + bx_) / 2, (ay_ + by_) / 2; dx, dy = bx_ - ax_, by_ - ay_; dl = math.hypot(dx, dy)
-            _box(MA["rim"], mx, my, (dx / dl, dy / dl), (-dy / dl, dx / dl), dl / 2, 0.01, G + 3.04, G + 3.06)
-        net = [W_(bx + r_ * math.cos(2 * math.pi * k / 12), r_ * math.sin(2 * math.pi * k / 12)) for r_ in (0.23, 0.15) for k in range(12)]
-        V = [(x, y, G + 3.04) for x, y in net[:12]] + [(x, y, G + 2.6) for x, y in net[12:]]
-        SP.add(MA["net"], V, [[k, (k + 1) % 12, 12 + (k + 1) % 12, 12 + k] for k in range(12)])
+        _basket(A, MA, W_, u, v, G, s_, hl)
     for g in lines:
         if not g.is_empty: _flat_poly(MA["line"], _line_geom(g), G + 0.09)
     # centre-court logo
@@ -247,28 +367,69 @@ def build_court(A, MA, c, u, v, G, W_):
         b_.inputs["Roughness"].default_value = 0.3
         r_ = 2.3; Q = [W_(-r_, -r_), W_(r_, -r_), W_(r_, r_), W_(-r_, r_)]
         SP.add(m, [(x, y, G + 0.095) for x, y in Q], [[0, 1, 2, 3]], [[(0, 0), (1, 0), (1, 1), (0, 1)]])
-    # scorer's table and team chairs on the -v side, courtside chairs round the rest
-    _box(MA["dark"], *W_(0, -hw - 2.2), u, v, 5.0, 0.45, G + 0.08, G + 0.85)
-    a_, b_ = W_(-5.0, -hw - 1.74), W_(5.0, -hw - 1.74)
-    SP.add(MA["led"], [(b_[0], b_[1], G + 0.15), (a_[0], a_[1], G + 0.15), (a_[0], a_[1], G + 0.8), (b_[0], b_[1], G + 0.8)], [[0, 1, 2, 3]])
-    def chair(x, y, face):
-        """padded courtside chair: four chrome legs, a cushioned seat and back"""
-        fx, fy = face; sx, sy = -fy, fx
-        for a in (-0.2, 0.2):
-            for b in (-0.18, 0.18): _cyl(MA["rail"], x + sx * a + fx * b, y + sy * a + fy * b, 0.012, G + 0.08, G + 0.45, 5)
-        _box(MA["chair"], x, y, (sx, sy), (fx, fy), 0.24, 0.23, G + 0.45, G + 0.55)
-        _box(MA["chair"], x - fx * 0.21, y - fy * 0.21, (sx, sy), (fx, fy), 0.24, 0.035, G + 0.55, G + 1.0)
+    # scorer's table on the -v side: black top, LED face with the team name and logo, monitors, chairs behind
+    T = _tex_images()
+    ty = -hw - 2.2
+    _box(MA["dark"], *W_(0, ty), u, v, 5.0, 0.42, G + 0.08, G + 0.74)
+    _box(MA["std"], *W_(0, ty - 0.05), u, v, 5.08, 0.52, G + 0.74, G + 0.78)                          # table top
+    _quad_uv(T["table"], W_(0, ty + 0.425), (v[0], v[1]), 5.0, G + 0.12, G + 0.7)
+    for k in range(-4, 5):
+        if k == 0: continue
+        mx, my = W_(k * 1.05, ty - 0.12)
+        _beam(MA["dark"], (mx, my, G + 0.8), (mx, my, G + 1.12), (u[0], u[1]), 0.24, 0.012)            # monitor
+        _box(MA["std"], *W_(k * 1.05, ty - 0.2), u, v, 0.06, 0.06, G + 0.78, G + 0.82)                    # stand
+        _chair(MA, *W_(k * 1.05, ty - 0.9), (v[0], v[1]), G, low=False)
     for s_ in (-1, 1):
-        for k in range(14):                                       # team chairs
-            x = s_ * (6.0 + k * 0.6); ch = W_(x, -hw - 3.2); chair(*ch, (v[0], v[1]))
+        for k in range(14):                                       # team benches: padded chairs either side of the table
+            _chair(MA, *W_(s_ * (6.0 + k * 0.62), -hw - 3.2), (v[0], v[1]), G)
+        for k in range(3):                                        # water coolers and a ball rack behind each bench
+            _cyl(MA["cooler"], *W_(s_ * (6.3 + k * 1.1), -hw - 4.2), 0.2, G + 0.08, G + 0.62, 14)
+            _cyl(MA["pad"], *W_(s_ * (6.3 + k * 1.1), -hw - 4.2), 0.205, G + 0.62, G + 0.68, 14)
+        _box(MA["std"], *W_(s_ * 15.5, -hw - 4.1), u, v, 0.55, 0.25, G + 0.08, G + 0.9)
+        for k in range(5): _ball(MA, *W_(s_ * 15.5 - 0.44 + k * 0.22, -hw - 4.1), G + 0.98)
     for row, off in ((0, 1.4), (1, 2.3)):
-        for k in range(int(CL / 0.6)):
-            x = -hl + 0.3 + k * 0.6; ch = W_(x, hw + off); chair(*ch, (-v[0], -v[1]))
+        for k in range(int(CL / 0.62)):
+            x = -hl + 0.31 + k * 0.62; _chair(MA, *W_(x, hw + off), (-v[0], -v[1]), G)
         for s_ in (-1, 1):
             for k in range(-7, 8):
-                if abs(k) < 2: continue                             # gap behind the stanchion
-                ch = W_(s_ * (hl + 1.2 + row * 0.9), k * 0.6); chair(*ch, (-s_ * u[0], -s_ * u[1]))
+                if abs(k) < 3: continue                             # gap round the basket base
+                _chair(MA, *W_(s_ * (hl + 1.2 + row * 0.9), k * 0.62), (-s_ * u[0], -s_ * u[1]), G)
 
+
+def _cushion(m, x, y, s, f, hu, hv, z0, z1, ch=0.025):
+    """a padded cushion: a box with chamfered top edges"""
+    def P(a, b, z): return (x + s[0] * a + f[0] * b, y + s[1] * a + f[1] * b, z)
+    V = [P(-hu, -hv, z0), P(hu, -hv, z0), P(hu, hv, z0), P(-hu, hv, z0),
+         P(-hu, -hv, z1 - ch), P(hu, -hv, z1 - ch), P(hu, hv, z1 - ch), P(-hu, hv, z1 - ch),
+         P(-hu + ch, -hv + ch, z1), P(hu - ch, -hv + ch, z1), P(hu - ch, hv - ch, z1), P(-hu + ch, hv - ch, z1)]
+    F = [[0, 3, 2, 1], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7],
+         [4, 5, 9, 8], [5, 6, 10, 9], [6, 7, 11, 10], [7, 4, 8, 11], [8, 9, 10, 11]]
+    SP.add(m, V, F)
+
+
+def _chair(MA, x, y, face, G, low=True):
+    """courtside chair: chrome sled frame with arms, padded vinyl seat and a raked, curved padded back"""
+    fx, fy = face; sx, sy = -fy, fx; f = (fx, fy); s = (sx, sy)
+    zs = G + (0.46 if low else 0.5)
+    for a in (-0.25, 0.25):                                    # sled runners, uprights, arms
+        p0 = (x + sx * a + fx * 0.22, y + sy * a + fy * 0.22, G + 0.09); p1 = (x + sx * a - fx * 0.24, y + sy * a - fy * 0.24, G + 0.09)
+        _beam(MA["rail"], p0, p1, f, 0.012, 0.012)
+        _beam(MA["rail"], p0, (p0[0], p0[1], zs + 0.22), s, 0.011, 0.011)
+        _beam(MA["rail"], p1, (p1[0] - fx * 0.03, p1[1] - fy * 0.03, zs + 0.24), s, 0.011, 0.011)
+        _beam(MA["rail"], (p0[0], p0[1], zs + 0.22), (p1[0] - fx * 0.03, p1[1] - fy * 0.03, zs + 0.24), s, 0.02, 0.012)
+    _cushion(MA["chair"], x, y, s, f, 0.23, 0.23, zs - 0.06, zs + 0.06, 0.03)
+    _seat_back(MA["chair"], x - fx * 0.2, y - fy * 0.2, s, f, zs + 0.06, zs + 0.56, hw=0.23, rake=0.08, bow=0.025, th=0.07)
+
+
+def _ball(MA, x, y, z, r=0.12):
+    V = []; n = 10
+    for i in range(1, n):
+        ph = math.pi * i / n
+        for k in range(n * 2): V.append((x + r * math.sin(ph) * math.cos(math.pi * k / n), y + r * math.sin(ph) * math.sin(math.pi * k / n), z + r * math.cos(ph)))
+    F = []
+    for i in range(n - 2):
+        for k in range(n * 2): F.append([i * 2 * n + k, i * 2 * n + (k + 1) % (2 * n), (i + 1) * 2 * n + (k + 1) % (2 * n), (i + 1) * 2 * n + k])
+    SP.add(MA["ball"], V, F)
 
 def build_rink(A, MA, c, u, v, G, W_, rink, L, W, R):
     _flat_poly(MA["ice"], rink, G + 0.06)

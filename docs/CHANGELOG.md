@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* The Glasshouse model pass: detailed basket units (glass backboard, shot clock, rim, mesh net), scorer's table with monitors and LED face, sled-frame courtside chairs, coolers, ball racks.
 * The Glasshouse textures: maple-strip game floor, grained plastic seats with curved raked backs, black standards, vinyl courtside chairs.
 * The Glasshouse: folded seats, aisle handrails, padded courtside chairs, concrete treads.
 * The Glasshouse realism pass: glossy UV-mapped maple court, video board and ribbon pictures, inner liner wall, black ceiling deck.
