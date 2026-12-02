@@ -307,7 +307,8 @@ BLOOK = {}       # building key -> photo wall class / colour (bld_looks_keys.jso
 def facade_for(key, h, area, shop=True):
     r = random.Random(shash(key) & 0xffffffff)
     bl = BLOOK.get(key)
-    if bl and h <= 45:         # the wall seen in the county photo: brick / buff brick / light or grey (precast, block) / painted
+    if bl and h <= 45 and (bl.get("cls") or bl.get("wall")):   # the wall seen in the county photo (a roof-only look from
+        # the aerial, as row_cell.py writes, must not turn every wall into flat grey paint with no windows): brick / buff brick / light or grey (precast, block) / painted
         wc = bl.get("cls"); hexs = bl.get("wall", "#888888").lstrip("#")
         hexs = "".join("%02x" % min(255, int(int(hexs[i:i + 2], 16) / 40 + 0.5) * 40) for i in (0, 2, 4))   # few materials: colour buckets
         rgb = tuple((int(hexs[i:i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4))
@@ -529,8 +530,31 @@ def wall_uv_quads(B, mtl, ring, z0, z1, base):
 GWALL = []      # ground-floor wall segments (graffiti, bags against the wall)
 
 
-def building(key, tiers, ground, shop=True):
-    """tiers: [(z0_above_ground, z1_above_ground, polygon)]; ground = base z"""
+NPITCH = [0]
+
+
+def hip_roof(B, p, z, rise, r):
+    """shingled hip roof over the minimum rotated rectangle of p (0.45 m overhang), eave at z, ridge at z + rise"""
+    mr = list(p.minimum_rotated_rectangle.exterior.coords)[:4]
+    (ax, ay), (bx, by), (cx, cy) = mr[0], mr[1], mr[2]
+    L1, L2 = math.hypot(bx - ax, by - ay), math.hypot(cx - bx, cy - by)
+    if L1 < L2: (ax, ay), (bx, by), (cx, cy) = mr[1], mr[2], mr[3]; L1, L2 = L2, L1
+    ux, uy = (bx - ax) / L1, (by - ay) / L1; vx, vy = (cx - bx) / L2, (cy - by) / L2
+    mx, my = (ax + cx) / 2, (ay + cy) / 2; hu, hv = L1 / 2 + 0.45, L2 / 2 + 0.45
+    rise = min(rise, hv * 0.9)                                  # no steeper than about 42 degrees
+    def Q(u, v, zz): return (mx + ux * u + vx * v, my + uy * u + vy * v, zz)
+    rl = max(0.0, hu - hv)
+    e = [Q(-hu, -hv, z), Q(hu, -hv, z), Q(hu, hv, z), Q(-hu, hv, z)]
+    k0, k1 = Q(-rl, 0, z + rise), Q(rl, 0, z + rise)
+    rm = SHINGLE if r.random() < 0.65 else SHINGLE_B
+    B.add(rm, e + [k0, k1], [[0, 1, 5, 4], [2, 3, 4, 5], [1, 2, 5], [3, 0, 4]])
+    B.add(TRIM, [Q(-hu, -hv, z - 0.25), Q(hu, -hv, z - 0.25), Q(hu, hv, z - 0.25), Q(-hu, hv, z - 0.25)] + e,
+          [[0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7], [3, 2, 1, 0]])      # fascia and soffit
+
+
+def building(key, tiers, ground, shop=True, pitch=0.0):
+    """tiers: [(z0_above_ground, z1_above_ground, polygon)]; ground = base z; pitch > 0: a shingled hip roof of that
+    rise over the footprint's rectangle instead of the flat roof, parapet and rooftop units (apartments, condos)"""
     B = MB()
     top = max(t[1] for t in tiers)
     area_ = max(t[2].area for t in tiers)
@@ -541,6 +565,7 @@ def building(key, tiers, ground, shop=True):
             for ring in [p.exterior] + list(p.interiors):
                 wall_uv_quads(B, fm, ring, ground + z0 - (0.4 if z0 < 0.5 else 0.0), ground + z1, ground)
             # stone belt course over the shop fronts and a projecting cornice at the top (not on glass towers)
+            if pitch > 0: hip_roof(B, p, ground + z1, pitch, r); continue
             if "curtain" not in fm.name and z1 - z0 > 5:
                 bands = [(z1 - 0.7, z1 - 0.1, 0.32)]
                 if z0 < 0.5 and z1 > 7: bands.append((4.3, 4.6, 0.14))
@@ -825,12 +850,18 @@ for b in D["buildings"]:
                 or tg.get("amenity") in ("restaurant", "fast_food", "bar", "cafe", "pharmacy", "bank") or CORE_T.contains(pg.centroid))
         if tg.get("building") in ("apartments", "residential", "school", "church", "industrial", "warehouse", "hospital") or luc[:1] in ("5", "3", "6"):
             shop = bool(luc[:1] == "4" or tg.get("shop"))
-        building(b["id"], [(0.0, h, pg)], ground, bool(shop)); BLOCKS.append(pg)
+        eave_ = float(L_.get("eave", h))   # LiDAR shows a pitched roof (apartments, condos, offices outside the core)
+        if not shop and 3.0 < eave_ < 12 and h - eave_ > 1.2 and not CORE_T.contains(pg.centroid) and pg.area < 4000 \
+                and pg.area / max(1.0, pg.minimum_rotated_rectangle.area) > 0.8:
+            building(b["id"], [(0.0, eave_, pg)], ground, False, pitch=h - eave_); NPITCH[0] += 1
+        else:
+            building(b["id"], [(0.0, h, pg)], ground, bool(shop))
+        BLOCKS.append(pg)
     foot_all.append(pg); nb += 1
 HB.done("houses", "houses")
 TK.done("tanks", "buildings")
 WB_MB.done("weiler_rows", "buildings")
-print("buildings", nb, "of them houses / garages", nhouse, "house parts", NPARTS[0])
+print("buildings", nb, "of them houses / garages", nhouse, "house parts", NPARTS[0], "pitched blocks", NPITCH[0])
 _CAMPUS_B = unary_union([Polygon(bb_["poly"], bb_.get("holes", [])).buffer(0) if "poly" in bb_ else Point(*bb_["circle"][:2]).buffer(bb_["circle"][2])
                          for _f in _g0.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "landmarks", "*_campus.json"))
                          for bb_ in json.load(open(_f))["blocks"]])

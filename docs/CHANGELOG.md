@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Non-house buildings in the row cells were blank grey boxes (row_cell's roof-only aerial look sent them down the county-photo wall path as flat paint): they now get brick / block walls with windows. Apartments, condos and offices outside the core with a pitched LiDAR roof get a shingled hip roof (60 in the Sylvania cell).
 * Road patches, manholes and drains are laid on the road mesh (road_z ray cast) instead of the raw terrain: no more floating dark slabs. Riprap only on developed shores (houses or roads within ~60 m); wooded islands stay natural.
 * Shores: limestone riprap revetments on Lake Erie and Maumee shores (shore.py); lake and river water turbid olive-brown with wind chop. New-machine setup notes (bpy 5.1).
 * Water test tightened (level or at lake level); stale water polygons are now replaced per cell. Session handoff note in the brief.

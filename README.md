@@ -958,6 +958,8 @@ People: MakeHuman / MPFB2 assets (CC0) · Motion capture: CMU Graphics Lab · Fa
 - **Vertex bloat** (217M verts): trim boxes were about 50% of it. Trim now uses faces-only boxes (`cbox(..., trim=True)`) and one downspout per gutter. Now about 186M verts.
 
 ### Terrain
+- **BLOOK needs a wall:** `facade_for` only trusts a building look with a `wall` or `cls`; a roof colour alone (row_cell.py) must not pick the painted-wall facade (no windows).
+- **Previews while a study runs:** the builder reads lidar/trees.json, which the study rewrites; a preview can hit a half-written file (JSONDecodeError). Re-run it.
 - **Decals on roads:** the road drape is 16 m triangles, so anything placed at `TZ(x, y) + dz` floats or sinks on curved ground (a 3 m utility patch read as a black slab). Use `road_z(x, y)` (ray cast onto the roads mesh) for road decals.
 - **Shores are not lawns (2026-12-02):** the LiDAR ground runs smoothly into the hydro-flattened lake, so a plain drape gives grass slopes into the water. Real Toledo shores are riprap or seawall; shore.py armours big water. Keep stones on the terrain (`TZ` on land, a shallow shelf in the water), not on an interpolated slope, or they sink into the bank.
 - **Units:** the DEM is uint16 cm above 150 m on a 4 m grid in 500 m tiles (`lidar/dem/<cx>_<cy>.npz`, 125×125, row 0 = north). Game datum = 176 m; water = 174.4 m (game y −1.6).
@@ -3804,6 +3806,7 @@ Changes to the development bible made by the project owner. The latest explicit 
 ### Changelog
 
 #### Photoreal Blender map pilot (2026-11-28)
+* Non-house buildings in the row cells were blank grey boxes (row_cell's roof-only aerial look sent them down the county-photo wall path as flat paint): they now get brick / block walls with windows. Apartments, condos and offices outside the core with a pitched LiDAR roof get a shingled hip roof (60 in the Sylvania cell).
 * Road patches, manholes and drains are laid on the road mesh (road_z ray cast) instead of the raw terrain: no more floating dark slabs. Riprap only on developed shores (houses or roads within ~60 m); wooded islands stay natural.
 * Shores: limestone riprap revetments on Lake Erie and Maumee shores (shore.py); lake and river water turbid olive-brown with wind chop. New-machine setup notes (bpy 5.1).
 * Water test tightened (level or at lake level); stale water polygons are now replaced per cell. Session handoff note in the brief.
