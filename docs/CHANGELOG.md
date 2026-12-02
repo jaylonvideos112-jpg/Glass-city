@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Real sidewalks: walks.py measures each street side in the aerial; streets with no walks get lawn to the curb.
 * Ohio trees: procedural maples, oaks, elms / ashes, spruces and white pines replace the tropical-looking tree; species and crown shape picked per LiDAR crown. row_cell.py --render-only.
 * Row-by-row photoreal pass: row_cell.py studies each 1 km cell (LiDAR terrain, measured buildings and roofs, aerial roof colours, tree crowns, water); row 1 done. Streets: crosswalks only at arterials, no centre line on residential streets, fewer parked cars and less litter in the suburbs.
 * 3D crops near the cameras: corn (young or grown), soybeans, wheat, hay, weeds; bales only on hay / wheat ground.

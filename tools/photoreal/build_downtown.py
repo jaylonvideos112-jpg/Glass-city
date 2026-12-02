@@ -421,6 +421,26 @@ def shopfront_street(ls, w):
     if not near: return False
     band = ls.buffer(w / 2 + 7, cap_style="flat").difference(ls.buffer(w / 2 + 1.5, cap_style="flat"))
     return unary_union([q.intersection(band) for q in near]).area / max(ls.length, 1) > 2.2
+def street_walks(ls, w, t):
+    """walks as measured in the aerial (walks.py: gc_walk_l / _r = curb to walk centre, 0 = none) or as tagged in OSM
+    (sidewalk=no / left / right / both / separate); False = no information, use the default layout"""
+    if "gc_walk_l" in t:
+        sides = {"l": (t["gc_walk_l"], t.get("gc_walk_lw", 1.4)), "r": (t["gc_walk_r"], t.get("gc_walk_rw", 1.4))}
+    elif t.get("sidewalk") in ("no", "none", "separate", "left", "right", "both"):
+        sw = t["sidewalk"]
+        sides = {k: ((3.3, 1.4) if sw in ("both", {"l": "left", "r": "right"}[k]) else (0, 0)) for k in ("l", "r")}
+    else:
+        return False
+    for k, (o, bw) in sides.items():
+        if o <= 0: continue
+        bw = max(1.2, min(2.2, bw)); o = max(o, bw / 2)
+        sg = 1 if k == "l" else -1
+        a_, b_ = w / 2 + o - bw / 2, w / 2 + o + bw / 2
+        band = ls.buffer(sg * b_, single_sided=True, cap_style="flat").difference(ls.buffer(sg * a_, single_sided=True, cap_style="flat"))
+        side_g.append(band.buffer(0))
+    return True
+
+
 for r in D["roads"]:
     hw = r["tags"].get("highway")
     if hw not in W_: continue
@@ -433,7 +453,9 @@ for r in D["roads"]:
     if r["tags"].get("bridge") or (_lay not in ("0", "") and not _lay.startswith("-")):
         bridges.append((ls, w, r["tags"])); continue
     road_g.append(g)
-    if hw not in ("service", "motorway", "motorway_link", "trunk_link"):
+    if hw not in ("service", "motorway", "motorway_link", "trunk_link") and street_walks(ls, w, r["tags"]):
+        pass
+    elif hw not in ("service", "motorway", "motorway_link", "trunk_link"):
         if (hw in ("residential", "unclassified", "living_street", "tertiary", "secondary") and not CORE_T.contains(ls.centroid)
                 and not shopfront_street(ls, w)):
             side_g.append(ls.buffer(w / 2 + 4.0, cap_style="flat").difference(ls.buffer(w / 2 + 2.6, cap_style="flat")))   # tree lawn, then a 1.4 m walk

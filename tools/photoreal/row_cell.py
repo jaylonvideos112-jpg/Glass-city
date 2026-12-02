@@ -330,6 +330,8 @@ for c in cs:
 log("pools", npool)
 
 json.dump(D, open(os.path.join(CD, "area.json"), "w"))
+subprocess.run(["python3", os.path.join(HERE, "walks.py"), CD, os.path.join(CD, "ov.jpg")], check=True)   # real sidewalks per street side
+D = json.load(open(os.path.join(CD, "area.json")))
 # derived study kept in the repo (no imagery): measured / added buildings, trees, pools
 json.dump({"cell": NAME, "bbox": [X0, Y0, X1, Y1],
            "buildings": {b["id"]: {k: b[k] for k in ("lidar", "wings", "look") if k in b} for b in D["buildings"] if b.get("lidar")},
