@@ -1,0 +1,251 @@
+{
+ "key": "ashland",
+ "name": "Ashland Avenue Baptist Church (1890), 2001 Ashland Ave",
+ "game_name": "[ASHLAND AVE BAPTIST]",
+ "_research": "Replica notes: Richardsonian Romanesque in red brick with sandstone trim, gabled sanctuary with a large rose window, round-arched windows, a lower hall, square bell tower with paired arched belfry openings, corbelled parapet and corner pinnacles (the old spire is gone). Split of OSM w430271546 read from the aerial and LiDAR: sanctuary on the Ashland Ave (east) end with its gable and rose window to the avenue, the tower at the south-east corner (22.9 m LiDAR), the hall to the west. Game name pending.",
+ "centre": [
+  -989.6,
+  870.9
+ ],
+ "replaces_buildings": [
+  "w430271546"
+ ],
+ "replaces_replicas": [
+  "w430271546"
+ ],
+ "blocks": [
+  {
+   "name": "hall: red brick, hipped slate roof",
+   "poly": [
+    [
+     -1015.15,
+     859.06
+    ],
+    [
+     -990.0,
+     859.5
+    ],
+    [
+     -990.0,
+     882.8
+    ],
+    [
+     -1015.87,
+     882.35
+    ]
+   ],
+   "h": 9.0,
+   "floor": 4.5,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.74,
+     0.4,
+     0.32
+    ],
+    "size": 2.0
+   },
+   "base": {
+    "h": 1.0,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.8,
+      0.62,
+      0.48
+     ],
+     "size": 2.0
+    }
+   },
+   "arcade": {
+    "w": 1.4,
+    "h": 2.8,
+    "spacing": 3.4,
+    "minlen": 10,
+    "z": 1.6
+   },
+   "windows": {
+    "style": "none"
+   },
+   "parapet": 0.0,
+   "bands": [
+    -0.4
+   ],
+   "band_tint": [
+    0.82,
+    0.64,
+    0.5
+   ],
+   "roof": {
+    "type": "hipgrid",
+    "rise": 4.0,
+    "pitch": 0.9,
+    "overhang": 0.4,
+    "cell": 0.5,
+    "color": "#45474b"
+   }
+  },
+  {
+   "name": "sanctuary: gable and rose window to Ashland Ave",
+   "poly": [
+    [
+     -990.0,
+     859.5
+    ],
+    [
+     -962.0,
+     859.95
+    ],
+    [
+     -962.0,
+     883.2
+    ],
+    [
+     -990.0,
+     882.8
+    ]
+   ],
+   "h": 10.0,
+   "floor": 10.0,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.74,
+     0.4,
+     0.32
+    ],
+    "size": 2.0
+   },
+   "base": {
+    "h": 1.0,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.8,
+      0.62,
+      0.48
+     ],
+     "size": 2.0
+    }
+   },
+   "arcade": {
+    "w": 1.6,
+    "h": 4.4,
+    "spacing": 3.8,
+    "minlen": 10,
+    "z": 2.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "parapet": 0.0,
+   "bands": [
+    -0.4
+   ],
+   "band_tint": [
+    0.82,
+    0.64,
+    0.5
+   ],
+   "roof": {
+    "type": "gable",
+    "rise": 8.0,
+    "axis": [
+     1,
+     0
+    ],
+    "color": "#45474b"
+   }
+  },
+  {
+   "name": "bell tower: arched belfry, corbelled parapet, pinnacles",
+   "poly": [
+    [
+     -968.4,
+     859.3
+    ],
+    [
+     -962.0,
+     859.4
+    ],
+    [
+     -962.0,
+     866.0
+    ],
+    [
+     -968.4,
+     866.0
+    ]
+   ],
+   "h": 21.4,
+   "floor": 4.0,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.74,
+     0.4,
+     0.32
+    ],
+    "size": 2.0
+   },
+   "base": {
+    "h": 1.0,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.8,
+      0.62,
+      0.48
+     ],
+     "size": 2.0
+    }
+   },
+   "arcade": {
+    "w": 1.0,
+    "h": 3.0,
+    "spacing": 2.2,
+    "minlen": 4,
+    "z": 15.6
+   },
+   "windows": {
+    "style": "none"
+   },
+   "parapet": 0.4,
+   "cap": "#c49a78",
+   "merlons": {
+    "h": 1.4,
+    "w": 0.7,
+    "gap": 1.6
+   },
+   "roof": {
+    "type": "flat",
+    "color": "#5d5955"
+   }
+  }
+ ],
+ "roses": [
+  {
+   "x": -961.95,
+   "y": 871.5,
+   "dir": [
+    1,
+    0
+   ],
+   "z": 12.8,
+   "r": 2.2
+  }
+ ],
+ "entrances": [
+  {
+   "x": -961.95,
+   "y": 871.5,
+   "dir": [
+    1,
+    0
+   ],
+   "w": 2.4,
+   "h": 3.2,
+   "canopy": 0
+  }
+ ]
+}

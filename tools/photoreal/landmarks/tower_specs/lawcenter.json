@@ -1,0 +1,50 @@
+{
+ "key": "lawcenter",
+ "name": "Law Center, University of Toledo",
+ "game_name": "[UNIVERSITY LAW CENTER]",
+ "_research": "Replica notes: low modern building in buff stone with deep sloping dark metal roofs, glazed clerestories and bands of windows. Massing from the 2016 LiDAR tiers, each with a low dark metal hipped roof. Game name pending.",
+ "replicas": [
+  "w313486417"
+ ],
+ "buildings": [
+  {
+   "id": "w313486417",
+   "band": 4.0,
+   "min_area": 50,
+   "style": {
+    "wall": {
+     "tex": "white_sandstone_bricks",
+     "tint": [
+      0.92,
+      0.84,
+      0.68
+     ],
+     "size": 2.5
+    },
+    "windows": {
+     "style": "ribbon",
+     "bay": 3.0,
+     "u": [
+      0.02,
+      0.98
+     ],
+     "v": [
+      0.3,
+      0.72
+     ]
+    },
+    "floor": 4.0,
+    "parapet": 0.0,
+    "roof": {
+     "type": "hipgrid",
+     "rise": 2.6,
+     "pitch": 0.55,
+     "overhang": 0.8,
+     "cell": 0.6,
+     "color": "#3c4044",
+     "metal": 0.5
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "key": "ohiotheatre",
+ "name": "Ohio Theatre (1921), 3112 Lagrange St",
+ "game_name": "[OHIO THEATRE]",
+ "_research": "Replica notes: dark red-brown brick front with white stone pilasters framing tall blind panels and a central window bay, white cornice and parapet, storefronts at grade, plain brick auditorium behind. OSM w203399039, LiDAR 14-19 m. Game name pending (the real name is a state name; Jay to confirm).",
+ "replicas": [
+  "w203399039"
+ ],
+ "buildings": [
+  {
+   "id": "w203399039",
+   "style": {
+    "wall": {
+     "tex": "red_brick_03",
+     "tint": [
+      0.55,
+      0.32,
+      0.27
+     ],
+     "size": 2.0
+    },
+    "joints": 3.2,
+    "windows": {
+     "style": "punched",
+     "bay": 3.2,
+     "u": [
+      0.42,
+      0.58
+     ],
+     "v": [
+      0.2,
+      0.85
+     ],
+     "gf": 4.4,
+     "shop": true
+    },
+    "floor": 4.8,
+    "parapet": 1.2,
+    "cap": "#ece8de",
+    "bands": [
+     4.4,
+     -1.4
+    ],
+    "band_tint": [
+     0.96,
+     0.94,
+     0.9
+    ],
+    "roof": {
+     "type": "flat",
+     "rtu": 2,
+     "color": "#5d5955"
+    }
+   }
+  }
+ ]
+}

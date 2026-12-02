@@ -379,7 +379,7 @@ def build_campus(C):
         _flat(MAT_PLAZA, Point(cx_, cy_).buffer(ri - 0.1, 24), 0.12); _flat(plain_mat("cp_gnd_mulch", "coast_sand_01", (0.32, 0.2, 0.12), 0.95, 0.0, 1.5), Point(cx_, cy_).buffer(ro).difference(Point(cx_, cy_).buffer(ri)), 0.1)
         NOGRASS.append(Point(cx_, cy_).buffer(ro + 0.3))
     for ro in C.get("roses", []):                           # rose windows: pale stone ring, dark glass, eight tracery spokes; {"x", "y", "dir": outward, "z", "r"}
-        nx_, ny_ = ro["dir"]; ux, uy = -ny_, nx_; zc = TZ(ro["x"], ro["y"]) + ro["z"] if not C.get("per_block_ground") else TZ(ro["x"] - nx_ * 3, ro["y"] - ny_ * 3) + ro["z"]; R_ = ro["r"]
+        nx_, ny_ = ro["dir"]; ux, uy = -ny_, nx_; zc = G + ro["z"] if not C.get("per_block_ground") else TZ(ro["x"] - nx_ * 3, ro["y"] - ny_ * 3) + ro["z"]; R_ = ro["r"]
         mring = plain_mat("cp_rosering", "concrete_wall_008", (0.98, 0.92, 0.8), 0.8, 0.0, 1.0); mgl = plain_mat("cp_roseglass", "", (0.05, 0.07, 0.12), 0.15, 0.0, 1.0)
         def disc(m_, r_, off, n=32):
             c3 = (ro["x"] + nx_ * off, ro["y"] + ny_ * off, zc)

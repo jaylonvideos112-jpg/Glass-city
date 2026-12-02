@@ -1,0 +1,76 @@
+{
+ "key": "savage",
+ "name": "John F. Savage Arena (1976, renovated 2008)",
+ "game_name": "[UNIVERSITY ARENA]",
+ "_research": "Replica notes: 1970s concrete-and-brick arena bowl with a flat roof, wrapped by the 2008 athletic complex addition with a glazed entrance front; a 90-ft steam-plant stack added in the renovation (not placed: position unclear). Massing from the 2016 LiDAR tiers (to 22 m). Game name pending.",
+ "replicas": [
+  "w112574115"
+ ],
+ "buildings": [
+  {
+   "id": "w112574115",
+   "band": 4.0,
+   "min_area": 60,
+   "style": {
+    "wall": {
+     "tex": "concrete_wall_008",
+     "tint": [
+      0.82,
+      0.78,
+      0.7
+     ],
+     "size": 2.5
+    },
+    "joints": 4.0,
+    "base": {
+     "h": 5.0,
+     "wall": {
+      "tex": "red_brick_03",
+      "tint": [
+       0.68,
+       0.4,
+       0.32
+      ],
+      "size": 2.0
+     }
+    },
+    "windows": {
+     "style": "punched",
+     "bay": 6.0,
+     "u": [
+      0.1,
+      0.9
+     ],
+     "v": [
+      0.08,
+      0.9
+     ],
+     "gf": 5.0,
+     "shop": true
+    },
+    "floor": 8.0,
+    "parapet": 0.8,
+    "cap": "#bdb5a5",
+    "bands": [
+     5.0
+    ],
+    "band_tint": [
+     0.82,
+     0.78,
+     0.7
+    ],
+    "roof": {
+     "type": "flat",
+     "rtu": 2,
+     "color": "#5d5955"
+    }
+   },
+   "crown": {
+    "windows": {
+     "style": "none"
+    },
+    "base": null
+   }
+  }
+ ]
+}

@@ -1,0 +1,244 @@
+{
+ "key": "ohiotheatre",
+ "name": "Ohio Theatre (1921), 3112 Lagrange St",
+ "game_name": "[OHIO THEATRE]",
+ "_research": "Replica notes: dark red-brown brick front with white stone pilasters framing tall blind panels and a central window bay, white cornice and parapet, storefronts at grade, plain brick auditorium behind. OSM w203399039, LiDAR 14-19 m. Game name pending (the real name is a state name; Jay to confirm).",
+ "blocks": [
+  {
+   "name": "Ohio Theatre tier 0",
+   "poly": [
+    [
+     -226.95,
+     2952.27
+    ],
+    [
+     -191.03,
+     2953.61
+    ],
+    [
+     -182.72,
+     2928.03
+    ],
+    [
+     -218.64,
+     2927.36
+    ]
+   ],
+   "h": 12.0,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.55,
+     0.32,
+     0.27
+    ],
+    "size": 2.0
+   },
+   "joints": 3.2,
+   "windows": {
+    "style": "punched",
+    "bay": 3.2,
+    "u": [
+     0.42,
+     0.58
+    ],
+    "v": [
+     0.2,
+     0.85
+    ],
+    "gf": 4.4,
+    "shop": true
+   },
+   "floor": 4.8,
+   "parapet": 1.2,
+   "cap": "#ece8de",
+   "bands": [
+    4.4,
+    -1.4
+   ],
+   "band_tint": [
+    0.96,
+    0.94,
+    0.9
+   ],
+   "roof": {
+    "type": "flat",
+    "rtu": 2,
+    "color": "#5d5955"
+   }
+  },
+  {
+   "name": "Ohio Theatre tier 1",
+   "poly": [
+    [
+     -214.25,
+     2930.25
+    ],
+    [
+     -212.75,
+     2931.75
+    ],
+    [
+     -212.75,
+     2935.25
+    ],
+    [
+     -210.75,
+     2939.75
+    ],
+    [
+     -208.75,
+     2938.75
+    ],
+    [
+     -208.75,
+     2937.25
+    ],
+    [
+     -206.75,
+     2935.25
+    ],
+    [
+     -202.75,
+     2935.25
+    ],
+    [
+     -200.25,
+     2938.75
+    ],
+    [
+     -195.25,
+     2940.25
+    ],
+    [
+     -193.75,
+     2941.75
+    ],
+    [
+     -193.75,
+     2944.25
+    ],
+    [
+     -191.75,
+     2946.75
+    ],
+    [
+     -191.25,
+     2949.25
+    ],
+    [
+     -189.96,
+     2949.68
+    ],
+    [
+     -186.58,
+     2939.26
+    ],
+    [
+     -183.25,
+     2928.25
+    ],
+    [
+     -192.25,
+     2928.25
+    ],
+    [
+     -192.75,
+     2933.75
+    ],
+    [
+     -195.25,
+     2935.25
+    ],
+    [
+     -198.25,
+     2931.25
+    ],
+    [
+     -205.75,
+     2930.75
+    ],
+    [
+     -209.19,
+     2927.74
+    ],
+    [
+     -211.69,
+     2927.69
+    ],
+    [
+     -212.75,
+     2928.75
+    ],
+    [
+     -216.25,
+     2928.75
+    ],
+    [
+     -218.22,
+     2927.57
+    ],
+    [
+     -218.5,
+     2927.56
+    ],
+    [
+     -219.23,
+     2929.75
+    ]
+   ],
+   "h": 16.5,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.55,
+     0.32,
+     0.27
+    ],
+    "size": 2.0
+   },
+   "joints": 3.2,
+   "windows": {
+    "style": "punched",
+    "bay": 3.2,
+    "u": [
+     0.42,
+     0.58
+    ],
+    "v": [
+     0.2,
+     0.85
+    ],
+    "gf": 4.4,
+    "shop": true
+   },
+   "floor": 4.8,
+   "parapet": 1.2,
+   "cap": "#ece8de",
+   "bands": [
+    4.4,
+    -1.4
+   ],
+   "band_tint": [
+    0.96,
+    0.94,
+    0.9
+   ],
+   "roof": {
+    "type": "flat",
+    "rtu": 2,
+    "color": "#5d5955"
+   }
+  }
+ ],
+ "replaces_buildings": [
+  "w203399039"
+ ],
+ "replaces_replicas": [
+  "w203399039"
+ ],
+ "centre": [
+  -204.8,
+  2940.3
+ ]
+}

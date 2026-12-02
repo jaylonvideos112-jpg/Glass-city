@@ -1,0 +1,254 @@
+{
+ "key": "unitedmissionary",
+ "name": "United Missionary Baptist Church, Monroe St at Lawrence Ave",
+ "game_name": "[UNITED MISSIONARY BAPTIST]",
+ "_research": "Replica notes: Romanesque Revival in buff rock-faced sandstone, crenellated square corner tower with a pointed belfry window, steep grey slate cross-gabled roofs with a tall pyramidal central roof, round-arched entrance porch. OSM w632390828 also holds a flat white annex on the west; split from the aerial. Tower at the south-east corner (28.3 m LiDAR peak). Game name pending.",
+ "centre": [
+  -2292.7,
+  1016.7
+ ],
+ "replaces_buildings": [
+  "w632390828"
+ ],
+ "replaces_replicas": [
+  "w632390828"
+ ],
+ "blocks": [
+  {
+   "name": "church: buff rock-faced sandstone, tall slate pyramid roof",
+   "poly": [
+    [
+     -2287.14,
+     1001.24
+    ],
+    [
+     -2287.18,
+     1002.54
+    ],
+    [
+     -2293.21,
+     1002.38
+    ],
+    [
+     -2293.28,
+     1005.03
+    ],
+    [
+     -2294.88,
+     1008.51
+    ],
+    [
+     -2292.52,
+     1013.5
+    ],
+    [
+     -2296.11,
+     1013.54
+    ],
+    [
+     -2290.0,
+     1022.0
+    ],
+    [
+     -2280.07,
+     1029.07
+    ],
+    [
+     -2277.87,
+     1031.06
+    ],
+    [
+     -2270.56,
+     1022.97
+    ],
+    [
+     -2265.63,
+     1021.49
+    ],
+    [
+     -2263.47,
+     1017.88
+    ],
+    [
+     -2265.67,
+     1013.06
+    ],
+    [
+     -2263.95,
+     1013.11
+    ],
+    [
+     -2263.64,
+     1001.83
+    ]
+   ],
+   "h": 9.0,
+   "floor": 9.0,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     0.9,
+     0.8,
+     0.6
+    ],
+    "size": 1.5
+   },
+   "windows": {
+    "style": "none"
+   },
+   "arcade": {
+    "w": 1.6,
+    "h": 4.0,
+    "spacing": 3.8,
+    "minlen": 8,
+    "z": 1.6
+   },
+   "parapet": 0.0,
+   "roof": {
+    "type": "hipgrid",
+    "rise": 10.0,
+    "pitch": 1.3,
+    "overhang": 0.4,
+    "cell": 0.5,
+    "color": "#45474b"
+   }
+  },
+  {
+   "name": "crenellated corner tower",
+   "poly": [
+    [
+     -2271.0,
+     1004.1
+    ],
+    [
+     -2264.0,
+     1004.1
+    ],
+    [
+     -2264.0,
+     1012.9
+    ],
+    [
+     -2271.0,
+     1012.9
+    ]
+   ],
+   "h": 25.6,
+   "floor": 4.5,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     0.9,
+     0.8,
+     0.6
+    ],
+    "size": 1.5
+   },
+   "windows": {
+    "style": "none"
+   },
+   "arcade": {
+    "w": 1.2,
+    "h": 3.6,
+    "spacing": 2.8,
+    "minlen": 5,
+    "z": 18.0
+   },
+   "parapet": 0.3,
+   "cap": "#d6c8a6",
+   "merlons": {
+    "h": 1.4,
+    "w": 0.8,
+    "gap": 0.7
+   },
+   "roof": {
+    "type": "flat",
+    "color": "#5d5955"
+   }
+  },
+  {
+   "name": "flat white annex",
+   "poly": [
+    [
+     -2301.12,
+     1042.61
+    ],
+    [
+     -2280.12,
+     1029.1
+    ],
+    [
+     -2290.04,
+     1022.04
+    ],
+    [
+     -2296.17,
+     1013.54
+    ],
+    [
+     -2296.93,
+     1013.55
+    ],
+    [
+     -2300.04,
+     1007.63
+    ],
+    [
+     -2299.32,
+     1003.11
+    ],
+    [
+     -2304.57,
+     994.95
+    ],
+    [
+     -2323.81,
+     1007.33
+    ]
+   ],
+   "h": 6.0,
+   "floor": 3.0,
+   "wall": {
+    "tex": "white_stucco",
+    "tint": [
+     0.92,
+     0.92,
+     0.9
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 4.0,
+    "u": [
+     0.35,
+     0.65
+    ],
+    "v": [
+     0.35,
+     0.75
+    ]
+   },
+   "parapet": 0.5,
+   "cap": "#cfcfcb",
+   "roof": {
+    "type": "flat",
+    "rtu": 2,
+    "color": "#8a8986"
+   }
+  }
+ ],
+ "entrances": [
+  {
+   "x": -2267.5,
+   "y": 1004.0,
+   "dir": [
+    0,
+    -1
+   ],
+   "w": 2.4,
+   "h": 3.0,
+   "canopy": 1.6
+  }
+ ]
+}

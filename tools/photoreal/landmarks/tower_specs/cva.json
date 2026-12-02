@@ -1,0 +1,53 @@
+{
+ "key": "cva",
+ "name": "University of Toledo Center for the Visual Arts (1992, Frank Gehry)",
+ "game_name": "[UNIVERSITY ART SCHOOL]",
+ "_research": "Replica notes: lead-coated copper volumes interlocking with walls of green-tinted glass on aluminium grids, tilted and stepped boxes beside the art museum. Stepped massing from the 2016 LiDAR tiers (to 18 m); the tilts are not modelled; the glass walls are drawn as large panes in the dark metal. Game name pending.",
+ "replicas": [
+  "w25589623"
+ ],
+ "buildings": [
+  {
+   "id": "w25589623",
+   "band": 4.5,
+   "min_area": 25,
+   "style": {
+    "wall": {
+     "tex": "exterior_wall_cladding",
+     "tint": [
+      0.3,
+      0.32,
+      0.33
+     ],
+     "size": 1.0
+    },
+    "joints": 1.2,
+    "windows": {
+     "style": "punched",
+     "bay": 9.0,
+     "u": [
+      0.05,
+      0.5
+     ],
+     "v": [
+      0.04,
+      0.96
+     ]
+    },
+    "floor": 4.5,
+    "parapet": 0.0,
+    "cap": "#3a3d40",
+    "roof": {
+     "type": "flat",
+     "rtu": 2,
+     "color": "#4b4f52"
+    }
+   },
+   "crown": {
+    "windows": {
+     "style": "none"
+    }
+   }
+  }
+ ]
+}

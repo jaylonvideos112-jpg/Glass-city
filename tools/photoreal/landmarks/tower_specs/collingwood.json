@@ -1,0 +1,49 @@
+{
+ "key": "collingwood",
+ "name": "Collingwood Arts Center (Eberly mansion, 1870s, and the former Ursuline convent)",
+ "game_name": "[COLLINGWOOD ARTS CENTER]",
+ "_research": "Replica notes: white-painted Second Empire mansion (entrance tower with a mansard cap, red mansard bays) in front of the large dark-brick convent wings with steep slate roofs. Massing from the 2016 LiDAR tiers (to 29 m), each tier capped with a steep slate roof; the white mansion front is not separated yet. Game name pending.",
+ "replicas": [
+  "w299681022"
+ ],
+ "buildings": [
+  {
+   "id": "w299681022",
+   "band": 7.0,
+   "min_area": 40,
+   "style": {
+    "wall": {
+     "tex": "red_brick_03",
+     "tint": [
+      0.5,
+      0.3,
+      0.26
+     ],
+     "size": 2.0
+    },
+    "windows": {
+     "style": "punched",
+     "bay": 2.6,
+     "u": [
+      0.32,
+      0.68
+     ],
+     "v": [
+      0.2,
+      0.85
+     ]
+    },
+    "floor": 4.0,
+    "parapet": 0.0,
+    "roof": {
+     "type": "hipgrid",
+     "rise": 6.0,
+     "pitch": 1.4,
+     "overhang": 0.4,
+     "cell": 0.5,
+     "color": "#45474b"
+    }
+   }
+  }
+ ]
+}
