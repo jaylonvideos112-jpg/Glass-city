@@ -331,12 +331,11 @@
     0.72
    ],
    "roof": {
-    "type": "hip",
+    "type": "hipgrid",
     "rise": 2.1,
-    "axis": [
-     -0.348,
-     -0.938
-    ],
+    "pitch": 0.8,
+    "overhang": 0.2,
+    "cell": 0.6,
     "color": "#6b3a2a"
    }
   },
@@ -393,12 +392,11 @@
     0.72
    ],
    "roof": {
-    "type": "hip",
+    "type": "hipgrid",
     "rise": 2.1,
-    "axis": [
-     -0.348,
-     -0.938
-    ],
+    "pitch": 0.8,
+    "overhang": 0.2,
+    "cell": 0.6,
     "color": "#6b3a2a"
    }
   },
@@ -665,12 +663,11 @@
    },
    "parapet": 0.0,
    "roof": {
-    "type": "hip",
+    "type": "hipgrid",
     "rise": 11.0,
-    "axis": [
-     0.684,
-     0.729
-    ],
+    "pitch": 4.8,
+    "overhang": 0.05,
+    "cell": 0.5,
     "color": "#3e4044"
    }
   },

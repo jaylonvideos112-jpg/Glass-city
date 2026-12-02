@@ -1,0 +1,470 @@
+{
+ "key": "etchurches1",
+ "name": "East Toledo churches: St. Mark's Lutheran (1917), 611 Woodville Rd, and Salem United Methodist (1908), 610 Federal St",
+ "game_name": "[ST. MARK'S / SALEM UMC]",
+ "_research": "From the photo-matched replica notes: St. Mark's is Gothic Revival in rock-faced grey limestone with a tall steep-roofed nave, a great pointed-arch window in the street gable, a square corner bell tower with paired louvred lancets and a slate spire to 35 m (LiDAR peak at (1344.2, -1605.2)), a Tudor-gabled parish house and low links. Salem UMC: small red brick Gothic church on a rock-faced stone base, steep front gable with a pointed traceried window, a white-sided square corner bell tower with a louvred belfry and a short pyramid spire to 17.8 m (LiDAR peak at (1596.2, -1455.8)). Game names pending.",
+ "centre": [
+  1480,
+  -1530
+ ],
+ "replaces_buildings": [
+  "w634366323",
+  "w634366325"
+ ],
+ "replaces_replicas": [
+  "w8000141082",
+  "w8000055838"
+ ],
+ "blocks": [
+  {
+   "name": "St. Mark's nave and parish house: rock-faced grey limestone, steep slate gable",
+   "poly": [
+    [
+     1356.58,
+     -1616.27
+    ],
+    [
+     1355.65,
+     -1617.49
+    ],
+    [
+     1344.95,
+     -1609.34
+    ],
+    [
+     1348.49,
+     -1604.69
+    ],
+    [
+     1348.49,
+     -1604.68
+    ],
+    [
+     1348.5,
+     -1604.67
+    ],
+    [
+     1348.5,
+     -1604.66
+    ],
+    [
+     1348.5,
+     -1604.66
+    ],
+    [
+     1348.5,
+     -1604.65
+    ],
+    [
+     1348.51,
+     -1604.64
+    ],
+    [
+     1348.51,
+     -1604.63
+    ],
+    [
+     1348.51,
+     -1604.62
+    ],
+    [
+     1348.5,
+     -1604.61
+    ],
+    [
+     1348.5,
+     -1604.6
+    ],
+    [
+     1348.5,
+     -1604.59
+    ],
+    [
+     1348.49,
+     -1604.58
+    ],
+    [
+     1348.49,
+     -1604.57
+    ],
+    [
+     1348.48,
+     -1604.56
+    ],
+    [
+     1348.47,
+     -1604.56
+    ],
+    [
+     1348.47,
+     -1604.55
+    ],
+    [
+     1343.69,
+     -1600.91
+    ],
+    [
+     1343.68,
+     -1600.91
+    ],
+    [
+     1343.67,
+     -1600.9
+    ],
+    [
+     1343.66,
+     -1600.9
+    ],
+    [
+     1343.66,
+     -1600.9
+    ],
+    [
+     1343.65,
+     -1600.9
+    ],
+    [
+     1343.64,
+     -1600.89
+    ],
+    [
+     1343.63,
+     -1600.89
+    ],
+    [
+     1343.62,
+     -1600.89
+    ],
+    [
+     1343.61,
+     -1600.9
+    ],
+    [
+     1343.6,
+     -1600.9
+    ],
+    [
+     1343.59,
+     -1600.9
+    ],
+    [
+     1343.58,
+     -1600.91
+    ],
+    [
+     1343.57,
+     -1600.91
+    ],
+    [
+     1343.56,
+     -1600.92
+    ],
+    [
+     1343.56,
+     -1600.93
+    ],
+    [
+     1343.55,
+     -1600.93
+    ],
+    [
+     1340.01,
+     -1605.58
+    ],
+    [
+     1338.57,
+     -1604.48
+    ],
+    [
+     1343.19,
+     -1598.41
+    ],
+    [
+     1346.75,
+     -1601.12
+    ],
+    [
+     1350.58,
+     -1596.09
+    ],
+    [
+     1347.24,
+     -1593.56
+    ],
+    [
+     1378.87,
+     -1551.79
+    ],
+    [
+     1402.3,
+     -1569.54
+    ],
+    [
+     1398.39,
+     -1574.7
+    ],
+    [
+     1383.21,
+     -1594.75
+    ],
+    [
+     1386.37,
+     -1597.13
+    ],
+    [
+     1380.25,
+     -1605.46
+    ],
+    [
+     1378.68,
+     -1607.52
+    ],
+    [
+     1379.44,
+     -1612.06
+    ],
+    [
+     1373.82,
+     -1613.0
+    ],
+    [
+     1374.21,
+     -1615.37
+    ],
+    [
+     1380.44,
+     -1620.14
+    ],
+    [
+     1373.47,
+     -1629.22
+    ]
+   ],
+   "h": 8.5,
+   "floor": 8.5,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     0.82,
+     0.82,
+     0.8
+    ],
+    "size": 1.8
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.6,
+    "u": [
+     0.38,
+     0.62
+    ],
+    "v": [
+     0.12,
+     0.88
+    ]
+   },
+   "parapet": 0.0,
+   "roof": {
+    "type": "gable",
+    "rise": 7.0,
+    "axis": [
+     -0.606,
+     -0.796
+    ],
+    "color": "#45484d"
+   }
+  },
+  {
+   "name": "St. Mark's bell tower",
+   "poly": [
+    [
+     1343.63,
+     -1600.99
+    ],
+    [
+     1339.99,
+     -1605.77
+    ],
+    [
+     1344.77,
+     -1609.41
+    ],
+    [
+     1348.41,
+     -1604.63
+    ]
+   ],
+   "h": 21.5,
+   "floor": 5.4,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     0.82,
+     0.82,
+     0.8
+    ],
+    "size": 1.8
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 2.0,
+    "u": [
+     0.32,
+     0.68
+    ],
+    "v": [
+     0.35,
+     0.9
+    ]
+   },
+   "parapet": 0.0,
+   "bands": [
+    -1.0
+   ],
+   "band_tint": [
+    0.9,
+    0.9,
+    0.88
+   ],
+   "roof": {
+    "type": "hipgrid",
+    "rise": 13.5,
+    "pitch": 4.6,
+    "overhang": 0.05,
+    "cell": 0.6,
+    "color": "#3e4146"
+   }
+  },
+  {
+   "name": "Salem UMC: red brick on a stone base, steep gable",
+   "poly": [
+    [
+     1598.82,
+     -1453.41
+    ],
+    [
+     1599.12,
+     -1465.58
+    ],
+    [
+     1579.56,
+     -1466.07
+    ],
+    [
+     1579.26,
+     -1453.89
+    ]
+   ],
+   "h": 5.5,
+   "floor": 5.5,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.86,
+     0.56,
+     0.46
+    ],
+    "size": 2.0
+   },
+   "base": {
+    "h": 1.0,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.82,
+      0.82,
+      0.8
+     ],
+     "size": 1.8
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.0,
+    "u": [
+     0.35,
+     0.65
+    ],
+    "v": [
+     0.1,
+     0.85
+    ]
+   },
+   "parapet": 0.0,
+   "roof": {
+    "type": "gable",
+    "rise": 4.2,
+    "axis": [
+     1.0,
+     0.025
+    ],
+    "color": "#45484d"
+   }
+  },
+  {
+   "name": "Salem UMC white-sided bell tower",
+   "poly": [
+    [
+     1594.45,
+     -1457.64
+    ],
+    [
+     1598.05,
+     -1457.55
+    ],
+    [
+     1597.95,
+     -1453.95
+    ],
+    [
+     1594.36,
+     -1454.05
+    ]
+   ],
+   "h": 13.0,
+   "floor": 4.3,
+   "wall": {
+    "tex": "",
+    "tint": [
+     0.93,
+     0.93,
+     0.9
+    ],
+    "size": 1.0
+   },
+   "base": {
+    "h": 1.0,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.82,
+      0.82,
+      0.8
+     ],
+     "size": 1.8
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 1.8,
+    "u": [
+     0.3,
+     0.7
+    ],
+    "v": [
+     0.4,
+     0.85
+    ]
+   },
+   "parapet": 0.0,
+   "roof": {
+    "type": "hipgrid",
+    "rise": 4.8,
+    "pitch": 2.8,
+    "overhang": 0.05,
+    "cell": 0.5,
+    "color": "#45484d"
+   }
+  }
+ ]
+}
