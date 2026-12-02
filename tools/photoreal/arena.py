@@ -28,8 +28,8 @@ def _arena_mats(seat):
             "glass": glass("ar_glass", (0.6, 0.65, 0.66), 0.02),
             "sglass": glass("ar_suite_glass", (0.05, 0.06, 0.065), 0.03),
             "net": plain_mat("ar_net", "", (0.9, 0.9, 0.9), 0.8, 0.0, 1.0),
-            "tread": plain_mat("ar_tread", "brushed_concrete", (0.5, 0.5, 0.5), 0.85, 0.0, 2.0),
-            "seat": plain_mat("ar_seat", "", _hexlin(seat), 0.55, 0.0, 1.0),
+            "tread": plain_mat("ar_tread", "concrete_pavement", (0.42, 0.42, 0.41), 0.7, 0.0, 1.5),
+            "seat": plain_mat("ar_seat", "", _hexlin(seat), 0.42, 0.0, 1.0),
             "rail": plain_mat("ar_rail", "", (0.6, 0.62, 0.64), 0.3, 0.9, 1.0),
             "dark": plain_mat("ar_dark", "", (0.04, 0.04, 0.045), 0.6, 0.3, 1.0),
             "suite": plain_mat("ar_suite", "", (0.55, 0.5, 0.44), 0.8, 0.0, 1.0),
@@ -42,7 +42,7 @@ def _arena_mats(seat):
             "pad": plain_mat("ar_pad", "", (0.01, 0.04, 0.2), 0.7, 0.0, 1.0),
             "rim": plain_mat("ar_rim", "", (0.85, 0.28, 0.04), 0.35, 0.6, 1.0),
             "bglass": glass("ar_backboard", (0.75, 0.8, 0.82), 0.01),
-            "chair": plain_mat("ar_chair", "", (0.03, 0.05, 0.12), 0.55, 0.0, 1.0)}
+            "chair": plain_mat("ar_chair", "", (0.015, 0.03, 0.09), 0.75, 0.0, 1.0)}
 
 
 def _uv_mat(name, tex, tint, rough_k, bump=0.6, coat=0.0):
@@ -236,9 +236,12 @@ def build_court(A, MA, c, u, v, G, W_):
     a_, b_ = W_(-5.0, -hw - 1.74), W_(5.0, -hw - 1.74)
     SP.add(MA["led"], [(b_[0], b_[1], G + 0.15), (a_[0], a_[1], G + 0.15), (a_[0], a_[1], G + 0.8), (b_[0], b_[1], G + 0.8)], [[0, 1, 2, 3]])
     def chair(x, y, face):
+        """padded courtside chair: four chrome legs, a cushioned seat and back"""
         fx, fy = face; sx, sy = -fy, fx
-        _box(MA["chair"], x, y, (sx, sy), (fx, fy), 0.24, 0.22, G + 0.08, G + 0.5)
-        _box(MA["chair"], x - fx * 0.2, y - fy * 0.2, (sx, sy), (fx, fy), 0.24, 0.04, G + 0.5, G + 0.95)
+        for a in (-0.2, 0.2):
+            for b in (-0.18, 0.18): _cyl(MA["rail"], x + sx * a + fx * b, y + sy * a + fy * b, 0.012, G + 0.08, G + 0.45, 5)
+        _box(MA["chair"], x, y, (sx, sy), (fx, fy), 0.24, 0.23, G + 0.45, G + 0.55)
+        _box(MA["chair"], x - fx * 0.21, y - fy * 0.21, (sx, sy), (fx, fy), 0.24, 0.035, G + 0.55, G + 1.0)
     for s_ in (-1, 1):
         for k in range(14):                                       # team chairs
             x = s_ * (6.0 + k * 0.6); ch = W_(x, -hw - 3.2); chair(*ch, (v[0], v[1]))
@@ -328,10 +331,26 @@ def _seating(A, MA, c, u, v, G, W_, rink, inner, L, W):
                 fx, fy = t_.x - p_.x, t_.y - p_.y; fl = math.hypot(fx, fy) or 1; fx, fy = fx / fl, fy / fl
                 sx, sy = -fy, fx
                 _box(MA["seat"], p_.x - fx * 0.05, p_.y - fy * 0.05, (sx, sy), (fx, fy), 0.22, 0.03, zk + 0.2, zk + 0.78)       # back
-                _box(MA["seat"], p_.x + fx * 0.2, p_.y + fy * 0.2, (sx, sy), (fx, fy), 0.22, 0.2, zk + 0.4, zk + 0.46)          # pan
+                _box(MA["seat"], p_.x + fx * 0.12, p_.y + fy * 0.12, (sx, sy), (fx, fy), 0.21, 0.03, zk + 0.3, zk + 0.72)       # pan, folded up (empty house)
+                _box(MA["dark"], p_.x + fx * 0.06, p_.y + fy * 0.06, (sx, sy), (fx, fy), 0.2, 0.015, zk + 0.06, zk + 0.3)       # bracket / shadow under the seat
                 _box(MA["rail"], p_.x + sx * 0.25 + fx * 0.15, p_.y + sy * 0.25 + fy * 0.15, (sx, sy), (fx, fy), 0.015, 0.2, zk, zk + 0.62)  # standard / armrest
         z_prev = zk
     z_top = zk
+    for k_ in range(-8, 9):                                   # handrails: one pipe rail per aisle, posts every few rows
+        ln = _AL([W_(k_ * 6.5, -80), W_(k_ * 6.5, 80)])
+        for sgn in (-1, 1):
+            pts = []
+            for kk in range(0, rows, 1):
+                g_ = ln.intersection(rink.buffer(gap + kk * rd + rd * 0.5, quad_segs=10).exterior)
+                for q in getattr(g_, "geoms", [g_]):
+                    if q.geom_type == "Point" and inner.contains(q) and ((q.x - c[0]) * v[0] + (q.y - c[1]) * v[1]) * sgn > 0:
+                        pts.append((q.x, q.y, G + 1.2 + (kk + 1) * rh))
+            for (ax, ay, az), (bx, by, bz_) in zip(pts, pts[1:]):
+                dx, dy = bx - ax, by - ay; dl = math.hypot(dx, dy)
+                if dl < 0.3 or dl > 1.6: continue
+                mx, my = (ax + bx) / 2, (ay + by) / 2
+                SP.add(MA["rail"], [(ax, ay, az + 0.9), (bx, by, bz_ + 0.9), (bx, by, bz_ + 0.95), (ax, ay, az + 0.95)], [[0, 1, 2, 3]])
+            for (ax, ay, az) in pts[::3]: _cyl(MA["rail"], ax, ay, 0.025, az, az + 0.95, 6)
     # vomitory tunnel walls through the lower rows
     for g in vom:
         g2 = g.intersection(rink.buffer(gap + 8 * rd, quad_segs=10)).difference(rink.buffer(gap, quad_segs=10)).intersection(inner)
