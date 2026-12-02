@@ -1,0 +1,652 @@
+{
+ "key": "dt_north",
+ "name": "The Blade Building (1927) and the James M. Ashley and Thomas W.L. Ashley U.S. Courthouse (1932)",
+ "game_name": "[NEWSPAPER BUILDING / FEDERAL COURTHOUSE]",
+ "_research": "Replica notes. Blade Building: Renaissance Revival newspaper HQ in grey stone, rusticated ground floor with big round arches, punched windows above, belt course and heavy cornice. Courthouse: Neoclassical limestone, rusticated ground floor with round-arched windows, giant Corinthian order on the upper storeys, balustraded attic, a central pedimented portico facing Spielbusch Ave, green copper hipped roof behind the parapet. Tiers from the 2016 LiDAR; window rhythm estimated; no names or seals copied; game names pending.",
+ "porticos": [
+  {
+   "x": 140.1,
+   "y": 528.0,
+   "dir": [
+    -0.846,
+    0.533
+   ],
+   "w": 20.0,
+   "depth": 4.0,
+   "h": 15.0,
+   "n": 8,
+   "rise": 2.6,
+   "tex": "white_sandstone_bricks",
+   "tint": [
+    0.94,
+    0.92,
+    0.86
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "name": "Toledo Blade Building tier 0",
+   "poly": [
+    [
+     344.34,
+     331.71
+    ],
+    [
+     424.99,
+     280.07
+    ],
+    [
+     422.31,
+     276.05
+    ],
+    [
+     424.54,
+     272.93
+    ],
+    [
+     382.38,
+     247.05
+    ],
+    [
+     371.11,
+     254.3
+    ],
+    [
+     372.19,
+     255.92
+    ],
+    [
+     358.39,
+     264.78
+    ],
+    [
+     318.17,
+     289.38
+    ]
+   ],
+   "h": 6.0,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     0.74,
+     0.74,
+     0.72
+    ],
+    "size": 2.5
+   },
+   "arcade": {
+    "w": 3.0,
+    "h": 4.4,
+    "spacing": 5.0,
+    "minlen": 15,
+    "z": 0.3
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.0,
+    "u": [
+     0.3,
+     0.7
+    ],
+    "v": [
+     0.25,
+     0.8
+    ]
+   },
+   "floor": 4.0,
+   "parapet": 1.2,
+   "cap": "#9c9a94",
+   "bands": [
+    5.4,
+    -1.8
+   ],
+   "band_tint": [
+    0.82,
+    0.82,
+    0.8
+   ],
+   "roof": {
+    "type": "flat",
+    "rtu": 2,
+    "color": "#5d5955"
+   }
+  },
+  {
+   "name": "Toledo Blade Building tier 1",
+   "poly": [
+    [
+     369.25,
+     258.75
+    ],
+    [
+     360.75,
+     264.25
+    ],
+    [
+     359.59,
+     264.25
+    ],
+    [
+     358.75,
+     264.79
+    ],
+    [
+     358.75,
+     265.75
+    ],
+    [
+     361.25,
+     269.25
+    ],
+    [
+     361.25,
+     272.25
+    ],
+    [
+     362.75,
+     276.25
+    ],
+    [
+     365.25,
+     280.75
+    ],
+    [
+     365.25,
+     282.75
+    ],
+    [
+     362.75,
+     285.25
+    ],
+    [
+     351.75,
+     292.25
+    ],
+    [
+     348.25,
+     292.75
+    ],
+    [
+     343.25,
+     290.25
+    ],
+    [
+     338.75,
+     285.75
+    ],
+    [
+     338.75,
+     277.75
+    ],
+    [
+     337.57,
+     277.75
+    ],
+    [
+     327.66,
+     283.81
+    ],
+    [
+     320.25,
+     288.75
+    ],
+    [
+     322.75,
+     294.75
+    ],
+    [
+     329.25,
+     302.75
+    ],
+    [
+     330.25,
+     307.25
+    ],
+    [
+     335.75,
+     313.75
+    ],
+    [
+     336.25,
+     316.25
+    ],
+    [
+     341.25,
+     322.75
+    ],
+    [
+     345.25,
+     330.25
+    ],
+    [
+     347.66,
+     329.35
+    ],
+    [
+     376.54,
+     310.86
+    ],
+    [
+     379.75,
+     308.75
+    ],
+    [
+     379.75,
+     255.75
+    ],
+    [
+     376.75,
+     255.25
+    ],
+    [
+     375.25,
+     253.75
+    ],
+    [
+     375.25,
+     252.25
+    ],
+    [
+     374.67,
+     252.25
+    ],
+    [
+     373.84,
+     252.78
+    ],
+    [
+     371.96,
+     255.22
+    ],
+    [
+     372.47,
+     255.98
+    ],
+    [
+     370.32,
+     257.36
+    ]
+   ],
+   "h": 9.0,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     0.74,
+     0.74,
+     0.72
+    ],
+    "size": 2.5
+   },
+   "arcade": {
+    "w": 3.0,
+    "h": 4.4,
+    "spacing": 5.0,
+    "minlen": 15,
+    "z": 0.3
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.0,
+    "u": [
+     0.3,
+     0.7
+    ],
+    "v": [
+     0.25,
+     0.8
+    ]
+   },
+   "floor": 4.0,
+   "parapet": 1.2,
+   "cap": "#9c9a94",
+   "bands": [
+    5.4,
+    -1.8
+   ],
+   "band_tint": [
+    0.82,
+    0.82,
+    0.8
+   ],
+   "roof": {
+    "type": "flat",
+    "rtu": 2,
+    "color": "#5d5955"
+   }
+  },
+  {
+   "name": "Toledo Blade Building tier 2",
+   "poly": [
+    [
+     330.25,
+     307.25
+    ],
+    [
+     335.75,
+     313.75
+    ],
+    [
+     336.25,
+     316.25
+    ],
+    [
+     341.25,
+     322.75
+    ],
+    [
+     345.25,
+     330.25
+    ],
+    [
+     346.77,
+     329.68
+    ],
+    [
+     379.75,
+     308.56
+    ],
+    [
+     379.25,
+     274.25
+    ],
+    [
+     330.25,
+     305.75
+    ]
+   ],
+   "h": 13.5,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     0.74,
+     0.74,
+     0.72
+    ],
+    "size": 2.5
+   },
+   "arcade": {
+    "w": 3.0,
+    "h": 4.4,
+    "spacing": 5.0,
+    "minlen": 15,
+    "z": 0.3
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.0,
+    "u": [
+     0.3,
+     0.7
+    ],
+    "v": [
+     0.25,
+     0.8
+    ]
+   },
+   "floor": 4.0,
+   "parapet": 1.2,
+   "cap": "#9c9a94",
+   "bands": [
+    5.4,
+    -1.8
+   ],
+   "band_tint": [
+    0.82,
+    0.82,
+    0.8
+   ],
+   "roof": {
+    "type": "flat",
+    "rtu": 2,
+    "color": "#5d5955"
+   }
+  },
+  {
+   "name": "United States Courthouse tier 0",
+   "poly": [
+    [
+     122.9,
+     500.35
+    ],
+    [
+     157.54,
+     555.38
+    ],
+    [
+     182.26,
+     539.82
+    ],
+    [
+     147.61,
+     484.8
+    ]
+   ],
+   "h": 15.0,
+   "wall": {
+    "tex": "white_sandstone_bricks",
+    "tint": [
+     0.93,
+     0.91,
+     0.85
+    ],
+    "size": 3.0
+   },
+   "base": {
+    "h": 1.6,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.86,
+      0.85,
+      0.8
+     ],
+     "size": 2.0
+    }
+   },
+   "arcade": {
+    "w": 2.2,
+    "h": 3.6,
+    "spacing": 4.4,
+    "minlen": 15,
+    "z": 1.8
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.2,
+    "u": [
+     0.32,
+     0.68
+    ],
+    "v": [
+     0.22,
+     0.86
+    ]
+   },
+   "floor": 5.0,
+   "parapet": 1.4,
+   "cap": "#dcd6c8",
+   "bands": [
+    6.6,
+    -2.4
+   ],
+   "band_tint": [
+    0.95,
+    0.93,
+    0.88
+   ],
+   "roof": {
+    "type": "flat",
+    "rtu": 2,
+    "color": "#5d5955"
+   }
+  },
+  {
+   "name": "United States Courthouse tier 1",
+   "poly": [
+    [
+     131.25,
+     501.25
+    ],
+    [
+     131.25,
+     502.25
+    ],
+    [
+     134.25,
+     508.25
+    ],
+    [
+     138.75,
+     514.25
+    ],
+    [
+     139.75,
+     517.25
+    ],
+    [
+     145.75,
+     524.75
+    ],
+    [
+     147.25,
+     528.25
+    ],
+    [
+     156.25,
+     540.75
+    ],
+    [
+     157.25,
+     543.75
+    ],
+    [
+     159.25,
+     545.75
+    ],
+    [
+     160.75,
+     545.75
+    ],
+    [
+     173.75,
+     537.75
+    ],
+    [
+     174.75,
+     535.25
+    ],
+    [
+     172.25,
+     530.25
+    ],
+    [
+     169.25,
+     527.75
+    ],
+    [
+     166.25,
+     522.25
+    ],
+    [
+     167.24,
+     516.34
+    ],
+    [
+     167.16,
+     516.22
+    ],
+    [
+     163.25,
+     514.75
+    ],
+    [
+     159.75,
+     509.75
+    ],
+    [
+     155.75,
+     506.75
+    ],
+    [
+     150.25,
+     496.75
+    ],
+    [
+     146.75,
+     492.25
+    ],
+    [
+     145.25,
+     491.75
+    ],
+    [
+     133.75,
+     499.25
+    ]
+   ],
+   "h": 22.5,
+   "wall": {
+    "tex": "white_sandstone_bricks",
+    "tint": [
+     0.93,
+     0.91,
+     0.85
+    ],
+    "size": 3.0
+   },
+   "arcade": {
+    "w": 2.2,
+    "h": 3.6,
+    "spacing": 4.4,
+    "minlen": 15,
+    "z": 1.8
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.2,
+    "u": [
+     0.32,
+     0.68
+    ],
+    "v": [
+     0.22,
+     0.86
+    ]
+   },
+   "floor": 5.0,
+   "parapet": 1.4,
+   "cap": "#dcd6c8",
+   "bands": [
+    6.6,
+    -2.4
+   ],
+   "band_tint": [
+    0.95,
+    0.93,
+    0.88
+   ],
+   "roof": {
+    "type": "hipgrid",
+    "rise": 3.2,
+    "pitch": 0.7,
+    "overhang": 0.2,
+    "cell": 0.6,
+    "color": "#5f8f7c",
+    "metal": 0.5
+   }
+  }
+ ],
+ "replaces_buildings": [
+  "w189305230",
+  "w189304605"
+ ],
+ "replaces_replicas": [
+  "w189305230",
+  "w8000054723"
+ ],
+ "centre": [
+  261.2,
+  403.7
+ ]
+}

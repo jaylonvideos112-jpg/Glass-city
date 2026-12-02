@@ -1,0 +1,91 @@
+{
+ "key": "dt_lasalle",
+ "name": "LaSalle & Koch Department Store / LaSalle Apartments (1917, 1927), 513 Adams St",
+ "game_name": "[LASALLE BUILDING]",
+ "_research": "Replica notes: ten storeys of red-brown brick with buff stone corner piers and top floors, regular paired windows, deep green-copper cornice; LiDAR setbacks and penthouses kept (61 m peak). Game name pending.",
+ "replicas": [
+  "w241048902"
+ ],
+ "buildings": [
+  {
+   "id": "w241048902",
+   "style": {
+    "wall": {
+     "tex": "red_brick_03",
+     "tint": [
+      0.72,
+      0.45,
+      0.36
+     ],
+     "size": 2.0
+    },
+    "base": {
+     "h": 5.2,
+     "wall": {
+      "tex": "large_sandstone_blocks",
+      "tint": [
+       0.92,
+       0.86,
+       0.74
+      ],
+      "size": 2.0
+     }
+    },
+    "windows": {
+     "style": "punched",
+     "bay": 2.2,
+     "u": [
+      0.18,
+      0.82
+     ],
+     "v": [
+      0.22,
+      0.82
+     ],
+     "gf": 5.2,
+     "shop": true
+    },
+    "floor": 3.9,
+    "parapet": 1.4,
+    "cap": "#5f9a86",
+    "bands": [
+     5.2,
+     -4.0
+    ],
+    "band_tint": [
+     0.92,
+     0.86,
+     0.74
+    ],
+    "roof": {
+     "type": "flat",
+     "rtu": 2,
+     "color": "#5d5955"
+    }
+   },
+   "crown": {
+    "wall": {
+     "tex": "white_sandstone_bricks",
+     "tint": [
+      0.92,
+      0.88,
+      0.78
+     ],
+     "size": 3.0
+    },
+    "windows": {
+     "style": "punched",
+     "bay": 2.4,
+     "u": [
+      0.25,
+      0.75
+     ],
+     "v": [
+      0.25,
+      0.8
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "key": "dt_north",
+ "name": "The Blade Building (1927) and the James M. Ashley and Thomas W.L. Ashley U.S. Courthouse (1932)",
+ "game_name": "[NEWSPAPER BUILDING / FEDERAL COURTHOUSE]",
+ "_research": "Replica notes. Blade Building: Renaissance Revival newspaper HQ in grey stone, rusticated ground floor with big round arches, punched windows above, belt course and heavy cornice. Courthouse: Neoclassical limestone, rusticated ground floor with round-arched windows, giant Corinthian order on the upper storeys, balustraded attic, a central pedimented portico facing Spielbusch Ave, green copper hipped roof behind the parapet. Tiers from the 2016 LiDAR; window rhythm estimated; no names or seals copied; game names pending.",
+ "replicas": [
+  "w189305230",
+  "w8000054723"
+ ],
+ "porticos": [
+  {
+   "x": 140.1,
+   "y": 528.0,
+   "dir": [
+    -0.846,
+    0.533
+   ],
+   "w": 20.0,
+   "depth": 4.0,
+   "h": 15.0,
+   "n": 8,
+   "rise": 2.6,
+   "tex": "white_sandstone_bricks",
+   "tint": [
+    0.94,
+    0.92,
+    0.86
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "w189305230",
+   "style": {
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.74,
+      0.74,
+      0.72
+     ],
+     "size": 2.5
+    },
+    "arcade": {
+     "w": 3.0,
+     "h": 4.4,
+     "spacing": 5.0,
+     "minlen": 15,
+     "z": 0.3
+    },
+    "windows": {
+     "style": "punched",
+     "bay": 3.0,
+     "u": [
+      0.3,
+      0.7
+     ],
+     "v": [
+      0.25,
+      0.8
+     ]
+    },
+    "floor": 4.0,
+    "parapet": 1.2,
+    "cap": "#9c9a94",
+    "bands": [
+     5.4,
+     -1.8
+    ],
+    "band_tint": [
+     0.82,
+     0.82,
+     0.8
+    ],
+    "roof": {
+     "type": "flat",
+     "rtu": 2,
+     "color": "#5d5955"
+    }
+   }
+  },
+  {
+   "id": "w189304605",
+   "band": 5.0,
+   "style": {
+    "wall": {
+     "tex": "white_sandstone_bricks",
+     "tint": [
+      0.93,
+      0.91,
+      0.85
+     ],
+     "size": 3.0
+    },
+    "base": {
+     "h": 1.6,
+     "wall": {
+      "tex": "large_sandstone_blocks",
+      "tint": [
+       0.86,
+       0.85,
+       0.8
+      ],
+      "size": 2.0
+     }
+    },
+    "arcade": {
+     "w": 2.2,
+     "h": 3.6,
+     "spacing": 4.4,
+     "minlen": 15,
+     "z": 1.8
+    },
+    "windows": {
+     "style": "punched",
+     "bay": 3.2,
+     "u": [
+      0.32,
+      0.68
+     ],
+     "v": [
+      0.22,
+      0.86
+     ]
+    },
+    "floor": 5.0,
+    "parapet": 1.4,
+    "cap": "#dcd6c8",
+    "bands": [
+     6.6,
+     -2.4
+    ],
+    "band_tint": [
+     0.95,
+     0.93,
+     0.88
+    ],
+    "roof": {
+     "type": "flat",
+     "rtu": 2,
+     "color": "#5d5955"
+    }
+   },
+   "crown": {
+    "roof": {
+     "type": "hipgrid",
+     "rise": 3.2,
+     "pitch": 0.7,
+     "overhang": 0.2,
+     "cell": 0.6,
+     "color": "#5f8f7c",
+     "metal": 0.5
+    }
+   }
+  }
+ ]
+}

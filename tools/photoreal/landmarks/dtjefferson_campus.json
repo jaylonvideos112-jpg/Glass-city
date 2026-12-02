@@ -1,0 +1,694 @@
+{
+ "key": "dt_jefferson",
+ "name": "Jefferson Ave at Ontario St: Pythian Castle (1890), Burt's Theater (1898), the Ontario Building and the Broer-Freeman Building (1929)",
+ "game_name": "[JEFFERSON AVE LANDMARKS]",
+ "_research": "Replica notes. Pythian Castle (Bacon & Huber, NRHP): Richardsonian Romanesque, rough sandstone ground floor with big arches, red brick above, steep slate roof, a corner tower with a conical roof to 37 m (LiDAR 37.5 m at the Jefferson / Ontario corner); hand-built as a main block with a steep hipped roof and the square tower with a tall pyramid. Burt's Theater: Venetian Gothic front in cream terracotta, pointed-arch windows (drawn round), bracketed cornice; stage house at 26 m. Ontario Building: Chicago-school block in grey-painted brick and terracotta, storefronts, grouped tall windows between piers, heavy cornice. Broer-Freeman (OSM now 'Two Lake Erie Center'): three-storey Art Deco limestone front. Tiers from the 2016 LiDAR; window rhythm estimated; game names pending.",
+ "replaces_buildings": [
+  "w708650218",
+  "w429864814",
+  "w429864813",
+  "w189370953"
+ ],
+ "blocks": [
+  {
+   "name": "w429864814 tier 0",
+   "poly": [
+    [
+     -187.47,
+     -137.56
+    ],
+    [
+     -167.74,
+     -106.18
+    ],
+    [
+     -152.21,
+     -116.23
+    ],
+    [
+     -171.74,
+     -147.52
+    ]
+   ],
+   "h": 18.0,
+   "wall": {
+    "tex": "white_sandstone_bricks",
+    "tint": [
+     0.98,
+     0.9,
+     0.76
+    ],
+    "size": 2.5
+   },
+   "base": {
+    "h": 4.5,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.85,
+      0.8,
+      0.7
+     ],
+     "size": 2.0
+    }
+   },
+   "arcade": {
+    "w": 1.6,
+    "h": 3.6,
+    "spacing": 2.8,
+    "minlen": 12,
+    "z": 6.0
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 2.8,
+    "u": [
+     0.3,
+     0.7
+    ],
+    "v": [
+     0.25,
+     0.8
+    ]
+   },
+   "floor": 4.6,
+   "parapet": 1.2,
+   "cap": "#cdbb98",
+   "bands": [
+    4.5,
+    -1.6
+   ],
+   "band_tint": [
+    0.9,
+    0.82,
+    0.68
+   ],
+   "roof": {
+    "type": "flat",
+    "rtu": 2,
+    "color": "#5d5955"
+   }
+  },
+  {
+   "name": "w429864814 tier 1",
+   "poly": [
+    [
+     -183.75,
+     -132.25
+    ],
+    [
+     -181.75,
+     -130.25
+    ],
+    [
+     -178.75,
+     -131.25
+    ],
+    [
+     -169.75,
+     -137.25
+    ],
+    [
+     -166.25,
+     -138.25
+    ],
+    [
+     -166.74,
+     -139.13
+    ],
+    [
+     -171.8,
+     -147.24
+    ],
+    [
+     -186.2,
+     -138.13
+    ]
+   ],
+   "h": 22.5,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.66,
+     0.4,
+     0.32
+    ],
+    "size": 2.0
+   },
+   "arcade": {
+    "w": 1.6,
+    "h": 3.6,
+    "spacing": 2.8,
+    "minlen": 12,
+    "z": 6.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "floor": 4.6,
+   "parapet": 1.2,
+   "cap": "#cdbb98",
+   "bands": [
+    4.5,
+    -1.6
+   ],
+   "band_tint": [
+    0.9,
+    0.82,
+    0.68
+   ],
+   "roof": {
+    "type": "flat",
+    "rtu": 2,
+    "color": "#5d5955"
+   }
+  },
+  {
+   "name": "w429864813 tier 0",
+   "poly": [
+    [
+     -171.74,
+     -147.52
+    ],
+    [
+     -152.21,
+     -116.23
+    ],
+    [
+     -137.16,
+     -125.62
+    ],
+    [
+     -156.7,
+     -156.92
+    ],
+    [
+     -158.68,
+     -155.67
+    ]
+   ],
+   "h": 21.0,
+   "wall": {
+    "tex": "concrete_wall_008",
+    "tint": [
+     0.7,
+     0.71,
+     0.72
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 1.9,
+    "u": [
+     0.12,
+     0.88
+    ],
+    "v": [
+     0.2,
+     0.86
+    ],
+    "gf": 4.6,
+    "shop": true
+   },
+   "floor": 3.9,
+   "parapet": 1.4,
+   "cap": "#8e9092",
+   "bands": [
+    4.6,
+    -2.2
+   ],
+   "band_tint": [
+    0.82,
+    0.82,
+    0.8
+   ],
+   "roof": {
+    "type": "flat",
+    "rtu": 2,
+    "color": "#5d5955"
+   }
+  },
+  {
+   "name": "w429864813 tier 1",
+   "poly": [
+    [
+     -159.75,
+     -137.25
+    ],
+    [
+     -163.25,
+     -137.25
+    ],
+    [
+     -163.25,
+     -135.25
+    ],
+    [
+     -152.75,
+     -118.75
+    ],
+    [
+     -152.75,
+     -117.47
+    ],
+    [
+     -152.3,
+     -116.75
+    ],
+    [
+     -151.75,
+     -116.75
+    ],
+    [
+     -137.75,
+     -125.49
+    ],
+    [
+     -137.75,
+     -126.19
+    ],
+    [
+     -148.94,
+     -144.12
+    ],
+    [
+     -151.75,
+     -142.25
+    ],
+    [
+     -155.25,
+     -142.25
+    ],
+    [
+     -157.75,
+     -145.25
+    ],
+    [
+     -159.25,
+     -145.25
+    ],
+    [
+     -158.25,
+     -138.75
+    ]
+   ],
+   "h": 25.5,
+   "wall": {
+    "tex": "concrete_wall_008",
+    "tint": [
+     0.7,
+     0.71,
+     0.72
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 1.9,
+    "u": [
+     0.12,
+     0.88
+    ],
+    "v": [
+     0.2,
+     0.86
+    ],
+    "gf": 4.6,
+    "shop": true
+   },
+   "floor": 3.9,
+   "parapet": 1.4,
+   "cap": "#8e9092",
+   "bands": [
+    4.6,
+    -2.2
+   ],
+   "band_tint": [
+    0.82,
+    0.82,
+    0.8
+   ],
+   "roof": {
+    "type": "flat",
+    "rtu": 2,
+    "color": "#5d5955"
+   }
+  },
+  {
+   "name": "Two Lake Erie Center tier 0",
+   "poly": [
+    [
+     -56.31,
+     -115.16
+    ],
+    [
+     -41.27,
+     -124.61
+    ],
+    [
+     -55.72,
+     -147.62
+    ],
+    [
+     -70.77,
+     -138.17
+    ]
+   ],
+   "h": 12.0,
+   "wall": {
+    "tex": "white_sandstone_bricks",
+    "tint": [
+     0.94,
+     0.9,
+     0.82
+    ],
+    "size": 3.0
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.2,
+    "u": [
+     0.22,
+     0.78
+    ],
+    "v": [
+     0.2,
+     0.86
+    ],
+    "gf": 4.4,
+    "shop": true
+   },
+   "floor": 4.4,
+   "parapet": 1.0,
+   "cap": "#ded6c6",
+   "bands": [
+    -1.0
+   ],
+   "band_tint": [
+    0.94,
+    0.9,
+    0.82
+   ],
+   "roof": {
+    "type": "flat",
+    "rtu": 2,
+    "color": "#5d5955"
+   }
+  },
+  {
+   "name": "Two Lake Erie Center tier 1",
+   "poly": [
+    [
+     -57.75,
+     -136.75
+    ],
+    [
+     -54.75,
+     -133.75
+    ],
+    [
+     -54.25,
+     -129.75
+    ],
+    [
+     -52.75,
+     -127.75
+    ],
+    [
+     -54.25,
+     -123.25
+    ],
+    [
+     -51.75,
+     -119.75
+    ],
+    [
+     -49.75,
+     -119.75
+    ],
+    [
+     -46.25,
+     -122.25
+    ],
+    [
+     -47.25,
+     -125.25
+    ],
+    [
+     -45.75,
+     -126.75
+    ],
+    [
+     -44.75,
+     -126.75
+    ],
+    [
+     -43.25,
+     -124.75
+    ],
+    [
+     -41.75,
+     -124.75
+    ],
+    [
+     -41.75,
+     -125.0
+    ],
+    [
+     -52.41,
+     -141.97
+    ],
+    [
+     -53.25,
+     -142.25
+    ],
+    [
+     -57.25,
+     -139.25
+    ]
+   ],
+   "h": 16.5,
+   "wall": {
+    "tex": "white_sandstone_bricks",
+    "tint": [
+     0.94,
+     0.9,
+     0.82
+    ],
+    "size": 3.0
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.2,
+    "u": [
+     0.22,
+     0.78
+    ],
+    "v": [
+     0.2,
+     0.86
+    ],
+    "gf": 4.4,
+    "shop": true
+   },
+   "floor": 4.4,
+   "parapet": 1.0,
+   "cap": "#ded6c6",
+   "bands": [
+    -1.0
+   ],
+   "band_tint": [
+    0.94,
+    0.9,
+    0.82
+   ],
+   "roof": {
+    "type": "flat",
+    "rtu": 2,
+    "color": "#5d5955"
+   }
+  },
+  {
+   "name": "Pythian Castle: sandstone arches under red brick, steep slate roof",
+   "poly": [
+    [
+     -200.5,
+     -87.15
+    ],
+    [
+     -185.97,
+     -95.88
+    ],
+    [
+     -204.36,
+     -126.51
+    ],
+    [
+     -218.64,
+     -117.94
+    ],
+    [
+     -216.29,
+     -114.02
+    ],
+    [
+     -214.2,
+     -115.28
+    ],
+    [
+     -210.71,
+     -109.46
+    ],
+    [
+     -213.05,
+     -108.06
+    ]
+   ],
+   "h": 17.2,
+   "floor": 4.2,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.72,
+     0.38,
+     0.3
+    ],
+    "size": 2.0
+   },
+   "base": {
+    "h": 5.0,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.78,
+      0.6,
+      0.48
+     ],
+     "size": 1.6
+    }
+   },
+   "arcade": {
+    "w": 3.0,
+    "h": 3.8,
+    "spacing": 5.0,
+    "minlen": 10,
+    "z": 0.4
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 2.4,
+    "u": [
+     0.25,
+     0.75
+    ],
+    "v": [
+     0.22,
+     0.82
+    ]
+   },
+   "parapet": 0.0,
+   "bands": [
+    5.0,
+    -0.4
+   ],
+   "band_tint": [
+    0.82,
+    0.66,
+    0.52
+   ],
+   "roof": {
+    "type": "hipgrid",
+    "rise": 6.4,
+    "pitch": 1.5,
+    "overhang": 0.4,
+    "cell": 0.5,
+    "color": "#45474b"
+   }
+  },
+  {
+   "name": "Pythian Castle corner tower, tall slate pyramid",
+   "poly": [
+    [
+     -185.97,
+     -95.88
+    ],
+    [
+     -191.97,
+     -92.27
+    ],
+    [
+     -195.57,
+     -98.27
+    ],
+    [
+     -189.57,
+     -101.88
+    ]
+   ],
+   "h": 26.5,
+   "floor": 4.2,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.72,
+     0.38,
+     0.3
+    ],
+    "size": 2.0
+   },
+   "base": {
+    "h": 5.0,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.78,
+      0.6,
+      0.48
+     ],
+     "size": 1.6
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 2.0,
+    "u": [
+     0.3,
+     0.7
+    ],
+    "v": [
+     0.22,
+     0.82
+    ]
+   },
+   "parapet": 0.0,
+   "bands": [
+    5.0,
+    -0.4
+   ],
+   "band_tint": [
+    0.82,
+    0.66,
+    0.52
+   ],
+   "roof": {
+    "type": "hipgrid",
+    "rise": 11.0,
+    "pitch": 3.2,
+    "overhang": 0.4,
+    "cell": 0.25,
+    "color": "#45474b"
+   }
+  }
+ ],
+ "replaces_replicas": [
+  "w708650218",
+  "w429864814",
+  "w8000050134",
+  "w8000055151"
+ ],
+ "centre": [
+  -126.8,
+  -131.6
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "key": "dt_warehouse",
+ "name": "Warehouse District: Berdan Building / King Warehouse No. 1 (1902), Standart-Simmons Hardware (c.1906) and the Overmyer Building",
+ "game_name": "[WAREHOUSE DISTRICT LANDMARKS]",
+ "_research": "Replica notes. Berdan (NRHP): five storeys of dark red brick, ground-floor arcade of big round arches, segmental windows in bays between piers, top arcade, corbelled cornice. Standart Lofts: seven storeys of red brick on a rusticated sandstone base, paired segmental windows, top arcade, corbelled cornice. Overmyer: eight-storey red brick warehouse, grouped steel-sash windows between piers, one long flank largely blank. Tiers from the 2016 LiDAR; the 55 m spike beside the Berdan is a chimney or crane and is not kept (min_area); window rhythm estimated; game names pending.",
+ "replicas": [
+  "w429964820",
+  "w8000051609",
+  "w235558620"
+ ],
+ "buildings": [
+  {
+   "id": "w429964820",
+   "min_area": 60,
+   "style": {
+    "wall": {
+     "tex": "red_brick_03",
+     "tint": [
+      0.6,
+      0.32,
+      0.26
+     ],
+     "size": 2.0
+    },
+    "arcade": {
+     "w": 3.2,
+     "h": 4.2,
+     "spacing": 5.0,
+     "minlen": 15,
+     "z": 0.3
+    },
+    "windows": {
+     "style": "punched",
+     "bay": 2.6,
+     "u": [
+      0.25,
+      0.75
+     ],
+     "v": [
+      0.25,
+      0.8
+     ]
+    },
+    "floor": 3.6,
+    "parapet": 1.0,
+    "cap": "#5a2a22",
+    "bands": [
+     4.8,
+     -3.0
+    ],
+    "band_tint": [
+     0.62,
+     0.34,
+     0.28
+    ],
+    "roof": {
+     "type": "flat",
+     "rtu": 2,
+     "color": "#5d5955"
+    }
+   }
+  },
+  {
+   "id": "w191009289",
+   "style": {
+    "wall": {
+     "tex": "red_brick_03",
+     "tint": [
+      0.7,
+      0.38,
+      0.3
+     ],
+     "size": 2.0
+    },
+    "base": {
+     "h": 4.5,
+     "wall": {
+      "tex": "large_sandstone_blocks",
+      "tint": [
+       0.8,
+       0.65,
+       0.5
+      ],
+      "size": 2.0
+     }
+    },
+    "windows": {
+     "style": "punched",
+     "bay": 2.2,
+     "u": [
+      0.18,
+      0.82
+     ],
+     "v": [
+      0.22,
+      0.82
+     ]
+    },
+    "floor": 4.0,
+    "parapet": 1.2,
+    "cap": "#6a3426",
+    "bands": [
+     4.5,
+     -3.2
+    ],
+    "band_tint": [
+     0.8,
+     0.62,
+     0.5
+    ],
+    "roof": {
+     "type": "flat",
+     "rtu": 2,
+     "color": "#5d5955"
+    }
+   }
+  },
+  {
+   "id": "w235558620",
+   "style": {
+    "wall": {
+     "tex": "red_brick_03",
+     "tint": [
+      0.66,
+      0.38,
+      0.3
+     ],
+     "size": 2.0
+    },
+    "windows": {
+     "style": "punched",
+     "bay": 4.2,
+     "u": [
+      0.1,
+      0.9
+     ],
+     "v": [
+      0.2,
+      0.85
+     ]
+    },
+    "floor": 3.9,
+    "parapet": 0.8,
+    "cap": "#6b3a2c",
+    "bands": [
+     -1.0
+    ],
+    "band_tint": [
+     0.7,
+     0.45,
+     0.36
+    ],
+    "roof": {
+     "type": "flat",
+     "rtu": 2,
+     "color": "#5d5955"
+    }
+   }
+  }
+ ]
+}

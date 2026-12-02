@@ -72,7 +72,7 @@ def main():
             for p in (getattr(g, "geoms", None) or [g]):
                 if p.geom_type != "Polygon" or p.area < spec.get("min_area", 30.0): continue
                 st = dict(spec["style"])
-                if k == len(T) - 1 and len(T) > 1 and spec.get("crown"): st.update(spec["crown"])
+                if k == len(T) - 1 and len(T) > 1 and spec.get("crown") and T[-1][0].area < spec.get("crown_max", 0.6) * T[0][0].area: st.update(spec["crown"])   # a crown only on a real top tier, not a whole-plan tier
                 blk = {"name": "%s tier %d" % (b["tags"].get("name") or spec["id"], k), "poly": [[round(x, 2), round(y, 2)] for x, y in list(p.exterior.coords)[:-1]],
                        "h": round(h, 1)}
                 blk.update(st)
