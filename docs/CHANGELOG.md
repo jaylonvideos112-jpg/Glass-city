@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* The Glasshouse finished for now: concourse stands and restrooms, suite interiors, team banners.
 * The Glasshouse crowd: about 5,000 seated fans instanced from the twelve Schoolyard townspeople in their sit pose.
 * The Glasshouse: NBA-size video board with top ring and underbelly screens, finished tunnel portals, centre logo facing the TV side.
 * The Glasshouse model pass: detailed basket units (glass backboard, shot clock, rim, mesh net), scorer's table with monitors and LED face, sled-frame courtside chairs, coolers, ball racks.

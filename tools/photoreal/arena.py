@@ -47,6 +47,10 @@ def _arena_mats(seat):
             "vomwall": plain_mat("ar_vomwall", "concrete_block_wall", (0.32, 0.33, 0.36), 0.8, 0.0, 1.5),
             "tunnel": plain_mat("ar_tunnel", "", (0.01, 0.01, 0.012), 0.9, 0.0, 1.0),
             "exit": _led_mat(),
+            "sofa": plain_mat("ar_sofa", "leather_white", (0.12, 0.12, 0.14), 0.6, 0.0, 0.4, bump=0.5),
+            "counter": plain_mat("ar_counter", "white_sandstone_bricks", (0.35, 0.33, 0.32), 0.4, 0.0, 1.5),
+            "shutter": plain_mat("ar_shutter", "", (0.6, 0.61, 0.63), 0.35, 0.9, 1.0),
+            "warm": _warm_mat(),
             "alum": plain_mat("ar_alum", "", (0.7, 0.72, 0.74), 0.3, 0.9, 1.0),
             "std": plain_mat("ar_std", "", (0.03, 0.03, 0.035), 0.4, 0.7, 1.0),
             "chair": plain_mat("ar_chair", "leather_white", (0.03, 0.06, 0.18), 0.6, 0.0, 0.35, bump=0.6)}
@@ -86,6 +90,13 @@ def _clear_glass(name):
     m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]
     b.inputs["Base Color"].default_value = (0.9, 0.96, 0.95, 1); b.inputs["Roughness"].default_value = 0.02
     b.inputs["Transmission Weight"].default_value = 1.0; b.inputs["IOR"].default_value = 1.52
+    return m
+
+
+def _warm_mat():
+    m = bpy.data.materials.new("ar_warm_light"); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (1, 0.9, 0.75, 1); b.inputs["Emission Color"].default_value = (1, 0.88, 0.7, 1)
+    b.inputs["Emission Strength"].default_value = 6.0
     return m
 
 
@@ -640,6 +651,13 @@ def _seating(A, MA, c, u, v, G, W_, rink, inner, L, W):
             a_, b_ = W_(x - sw / 2 + 0.15, s * y0), W_(x + sw / 2 - 0.15, s * y0)
             SP.add(MA["sglass"], [(a_[0], a_[1], zs0), (b_[0], b_[1], zs0), (b_[0], b_[1], zs1), (a_[0], a_[1], zs1)], [[0, 1, 2, 3]])
             _box(MA["suite"], *W_(x, s * (y0 + dep)), u, v, sw / 2 - 0.1, 0.1, zs0, zs1)                   # back wall
+            # inside: a drink rail with stools at the glass, a lounge sofa, a counter and a TV on the back wall, warm ceiling light
+            _box(MA["std"], *W_(x, s * (y0 + 0.35)), u, v, sw / 2 - 0.35, 0.18, zs0 + 0.95, zs0 + 1.0)
+            for k_ in range(3): _cyl(MA["dark"], *W_(x - sw / 3 + k_ * sw / 3, s * (y0 + 0.75)), 0.18, zs0, zs0 + 0.75, 10)
+            _cushion(MA["sofa"], *W_(x, s * (y0 + 2.1)), (u[0], u[1]), (s * v[0], s * v[1]), sw / 2 - 0.6, 0.4, zs0, zs0 + 0.45)
+            _box(MA["counter"], *W_(x, s * (y0 + dep - 0.45)), u, v, sw / 2 - 0.5, 0.3, zs0, zs0 + 0.95)
+            _box(MA["dark"], *W_(x, s * (y0 + dep - 0.13)), u, v, 0.6, 0.03, zs0 + 1.5, zs0 + 2.2)
+            _box(MA["warm"], *W_(x, s * (y0 + dep / 2)), u, v, sw / 2 - 0.8, dep / 2 - 0.6, zs1 - 0.04, zs1 - 0.01)
     # centre-hung video board (four LED faces, dark frame) and catwalk trusses
     bz = G + A.get("board_z", 15.5)
     # main box: four big screens (side 8.4 x 4.8 m, end 5.6 x 4.8 m), a top ring and an angled underbelly ring of LEDs,
@@ -696,7 +714,79 @@ def _seating(A, MA, c, u, v, G, W_, rink, inner, L, W):
         g = _AP(cl["poly"]).buffer(0)
         if cl.get("minus"): g = g.difference(_AP(cl["minus"]).buffer(0))
         _flat_poly(MA["ceiling"], g, G + cl["z"])
+    _concourse(A, MA, G, inner, rink.buffer(gap + rows * rd, quad_segs=10), z_top)
+    _banners(A, MA, c, u, v, G, W_)
     print("arena bowl rows", rows, "top", round(z_top - G, 1))
+
+
+def _concourse(A, MA, G, inner, bowl, z):
+    """concession stands (counter, menu board, roll-up shutter, sign) and restroom doors along the concourse wall,
+    bins between them, ceiling lights; generic names only (FOOD / DRINKS / GRILL / SNACKS), no brands"""
+    from PIL import Image as _I, ImageDraw as _D, ImageFont as _F
+    out = os.path.join(WORK, "photoreal", "signs"); os.makedirs(out, exist_ok=True)
+    fb = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    def sign(text, bg, fg, path, w=900, h=160):
+        im = _I.new("RGB", (w, h), bg); d = _D.Draw(im); d.text((w / 2, h / 2), text, font=_F.truetype(fb, int(h * 0.62)), fill=fg, anchor="mm"); im.save(path); return path
+    def menu(path):
+        im = _I.new("RGB", (1200, 300), (12, 12, 16)); d = _D.Draw(im); f = _F.truetype(fb, 34)
+        items = [("HOT DOG", "6.00"), ("NACHOS", "7.50"), ("PRETZEL", "5.00"), ("POPCORN", "5.50"), ("FRIES", "5.00"), ("SODA", "4.50"), ("WATER", "4.00"), ("CHICKEN TENDERS", "11.00")]
+        for i, (a, b) in enumerate(items):
+            x0 = 40 + (i // 4) * 600; y0 = 30 + (i % 4) * 64
+            d.text((x0, y0), a, font=f, fill=(245, 245, 240)); d.text((x0 + 500, y0), b, font=f, fill=(255, 190, 40), anchor="ra")
+        im.save(path); return path
+    M_menu = _img_emit("ar_menu", menu(os.path.join(out, "ar_menu.png")), 1.3)
+    names = ["FOOD", "DRINKS", "GRILL", "SNACKS"]
+    M_sign = [_img_emit("ar_sign_%s" % n, sign(n, (16, 40, 120), (250, 250, 250), os.path.join(out, "ar_sign_%s.png" % n)), 1.5) for n in names]
+    M_rm = [_img_emit("ar_sign_%s" % n, sign(n, (30, 30, 34), (250, 250, 250), os.path.join(out, "ar_sign_%s.png" % n)), 1.2) for n in ("MEN", "WOMEN")]
+    ring = list(inner.exterior.coords); k = 0
+    for (ax, ay), (bx, by) in zip(ring, ring[1:]):
+        L_ = math.hypot(bx - ax, by - ay)
+        if L_ < 9: continue
+        ux_, uy_ = (bx - ax) / L_, (by - ay) / L_; nx_, ny_ = -uy_, ux_                      # inward normal (CCW ring)
+        if not inner.contains(_APt((ax + bx) / 2 + nx_ * 2, (ay + by) / 2 + ny_ * 2)): nx_, ny_ = -nx_, -ny_
+        for t in np.arange(4.5, L_ - 4.5, 13.0):
+            px_, py_ = ax + ux_ * t, ay + uy_ * t
+            if bowl.distance(_APt(px_, py_)) < 4.0 or not inner.contains(_APt(px_ + nx_ * 3, py_ + ny_ * 3)): continue
+            if k % 3 != 2:                                        # a stand
+                _box(MA["counter"], px_ + nx_ * 0.9, py_ + ny_ * 0.9, (ux_, uy_), (nx_, ny_), 2.8, 0.35, z, z + 1.05)
+                _box(MA["std"], px_ + nx_ * 0.9, py_ + ny_ * 0.9, (ux_, uy_), (nx_, ny_), 2.85, 0.4, z + 1.05, z + 1.1)
+                _box(MA["shutter"], px_ + nx_ * 0.55, py_ + ny_ * 0.55, (ux_, uy_), (nx_, ny_), 2.8, 0.05, z + 2.55, z + 3.0)
+                _quad_uv(M_menu, (px_ + nx_ * 0.06, py_ + ny_ * 0.06), (nx_, ny_), 2.6, z + 1.8, z + 2.45)
+                _quad_uv(M_sign[(k * 7 + int(px_)) % 4], (px_ + nx_ * 0.62, py_ + ny_ * 0.62), (nx_, ny_), 1.6, z + 3.1, z + 3.65)
+                _box(MA["warm"], px_ + nx_ * 0.5, py_ + ny_ * 0.5, (ux_, uy_), (nx_, ny_), 2.6, 0.4, z + 3.0, z + 3.03)
+            else:                                                 # restrooms: two doorways and their signs
+                for j_, sx_ in enumerate((-1.6, 1.6)):
+                    qx, qy = px_ + ux_ * sx_, py_ + uy_ * sx_
+                    _quad_uv(MA["tunnel"], (qx + nx_ * 0.03, qy + ny_ * 0.03), (nx_, ny_), 0.9, z, z + 2.3)
+                    _quad_uv(M_rm[j_], (qx + nx_ * 0.04, qy + ny_ * 0.04), (nx_, ny_), 0.7, z + 2.5, z + 2.85)
+            _cyl(MA["dark"], px_ + ux_ * 4.2 + nx_ * 0.5, py_ + uy_ * 4.2 + ny_ * 0.5, 0.25, z, z + 0.95, 12)     # bin
+            ld = bpy.data.lights.new("conc_light", "AREA"); ld.energy = 1800; ld.size = 4.0; ld.color = (1.0, 0.93, 0.82)
+            lo = bpy.data.objects.new("conc_light", ld); lo.location = (px_ + nx_ * 3.0, py_ + ny_ * 3.0, z + 4.2)
+            bpy.context.scene.collection.objects.link(lo)
+            k += 1
+
+
+def _banners(A, MA, c, u, v, G, W_):
+    """team banners hung from the roof trusses at both ends: the logo over GLASS CITY FISHMEN, blue with silver trim"""
+    from PIL import Image as _I, ImageDraw as _D, ImageFont as _F
+    out = os.path.join(WORK, "photoreal", "signs")
+    im = _I.new("RGB", (500, 900), (18, 58, 168)); d = _D.Draw(im); f = _F.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 64)
+    d.rectangle([12, 12, 488, 888], outline=(200, 205, 212), width=14)
+    lp = os.path.join(REPO, "assets", "logos", A.get("logo", "glasscity_fishmen.png"))
+    if os.path.exists(lp):
+        L_ = _I.open(lp).convert("RGBA").resize((380, 380)); im.paste(L_, (60, 90), L_)
+    d.text((250, 600), "GLASS CITY", font=f, fill=(245, 247, 250), anchor="mm"); d.text((250, 700), "FISHMEN", font=f, fill=(245, 247, 250), anchor="mm")
+    d.polygon([(0, 900), (250, 840), (500, 900)], fill=(10, 10, 12))
+    p = os.path.join(out, "ar_banner.png"); im.save(p)
+    m = bpy.data.materials.new("ar_banner"); m.use_nodes = True; nt_ = m.node_tree; b = nt_.nodes["Principled BSDF"]
+    tx = nt_.nodes.new("ShaderNodeTexImage"); tx.image = bpy.data.images.load(p); nt_.links.new(tx.outputs["Color"], b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = 0.85
+    top = G + A.get("roof_z", 23.6) - 2.6
+    for s_ in (-1, 1):
+        for k in (-1, 0, 1):
+            p_ = W_(s_ * 27.0, k * 3.2)
+            _quad_uv(m, p_, (s_ * -u[0], s_ * -u[1]), 1.2, top - 4.3, top)
+            _quad_uv(m, (p_[0] + s_ * u[0] * 0.01, p_[1] + s_ * u[1] * 0.01), (s_ * u[0], s_ * u[1]), 1.2, top - 4.3, top)
 
 
 for C_ in CAMPUSES:
