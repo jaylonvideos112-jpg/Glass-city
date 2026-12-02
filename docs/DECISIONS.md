@@ -47,3 +47,5 @@ Changes to the development bible made by the project owner. The latest explicit 
 - 2026-12-02 (owner): parody names: Tony Packo's = **Tommy Paprika's**, Hollywood Casino = **Silver Screen Casino**, Owens Corning HQ = **Pinkwool HQ**. The Toledo Museum of Art is the **Museum of Fine Glass & Art** (picked from a second set of options).
 
 - 2026-12-02 (owner): more names: The Blade (newspaper) = **The Glass City Razor**, Savage Arena = **The Flight Deck**, Imagination Station = **The Big Idea Factory**.
+
+- 2026-12-02 (owner): the Main Library = **Glass City Public Library**, the Park Inn hotel = **Bark Inn**, the Stranahan Theater = **The Spark Plug Theater**. The convention centre name is still open (owner wants something other than Glass City Center / Lakegate / The Shard Center).

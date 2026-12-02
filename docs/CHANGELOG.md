@@ -1,7 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
-* Names from Jay: Tommy Paprika's (Packo's), Silver Screen Casino, Pinkwool HQ (Owens Corning), Museum of Fine Glass & Art, The Glass City Razor (the Blade), The Flight Deck (Savage Arena), The Big Idea Factory (Imagination Station).
+* Names from Jay: Tommy Paprika's (Packo's), Silver Screen Casino, Pinkwool HQ (Owens Corning), Museum of Fine Glass & Art, The Glass City Razor (the Blade), The Flight Deck (Savage Arena), The Big Idea Factory (Imagination Station), Glass City Public Library, Bark Inn (Park Inn), The Spark Plug Theater (Stranahan).
 * Casino, Stranahan, Yacht Club, Silica Springs library, UTMC, Lucas County Hospital, the transmission plant and the union hall by hand: every old replica now has a photoreal campus (Steam Plant kept).
 * CVA, Ashland Ave Baptist, United Missionary Baptist, Collingwood Arts Center, UT Law Center, Savage Arena and the Ohio Theatre by hand; rose windows fixed to the campus floor level.
 * Downtown by hand: Glass City Center, Park Inn, Imagination Station, Toledo Club, Jefferson Center, Hillcrest, Landers, Oliver House, Owens Corning HQ, St. Patrick, Neukom House.
