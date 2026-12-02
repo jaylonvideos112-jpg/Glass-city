@@ -2,7 +2,7 @@
  "key": "huntington",
  "name": "Huntington Center, 500 Jefferson Ave (Lucas County Arena, 2009; HNTB with The Collaborative)",
  "game_name": "The Glasshouse",
- "_research": "8,000-seat arena opened Oct 2009 (Wikipedia), 82 ft high and joined to the SeaGate Convention Centre (Toledo Blade, Aug 2009). Masonry: about 40,000 sq ft of Prairie Stone at the base and 60,000 sq ft of utility brick above (IMI case study). Main entrance glass-enclosed, at the Huron St / Jefferson Ave corner, shaded by a 900 sq ft green screen (steel mesh with Virginia creeper, ENR), with an outdoor plaza for suite and club patrons above it. Footprint OSM w182059793; heights from the 2016 LiDAR: outer ring parapet 18.5-19.5 m, raised bowl roof 24.2-25 m (a 74 x 67 m rectangle), the lobby wing on the east side 13 m. Brick and stone colours, window rhythm and the curtain-wall mullions are estimates. The Art Tatum statue on the plaza is not modelled (no copying of art). The glass corner is the Huron / Jefferson corner (west in plan), its height from the ring (19-21 m); the east wing at 13 m faces Superior St and the CitiWalk link.",
+ "_research": "8,000-seat arena opened Oct 2009 (Wikipedia), 82 ft high and joined to the SeaGate Convention Centre (Toledo Blade, Aug 2009). Masonry: about 40,000 sq ft of Prairie Stone at the base and 60,000 sq ft of utility brick above (IMI case study). Main entrance glass-enclosed, at the Huron St / Jefferson Ave corner, shaded by a 900 sq ft green screen (steel mesh with Virginia creeper, ENR), with an outdoor plaza for suite and club patrons above it. Footprint OSM w182059793; heights from the 2016 LiDAR: outer ring parapet 18.5-19.5 m, raised bowl roof 24.2-25 m (a 74 x 67 m rectangle), the lobby wing on the east side 13 m. Brick and stone colours, window rhythm and the curtain-wall mullions are estimates. The Art Tatum statue on the plaza is not modelled (no copying of art). The glass corner is the Huron / Jefferson corner (west in plan), its height from the ring (19-21 m); the east wing at 13 m faces Superior St and the CitiWalk link. Inside (arena.py): ECHL rink 200 x 85 ft along the raised roof's long axis, 20 rows in one bowl (8,000 seats), 22 suites in two rows of boxes along the sides, centre-hung video board; seat colour (royal blue, the Fishmen's) and the bowl rake are estimates.",
  "centre": [
   95,
   -195
@@ -249,7 +249,52 @@
     "rtu": 6,
     "color": "#d9d9d4"
    },
-   "joints": 4.5
+   "joints": 4.5,
+   "holes": [
+    [
+     [
+      59.35,
+      -204.7
+     ],
+     [
+      60.05,
+      -202.37
+     ],
+     [
+      59.13,
+      -192.98
+     ],
+     [
+      56.25,
+      -187.59
+     ],
+     [
+      85.2,
+      -141.9
+     ],
+     [
+      147.8,
+      -181.6
+     ],
+     [
+      115.21,
+      -233.18
+     ],
+     [
+      113.13,
+      -233.87
+     ],
+     [
+      113.07,
+      -236.57
+     ],
+     [
+      112.1,
+      -238.1
+     ]
+    ]
+   ],
+   "open_holes": true
   },
   {
    "name": "raised bowl roof (metal-clad clerestory)",
@@ -291,7 +336,8 @@
     "type": "flat",
     "rtu": 0,
     "color": "#e2e2de"
-   }
+   },
+   "z0": 18.6
   },
   {
    "name": "east lobby wing toward Superior St (stone base, brick, ribbon windows)",
@@ -529,5 +575,174 @@
    "fg": "#ffffff",
    "bg": "#1d3d6e"
   }
- ]
+ ],
+ "arena": {
+  "centre": [
+   98.6,
+   -190.0
+  ],
+  "dir": [
+   -0.845,
+   0.535
+  ],
+  "rink": [
+   61.0,
+   26.0
+  ],
+  "corner_r": 8.5,
+  "rows": 20,
+  "row_d": 0.85,
+  "row_h": 0.42,
+  "aisle": 1.6,
+  "inner": [
+   [
+    28.66,
+    -195.33
+   ],
+   [
+    29.69,
+    -181.01
+   ],
+   [
+    34.76,
+    -163.39
+   ],
+   [
+    42.66,
+    -166.81
+   ],
+   [
+    52.82,
+    -150.03
+   ],
+   [
+    63.37,
+    -140.19
+   ],
+   [
+    61.21,
+    -136.59
+   ],
+   [
+    68.17,
+    -125.5
+   ],
+   [
+    79.13,
+    -132.69
+   ],
+   [
+    78.11,
+    -137.27
+   ],
+   [
+    84.05,
+    -134.83
+   ],
+   [
+    98.96,
+    -139.73
+   ],
+   [
+    129.29,
+    -158.71
+   ],
+   [
+    135.7,
+    -148.75
+   ],
+   [
+    139.9,
+    -151.78
+   ],
+   [
+    136.76,
+    -156.5
+   ],
+   [
+    150.44,
+    -165.78
+   ],
+   [
+    146.83,
+    -171.52
+   ],
+   [
+    153.57,
+    -179.35
+   ],
+   [
+    157.66,
+    -198.46
+   ],
+   [
+    153.54,
+    -213.97
+   ],
+   [
+    142.31,
+    -229.91
+   ],
+   [
+    131.82,
+    -239.3
+   ],
+   [
+    120.84,
+    -243.04
+   ],
+   [
+    117.82,
+    -249.56
+   ],
+   [
+    120.72,
+    -251.51
+   ],
+   [
+    120.02,
+    -252.79
+   ],
+   [
+    115.91,
+    -250.55
+   ],
+   [
+    111.99,
+    -255.5
+   ],
+   [
+    94.75,
+    -244.45
+   ],
+   [
+    97.93,
+    -239.63
+   ],
+   [
+    53.98,
+    -212.23
+   ],
+   [
+    51.58,
+    -216.36
+   ],
+   [
+    35.05,
+    -205.98
+   ],
+   [
+    38.41,
+    -201.27
+   ]
+  ],
+  "seat": "#1d4fa8",
+  "suites": {
+   "n": 22,
+   "depth": 4.2
+  },
+  "board_z": 15.5,
+  "roof_z": 23.6,
+  "lights": 12
+ }
 }

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* The Glasshouse inside: rink, seating bowl, suites, centre-hung video board, roof trusses and lights (`arena.py`); campus blocks gained `z0` and `open_holes`.
 * The arena (Huntington Center) built by hand, exterior first pass (`landmarks/huntington_campus.json`).
 * Freight-car graffiti: original procedural pieces, tags and throw-ups (`graffiti.py`) painted as decals on about half the parked freight cars.
 * Weiler Homes (Eastport Homes) pilot: real row typology ported into the tile builder (`weiler.py`), buff brick, front walks, shrubs; park rebuilt from `landmarks/weiler_campus.json` with the new fields.py basketball court, playgrounds and game tables.

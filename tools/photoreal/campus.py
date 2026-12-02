@@ -3,7 +3,8 @@ build_downtown.py after the sports section. One JSON per school in tools/photore
 from a 0.12 m aerial (tools/photoreal/aerial_ref.py), full-density LiDAR (tools/photoreal/lidar_hag.py) and web
 research. The OSM / county footprints a campus replaces are listed in "replaces_buildings" and skipped by the
 general building loop.
-Block keys: poly (plan metres) or circle [cx, cy, r]; h (wall top above ground); floor (storey height); wall (one of
+Block keys: poly (plan metres) or circle [cx, cy, r]; holes; z0 (walls start this high: a raised roof drum);
+open_holes (no walls round the holes, e.g. a ring roof over an arena bowl); h (wall top above ground); floor (storey height); wall (one of
 WALLS' names or {"tex", "tint", "size"}); windows {"style": punched | ribbon | curtain | none, "bay", "u", "v", Block option "arcade" {w,h,spacing,trim,minlen}: arched openings on long walls.
 "gf"}; base {"h", "wall"} (a proud split-face / stone plinth); parapet (m) and cap colour; roof {"type": flat |
 barrel | gable | hip | shed, "rise", "axis": [ux, uy], "rtu": count, "color"}.
@@ -78,8 +79,9 @@ def build_campus(C):
             fm = facade_mat("cp_%s_%d" % (key, i), tex, tint, size, W_.get("bay", 3.0), b.get("floor", 4.2), W_.get("gf", 0.0),
                             curtain=(st == "curtain"), shop=False, win_u=u_, win_v=v_)
         for p in polys(pg):
-            for ring in [p.exterior] + list(p.interiors):
-                wall_uv_quads(B, fm, ring, G - 0.4, G + h, G)
+            zb_ = G + b["z0"] if b.get("z0") else G - 0.4          # "z0": walls start above the ground (a raised roof drum)
+            for ring in [p.exterior] + ([] if b.get("open_holes") else list(p.interiors)):   # "open_holes": no walls round the holes
+                wall_uv_quads(B, fm, ring, zb_, G + h, G)
             for bz in b.get("bands", []):                      # limestone belt courses / water table round the walls
                 mbd = plain_mat("cp_band", "concrete_wall_008", tuple(b.get("band_tint", (0.92, 0.86, 0.74))), 0.85, 0.0, 1.5)
                 csb = list(pg.exterior.coords); z0b = G + (bz if bz >= 0 else h + bz); z1b = z0b + 0.32
