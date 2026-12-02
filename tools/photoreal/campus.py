@@ -371,7 +371,7 @@ def build_campus(C):
             B.add(mring, P4, [[0, 1, 2, 3]])
     for pt in C.get("porticos", []):                        # classical entrance porticos: white columns, entablature, pediment; {"x", "y", "dir" (out), "w", "depth", "h", "n"}
         nx_, ny_ = pt["dir"]; ux, uy = -ny_, nx_; w_, d_, hh_, n_ = pt.get("w", 12), pt.get("depth", 4), pt.get("h", 8), pt.get("n", 4)
-        zg = TZ(pt["x"] + nx_ * d_, pt["y"] + ny_ * d_); mw_ = plain_mat("cp_portico", "white_stucco", (0.98, 0.97, 0.94), 0.6, 0.0, 2.0)
+        zg = TZ(pt["x"] + nx_ * d_, pt["y"] + ny_ * d_); mw_ = plain_mat("cp_portico", pt.get("tex", "white_stucco"), tuple(pt.get("tint", (0.98, 0.97, 0.94))), 0.6, 0.0, 2.0)
         for k in range(n_):
             t_ = -w_ / 2 + 0.6 + (w_ - 1.2) * k / max(1, n_ - 1); cx, cy = pt["x"] + ux * t_ + nx_ * (d_ - 0.6), pt["y"] + uy * t_ + ny_ * (d_ - 0.6)
             cr_ = pt.get("col_r", 0.36)

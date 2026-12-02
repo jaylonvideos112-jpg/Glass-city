@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Lucas County Courthouse (dome, portico) and the Government Center built by hand; porticos take a texture and tint; lidar_hag keeps dense high-noise roof returns.
 * One SeaGate (Fifth Third Center) built by hand from its published height (the LiDAR misses it).
 * Riverfront and Summit St towers by hand: Riverfront Apartments, Edison Plaza, Summit Center, Four SeaGate, the hotel, the Junction building.
 * Madison Avenue landmarks by hand: Nicholas, Spitzer, Huntington National Bank and Gardner buildings; tower specs kept in `landmarks/tower_specs/`.

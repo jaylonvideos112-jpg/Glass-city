@@ -22,6 +22,7 @@ def build(X0, Y0, X1, Y1, OUT):
     subprocess.run(["python3", os.path.join(HERE, "..", "pipeline", "lidar_fetch.py"), str(s), str(w), str(n), str(e), os.environ.get("DEPTH", "10"), OUT], check=True)
     nx, ny = int((X1 - X0) / CELL), int((Y1 - Y0) / CELL)
     top = np.full((ny, nx), -1e9, np.float32); gmin = np.full((ny, nx), 1e9, np.float32)
+    hn_cnt = np.zeros((ny, nx), np.int32); hn_top = np.full((ny, nx), -1e9, np.float32)
     for f in glob.glob(os.path.join(OUT, "laz", "*.laz")):
         L = laspy.read(f)
         mx, my, z = np.asarray(L.x), np.asarray(L.y), np.asarray(L.z)
@@ -32,6 +33,13 @@ def build(X0, Y0, X1, Y1, OUT):
         cls = np.asarray(L.classification)
         g = ok & (cls == 2); ng = ok & (cls != 2) & (cls != 7) & (cls != 18)
         np.minimum.at(gmin, (i[g], j[g]), z[g]); np.maximum.at(top, (i[ng], j[ng]), z[ng])
+        # the USGS classifier files the roofs of some tall towers (One SeaGate, Government Center) as class 18 "high
+        # noise"; keep those points too, but only where they are dense (a roof), not lone birds or cloud returns
+        hn = ok & (cls == 18)
+        np.add.at(hn_cnt, (i[hn], j[hn]), 1); np.maximum.at(hn_top, (i[hn], j[hn]), z[hn])
+    from scipy import ndimage as _nd
+    dense = _nd.uniform_filter((hn_cnt > 0).astype(np.float32), 5) > 0.6        # >60 % of a 2.5 m window has returns
+    top = np.where(dense, np.maximum(top, hn_top), top)
     # fill ground holes (under buildings) from the nearest ground cells, row then column means
     gr = gmin.copy(); bad = gr > 1e8
     if bad.any():

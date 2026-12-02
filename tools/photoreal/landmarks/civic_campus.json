@@ -1,0 +1,410 @@
+{
+ "key": "civic",
+ "name": "Lucas County Courthouse (1897, David L. Stine) and the Michael DiSalle Government Center (1982, Minoru Yamasaki)",
+ "game_name": "[COURTHOUSE / GOVERNMENT CENTER]",
+ "_research": "Courthouse: Beaux-Arts in buff sandstone, rusticated ground floor with round-arched windows under a belt, two upper storeys between giant pilasters, balustraded parapet, a central pavilion with a four-column giant portico and pediment facing Adams St across the square (replica research notes); main roof 19.5-22.5 m and the dome (drum radius about 9 m) to 38.6 m in the 2016 LiDAR, centred at (63.8, 276.3). Government Center: 22 storeys, about 100 m, Yamasaki's white precast slab with chamfered corners and a dense grid of tall narrow punched windows, recessed glazed lobby, rooftop penthouse (replica notes; Wikipedia: 328 ft, 22 floors). The 2016 LiDAR has only scattered returns from its roof (6 % cover), so its height is the published one. Game names pending.",
+ "centre": [
+  63,
+  277
+ ],
+ "replaces_buildings": [
+  "w189363860",
+  "w189305197"
+ ],
+ "replaces_replicas": [
+  "w189363860",
+  "w189305197"
+ ],
+ "blocks": [
+  {
+   "name": "courthouse: rusticated base, pilastered upper storeys, balustraded parapet",
+   "poly": [
+    [
+     39.98,
+     308.89
+    ],
+    [
+     42.69,
+     307.18
+    ],
+    [
+     45.99,
+     312.38
+    ],
+    [
+     56.34,
+     305.85
+    ],
+    [
+     53.07,
+     300.67
+    ],
+    [
+     61.66,
+     295.25
+    ],
+    [
+     64.71,
+     300.08
+    ],
+    [
+     66.83,
+     298.75
+    ],
+    [
+     67.71,
+     300.14
+    ],
+    [
+     82.63,
+     290.61
+    ],
+    [
+     81.93,
+     289.51
+    ],
+    [
+     83.77,
+     288.34
+    ],
+    [
+     80.68,
+     283.5
+    ],
+    [
+     88.82,
+     278.33
+    ],
+    [
+     92.25,
+     283.73
+    ],
+    [
+     102.81,
+     277.03
+    ],
+    [
+     99.21,
+     271.37
+    ],
+    [
+     102.46,
+     269.3
+    ],
+    [
+     87.29,
+     245.37
+    ],
+    [
+     84.56,
+     247.1
+    ],
+    [
+     81.07,
+     241.59
+    ],
+    [
+     69.58,
+     248.87
+    ],
+    [
+     73.11,
+     254.45
+    ],
+    [
+     65.87,
+     259.04
+    ],
+    [
+     62.83,
+     254.24
+    ],
+    [
+     61.78,
+     254.91
+    ],
+    [
+     61.06,
+     253.79
+    ],
+    [
+     43.92,
+     264.74
+    ],
+    [
+     44.99,
+     266.42
+    ],
+    [
+     43.93,
+     267.11
+    ],
+    [
+     47.09,
+     272.04
+    ],
+    [
+     38.28,
+     277.68
+    ],
+    [
+     34.7,
+     272.09
+    ],
+    [
+     24.99,
+     278.31
+    ],
+    [
+     28.55,
+     283.86
+    ],
+    [
+     25.37,
+     285.9
+    ]
+   ],
+   "h": 21.0,
+   "floor": 5.6,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     1.3,
+     1.18,
+     0.95
+    ],
+    "size": 2.2
+   },
+   "base": {
+    "h": 5.2,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      1.15,
+      1.03,
+      0.82
+     ],
+     "size": 1.6
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.6,
+    "u": [
+     0.3,
+     0.7
+    ],
+    "v": [
+     0.2,
+     0.78
+    ]
+   },
+   "arcade": {
+    "w": 2.0,
+    "h": 3.6,
+    "spacing": 3.6,
+    "minlen": 12,
+    "z": 0.9
+   },
+   "parapet": 1.2,
+   "cap": "#e4d6b8",
+   "bands": [
+    5.2,
+    -2.2
+   ],
+   "band_tint": [
+    0.95,
+    0.88,
+    0.74
+   ],
+   "roof": {
+    "type": "flat",
+    "rtu": 0,
+    "color": "#8a8478"
+   }
+  },
+  {
+   "name": "dome drum",
+   "circle": [
+    63.75,
+    276.25,
+    8.6
+   ],
+   "z0": 21.0,
+   "h": 29.5,
+   "floor": 4.0,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     1.3,
+     1.18,
+     0.95
+    ],
+    "size": 2.2
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.0,
+    "u": [
+     0.3,
+     0.7
+    ],
+    "v": [
+     0.2,
+     0.8
+    ]
+   },
+   "parapet": 0.0,
+   "bands": [
+    -0.6
+   ],
+   "band_tint": [
+    0.95,
+    0.88,
+    0.74
+   ],
+   "roof": {
+    "type": "hipgrid",
+    "profile": "dome",
+    "radius": 8.6,
+    "rise": 7.5,
+    "cell": 0.8,
+    "color": "#6f8f7f",
+    "metal": 0.5
+   }
+  },
+  {
+   "name": "lantern",
+   "circle": [
+    63.75,
+    276.25,
+    1.4
+   ],
+   "z0": 36.5,
+   "h": 38.6,
+   "floor": 2.0,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     1.3,
+     1.18,
+     0.95
+    ],
+    "size": 2.2
+   },
+   "windows": {
+    "style": "none"
+   },
+   "parapet": 0.0,
+   "roof": {
+    "type": "hipgrid",
+    "profile": "dome",
+    "radius": 1.4,
+    "rise": 1.0,
+    "cell": 0.4,
+    "color": "#6f8f7f"
+   }
+  },
+  {
+   "name": "Government Center: white precast slab, dense narrow windows",
+   "poly": [
+    [
+     246.28,
+     337.16
+    ],
+    [
+     290.56,
+     308.27
+    ],
+    [
+     291.34,
+     306.37
+    ],
+    [
+     273.27,
+     277.6
+    ],
+    [
+     270.81,
+     276.71
+    ],
+    [
+     225.97,
+     305.26
+    ],
+    [
+     225.31,
+     307.93
+    ],
+    [
+     243.6,
+     336.72
+    ]
+   ],
+   "h": 99.0,
+   "floor": 4.2,
+   "wall": {
+    "tex": "white_stucco",
+    "tint": [
+     0.95,
+     0.94,
+     0.9
+    ],
+    "size": 3.0
+   },
+   "base": {
+    "h": 7.0,
+    "wall": {
+     "tex": "concrete_wall_008",
+     "tint": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "size": 2.0
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 1.2,
+    "u": [
+     0.32,
+     0.68
+    ],
+    "v": [
+     0.1,
+     0.92
+    ]
+   },
+   "parapet": 2.5,
+   "cap": "#ecebe6",
+   "roof": {
+    "type": "flat",
+    "rtu": 8,
+    "color": "#9b9a95"
+   }
+  }
+ ],
+ "porticos": [
+  {
+   "x": 52.97,
+   "y": 258.96,
+   "dir": [
+    -0.529,
+    -0.849
+   ],
+   "w": 15.0,
+   "depth": 3.6,
+   "h": 17.5,
+   "n": 4,
+   "rise": 3.6,
+   "col_r": 0.75,
+   "tex": "large_sandstone_blocks",
+   "tint": [
+    1.3,
+    1.18,
+    0.95
+   ]
+  }
+ ]
+}
