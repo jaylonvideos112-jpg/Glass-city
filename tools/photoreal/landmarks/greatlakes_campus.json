@@ -1,0 +1,445 @@
+{
+ "key": "greatlakes",
+ "name": "National Museum of the Great Lakes, 1701 Front St (former International Park pavilion), with the lake freighter Col. James M. Schoonmaker (1911) and the tug Ohio",
+ "game_name": "[GREAT LAKES MUSEUM]",
+ "_research": "Museum building (replica notes): tan split-face block on a dark stone base, a square entrance tower with a full-height glazed arch and a glass lantern under a dark hipped metal roof, ribbon windows, a railed roof terrace. 2016 LiDAR: main roof 4.4-4.6 m, the tower 11.8 m at (1889.0, 412.5). Ships on their OSM hull outlines: the Schoonmaker (built 1911, a 617 ft laker; museum ship) with its deck about 7.3 m above the water and stack top 26.9 m in the LiDAR, red-brown hatch deck and white houses as in the aerial; the tug Ohio beside its bow. Hull and stack colours are estimates. Game names pending.",
+ "centre": [
+  1900,
+  425
+ ],
+ "replaces_buildings": [
+  "w421852806",
+  "w421852807",
+  "w1088316410"
+ ],
+ "replaces_replicas": [
+  "w421852806",
+  "w8000162459"
+ ],
+ "blocks": [
+  {
+   "name": "museum: tan split-face block on a dark stone base, ribbon windows, roof terrace rail",
+   "poly": [
+    [
+     1927.55,
+     418.34
+    ],
+    [
+     1915.2,
+     409.04
+    ],
+    [
+     1919.43,
+     402.61
+    ],
+    [
+     1914.36,
+     398.72
+    ],
+    [
+     1909.11,
+     404.13
+    ],
+    [
+     1904.38,
+     407.18
+    ],
+    [
+     1900.32,
+     409.21
+    ],
+    [
+     1896.27,
+     410.9
+    ],
+    [
+     1893.6,
+     411.5
+    ],
+    [
+     1893.6,
+     416.0
+    ],
+    [
+     1893.6,
+     416.01
+    ],
+    [
+     1893.6,
+     416.02
+    ],
+    [
+     1893.6,
+     416.03
+    ],
+    [
+     1893.59,
+     416.04
+    ],
+    [
+     1893.59,
+     416.05
+    ],
+    [
+     1893.58,
+     416.06
+    ],
+    [
+     1893.58,
+     416.06
+    ],
+    [
+     1893.57,
+     416.07
+    ],
+    [
+     1893.56,
+     416.08
+    ],
+    [
+     1893.56,
+     416.08
+    ],
+    [
+     1893.55,
+     416.09
+    ],
+    [
+     1893.54,
+     416.09
+    ],
+    [
+     1893.53,
+     416.1
+    ],
+    [
+     1893.52,
+     416.1
+    ],
+    [
+     1893.51,
+     416.1
+    ],
+    [
+     1893.5,
+     416.1
+    ],
+    [
+     1885.5,
+     416.1
+    ],
+    [
+     1885.49,
+     416.1
+    ],
+    [
+     1885.48,
+     416.1
+    ],
+    [
+     1885.47,
+     416.1
+    ],
+    [
+     1885.46,
+     416.09
+    ],
+    [
+     1885.45,
+     416.09
+    ],
+    [
+     1885.44,
+     416.08
+    ],
+    [
+     1885.44,
+     416.08
+    ],
+    [
+     1885.43,
+     416.07
+    ],
+    [
+     1885.42,
+     416.06
+    ],
+    [
+     1885.42,
+     416.06
+    ],
+    [
+     1885.41,
+     416.05
+    ],
+    [
+     1885.41,
+     416.04
+    ],
+    [
+     1885.4,
+     416.03
+    ],
+    [
+     1885.4,
+     416.02
+    ],
+    [
+     1885.4,
+     416.01
+    ],
+    [
+     1885.4,
+     416.0
+    ],
+    [
+     1885.4,
+     415.3
+    ],
+    [
+     1874.85,
+     416.35
+    ],
+    [
+     1877.17,
+     439.81
+    ],
+    [
+     1890.86,
+     438.8
+    ],
+    [
+     1902.69,
+     448.94
+    ]
+   ],
+   "h": 4.6,
+   "floor": 4.6,
+   "wall": {
+    "tex": "concrete_block_wall",
+    "tint": [
+     1.0,
+     0.88,
+     0.7
+    ],
+    "size": 1.6
+   },
+   "base": {
+    "h": 0.9,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.4,
+      0.38,
+      0.36
+     ],
+     "size": 2.0
+    }
+   },
+   "windows": {
+    "style": "ribbon",
+    "bay": 2.4,
+    "v": [
+     0.38,
+     0.82
+    ]
+   },
+   "parapet": 1.0,
+   "cap": "#cfc3ac",
+   "roof": {
+    "type": "flat",
+    "rtu": 3,
+    "color": "#c9c6bf"
+   }
+  },
+  {
+   "name": "entrance tower: glazed arch, dark hipped metal roof",
+   "poly": [
+    [
+     1893.5,
+     409.0
+    ],
+    [
+     1893.5,
+     416.0
+    ],
+    [
+     1885.5,
+     416.0
+    ],
+    [
+     1885.5,
+     409.0
+    ]
+   ],
+   "h": 10.2,
+   "floor": 10.2,
+   "wall": {
+    "tex": "concrete_block_wall",
+    "tint": [
+     1.0,
+     0.88,
+     0.7
+    ],
+    "size": 1.6
+   },
+   "windows": {
+    "style": "curtain",
+    "bay": 1.2
+   },
+   "parapet": 0.0,
+   "roof": {
+    "type": "hip",
+    "rise": 2.0,
+    "axis": [
+     1,
+     0
+    ],
+    "color": "#2b2f33",
+    "metal": 0.6
+   }
+  }
+ ],
+ "ships": [
+  {
+   "name": "Col. James M. Schoonmaker",
+   "kind": "laker",
+   "outline": [
+    [
+     1866.26,
+     469.49
+    ],
+    [
+     1863.74,
+     461.92
+    ],
+    [
+     1856.78,
+     452.86
+    ],
+    [
+     1842.21,
+     443.22
+    ],
+    [
+     1797.75,
+     413.8
+    ],
+    [
+     1733.42,
+     371.23
+    ],
+    [
+     1725.24,
+     366.8
+    ],
+    [
+     1724.1,
+     366.17
+    ],
+    [
+     1715.35,
+     363.85
+    ],
+    [
+     1711.28,
+     364.82
+    ],
+    [
+     1711.28,
+     367.14
+    ],
+    [
+     1714.58,
+     374.33
+    ],
+    [
+     1723.12,
+     383.07
+    ],
+    [
+     1736.91,
+     393.56
+    ],
+    [
+     1841.4,
+     463.28
+    ],
+    [
+     1849.17,
+     467.55
+    ],
+    [
+     1855.97,
+     469.69
+    ],
+    [
+     1861.99,
+     470.46
+    ],
+    [
+     1866.26,
+     469.49
+    ]
+   ],
+   "bow": [
+    1712.0,
+    366.0
+   ],
+   "freeboard": 7.3,
+   "hull": "#5c1d17",
+   "deck": "#8a3a26",
+   "house": "#efeee8",
+   "stack": "#1c1c1c",
+   "band": "#b5352a"
+  },
+  {
+   "name": "tug Ohio",
+   "kind": "tug",
+   "outline": [
+    [
+     1861.63,
+     457.81
+    ],
+    [
+     1865.85,
+     464.94
+    ],
+    [
+     1883.7,
+     477.78
+    ],
+    [
+     1890.29,
+     479.25
+    ],
+    [
+     1889.58,
+     476.26
+    ],
+    [
+     1885.99,
+     471.12
+    ],
+    [
+     1866.09,
+     457.31
+    ],
+    [
+     1861.63,
+     457.81
+    ]
+   ],
+   "bow": [
+    1889.0,
+    478.0
+   ],
+   "freeboard": 1.6,
+   "hull": "#151515",
+   "deck": "#5a2a20",
+   "house": "#f0efe9",
+   "stack": "#c8a030",
+   "band": "#151515"
+  }
+ ]
+}

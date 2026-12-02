@@ -891,6 +891,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stadiums.py"
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "campus.py")).read())       # hand-built school campuses
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fields.py")).read())       # their diamonds, courts, practice fields
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "arena.py")).read())        # indoor arena bowls (The Glasshouse)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ships.py")).read())        # museum ships (Great Lakes museum)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ballpark.py")).read())     # hand-built ballparks
 for a_ in D["areas"]:
     tg = a_["tags"]
