@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Shores: limestone riprap revetments on Lake Erie and Maumee shores (shore.py); lake and river water turbid olive-brown with wind chop. New-machine setup notes (bpy 5.1).
 * Water test tightened (level or at lake level); stale water polygons are now replaced per cell. Session handoff note in the brief.
 * Row 2 studied. Lake Erie and ponds found from the hydro-flattened LiDAR and OSM coastlines (no more wall at the shore); roofs capped at 45 degrees; gutter grime only downtown.
 * Suburban houses with no county record get post-war looks (stoops, porticos, shutters, brick ranches) outside the city limits.

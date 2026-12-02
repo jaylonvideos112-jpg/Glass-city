@@ -843,11 +843,19 @@ MAT_GRASS = plain_mat("grass", "grass_ground", (0.55, 0.75, 0.4), 0.9, 0.0, 2.5)
 MAT_LOT = plain_mat("lot", "asphalt_04", (0.75, 0.75, 0.75), 0.9, 0.0, 3.0)
 MAT_PLAZA = plain_mat("plaza", "brushed_concrete", (0.95, 0.93, 0.9), 0.8, 0.0, 2.5)
 MAT_WATER = bpy.data.materials.new("maumee"); MAT_WATER.use_nodes = True
-wb = MAT_WATER.node_tree.nodes["Principled BSDF"]; wb.inputs["Base Color"].default_value = (0.03, 0.045, 0.035, 1)
-wb.inputs["Roughness"].default_value = 0.12
-wn = MAT_WATER.node_tree.nodes.new("ShaderNodeTexNoise"); wn.inputs["Scale"].default_value = 1.8; wn.inputs["Detail"].default_value = 8
-wbp = MAT_WATER.node_tree.nodes.new("ShaderNodeBump"); wbp.inputs["Strength"].default_value = 0.45
-MAT_WATER.node_tree.links.new(wn.outputs["Fac"], wbp.inputs["Height"]); MAT_WATER.node_tree.links.new(wbp.outputs["Normal"], wb.inputs["Normal"])
+# Lake Erie's western basin and the Maumee are silty: olive-brown seen from above, never a clear blue mirror
+# (OSIP aerial). Wind chop: long swells (~8 m) plus short ripples, so the sky reflection breaks up (2026-12-02).
+wb = MAT_WATER.node_tree.nodes["Principled BSDF"]; wb.inputs["Base Color"].default_value = (0.085, 0.075, 0.042, 1)
+wb.inputs["Roughness"].default_value = 0.05; wb.inputs["IOR"].default_value = 1.333
+_wN, _wL = MAT_WATER.node_tree.nodes, MAT_WATER.node_tree.links
+_wtc = _wN.new("ShaderNodeTexCoord")
+_wsw = _wN.new("ShaderNodeTexWave"); _wsw.wave_profile = "SIN"; _wsw.inputs["Scale"].default_value = 0.12
+_wsw.inputs["Distortion"].default_value = 14.0; _wsw.inputs["Detail"].default_value = 3.0; _wL.new(_wtc.outputs["Object"], _wsw.inputs["Vector"])
+wn = _wN.new("ShaderNodeTexNoise"); wn.inputs["Scale"].default_value = 1.6; wn.inputs["Detail"].default_value = 8; _wL.new(_wtc.outputs["Object"], wn.inputs["Vector"])
+_wb1 = _wN.new("ShaderNodeBump"); _wb1.inputs["Strength"].default_value = 0.35; _wb1.inputs["Distance"].default_value = 0.3
+_wL.new(_wsw.outputs["Fac"], _wb1.inputs["Height"])
+wbp = _wN.new("ShaderNodeBump"); wbp.inputs["Strength"].default_value = 0.25
+_wL.new(wn.outputs["Fac"], wbp.inputs["Height"]); _wL.new(_wb1.outputs["Normal"], wbp.inputs["Normal"]); _wL.new(wbp.outputs["Normal"], wb.inputs["Normal"])
 
 water_g = water.difference(roads)
 road_g2 = roads.difference(water)
@@ -857,6 +865,7 @@ plaza_g = plaza.intersection(area).difference(roads).difference(foot)
 park_g = parks.intersection(area).difference(roads).difference(foot).difference(side_u).difference(lot_g)
 rest = area.difference(roads).difference(foot).difference(water).difference(side_u).difference(lot_g).difference(plaza_g)
 drape("water", water_g, MAT_WATER, "ground", flat=WATER_Z)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "shore.py")).read())         # riprap on lake / river shores
 drape("roads", road_g2, MAT_ASPH, "ground", dz=0.0)
 drape("sidewalks", side_u, MAT_SIDE, "ground", dz=0.15)
 drape("lots", lot_g, MAT_LOT, "ground", dz=0.02)
@@ -980,7 +989,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "bridges.py")
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rails.py")).read())         # railways: ballast, ties, rails, crossings
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "countryside.py")).read())   # farms, ponds, barns, landfills ... outside the city limits
 NOGRASS_U = unary_union(NOGRASS) if NOGRASS else Polygon()
-rest = rest.difference(NOGRASS_U)
+rest = rest.difference(NOGRASS_U).difference(SHORE_BAND)
 drape("grass", rest, MAT_GRASS, "ground", dz=0.1)
 # bridges and overpasses not built by hand (bridges.py): a deck between the road heights at its ends, with fascia,
 # girders, parapets (jersey barriers on highways, parapet + rail on streets), lane paint, multi-column bents every
