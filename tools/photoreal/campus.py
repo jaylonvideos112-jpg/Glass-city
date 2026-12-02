@@ -371,14 +371,25 @@ def build_campus(C):
             B.add(mring, P4, [[0, 1, 2, 3]])
     for pt in C.get("porticos", []):                        # classical entrance porticos: white columns, entablature, pediment; {"x", "y", "dir" (out), "w", "depth", "h", "n"}
         nx_, ny_ = pt["dir"]; ux, uy = -ny_, nx_; w_, d_, hh_, n_ = pt.get("w", 12), pt.get("depth", 4), pt.get("h", 8), pt.get("n", 4)
-        zg = TZ(pt["x"] + nx_ * d_, pt["y"] + ny_ * d_); mw_ = plain_mat("cp_portico", "concrete_wall_008", (1.0, 0.98, 0.94), 0.7, 0.0, 1.5)
+        zg = TZ(pt["x"] + nx_ * d_, pt["y"] + ny_ * d_); mw_ = plain_mat("cp_portico", "white_stucco", (0.98, 0.97, 0.94), 0.6, 0.0, 2.0)
         for k in range(n_):
             t_ = -w_ / 2 + 0.6 + (w_ - 1.2) * k / max(1, n_ - 1); cx, cy = pt["x"] + ux * t_ + nx_ * (d_ - 0.6), pt["y"] + uy * t_ + ny_ * (d_ - 0.6)
-            _c_box(B, mw_, cx, cy, (ux, uy), 0.45, 0.45, zg - 0.3, zg + 0.5)
-            _cyl(mw_, cx, cy, 0.36, zg + 0.5, zg + hh_ - 0.9, 14)
+            cr_ = pt.get("col_r", 0.36)
+            _c_box(B, mw_, cx, cy, (ux, uy), cr_ * 1.25, cr_ * 1.25, zg - 0.3, zg + 0.5)                      # plinth
+            _cyl(mw_, cx, cy, cr_, zg + 0.5, zg + hh_ - 0.9, 20)
+            if pt.get("ionic"):                                                                            # Ionic capital: volute block + abacus
+                _c_box(B, mw_, cx, cy, (ux, uy), cr_ * 1.55, cr_ * 1.05, zg + hh_ - 1.25, zg + hh_ - 1.0)
+                _c_box(B, mw_, cx, cy, (ux, uy), cr_ * 1.3, cr_ * 1.3, zg + hh_ - 1.0, zg + hh_ - 0.9)
+                for sg in (-1, 1): _cyl(mw_, cx + ux * sg * cr_ * 1.45, cy + uy * sg * cr_ * 1.45, cr_ * 0.38, zg + hh_ - 1.35, zg + hh_ - 1.0, 10)
         mx, my = pt["x"] + nx_ * d_ / 2, pt["y"] + ny_ * d_ / 2
         _c_box(B, mw_, mx, my, (ux, uy), w_ / 2, d_ / 2, zg + hh_ - 0.9, zg + hh_)                       # entablature
         _c_box(B, mw_, mx, my, (ux, uy), w_ / 2, d_ / 2, zg - 0.3, zg + 0.25)                            # porch floor / steps
+        ST = pt.get("stairs")                                 # a grand staircase down from the porch: {"n", "rise", "tread", "w"}
+        if ST:
+            for k in range(1, ST.get("n", 8) + 1):
+                ztop = zg + 0.25 - k * ST.get("rise", 0.16); dd = d_ + k * ST.get("tread", 0.36)
+                sx_, sy_ = pt["x"] + nx_ * (dd - ST.get("tread", 0.36) / 2), pt["y"] + ny_ * (dd - ST.get("tread", 0.36) / 2)
+                _c_box(B, mw_, sx_, sy_, (ux, uy), ST.get("w", w_) / 2, ST.get("tread", 0.36) / 2 + 0.01, ztop - 0.6, ztop)
         fx, fy = pt["x"] + nx_ * d_, pt["y"] + ny_ * d_; rp = pt.get("rise", w_ * 0.2)
         for sx_, sy_, sg in ((fx, fy, 1), (pt["x"], pt["y"], -1)):
             P3 = [(sx_ - ux * w_ / 2, sy_ - uy * w_ / 2, zg + hh_), (sx_ + ux * w_ / 2, sy_ + uy * w_ / 2, zg + hh_), (sx_, sy_, zg + hh_ + rp)]

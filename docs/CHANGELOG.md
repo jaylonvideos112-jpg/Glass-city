@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* The art museum (Toledo Museum of Art), Glass Pavilion and Center for the Visual Arts built by hand, first pass; campus porticos gained Ionic capitals, column radius and grand stairs.
 * The Glasshouse finished for now: concourse stands and restrooms, suite interiors, team banners.
 * The Glasshouse crowd: about 5,000 seated fans instanced from the twelve Schoolyard townspeople in their sit pose.
 * The Glasshouse: NBA-size video board with top ring and underbelly screens, finished tunnel portals, centre logo facing the TV side.
