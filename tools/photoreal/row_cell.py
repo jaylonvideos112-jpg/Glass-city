@@ -182,7 +182,7 @@ elif bad.mean() > 0.97 and not D["buildings"]:
 WP = os.path.join(GCW, "lidar", "water.pkl"); W_ = pickle.load(open(WP, "rb"))
 cellbox = box(X0, Y0, X1, Y1)
 W_ = [g for g in W_ if not cellbox.contains(g.representative_point())] + [g.intersection(cellbox.buffer(20)) for g in wpolys if not g.intersection(cellbox.buffer(20)).is_empty]
-pickle.dump(W_, open(WP, "wb"))
+pickle.dump(W_, open(WP + ".tmp", "wb")); os.replace(WP + ".tmp", WP)
 WATER = unary_union(wpolys) if wpolys else Polygon()
 log("water polys", len(wpolys))
 
@@ -348,7 +348,7 @@ for i, j in peaks:
     trees.append([round(x, 1), round(y, 1), round(min(h, 32.0), 1), round(d, 1)])
 TJ = os.path.join(GCW, "lidar", "trees.json"); TT = json.load(open(TJ))["trees"]
 TT = [t for t in TT if not (X0 <= t[0] < X1 and Y0 <= t[1] < Y1)] + trees
-json.dump({"trees": TT}, open(TJ, "w"))
+json.dump({"trees": TT}, open(TJ + ".tmp", "w")); os.replace(TJ + ".tmp", TJ)   # atomic: a preview may be reading it
 log("trees", len(trees))
 
 # ---------------------------------------------------------------- 9: pools in the aerial

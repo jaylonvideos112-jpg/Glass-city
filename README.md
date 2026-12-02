@@ -959,7 +959,7 @@ People: MakeHuman / MPFB2 assets (CC0) · Motion capture: CMU Graphics Lab · Fa
 
 ### Terrain
 - **BLOOK needs a wall:** `facade_for` only trusts a building look with a `wall` or `cls`; a roof colour alone (row_cell.py) must not pick the painted-wall facade (no windows).
-- **Previews while a study runs:** the builder reads lidar/trees.json, which the study rewrites; a preview can hit a half-written file (JSONDecodeError). Re-run it.
+- **Previews while a study runs:** the builder reads lidar/trees.json and water.pkl, which the study rewrites; row_cell.py now writes both atomically (tmp + os.replace), so a preview no longer hits a half-written file.
 - **Decals on roads:** the road drape is 16 m triangles, so anything placed at `TZ(x, y) + dz` floats or sinks on curved ground (a 3 m utility patch read as a black slab). Use `road_z(x, y)` (ray cast onto the roads mesh) for road decals.
 - **Shores are not lawns (2026-12-02):** the LiDAR ground runs smoothly into the hydro-flattened lake, so a plain drape gives grass slopes into the water. Real Toledo shores are riprap or seawall; shore.py armours big water. Keep stones on the terrain (`TZ` on land, a shallow shelf in the water), not on an interpolated slope, or they sink into the bank.
 - **Units:** the DEM is uint16 cm above 150 m on a 4 m grid in 500 m tiles (`lidar/dem/<cx>_<cy>.npz`, 125×125, row 0 = north). Game datum = 176 m; water = 174.4 m (game y −1.6).
