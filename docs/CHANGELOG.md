@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Residential gutters: mostly leaves, about one piece per 2 m (it read as a dotted line of cups); dense gutter trash stays downtown. Worn lawn patches are dark soil (the pale tan read as snow from the air). Landfills (Hoffman Road) get a rough olive meadow cap with raw-soil patches instead of mown lawn.
 * Curbside parking on arterials only where buildings front the street (no cars along wooded stretches). lidar_hag.py re-fetches LiDAR tiles cut off mid-download. Rows 1-3 re-studied with the new water test; rows 4-30 under way.
 * Non-house buildings in the row cells were blank grey boxes (row_cell's roof-only aerial look sent them down the county-photo wall path as flat paint): they now get brick / block walls with windows. Apartments, condos and offices outside the core with a pitched LiDAR roof get a shingled hip roof (60 in the Sylvania cell).
 * Road patches, manholes and drains are laid on the road mesh (road_z ray cast) instead of the raw terrain: no more floating dark slabs. Riprap only on developed shores (houses or roads within ~60 m); wooded islands stay natural.

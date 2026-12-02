@@ -1019,6 +1019,12 @@ SP.done("sports", "ground")
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "bridges.py")).read())       # hand-built bridges (Skyway ...)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rails.py")).read())         # railways: ballast, ties, rails, crossings
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "countryside.py")).read())   # farms, ponds, barns, landfills ... outside the city limits
+# landfills (OSM landuse=landfill, e.g. Hoffman Road in the city): rough meadow cap on the LiDAR mounds, no mown lawn
+_lf = unary_union([Polygon(a["ring"]).buffer(0) for a in D["areas"] if a["tags"].get("landuse") == "landfill"] or [Polygon()])
+_lf = _lf.intersection(rest).difference(roads.buffer(1.5))
+if not _lf.is_empty:
+    MAT_LANDFILL = plain_mat("landfill_cap", "grass_ground", (0.36, 0.52, 0.24), 0.95, 0.0, 4.0)
+    drape("landfill", _lf, MAT_LANDFILL, "ground", dz=0.1); NOGRASS.append(_lf)
 NOGRASS_U = unary_union(NOGRASS) if NOGRASS else Polygon()
 rest = rest.difference(NOGRASS_U).difference(SHORE_BAND)
 drape("grass", rest, MAT_GRASS, "ground", dz=0.1)
@@ -1544,7 +1550,9 @@ for mm, s, a, t in ((MAT_ASPH, 0.7, 0.85, (0.015, 0.015, 0.015)), (MAT_SIDE, 1.0
     dirt(mm, s, 0.55, 0.66, a, t)                                                    # oil, gum, stains
 dirt(MAT_PAINT_W, 0.9, 0.4, 0.7, 0.75, (0.12, 0.12, 0.11)); dirt(MAT_PAINT_Y, 0.9, 0.45, 0.7, 0.6, (0.12, 0.11, 0.09))
 for mm in list(HTRIM.values()) + list(HROOF.values()): dirt(mm, 1.5, 0.5, 0.7, 0.4, (0.16, 0.14, 0.12))
-dirt(MAT_GRASS, 0.09, 0.55, 0.68, 0.55, (0.3, 0.26, 0.15))                              # worn patches
+dirt(MAT_GRASS, 0.09, 0.57, 0.7, 0.45, (0.16, 0.13, 0.08))                             # worn patches (bare soil; the paler
+# tan read as snow from the air, 2026-12-02)
+if not _lf.is_empty: dirt(MAT_LANDFILL, 0.02, 0.6, 0.75, 0.8, (0.14, 0.12, 0.08))   # landfill: raw soil where the cap is thin
 dirt(MAT_SIDE, 0.3, 0.35, 0.6, 0.5, (0.42, 0.4, 0.36))
 if "MAT_BCON" in globals():                                                        # photoreal bridges: streaked, weathered
     for mm in (MAT_BCON, MAT_BPIER):
@@ -1696,16 +1704,17 @@ for pgk in polys(side_u.intersection(NEAR_G)):
             for t in tris(qq): SB.add(LM["stain"], [(x, y, TZ(x, y) + 0.168) for x, y in t], [[0, 1, 2]])
 SB.done("sidewalk_grime", "ground")
 # gutters: leaves, butts, cups, cans pushed against the curb, plus a dark wet grime strip
-GB = MB()
+GB = MB(); CORE_NEAR = prep(CORE_T.buffer(900))
 for pgk in polys(roads.intersection(NEAR_G)):
     for ring in [pgk.exterior] + list(pgk.interiors):
         Lr = ring.length; d = 0.0
-        while d < Lr:
-            d += rng.expovariate(1 / 0.3)
-            q = ring.interpolate(d % Lr)
+        core_ = CORE_NEAR.contains(ring.interpolate(0))       # dense gutter trash downtown; residential gutters are mostly
+        while d < Lr:                                         # leaves with an odd cup or wrapper (it read as a dotted line)
+            d += rng.expovariate(1 / (0.3 if core_ else 2.2))
+            q = ring.interpolate(d % Lr); core_ = CORE_NEAR.contains(q)
             ox, oy = rng.uniform(-0.3, 0.3), rng.uniform(-0.3, 0.3)
             if not ROADS_P.contains(Point(q.x + ox, q.y + oy)): continue
-            litter(q.x + ox, q.y + oy, TZ(q.x, q.y) + 0.033, rng.choices(["leaf", "butt", "paper", "cup", "can", "wrapper", "bottle"], [40, 20, 10, 6, 6, 12, 3])[0]); nlit += 1
+            litter(q.x + ox, q.y + oy, TZ(q.x, q.y) + 0.033, rng.choices(["leaf", "butt", "paper", "cup", "can", "wrapper", "bottle"], [40, 20, 10, 6, 6, 12, 3] if core_ else [75, 8, 4, 2, 2, 6, 1])[0]); nlit += 1
         strip_ = ring.buffer(0.45, cap_style="flat").intersection(pgk)
         for q in polys(strip_):
             if not CORE_T.buffer(900).contains(q.centroid): continue     # grime only in and around downtown (it read as a black band on residential streets)
