@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Hungarian Club and Birmingham Branch Library by hand.
 * Birmingham (East Toledo) landmarks by hand: St. Stephen, Calvin UCC, Eagle Academy.
 * The Glasshouse: thicker rims, hooks, braces, net cords and knots.
 * The Glasshouse rims to NBA spec (breakaway housing, braces, hooks) and real corded NBA-pattern nets with knots.

@@ -1,0 +1,239 @@
+{
+ "key": "birmingham2",
+ "name": "Birmingham: the Hungarian Club (1914), 224 Paine Ave, and the Birmingham Branch Library (1925), 2206 Genesee St",
+ "game_name": "[HUNGARIAN CLUB / BIRMINGHAM LIBRARY]",
+ "_research": "From the photo-matched replica notes: the Hungarian Club has a dark brown brick two-storey front with a white three-arched loggia on columns over the doors and cream block accents, a long one-storey brick hall behind (6.1 m in the 2016 LiDAR); the painted heritage panels are left off. The library is Georgian Revival: red brick, a white classical entrance (fanlight, pilasters, pediment) centred in a long front of tall many-paned windows, side-gabled slate roof, end chimney (7.3 m LiDAR). Fronts are the walls facing Paine Ave and Genesee St. Game names pending.",
+ "centre": [
+  3440,
+  1100
+ ],
+ "replaces_buildings": [
+  "w470079017",
+  "w188693706"
+ ],
+ "replaces_replicas": [
+  "w8000128752",
+  "w8000128753"
+ ],
+ "blocks": [
+  {
+   "name": "Hungarian Club: dark brown brick, cream accents",
+   "poly": [
+    [
+     3420.94,
+     1061.83
+    ],
+    [
+     3443.83,
+     1086.42
+    ],
+    [
+     3450.21,
+     1080.48
+    ],
+    [
+     3427.32,
+     1055.9
+    ]
+   ],
+   "h": 6.3,
+   "floor": 3.15,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.5,
+     0.34,
+     0.27
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.0,
+    "u": [
+     0.3,
+     0.7
+    ],
+    "v": [
+     0.3,
+     0.8
+    ]
+   },
+   "parapet": 0.8,
+   "cap": "#e0d6c0",
+   "bands": [
+    3.2
+   ],
+   "band_tint": [
+    0.93,
+    0.88,
+    0.76
+   ],
+   "roof": {
+    "type": "flat",
+    "rtu": 1,
+    "color": "#5d5955"
+   }
+  },
+  {
+   "name": "Birmingham Library: red brick Georgian Revival, side-gabled slate roof",
+   "poly": [
+    [
+     3447.42,
+     1132.83
+    ],
+    [
+     3449.33,
+     1131.05
+    ],
+    [
+     3446.48,
+     1127.99
+    ],
+    [
+     3444.7,
+     1129.65
+    ],
+    [
+     3440.91,
+     1125.58
+    ],
+    [
+     3427.63,
+     1137.96
+    ],
+    [
+     3436.19,
+     1147.15
+    ],
+    [
+     3433.35,
+     1149.81
+    ],
+    [
+     3438.88,
+     1155.74
+    ],
+    [
+     3441.34,
+     1153.45
+    ],
+    [
+     3443.11,
+     1155.36
+    ],
+    [
+     3459.78,
+     1139.83
+    ],
+    [
+     3453.38,
+     1132.97
+    ],
+    [
+     3450.26,
+     1135.88
+    ]
+   ],
+   "h": 5.6,
+   "floor": 5.6,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.85,
+     0.55,
+     0.45
+    ],
+    "size": 2.0
+   },
+   "base": {
+    "h": 0.8,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.9,
+      0.86,
+      0.78
+     ],
+     "size": 2.0
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 2.6,
+    "u": [
+     0.25,
+     0.75
+    ],
+    "v": [
+     0.15,
+     0.85
+    ]
+   },
+   "parapet": 0.0,
+   "roof": {
+    "type": "gable",
+    "rise": 2.6,
+    "axis": [
+     0.682,
+     0.731
+    ],
+    "color": "#4b4f55"
+   }
+  }
+ ],
+ "porticos": [
+  {
+   "x": 3447.02,
+   "y": 1083.45,
+   "dir": [
+    0.681,
+    0.732
+   ],
+   "w": 6.5,
+   "depth": 2.2,
+   "h": 5.2,
+   "n": 4,
+   "rise": 0.0,
+   "col_r": 0.22
+  },
+  {
+   "x": 3436.11,
+   "y": 1152.78,
+   "dir": [
+    -0.731,
+    0.682
+   ],
+   "w": 3.6,
+   "depth": 0.8,
+   "h": 4.6,
+   "n": 2,
+   "rise": 1.0,
+   "col_r": 0.2
+  }
+ ],
+ "entrances": [
+  {
+   "x": 3447.02,
+   "y": 1083.45,
+   "dir": [
+    0.681,
+    0.732
+   ],
+   "w": 3.0,
+   "h": 2.6,
+   "canopy": 0
+  },
+  {
+   "x": 3436.11,
+   "y": 1152.78,
+   "dir": [
+    -0.731,
+    0.682
+   ],
+   "w": 1.8,
+   "h": 2.8,
+   "canopy": 0
+  }
+ ]
+}
