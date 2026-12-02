@@ -1,0 +1,205 @@
+{
+ "key": "dt_west",
+ "name": "Upton / 14th St: The Toledo Club (1915), Jefferson Center (old Central Post Office, 1911) and the Hillcrest (1929)",
+ "game_name": "[CLUB / OLD POST OFFICE / HILLCREST]",
+ "_research": "Replica notes. Toledo Club: Georgian Revival, rusticated limestone ground floor, red brick above with limestone quoins, tall round-arched piano-nobile windows, a bowed front bay, balustraded limestone cornice. Jefferson Center: Beaux-Arts limestone federal building, rusticated base, round-arched and square windows between giant pilasters, balustraded attic, copper hipped roof behind. Hillcrest: eleven storeys of tan brick on a two-storey limestone base with storefronts, top-floor arched windows, terracotta belt, deep cornice; its rooftop name sign is left off (parody name pending). Tiers from the 2016 LiDAR; window rhythm estimated; game names pending.",
+ "replicas": [
+  "w8000113836",
+  "w192168897",
+  "w233915317"
+ ],
+ "buildings": [
+  {
+   "id": "w430269736",
+   "style": {
+    "wall": {
+     "tex": "red_brick_03",
+     "tint": [
+      0.74,
+      0.4,
+      0.32
+     ],
+     "size": 2.0
+    },
+    "base": {
+     "h": 4.5,
+     "wall": {
+      "tex": "large_sandstone_blocks",
+      "tint": [
+       0.92,
+       0.88,
+       0.8
+      ],
+      "size": 2.0
+     }
+    },
+    "arcade": {
+     "w": 1.8,
+     "h": 3.6,
+     "spacing": 3.6,
+     "minlen": 10,
+     "z": 5.0
+    },
+    "windows": {
+     "style": "punched",
+     "bay": 3.6,
+     "u": [
+      0.35,
+      0.65
+     ],
+     "v": [
+      0.3,
+      0.8
+     ]
+    },
+    "floor": 4.4,
+    "parapet": 1.2,
+    "cap": "#e4dccb",
+    "bands": [
+     4.5,
+     -1.4
+    ],
+    "band_tint": [
+     0.94,
+     0.9,
+     0.82
+    ],
+    "roof": {
+     "type": "flat",
+     "rtu": 2,
+     "color": "#5d5955"
+    }
+   }
+  },
+  {
+   "id": "w192168897",
+   "style": {
+    "wall": {
+     "tex": "white_sandstone_bricks",
+     "tint": [
+      0.92,
+      0.9,
+      0.84
+     ],
+     "size": 3.0
+    },
+    "base": {
+     "h": 5.0,
+     "wall": {
+      "tex": "large_sandstone_blocks",
+      "tint": [
+       0.88,
+       0.86,
+       0.8
+      ],
+      "size": 2.0
+     }
+    },
+    "arcade": {
+     "w": 2.4,
+     "h": 4.0,
+     "spacing": 4.8,
+     "minlen": 15,
+     "z": 0.6
+    },
+    "windows": {
+     "style": "punched",
+     "bay": 3.6,
+     "u": [
+      0.3,
+      0.7
+     ],
+     "v": [
+      0.25,
+      0.85
+     ]
+    },
+    "floor": 5.5,
+    "parapet": 1.6,
+    "cap": "#dcd6c8",
+    "bands": [
+     5.0,
+     -2.4
+    ],
+    "band_tint": [
+     0.95,
+     0.93,
+     0.88
+    ],
+    "roof": {
+     "type": "flat",
+     "rtu": 2,
+     "color": "#5d5955"
+    }
+   },
+   "crown": {
+    "roof": {
+     "type": "hipgrid",
+     "rise": 3.0,
+     "pitch": 0.7,
+     "overhang": 0.2,
+     "cell": 0.6,
+     "color": "#5f8f7c",
+     "metal": 0.5
+    }
+   }
+  },
+  {
+   "id": "w233915317",
+   "style": {
+    "wall": {
+     "tex": "yellow_brick",
+     "tint": [
+      0.95,
+      0.8,
+      0.6
+     ],
+     "size": 2.0
+    },
+    "base": {
+     "h": 8.0,
+     "wall": {
+      "tex": "large_sandstone_blocks",
+      "tint": [
+       0.9,
+       0.86,
+       0.78
+      ],
+      "size": 2.0
+     }
+    },
+    "windows": {
+     "style": "punched",
+     "bay": 2.0,
+     "u": [
+      0.3,
+      0.7
+     ],
+     "v": [
+      0.25,
+      0.8
+     ],
+     "gf": 4.5,
+     "shop": true
+    },
+    "floor": 3.0,
+    "parapet": 1.4,
+    "cap": "#c8b08a",
+    "bands": [
+     8.0,
+     -3.0
+    ],
+    "band_tint": [
+     0.9,
+     0.82,
+     0.68
+    ],
+    "roof": {
+     "type": "flat",
+     "rtu": 2,
+     "color": "#5d5955"
+    }
+   }
+  }
+ ]
+}

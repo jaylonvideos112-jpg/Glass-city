@@ -5,7 +5,7 @@ plate shrinks by more than 8 % (setbacks, a crown, a penthouse). Each block rise
 (the lower, wider tiers wrap round it), so the campus builder makes clean stepped massing.
 usage: python3 tools/photoreal/tower_campus.py OSM.json HAG_DIR SPEC.json OUT_campus.json
 SPEC: {"key", "name", "game_name", "_research", "buildings": [{"id", "style": {block keys for campus.py: wall, base,
-       windows, floor, parapet, cap, bands, roof...}, "crown": {style for the top tier, optional}, "band": 3.0,
+       windows, floor, parapet, cap, bands, roof...}, "crown": {style for the top tier, optional}, "band": 3.0, "max_h" (drop tiers above), "crown_max",
        "min_area": 30}], other campus keys (signs, entrances, porticos ...) passed through}"""
 import sys, json
 import numpy as np, cv2
@@ -65,6 +65,7 @@ def main():
     for spec in S["buildings"]:
         b = B[spec["id"]]; pg = Polygon(b["ring"]).buffer(0)
         T, top = tiers(pg, hag, x0, y0, cell, spec.get("band", 3.0), spec.get("min_area", 30.0))
+        if spec.get("max_h"): T = [(g, min(h, spec["max_h"])) for g, h in T if h <= spec["max_h"] + spec.get("band", 3.0)] or T[:1]   # "max_h": drop tiers above (a demolished tower still in the 2016 LiDAR)
         print(spec["id"], b["tags"].get("name"), "top", round(top, 1), "tiers", [(round(g.area), round(h, 1)) for g, h in T])
         for k, (g, h) in enumerate(T):
             if k > 0: g = g.intersection(pg.buffer(-0.2 * k, join_style=2))     # upper tiers sit just inside: no coplanar walls

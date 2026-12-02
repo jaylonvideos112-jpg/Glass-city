@@ -1,0 +1,78 @@
+{
+ "key": "neukom",
+ "name": "Albert Neukom House (1879, NRHP)",
+ "game_name": "[NEUKOM HOUSE]",
+ "_research": "Replica notes: two-and-a-half storey Italianate house in sandstone ashlar, tall round-headed windows with hood moulds, small columned porch, bracketed cornice, low dark hipped roof with a front gable. OSM has no footprint here; the outline (17 x 10 m, turned 45 degrees) is traced from the aerial and LiDAR at the replica anchor. Game name pending.",
+ "centre": [
+  -289.6,
+  -1308.0
+ ],
+ "replaces_buildings": [],
+ "replaces_replicas": [
+  "w8000051584"
+ ],
+ "blocks": [
+  {
+   "name": "sandstone Italianate house, low hipped roof",
+   "poly": [
+    [
+     -299.29,
+     -1305.67
+    ],
+    [
+     -287.27,
+     -1317.69
+    ],
+    [
+     -279.91,
+     -1310.33
+    ],
+    [
+     -291.93,
+     -1298.31
+    ]
+   ],
+   "h": 8.0,
+   "floor": 4.0,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     0.82,
+     0.7,
+     0.54
+    ],
+    "size": 1.4
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 2.4,
+    "u": [
+     0.34,
+     0.66
+    ],
+    "v": [
+     0.18,
+     0.86
+    ]
+   },
+   "parapet": 0.0,
+   "bands": [
+    4.0,
+    -0.3
+   ],
+   "band_tint": [
+    0.7,
+    0.6,
+    0.48
+   ],
+   "roof": {
+    "type": "hipgrid",
+    "rise": 2.4,
+    "pitch": 0.6,
+    "overhang": 0.6,
+    "cell": 0.4,
+    "color": "#3d3f43"
+   }
+  }
+ ]
+}

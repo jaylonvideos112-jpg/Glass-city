@@ -1,0 +1,58 @@
+{
+ "key": "imagination",
+ "name": "Imagination Station science center, 1 Discovery Way",
+ "game_name": "[SCIENCE CENTER]",
+ "_research": "Replica notes: the former COSI building re-skinned in 2022, perforated silver metal screen panels over the upper level, dark grey brick and floor-to-ceiling glass at street level. OSM w189303388, LiDAR 9-17 m. The diagonal perforation pattern is approximated by the metal sheet texture. Game name pending.",
+ "replicas": [
+  "w189303388"
+ ],
+ "buildings": [
+  {
+   "id": "w189303388",
+   "band": 4.0,
+   "min_area": 60,
+   "style": {
+    "wall": {
+     "tex": "exterior_wall_cladding",
+     "tint": [
+      0.86,
+      0.88,
+      0.92
+     ],
+     "size": 1.0
+    },
+    "windows": {
+     "style": "punched",
+     "bay": 5.0,
+     "u": [
+      0.47,
+      0.53
+     ],
+     "v": [
+      0.47,
+      0.53
+     ],
+     "gf": 5.0,
+     "shop": true
+    },
+    "floor": 6.0,
+    "parapet": 0.4,
+    "cap": "#9aa0a6",
+    "bands": [
+     5.0
+    ],
+    "band_tint": [
+     0.3,
+     0.31,
+     0.33
+    ],
+    "roof": {
+     "type": "flat",
+     "rtu": 3,
+     "color": "#5d5955"
+    },
+    "joints": 1.5
+   }
+  }
+ ]
+}

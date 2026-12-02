@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Downtown by hand: Glass City Center, Park Inn, Imagination Station, Toledo Club, Jefferson Center, Hillcrest, Landers, Oliver House, Owens Corning HQ, St. Patrick, Neukom House.
 * Downtown by hand: Pythian Castle, Burt's, Ontario Building, Broer-Freeman, Main Library, YMCA, Hylant, LaSalle, Blade, federal courthouse, Berdan, Standart Lofts, Overmyer.
 * Secor, Riverview, Gendron and Wright houses by hand; hipgrid roofs drawn as clean planar facets.
 * Fire Station 13, Packo's and the Front St row, Holy Rosary, Martin Luther Lutheran, New Life Tabernacle, the Sports Center and the Early Childhood Center by hand.

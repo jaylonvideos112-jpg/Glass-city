@@ -1,0 +1,95 @@
+{
+ "key": "owenscorning",
+ "name": "Owens Corning World Headquarters (1996, Cesar Pelli), 1 Owens Corning Pkwy",
+ "game_name": "[GLASS FIBER HQ]",
+ "_research": "Replica notes: low riverfront campus, three storeys of white precast with long horizontal ribbon windows on a curving plan, rooftop mechanical pavilions, a purple glass cylinder stair tower and the pink-red cone. The cone is placed at the LiDAR peak (20.5 m at 189, -737); the purple cylinder's spot is not clear in the aerial and is left out for now. Tiers from the 2016 LiDAR. No logo or name copied; game name pending.",
+ "replicas": [
+  "r4726969"
+ ],
+ "extra_blocks": [
+  {
+   "name": "pink-red cone",
+   "circle": [
+    189.0,
+    -737.0,
+    4.2
+   ],
+   "h": 2.0,
+   "floor": 2.0,
+   "wall": {
+    "tex": "white_stucco",
+    "tint": [
+     0.86,
+     0.36,
+     0.32
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "parapet": 0.0,
+   "roof": {
+    "type": "hipgrid",
+    "rise": 18.5,
+    "pitch": 4.4,
+    "overhang": 0.0,
+    "cell": 0.25,
+    "color": "#c8463c"
+   }
+  }
+ ],
+ "buildings": [
+  {
+   "id": "r4726969_0",
+   "band": 3.0,
+   "min_area": 40,
+   "style": {
+    "wall": {
+     "tex": "concrete_wall_008",
+     "tint": [
+      0.95,
+      0.95,
+      0.93
+     ],
+     "size": 2.5
+    },
+    "joints": 3.0,
+    "windows": {
+     "style": "ribbon",
+     "bay": 3.0,
+     "u": [
+      0.02,
+      0.98
+     ],
+     "v": [
+      0.35,
+      0.75
+     ]
+    },
+    "floor": 4.2,
+    "parapet": 0.8,
+    "cap": "#ecece8",
+    "roof": {
+     "type": "flat",
+     "rtu": 2,
+     "color": "#5d5955"
+    }
+   },
+   "crown": {
+    "wall": {
+     "tex": "exterior_wall_cladding",
+     "tint": [
+      0.78,
+      0.8,
+      0.82
+     ],
+     "size": 1.5
+    },
+    "windows": {
+     "style": "none"
+    }
+   }
+  }
+ ]
+}

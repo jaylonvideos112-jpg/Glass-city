@@ -1,0 +1,108 @@
+{
+ "key": "dt_seagate",
+ "name": "Glass City Center (former SeaGate Convention Centre) and the Park Inn hotel tower (former Toledo Hilton)",
+ "game_name": "[CONVENTION CENTER / HOTEL]",
+ "_research": "Replica notes. Convention centre: big tan precast box with scored panel joints, a glazed ground-floor band with loading doors and entrances, glass-walled pre-function bridges. The 2016 LiDAR still holds the Hotel SeaGate tower, demolished since, so tiers above 22 m are dropped (max_h). Park Inn: 1980s tan precast hotel slab on a low podium, tight grid of punched windows, plain corners, mechanical penthouse levels. Game names pending.",
+ "replicas": [
+  "w599481318",
+  "w8000119852"
+ ],
+ "buildings": [
+  {
+   "id": "w599481318",
+   "max_h": 22.0,
+   "band": 4.0,
+   "min_area": 80,
+   "style": {
+    "wall": {
+     "tex": "concrete_wall_008",
+     "tint": [
+      0.86,
+      0.78,
+      0.64
+     ],
+     "size": 2.5
+    },
+    "joints": 3.0,
+    "windows": {
+     "style": "punched",
+     "bay": 6.0,
+     "u": [
+      0.45,
+      0.55
+     ],
+     "v": [
+      0.45,
+      0.55
+     ],
+     "gf": 5.0,
+     "shop": true
+    },
+    "floor": 6.0,
+    "parapet": 1.0,
+    "cap": "#cbbfa8",
+    "bands": [
+     5.0
+    ],
+    "band_tint": [
+     0.8,
+     0.74,
+     0.62
+    ],
+    "roof": {
+     "type": "flat",
+     "rtu": 3,
+     "color": "#6a6763"
+    }
+   }
+  },
+  {
+   "id": "w604392958",
+   "style": {
+    "wall": {
+     "tex": "concrete_wall_008",
+     "tint": [
+      0.86,
+      0.78,
+      0.64
+     ],
+     "size": 2.5
+    },
+    "windows": {
+     "style": "punched",
+     "bay": 1.8,
+     "u": [
+      0.25,
+      0.75
+     ],
+     "v": [
+      0.3,
+      0.75
+     ]
+    },
+    "floor": 3.0,
+    "parapet": 0.8,
+    "cap": "#cbbfa8",
+    "roof": {
+     "type": "flat",
+     "rtu": 3,
+     "color": "#6a6763"
+    }
+   },
+   "crown": {
+    "wall": {
+     "tex": "concrete_wall_008",
+     "tint": [
+      0.78,
+      0.72,
+      0.6
+     ],
+     "size": 2.5
+    },
+    "windows": {
+     "style": "none"
+    }
+   }
+  }
+ ]
+}

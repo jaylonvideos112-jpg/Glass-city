@@ -1,0 +1,52 @@
+{
+ "key": "oliverhouse",
+ "name": "Oliver House (1859, NRHP), 27 Broadway",
+ "game_name": "[OLIVER HOUSE]",
+ "_research": "Replica notes: Greek Revival hotel by Isaiah Rogers, three to four storeys of red brick with tall 6-over-6 windows and stone sills, a white entablature cornice running round the curved corner, low flat roof; brewpub at grade (no real signs). OSM relation r6398962; tiers from the 2016 LiDAR. Game name pending.",
+ "replicas": [
+  "w8000145707"
+ ],
+ "buildings": [
+  {
+   "id": "r6398962_0",
+   "style": {
+    "wall": {
+     "tex": "red_brick_03",
+     "tint": [
+      0.74,
+      0.42,
+      0.32
+     ],
+     "size": 2.0
+    },
+    "windows": {
+     "style": "punched",
+     "bay": 2.6,
+     "u": [
+      0.32,
+      0.68
+     ],
+     "v": [
+      0.2,
+      0.85
+     ],
+     "gf": 4.0,
+     "shop": true
+    },
+    "floor": 3.8,
+    "parapet": 1.2,
+    "cap": "#f2f0ea",
+    "band_tint": [
+     0.98,
+     0.97,
+     0.94
+    ],
+    "roof": {
+     "type": "flat",
+     "rtu": 2,
+     "color": "#5d5955"
+    }
+   }
+  }
+ ]
+}
