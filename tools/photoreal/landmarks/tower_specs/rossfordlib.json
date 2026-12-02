@@ -1,0 +1,55 @@
+{
+ "key": "rossfordlib",
+ "name": "Rossford Public Library, 720 Dixie Hwy",
+ "game_name": "[SILICA SPRINGS LIBRARY]",
+ "_research": "Replica notes: single-storey red brick library with a white metal fascia and flat roof, glazed entrance under a deep flat canopy, a clerestory glass band, and a round drum reading room with tall windows. Rossford is Silica Springs in the game (Jay's name), so the working name follows; massing from the 2016 LiDAR (trees dropped by min_area).",
+ "replicas": [
+  "w637393360"
+ ],
+ "buildings": [
+  {
+   "id": "w637393360",
+   "band": 2.5,
+   "min_area": 60,
+   "style": {
+    "wall": {
+     "tex": "red_brick_03",
+     "tint": [
+      0.72,
+      0.4,
+      0.32
+     ],
+     "size": 2.0
+    },
+    "windows": {
+     "style": "punched",
+     "bay": 3.0,
+     "u": [
+      0.2,
+      0.8
+     ],
+     "v": [
+      0.2,
+      0.82
+     ]
+    },
+    "floor": 4.6,
+    "parapet": 1.0,
+    "cap": "#f0f0ee",
+    "bands": [
+     -1.0
+    ],
+    "band_tint": [
+     0.98,
+     0.98,
+     0.97
+    ],
+    "roof": {
+     "type": "flat",
+     "rtu": 3,
+     "color": "#6a6763"
+    }
+   }
+  }
+ ]
+}

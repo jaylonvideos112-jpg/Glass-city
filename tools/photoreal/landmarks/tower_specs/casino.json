@@ -1,0 +1,49 @@
+{
+ "key": "casino",
+ "name": "Hollywood Casino Toledo (2012), 1968 Miami St",
+ "game_name": "[CASINO]",
+ "_research": "Replica notes: Art-Deco-themed casino box in cream EIFS with tan stripes, stepped Deco pylons with vertical fins at the corners and entrance, a glazed entry pavilion under a big canopy, mostly windowless. Massing from the 2016 LiDAR tiers (pylons to 25 m). No real name or brand; game name pending.",
+ "replicas": [
+  "w186945385"
+ ],
+ "buildings": [
+  {
+   "id": "w186945385",
+   "band": 7.0,
+   "min_area": 250,
+   "style": {
+    "wall": {
+     "tex": "white_stucco",
+     "tint": [
+      0.96,
+      0.9,
+      0.76
+     ],
+     "size": 2.0
+    },
+    "joints": 2.4,
+    "windows": {
+     "style": "none"
+    },
+    "floor": 5.0,
+    "parapet": 0.8,
+    "cap": "#c9a978",
+    "bands": [
+     3.0,
+     6.5,
+     -1.6
+    ],
+    "band_tint": [
+     0.82,
+     0.68,
+     0.5
+    ],
+    "roof": {
+     "type": "flat",
+     "rtu": 3,
+     "color": "#6a6763"
+    }
+   }
+  }
+ ]
+}

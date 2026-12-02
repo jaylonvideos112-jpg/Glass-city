@@ -1,0 +1,63 @@
+{
+ "key": "yachtclub",
+ "name": "Toledo Yacht Club (1909), 3900 N Summit St",
+ "game_name": "[YACHT CLUB]",
+ "_research": "Replica notes: Spanish Mission Revival in white stucco, two-storey clubhouse with an arcaded ground-floor veranda and a pillared upper porch, shaped gables, a square corner tower with a low red-tile hipped roof, red-tile roofs. Massing from the 2016 LiDAR (to 14.5 m), each tier under a red-tile hip. Game name pending.",
+ "replicas": [
+  "w593537151"
+ ],
+ "buildings": [
+  {
+   "id": "w593537151",
+   "band": 6.0,
+   "min_area": 200,
+   "style": {
+    "wall": {
+     "tex": "white_stucco",
+     "tint": [
+      0.97,
+      0.96,
+      0.92
+     ],
+     "size": 2.0
+    },
+    "arcade": {
+     "w": 2.4,
+     "h": 3.0,
+     "spacing": 3.6,
+     "minlen": 8,
+     "z": 0.3
+    },
+    "windows": {
+     "style": "punched",
+     "bay": 3.0,
+     "u": [
+      0.3,
+      0.7
+     ],
+     "v": [
+      0.25,
+      0.8
+     ]
+    },
+    "floor": 3.6,
+    "parapet": 0.0,
+    "roof": {
+     "type": "hipgrid",
+     "rise": 2.4,
+     "pitch": 0.6,
+     "overhang": 0.6,
+     "cell": 0.4,
+     "color": "#a8502e",
+     "mottle": [
+      "#a8502e",
+      "#9a4428",
+      "#b45a34"
+     ],
+     "tile": 0.6
+    }
+   },
+   "max_h": 10.0
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "key": "iuoe",
+ "name": "IUOE Local 18 District 2 Union Hall, S Reynolds Rd",
+ "game_name": "[OPERATING ENGINEERS HALL]",
+ "_research": "Replica notes: single-storey office in orange-red brick with a white metal fascia band and a glazed corner entrance block in dark panels. OSM w428956587; the building is not in the 2016 LiDAR, so its 4.5 m height is estimated. Game name pending.",
+ "centre": [
+  -10596.4,
+  -6275.2
+ ],
+ "replaces_buildings": [
+  "w428956587"
+ ],
+ "replaces_replicas": [
+  "w428956587"
+ ],
+ "blocks": [
+  {
+   "name": "orange-red brick office, white fascia",
+   "poly": [
+    [
+     -10612.49,
+     -6288.32
+    ],
+    [
+     -10612.36,
+     -6262.8
+    ],
+    [
+     -10579.65,
+     -6262.97
+    ],
+    [
+     -10579.77,
+     -6286.16
+    ],
+    [
+     -10593.43,
+     -6286.09
+    ],
+    [
+     -10593.44,
+     -6288.42
+    ]
+   ],
+   "h": 4.6,
+   "floor": 4.6,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.85,
+     0.5,
+     0.36
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.2,
+    "u": [
+     0.25,
+     0.75
+    ],
+    "v": [
+     0.25,
+     0.75
+    ]
+   },
+   "parapet": 0.9,
+   "cap": "#f0f0ee",
+   "bands": [
+    -0.9
+   ],
+   "band_tint": [
+    0.98,
+    0.98,
+    0.97
+   ],
+   "roof": {
+    "type": "flat",
+    "rtu": 2,
+    "color": "#6a6763"
+   }
+  },
+  {
+   "name": "glazed corner entrance in dark panels",
+   "poly": [
+    [
+     -10612.6,
+     -6268.0
+    ],
+    [
+     -10606.0,
+     -6268.0
+    ],
+    [
+     -10606.0,
+     -6262.6
+    ],
+    [
+     -10612.6,
+     -6262.6
+    ]
+   ],
+   "h": 5.4,
+   "floor": 5.4,
+   "wall": {
+    "tex": "exterior_wall_cladding",
+    "tint": [
+     0.22,
+     0.23,
+     0.25
+    ],
+    "size": 1.5
+   },
+   "windows": {
+    "style": "curtain",
+    "bay": 1.5
+   },
+   "parapet": 0.3,
+   "cap": "#2a2b2d",
+   "roof": {
+    "type": "flat",
+    "color": "#4f4d4b"
+   }
+  }
+ ]
+}

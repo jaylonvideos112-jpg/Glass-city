@@ -1,0 +1,67 @@
+{
+ "key": "lucashospital",
+ "name": "Lucas County Hospital and Nurses' Home (NRHP), Arlington Ave",
+ "game_name": "[COUNTY HOSPITAL]",
+ "_research": "Replica notes: Georgian Revival hospital, red brick wings with limestone quoins, base and trim, regular 6-over-6 windows, a projecting centre pavilion with a stone frontispiece, white cornice and parapet. OSM w753140643; massing from the 2016 LiDAR (to 26.8 m). Game name pending.",
+ "replicas": [
+  "w8000035685"
+ ],
+ "buildings": [
+  {
+   "id": "w753140643",
+   "band": 3.5,
+   "min_area": 40,
+   "style": {
+    "wall": {
+     "tex": "red_brick_03",
+     "tint": [
+      0.72,
+      0.4,
+      0.32
+     ],
+     "size": 2.0
+    },
+    "base": {
+     "h": 1.2,
+     "wall": {
+      "tex": "large_sandstone_blocks",
+      "tint": [
+       0.9,
+       0.86,
+       0.78
+      ],
+      "size": 2.0
+     }
+    },
+    "windows": {
+     "style": "punched",
+     "bay": 2.6,
+     "u": [
+      0.32,
+      0.68
+     ],
+     "v": [
+      0.2,
+      0.84
+     ]
+    },
+    "floor": 3.8,
+    "parapet": 1.0,
+    "cap": "#f2f0ea",
+    "bands": [
+     1.2
+    ],
+    "band_tint": [
+     0.97,
+     0.96,
+     0.93
+    ],
+    "roof": {
+     "type": "flat",
+     "rtu": 3,
+     "color": "#6a6763"
+    }
+   }
+  }
+ ]
+}

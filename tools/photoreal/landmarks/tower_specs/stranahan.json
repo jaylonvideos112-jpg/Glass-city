@@ -1,0 +1,73 @@
+{
+ "key": "stranahan",
+ "name": "Stranahan Theater & Great Hall (1969), 4645 Heatherdowns Blvd",
+ "game_name": "[STRANAHAN THEATER]",
+ "_research": "Replica notes: low broad 1960s performing-arts hall, dark brick and precast walls, long glazed lobby frontage, tall plain stage-house block (23.7 m LiDAR). Detail approximate. Game name pending.",
+ "replicas": [
+  "w507077154"
+ ],
+ "buildings": [
+  {
+   "id": "w507077154",
+   "band": 4.0,
+   "min_area": 60,
+   "style": {
+    "wall": {
+     "tex": "red_brick_03",
+     "tint": [
+      0.5,
+      0.32,
+      0.28
+     ],
+     "size": 2.0
+    },
+    "windows": {
+     "style": "punched",
+     "bay": 5.0,
+     "u": [
+      0.47,
+      0.53
+     ],
+     "v": [
+      0.47,
+      0.53
+     ],
+     "gf": 5.0,
+     "shop": true
+    },
+    "floor": 6.0,
+    "parapet": 1.0,
+    "cap": "#cfc9bd",
+    "bands": [
+     5.0,
+     -1.0
+    ],
+    "band_tint": [
+     0.86,
+     0.84,
+     0.8
+    ],
+    "roof": {
+     "type": "flat",
+     "rtu": 3,
+     "color": "#6a6763"
+    }
+   },
+   "crown": {
+    "wall": {
+     "tex": "concrete_wall_008",
+     "tint": [
+      0.82,
+      0.8,
+      0.76
+     ],
+     "size": 2.5
+    },
+    "joints": 3.0,
+    "windows": {
+     "style": "none"
+    }
+   }
+  }
+ ]
+}
