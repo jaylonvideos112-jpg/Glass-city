@@ -29,20 +29,21 @@ def _arena_mats(seat):
             "sglass": glass("ar_suite_glass", (0.05, 0.06, 0.065), 0.03),
             "net": plain_mat("ar_net", "", (0.9, 0.9, 0.9), 0.8, 0.0, 1.0),
             "tread": plain_mat("ar_tread", "concrete_pavement", (0.42, 0.42, 0.41), 0.7, 0.0, 1.5),
-            "seat": plain_mat("ar_seat", "", _hexlin(seat), 0.42, 0.0, 1.0),
+            "seat": plain_mat("ar_seat", "leather_white", tuple(min(1.0, c_ * 1.9) for c_ in _hexlin(seat)), 0.45, 0.0, 0.5, bump=0.35),
             "rail": plain_mat("ar_rail", "", (0.6, 0.62, 0.64), 0.3, 0.9, 1.0),
             "dark": plain_mat("ar_dark", "", (0.04, 0.04, 0.045), 0.6, 0.3, 1.0),
             "suite": plain_mat("ar_suite", "", (0.55, 0.5, 0.44), 0.8, 0.0, 1.0),
             "led": _led_mat(),
-            "maple": _uv_mat("ar_maple", "laminate_floor_02", (1.08, 0.88, 0.6), 0.35, 0.5, coat=0.5),
-            "paint": _uv_mat("ar_paint", "laminate_floor_02", (0.035, 0.11, 0.6), 0.4, 0.5, coat=0.5),
+            "maple": _uv_mat("ar_maple", "laminate_floor", (1.02, 0.93, 0.8), 0.35, 0.45, coat=0.55),
+            "paint": _uv_mat("ar_paint", "laminate_floor", (0.05, 0.14, 0.75), 0.4, 0.45, coat=0.55),
             "liner": plain_mat("ar_liner", "concrete_block_wall", (0.62, 0.62, 0.6), 0.85, 0.0, 2.0),
             "ceiling": plain_mat("ar_ceiling", "", (0.015, 0.015, 0.017), 0.8, 0.2, 1.0),
             "line": plain_mat("ar_line", "", (0.93, 0.93, 0.92), 0.35, 0.0, 1.0),
             "pad": plain_mat("ar_pad", "", (0.01, 0.04, 0.2), 0.7, 0.0, 1.0),
             "rim": plain_mat("ar_rim", "", (0.85, 0.28, 0.04), 0.35, 0.6, 1.0),
             "bglass": glass("ar_backboard", (0.75, 0.8, 0.82), 0.01),
-            "chair": plain_mat("ar_chair", "", (0.015, 0.03, 0.09), 0.75, 0.0, 1.0)}
+            "std": plain_mat("ar_std", "", (0.03, 0.03, 0.035), 0.4, 0.7, 1.0),
+            "chair": plain_mat("ar_chair", "leather_white", (0.03, 0.06, 0.18), 0.6, 0.0, 0.35, bump=0.6)}
 
 
 def _uv_mat(name, tex, tint, rough_k, bump=0.6, coat=0.0):
@@ -137,6 +138,21 @@ def _line_geom(g, w=0.05):
     return g.buffer(w / 2, cap_style="flat") if g.geom_type in ("LineString", "MultiLineString", "LinearRing") else (g.exterior.buffer(w / 2) if hasattr(g, "exterior") else g.buffer(w / 2))
 
 
+def _seat_back(m, x, y, s, f, z0, z1, hw=0.225, rake=0.09, bow=0.03, th=0.035):
+    """molded seat back: leans back by rake at the top, bowed (curved) across its width, rounded top corners"""
+    n = 7; V = []; F = []
+    for k in range(n + 1):
+        t = -1 + 2 * k / n; a = t * hw * (0.92 if k in (0, n) else 1.0); cb = bow * (1 - t * t)
+        for zz, back in ((z0, 0.0), (z1 - (0.03 if k in (0, n) else 0.0), rake)):
+            for d in (0.0, -th):
+                V.append((x + s[0] * a + f[0] * (d - back + cb), y + s[1] * a + f[1] * (d - back + cb), zz))
+    for k in range(n):
+        o, q = k * 4, (k + 1) * 4
+        F += [[o, q, q + 1, o + 1], [o + 2, o + 3, q + 3, q + 2], [o + 1, q + 1, q + 3, o + 3], [o, o + 2, q + 2, q]]
+    F += [[0, 1, 3, 2], [n * 4, n * 4 + 2, n * 4 + 3, n * 4 + 1]]
+    SP.add(m, V, F)
+
+
 def _quad_uv(m, p, n, hw, z0, z1):
     """a picture quad centred on p facing outward normal n (reads the right way round from the front)"""
     r = (-n[1], n[0]); a = (p[0] - r[0] * hw, p[1] - r[1] * hw); b = (p[0] + r[0] * hw, p[1] + r[1] * hw)
@@ -188,15 +204,15 @@ def build_court(A, MA, c, u, v, G, W_):
     P_ = lambda pts: _AP([W_(a, b) for a, b in pts])
     rect = lambda x0, y0, x1, y1: P_([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])
     floor = rect(-hl - 4.0, -hw - 4.0, hl + 4.0, hw + 4.0)
-    _flat_poly_uv(MA["maple"], floor, G + 0.08, c, u, v, 3.0)
+    _flat_poly_uv(MA["maple"], floor, G + 0.08, c, u, v, 2.4)
     apron = floor.difference(rect(-hl, -hw, hl, hw))
-    _flat_poly_uv(MA["paint"], apron, G + 0.085, c, u, v, 3.0)
+    _flat_poly_uv(MA["paint"], apron, G + 0.085, c, u, v, 2.4)
     lines = [rect(-hl, -hw, hl, hw).exterior, _AL([W_(0, -hw), W_(0, hw)]), _APt(*W_(0, 0)).buffer(1.83, quad_segs=24).exterior,
              _APt(*W_(0, 0)).buffer(0.61, quad_segs=16).exterior]
     for s_ in (-1, 1):
         bx = s_ * (hl - 1.575)                                   # basket centre 5 ft 3 in from the baseline
         key = rect(s_ * hl, -2.44, s_ * (hl - 5.79), 2.44)
-        _flat_poly_uv(MA["paint"], key, G + 0.087, c, u, v, 3.0)
+        _flat_poly_uv(MA["paint"], key, G + 0.087, c, u, v, 2.4)
         lines.append(key.exterior)
         lines.append(_APt(*W_(s_ * (hl - 5.79), 0)).buffer(1.83, quad_segs=24).exterior.intersection(rect(s_ * (hl - 5.79), -3, s_ * (hl - 5.79 - 2), 3)))
         arc = _APt(*W_(bx, 0)).buffer(7.24, quad_segs=48).exterior.intersection(rect(s_ * (hl - 4.27), -6.71, -s_ * 2, 6.71))
@@ -330,10 +346,11 @@ def _seating(A, MA, c, u, v, G, W_, rink, inner, L, W):
                 t_ = rink.exterior.interpolate(rink.exterior.project(p_))
                 fx, fy = t_.x - p_.x, t_.y - p_.y; fl = math.hypot(fx, fy) or 1; fx, fy = fx / fl, fy / fl
                 sx, sy = -fy, fx
-                _box(MA["seat"], p_.x - fx * 0.05, p_.y - fy * 0.05, (sx, sy), (fx, fy), 0.22, 0.03, zk + 0.2, zk + 0.78)       # back
+                _seat_back(MA["seat"], p_.x - fx * 0.05, p_.y - fy * 0.05, (sx, sy), (fx, fy), zk + 0.22, zk + 0.8)            # back (raked, curved)
                 _box(MA["seat"], p_.x + fx * 0.12, p_.y + fy * 0.12, (sx, sy), (fx, fy), 0.21, 0.03, zk + 0.3, zk + 0.72)       # pan, folded up (empty house)
                 _box(MA["dark"], p_.x + fx * 0.06, p_.y + fy * 0.06, (sx, sy), (fx, fy), 0.2, 0.015, zk + 0.06, zk + 0.3)       # bracket / shadow under the seat
-                _box(MA["rail"], p_.x + sx * 0.25 + fx * 0.15, p_.y + sy * 0.25 + fy * 0.15, (sx, sy), (fx, fy), 0.015, 0.2, zk, zk + 0.62)  # standard / armrest
+                _box(MA["std"], p_.x + sx * 0.25 + fx * 0.1, p_.y + sy * 0.25 + fy * 0.1, (sx, sy), (fx, fy), 0.018, 0.04, zk, zk + 0.58)    # standard
+                _box(MA["std"], p_.x + sx * 0.25 + fx * 0.14, p_.y + sy * 0.25 + fy * 0.14, (sx, sy), (fx, fy), 0.025, 0.2, zk + 0.58, zk + 0.62)  # armrest
         z_prev = zk
     z_top = zk
     for k_ in range(-8, 9):                                   # handrails: one pipe rail per aisle, posts every few rows

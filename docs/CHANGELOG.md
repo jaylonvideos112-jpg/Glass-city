@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* The Glasshouse textures: maple-strip game floor, grained plastic seats with curved raked backs, black standards, vinyl courtside chairs.
 * The Glasshouse: folded seats, aisle handrails, padded courtside chairs, concrete treads.
 * The Glasshouse realism pass: glossy UV-mapped maple court, video board and ribbon pictures, inner liner wall, black ceiling deck.
 * The Glasshouse basketball set-up: hardwood court, Fishmen centre-court logo (`fishmen_logo.py`), baskets, scorer's table, courtside chairs, retractable rows; individual seats and an LED ribbon board in every arena.
