@@ -897,6 +897,9 @@ park_g = parks.intersection(area).difference(roads).difference(foot).difference(
 rest = area.difference(roads).difference(foot).difference(water).difference(side_u).difference(lot_g).difference(plaza_g)
 drape("water", water_g, MAT_WATER, "ground", flat=WATER_Z)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "shore.py")).read())         # riprap on lake / river shores
+# a soil underlay a little below everything: hairline cracks between the separately draped ground layers showed the
+# sky through them (a thin blue line along the walks, 2026-12-02)
+drape("underlay", area.difference(water), plain_mat("underlay", "", (0.06, 0.055, 0.045), 1.0, 0.0, 1.0), "ground", dz=-0.15, cell=16.0)
 drape("roads", road_g2, MAT_ASPH, "ground", dz=0.0)
 drape("sidewalks", side_u, MAT_SIDE, "ground", dz=0.15)
 drape("lots", lot_g, MAT_LOT, "ground", dz=0.02)
@@ -1674,18 +1677,19 @@ def litter(x, y, z, kind=None):
     else: lflat(rng.choice(["paper", "kraft", "cup_red"]), x, y, a, 0.06, 0.04, z + 0.004, 0.012)
 
 
-nlit = 0
+nlit = 0; _CORE_LIT = prep(CORE_T.buffer(900))
 # along every sidewalk edge: the building side and the curb side collect the most
 for pgk in polys(side_u.intersection(NEAR_G)):
     for ring in [pgk.exterior] + list(pgk.interiors):
         Lr = ring.length; d = 0.0
+        core_ = True
         while d < Lr:
-            d += rng.expovariate(1 / 0.55)
-            q = ring.interpolate(d % Lr)
+            d += rng.expovariate(1 / (0.55 if core_ else 4.0))      # residential walks: an odd piece, not a dotted line
+            q = ring.interpolate(d % Lr); core_ = _CORE_LIT.contains(q)
             ox, oy = rng.uniform(-0.45, 0.45), rng.uniform(-0.45, 0.45)
             if not SIDE_P.contains(Point(q.x + ox, q.y + oy)): continue
-            litter(q.x + ox, q.y + oy, TZ(q.x, q.y) + 0.15); nlit += 1
-            if rng.random() < 0.15:          # a little drift of butts / leaves / wrappers
+            litter(q.x + ox, q.y + oy, TZ(q.x, q.y) + 0.15, None if core_ else rng.choice(["leaf", "leaf", "leaf", "butt", "wrapper", "cup"])); nlit += 1
+            if rng.random() < (0.15 if core_ else 0.03):          # a little drift of butts / leaves / wrappers
                 for _ in range(rng.randint(8, 25)):
                     px, py = q.x + ox + rng.gauss(0, 0.35), q.y + oy + rng.gauss(0, 0.35)
                     if SIDE_P.contains(Point(px, py)): litter(px, py, TZ(px, py) + 0.15, rng.choice(["butt", "butt", "leaf", "wrapper"])); nlit += 1
