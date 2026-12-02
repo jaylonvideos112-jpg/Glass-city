@@ -1,0 +1,144 @@
+{
+ "key": "wright",
+ "name": "Dr. John A. Wright House (NRHP)",
+ "game_name": "[WRIGHT HOUSE]",
+ "_research": "Replica notes: Queen Anne red-brick house, steep slate hipped roof with cream-trimmed cross gables, a corner tower with a tall pyramidal roof, bay window, wraparound porch, corbelled chimney. OSM w754352162; LiDAR eaves about 8 m, peak 16 m. Which corner holds the tower is estimated. Game name pending.",
+ "centre": [
+  -116,
+  1485
+ ],
+ "replaces_buildings": [
+  "w754352162"
+ ],
+ "replaces_replicas": [
+  "w8000070999"
+ ],
+ "blocks": [
+  {
+   "name": "red brick Queen Anne house, steep slate hip",
+   "poly": [
+    [
+     -103.55,
+     1483.0
+    ],
+    [
+     -119.86,
+     1473.2
+    ],
+    [
+     -128.09,
+     1487.01
+    ],
+    [
+     -111.79,
+     1496.69
+    ]
+   ],
+   "h": 8.2,
+   "floor": 4.1,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.66,
+     0.4,
+     0.31
+    ],
+    "size": 2.0
+   },
+   "base": {
+    "h": 0.8,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.86,
+      0.82,
+      0.74
+     ],
+     "size": 1.6
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 2.6,
+    "u": [
+     0.3,
+     0.7
+    ],
+    "v": [
+     0.2,
+     0.85
+    ]
+   },
+   "parapet": 0.0,
+   "bands": [
+    4.1
+   ],
+   "band_tint": [
+    0.95,
+    0.9,
+    0.8
+   ],
+   "roof": {
+    "type": "hipgrid",
+    "rise": 6.0,
+    "pitch": 1.1,
+    "overhang": 0.5,
+    "cell": 0.5,
+    "color": "#4a4c50"
+   }
+  },
+  {
+   "name": "corner tower, tall pyramid roof",
+   "poly": [
+    [
+     -119.86,
+     1473.2
+    ],
+    [
+     -115.6,
+     1475.8
+    ],
+    [
+     -118.2,
+     1480.0
+    ],
+    [
+     -122.4,
+     1477.4
+    ]
+   ],
+   "h": 10.0,
+   "floor": 4.1,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.66,
+     0.4,
+     0.31
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 1.8,
+    "u": [
+     0.3,
+     0.7
+    ],
+    "v": [
+     0.2,
+     0.85
+    ]
+   },
+   "parapet": 0.0,
+   "roof": {
+    "type": "hipgrid",
+    "rise": 6.0,
+    "pitch": 2.6,
+    "overhang": 0.3,
+    "cell": 0.25,
+    "color": "#4a4c50"
+   }
+  }
+ ]
+}

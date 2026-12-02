@@ -181,19 +181,40 @@ def build_campus(C):
                 else:
                     zr = lambda x, y: G + h + min(rise, pitch * bnd.distance(Point(x, y)))
                 cell = RF.get("cell", 1.5); x0_, y0_, x1_, y1_ = p.bounds
-                for gx in range(int(math.floor(x0_ / cell)), int(math.ceil(x1_ / cell))):
+                band = p                                         # the slope band; the flat top inside the rise contour is one exact polygon (no zigzag where the slope stops)
+                if RF.get("profile") != "dome" and pitch > 0:
+                    top_ = p.buffer(-rise / pitch, join_style=2)
+                    if not top_.is_empty:
+                        band = p.difference(top_)
+                        def _bz(x, y, _b=bnd): return G + h if _b.distance(Point(x, y)) < 0.02 else G + h + rise
+                        for q_ in polys(band):                   # the band between the eave and the mitred rise contour: planar facets, no grid
+                            for t in tris(q_):
+                                t = list(t)[:3]
+                                if (t[1][0] - t[0][0]) * (t[2][1] - t[0][1]) - (t[1][1] - t[0][1]) * (t[2][0] - t[0][0]) < 0: t = [t[0], t[2], t[1]]
+                                B.add(rcol, [(x, y, _bz(x, y)) for x, y in t], [[0, 1, 2]])
+                        band = None
+                        for q_ in polys(top_):
+                            for t in tris(q_):
+                                t = list(t)[:3]
+                                if (t[1][0] - t[0][0]) * (t[2][1] - t[0][1]) - (t[1][1] - t[0][1]) * (t[2][0] - t[0][0]) < 0: t = [t[0], t[2], t[1]]
+                                B.add(rcol, [(x, y, G + h + rise) for x, y in t], [[0, 1, 2]])
+                for gx in (range(int(math.floor(x0_ / cell)), int(math.ceil(x1_ / cell))) if band is not None else ()):
                     for gy in range(int(math.floor(y0_ / cell)), int(math.ceil(y1_ / cell))):
                         c_ = sbox(gx * cell, gy * cell, (gx + 1) * cell, (gy + 1) * cell)
-                        if not c_.intersects(p): continue
-                        for q_ in polys(p.intersection(c_)):
-                            for t in tris(q_): B.add(rcol, [(x, y, zr(x, y)) for x, y in t], [[0, 1, 2]])
-                for ring in [p.exterior] + list(p.interiors):      # eaves: a short overhang skirt
+                        if not c_.intersects(band): continue
+                        for q_ in polys(band.intersection(c_)):
+                            for t in tris(q_):
+                                t = list(t)[:3]
+                                if (t[1][0] - t[0][0]) * (t[2][1] - t[0][1]) - (t[1][1] - t[0][1]) * (t[2][0] - t[0][0]) < 0: t = [t[0], t[2], t[1]]   # every facet faces up (mixed winding made dark teeth at the eaves)
+                                B.add(rcol, [(x, y, zr(x, y)) for x, y in t], [[0, 1, 2]])
+                from shapely.geometry.polygon import orient as _orient
+                for ring in [_orient(p, 1.0).exterior]:      # eaves: a short overhang skirt (CCW, so the skirt leans outward)
                     cs = list(ring.coords)
                     for (ax_, ay_), (bx_, by_) in zip(cs, cs[1:]):
                         L_ = math.hypot(bx_ - ax_, by_ - ay_)
                         if L_ < 0.05: continue
                         nx_, ny_ = (by_ - ay_) / L_, -(bx_ - ax_) / L_
-                        B.add(rcol, [(ax_, ay_, G + h), (bx_, by_, G + h), (bx_ + nx_ * o_, by_ + ny_ * o_, G + h - pitch * o_), (ax_ + nx_ * o_, ay_ + ny_ * o_, G + h - pitch * o_)], [[0, 1, 2, 3], [3, 2, 1, 0]])
+                        B.add(rcol, [(ax_, ay_, G + h), (bx_, by_, G + h), (bx_ + nx_ * o_, by_ + ny_ * o_, G + h - min(pitch, 0.6) * o_), (ax_ + nx_ * o_, ay_ + ny_ * o_, G + h - min(pitch, 0.6) * o_)], [[0, 1, 2, 3], [3, 2, 1, 0]])
             elif rt in ("barrel", "gable", "shed", "hip"):
                 ax = RF.get("axis", (1, 0)); n_ = math.hypot(*ax); ax = (ax[0] / n_, ax[1] / n_); nv = (-ax[1], ax[0])
                 c_ = p.centroid; pts = list(p.exterior.coords)

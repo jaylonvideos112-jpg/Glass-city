@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Secor, Riverview, Gendron and Wright houses by hand; hipgrid roofs drawn as clean planar facets.
 * Fire Station 13, Packo's and the Front St row, Holy Rosary, Martin Luther Lutheran, New Life Tabernacle, the Sports Center and the Early Childhood Center by hand.
 * Franklin, Navarre, Oakdale, Locke library, the Family Center and the Marina Lofts by hand; St. Stephen towers and domes fixed; EASTGATE front grey.
 * Memorial UCC, the EASTGATE theater and St. Thomas Aquinas school by hand.

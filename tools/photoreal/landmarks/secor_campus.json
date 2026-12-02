@@ -1,0 +1,99 @@
+{
+ "key": "secor",
+ "name": "Joseph K. Secor House (NRHP)",
+ "game_name": "[SECOR HOUSE]",
+ "_research": "Replica notes: Second Empire house, two storeys of red brick with tall 2-over-2 windows and limestone sills, a slate mansard third storey with dormers, stone foundation, a bay on the flank. OSM w1370414517; LiDAR walls about 9 m, the mansard top 13 m. The mansard is a steep hipgrid with a flat top. Game name pending.",
+ "centre": [
+  1646,
+  946
+ ],
+ "replaces_buildings": [
+  "w1370414517"
+ ],
+ "replaces_replicas": [
+  "w8000115068"
+ ],
+ "blocks": [
+  {
+   "name": "red brick Second Empire house, slate mansard",
+   "poly": [
+    [
+     1643.84,
+     935.84
+    ],
+    [
+     1636.49,
+     947.52
+    ],
+    [
+     1649.12,
+     955.47
+    ],
+    [
+     1653.19,
+     949.0
+    ],
+    [
+     1652.3,
+     948.44
+    ],
+    [
+     1655.58,
+     943.22
+    ]
+   ],
+   "h": 8.8,
+   "floor": 4.2,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.66,
+     0.4,
+     0.31
+    ],
+    "size": 2.0
+   },
+   "base": {
+    "h": 0.9,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.86,
+      0.82,
+      0.74
+     ],
+     "size": 1.6
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 2.4,
+    "u": [
+     0.32,
+     0.68
+    ],
+    "v": [
+     0.2,
+     0.86
+    ]
+   },
+   "parapet": 0.0,
+   "bands": [
+    -0.3
+   ],
+   "band_tint": [
+    0.9,
+    0.88,
+    0.84
+   ],
+   "roof": {
+    "type": "hipgrid",
+    "rise": 4.0,
+    "pitch": 2.6,
+    "overhang": 0.4,
+    "cell": 0.4,
+    "color": "#4b4d52"
+   }
+  }
+ ]
+}

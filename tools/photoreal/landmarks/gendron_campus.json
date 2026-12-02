@@ -1,0 +1,88 @@
+{
+ "key": "gendron",
+ "name": "Peter Gendron House (NRHP)",
+ "game_name": "[GENDRON HOUSE]",
+ "_research": "Replica notes: two-storey cream-brick Italianate house, tall segmental-arched windows under brick hoods, a deep bracketed cornice painted red, flat roof behind it. OSM w754352129, LiDAR 7 m. Game name pending.",
+ "centre": [
+  160,
+  1229
+ ],
+ "replaces_buildings": [
+  "w754352129"
+ ],
+ "replaces_replicas": [
+  "w754352129"
+ ],
+ "blocks": [
+  {
+   "name": "cream brick Italianate, red bracketed cornice",
+   "poly": [
+    [
+     168.93,
+     1228.19
+    ],
+    [
+     155.04,
+     1221.95
+    ],
+    [
+     151.46,
+     1229.97
+    ],
+    [
+     165.35,
+     1236.2
+    ]
+   ],
+   "h": 7.0,
+   "floor": 3.5,
+   "wall": {
+    "tex": "yellow_brick",
+    "tint": [
+     1.0,
+     0.95,
+     0.84
+    ],
+    "size": 2.0
+   },
+   "base": {
+    "h": 0.7,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.86,
+      0.82,
+      0.74
+     ],
+     "size": 1.6
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 2.4,
+    "u": [
+     0.32,
+     0.68
+    ],
+    "v": [
+     0.18,
+     0.86
+    ]
+   },
+   "parapet": 0.8,
+   "cap": "#8b2a22",
+   "bands": [
+    -0.8
+   ],
+   "band_tint": [
+    0.62,
+    0.18,
+    0.14
+   ],
+   "roof": {
+    "type": "flat",
+    "color": "#5d5955"
+   }
+  }
+ ]
+}

@@ -1,0 +1,214 @@
+{
+ "key": "riverview",
+ "name": "Riverview Apartments (NRHP)",
+ "game_name": "[RIVERVIEW APARTMENTS]",
+ "_research": "Replica notes: Queen Anne apartment row painted green, three storeys of clapboard on a stone foundation, tall narrow 1-over-1 windows, stacked porches, a steep hipped roof broken by gables and two conical corner turrets. OSM w758044621; LiDAR eaves about 10 m and peaks 13 m. Turrets placed at the two street-side corners from the replica layout (approximate); drawn as square pyramids. Game name pending.",
+ "centre": [
+  2237,
+  1456
+ ],
+ "replaces_buildings": [
+  "w758044621"
+ ],
+ "replaces_replicas": [
+  "w758044621"
+ ],
+ "blocks": [
+  {
+   "name": "green clapboard Queen Anne row, steep hipped roof",
+   "poly": [
+    [
+     2257.32,
+     1466.97
+    ],
+    [
+     2233.29,
+     1433.68
+    ],
+    [
+     2215.57,
+     1446.6
+    ],
+    [
+     2220.98,
+     1453.94
+    ],
+    [
+     2224.63,
+     1451.27
+    ],
+    [
+     2238.36,
+     1470.2
+    ],
+    [
+     2235.7,
+     1472.09
+    ],
+    [
+     2240.69,
+     1478.99
+    ]
+   ],
+   "h": 10.2,
+   "floor": 3.4,
+   "wall": {
+    "tex": "exterior_wall_cladding",
+    "tint": [
+     0.46,
+     0.62,
+     0.5
+    ],
+    "size": 1.6
+   },
+   "base": {
+    "h": 0.9,
+    "wall": {
+     "tex": "large_sandstone_blocks",
+     "tint": [
+      0.86,
+      0.82,
+      0.74
+     ],
+     "size": 1.6
+    }
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 2.2,
+    "u": [
+     0.36,
+     0.64
+    ],
+    "v": [
+     0.18,
+     0.85
+    ]
+   },
+   "parapet": 0.0,
+   "bands": [
+    3.4,
+    6.8
+   ],
+   "band_tint": [
+    0.95,
+    0.93,
+    0.88
+   ],
+   "roof": {
+    "type": "hipgrid",
+    "rise": 3.6,
+    "pitch": 1.0,
+    "overhang": 0.5,
+    "cell": 0.5,
+    "color": "#45474a"
+   }
+  },
+  {
+   "name": "north corner turret",
+   "poly": [
+    [
+     2253.3,
+     1466.3
+    ],
+    [
+     2256.2,
+     1464.2
+    ],
+    [
+     2254.1,
+     1461.3
+    ],
+    [
+     2251.2,
+     1463.4
+    ]
+   ],
+   "h": 11.6,
+   "floor": 3.4,
+   "wall": {
+    "tex": "exterior_wall_cladding",
+    "tint": [
+     0.46,
+     0.62,
+     0.5
+    ],
+    "size": 1.6
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 1.6,
+    "u": [
+     0.3,
+     0.7
+    ],
+    "v": [
+     0.2,
+     0.85
+    ]
+   },
+   "parapet": 0.0,
+   "roof": {
+    "type": "hipgrid",
+    "rise": 4.6,
+    "pitch": 3.0,
+    "overhang": 0.3,
+    "cell": 0.2,
+    "color": "#45474a"
+   }
+  },
+  {
+   "name": "south corner turret",
+   "poly": [
+    [
+     2234.6,
+     1438.3
+    ],
+    [
+     2237.5,
+     1436.2
+    ],
+    [
+     2235.4,
+     1433.3
+    ],
+    [
+     2232.5,
+     1435.4
+    ]
+   ],
+   "h": 11.6,
+   "floor": 3.4,
+   "wall": {
+    "tex": "exterior_wall_cladding",
+    "tint": [
+     0.46,
+     0.62,
+     0.5
+    ],
+    "size": 1.6
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 1.6,
+    "u": [
+     0.3,
+     0.7
+    ],
+    "v": [
+     0.2,
+     0.85
+    ]
+   },
+   "parapet": 0.0,
+   "roof": {
+    "type": "hipgrid",
+    "rise": 4.6,
+    "pitch": 3.0,
+    "overhang": 0.3,
+    "cell": 0.2,
+    "color": "#45474a"
+   }
+  }
+ ]
+}
