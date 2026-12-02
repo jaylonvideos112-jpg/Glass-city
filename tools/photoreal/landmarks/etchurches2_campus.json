@@ -1,0 +1,423 @@
+{
+ "key": "etchurches2",
+ "name": "East Toledo churches: St. Louis Catholic (1872), 459 Sixth St, and Euclid United Methodist (1903), 711 Euclid Ave",
+ "game_name": "[ST. LOUIS / EUCLID UMC]",
+ "_research": "From the photo-matched replica notes: St. Louis is a red brick Romanesque church with a white-trimmed triple-arched entrance porch in the front gable, paired round-arched windows, brick corbel tables under the eaves, and a tall square brick bell tower with arched belfry openings and a small cross-topped cap, 22 m at its LiDAR peak (1402.8, -991.2). Euclid UMC is Richardsonian Romanesque in rock-faced brown sandstone: a broad two-storey block under a low hipped metal roof, a great round-arched window in the gable toward Euclid Ave, round-arched entrance, and a small octagonal belfry with a pointed cap at the roof centre, 22.9 m at its LiDAR peak (1558.8, -1063.2). Game names pending.",
+ "centre": [
+  1475,
+  -1025
+ ],
+ "replaces_buildings": [
+  "w1364134184",
+  "w634367763"
+ ],
+ "replaces_replicas": [
+  "w8000146002",
+  "w8000146160"
+ ],
+ "blocks": [
+  {
+   "name": "St. Louis nave: red brick, round-arched windows",
+   "poly": [
+    [
+     1402.69,
+     -987.81
+    ],
+    [
+     1399.08,
+     -990.75
+    ],
+    [
+     1399.07,
+     -990.75
+    ],
+    [
+     1399.06,
+     -990.76
+    ],
+    [
+     1399.06,
+     -990.77
+    ],
+    [
+     1399.05,
+     -990.78
+    ],
+    [
+     1399.05,
+     -990.78
+    ],
+    [
+     1399.05,
+     -990.79
+    ],
+    [
+     1399.04,
+     -990.8
+    ],
+    [
+     1399.04,
+     -990.81
+    ],
+    [
+     1399.04,
+     -990.82
+    ],
+    [
+     1399.04,
+     -990.83
+    ],
+    [
+     1399.04,
+     -990.84
+    ],
+    [
+     1399.05,
+     -990.85
+    ],
+    [
+     1399.05,
+     -990.86
+    ],
+    [
+     1399.05,
+     -990.87
+    ],
+    [
+     1399.06,
+     -990.88
+    ],
+    [
+     1399.06,
+     -990.89
+    ],
+    [
+     1402.35,
+     -994.92
+    ],
+    [
+     1402.35,
+     -994.93
+    ],
+    [
+     1402.36,
+     -994.94
+    ],
+    [
+     1402.37,
+     -994.94
+    ],
+    [
+     1402.38,
+     -994.95
+    ],
+    [
+     1402.38,
+     -994.95
+    ],
+    [
+     1402.39,
+     -994.95
+    ],
+    [
+     1402.4,
+     -994.96
+    ],
+    [
+     1402.41,
+     -994.96
+    ],
+    [
+     1402.42,
+     -994.96
+    ],
+    [
+     1402.43,
+     -994.96
+    ],
+    [
+     1402.44,
+     -994.96
+    ],
+    [
+     1402.45,
+     -994.95
+    ],
+    [
+     1402.46,
+     -994.95
+    ],
+    [
+     1402.47,
+     -994.95
+    ],
+    [
+     1402.48,
+     -994.94
+    ],
+    [
+     1402.49,
+     -994.94
+    ],
+    [
+     1406.09,
+     -992.0
+    ],
+    [
+     1406.24,
+     -992.18
+    ],
+    [
+     1395.83,
+     -1000.64
+    ],
+    [
+     1374.21,
+     -974.05
+    ],
+    [
+     1384.62,
+     -965.59
+    ]
+   ],
+   "h": 10.0,
+   "floor": 10.0,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.88,
+     0.55,
+     0.44
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "arcade": {
+    "w": 1.4,
+    "h": 4.2,
+    "spacing": 3.4,
+    "minlen": 8,
+    "z": 2.6
+   },
+   "parapet": 0.0,
+   "bands": [
+    -0.5
+   ],
+   "band_tint": [
+    0.8,
+    0.5,
+    0.4
+   ],
+   "roof": {
+    "type": "gable",
+    "rise": 5.0,
+    "axis": [
+     0.631,
+     -0.776
+    ],
+    "color": "#4a4c50"
+   }
+  },
+  {
+   "name": "St. Louis bell tower: arched belfry, small cap",
+   "poly": [
+    [
+     1399.14,
+     -990.82
+    ],
+    [
+     1402.42,
+     -994.86
+    ],
+    [
+     1406.46,
+     -991.58
+    ],
+    [
+     1403.18,
+     -987.54
+    ]
+   ],
+   "h": 19.8,
+   "floor": 4.9,
+   "wall": {
+    "tex": "red_brick_03",
+    "tint": [
+     0.88,
+     0.55,
+     0.44
+    ],
+    "size": 2.0
+   },
+   "windows": {
+    "style": "none"
+   },
+   "arcade": {
+    "w": 1.1,
+    "h": 2.6,
+    "spacing": 2.4,
+    "minlen": 4,
+    "z": 15.6
+   },
+   "parapet": 0.2,
+   "cap": "#e8e2d6",
+   "roof": {
+    "type": "hipgrid",
+    "rise": 2.2,
+    "pitch": 1.4,
+    "overhang": 0.1,
+    "cell": 0.4,
+    "color": "#4a4c50"
+   }
+  },
+  {
+   "name": "Euclid UMC: rock-faced brown sandstone, low hipped metal roof",
+   "poly": [
+    [
+     1546.61,
+     -1053.32
+    ],
+    [
+     1568.85,
+     -1052.87
+    ],
+    [
+     1569.37,
+     -1078.49
+    ],
+    [
+     1551.61,
+     -1078.85
+    ],
+    [
+     1551.5,
+     -1073.54
+    ],
+    [
+     1546.99,
+     -1071.91
+    ]
+   ],
+   "h": 10.5,
+   "floor": 5.2,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     0.72,
+     0.55,
+     0.42
+    ],
+    "size": 1.6
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 3.2,
+    "u": [
+     0.3,
+     0.7
+    ],
+    "v": [
+     0.25,
+     0.8
+    ]
+   },
+   "arcade": {
+    "w": 2.2,
+    "h": 3.4,
+    "spacing": 5.0,
+    "minlen": 10,
+    "z": 0.5
+   },
+   "parapet": 0.0,
+   "roof": {
+    "type": "hipgrid",
+    "rise": 3.2,
+    "pitch": 0.55,
+    "overhang": 0.4,
+    "cell": 1.0,
+    "color": "#5b6064",
+    "metal": 0.5
+   }
+  },
+  {
+   "name": "Euclid UMC octagonal belfry",
+   "circle": [
+    1558.8,
+    -1063.2,
+    1.7
+   ],
+   "z0": 13.0,
+   "h": 17.6,
+   "floor": 2.3,
+   "wall": {
+    "tex": "large_sandstone_blocks",
+    "tint": [
+     0.72,
+     0.55,
+     0.42
+    ],
+    "size": 1.6
+   },
+   "windows": {
+    "style": "punched",
+    "bay": 1.6,
+    "u": [
+     0.3,
+     0.7
+    ],
+    "v": [
+     0.25,
+     0.85
+    ]
+   },
+   "parapet": 0.0,
+   "roof": {
+    "type": "hipgrid",
+    "rise": 5.3,
+    "pitch": 3.2,
+    "overhang": 0.1,
+    "cell": 0.3,
+    "color": "#5b6064",
+    "metal": 0.5
+   }
+  }
+ ],
+ "roses": [
+  {
+   "x": 1549.24,
+   "y": -1072.72,
+   "dir": [
+    -0.34,
+    -0.94
+   ],
+   "z": 6.0,
+   "r": 2.0
+  }
+ ],
+ "entrances": [
+  {
+   "x": 1395.43,
+   "y": -978.88,
+   "dir": [
+    0.776,
+    0.631
+   ],
+   "w": 5.0,
+   "h": 3.4,
+   "canopy": 1.6
+  },
+  {
+   "x": 1549.24,
+   "y": -1072.72,
+   "dir": [
+    -0.34,
+    -0.94
+   ],
+   "w": 2.4,
+   "h": 3.0,
+   "canopy": 0
+  }
+ ]
+}
