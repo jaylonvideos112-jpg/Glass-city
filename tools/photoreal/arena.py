@@ -365,7 +365,7 @@ def build_court(A, MA, c, u, v, G, W_):
         tx = nt_.nodes.new("ShaderNodeTexImage"); tx.image = bpy.data.images.load(lp); b_ = nt_.nodes["Principled BSDF"]
         nt_.links.new(tx.outputs["Color"], b_.inputs["Base Color"]); nt_.links.new(tx.outputs["Alpha"], b_.inputs["Alpha"])
         b_.inputs["Roughness"].default_value = 0.3
-        r_ = 2.3; Q = [W_(-r_, -r_), W_(r_, -r_), W_(r_, r_), W_(-r_, r_)]
+        r_ = 2.3; Q = [W_(r_, r_), W_(-r_, r_), W_(-r_, -r_), W_(r_, -r_)]          # reads from the side opposite the scorer's table (the TV side)
         SP.add(m, [(x, y, G + 0.095) for x, y in Q], [[0, 1, 2, 3]], [[(0, 0), (1, 0), (1, 1), (0, 1)]])
     # scorer's table on the -v side: black top, LED face with the team name and logo, monitors, chairs behind
     T = _tex_images()
