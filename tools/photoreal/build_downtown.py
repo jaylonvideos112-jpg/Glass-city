@@ -111,6 +111,7 @@ def img(p, nc=False):
 
 PBR = os.path.join(REPO, "textures", "pbr")
 PH = os.path.join(WORK, "photoreal", "assets", "tex")
+os.makedirs(os.path.join(WORK, "photoreal", "assets", "field_numbers"), exist_ok=True)   # sign / number images (fresh work folder)
 
 
 def tex_files(name):
