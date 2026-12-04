@@ -1,4 +1,19 @@
 {
+"r01_c+05": {
+"col": 5,
+"date": "2026-12-04",
+"kept_m2": 128600,
+"mb": 16.3,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 1,
+"seconds": 120
+},
 "r05_c+00": {
 "col": 0,
 "date": "2026-12-04",
@@ -449,6 +464,51 @@
 "row": 9,
 "seconds": 173
 },
+"r10_c+00": {
+"col": 0,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 24.0,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 10,
+"seconds": 180
+},
+"r10_c+01": {
+"col": 1,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 25.1,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 10,
+"seconds": 208
+},
+"r10_c+02": {
+"col": 2,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 24.6,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 10,
+"seconds": 225
+},
 "r10_c+03": {
 "col": 3,
 "date": "2026-12-04",
@@ -493,5 +553,275 @@
 "rc": 0,
 "row": 10,
 "seconds": 183
+},
+"r11_c+00": {
+"col": 0,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 27.5,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 11,
+"seconds": 204
+},
+"r11_c+01": {
+"col": 1,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 24.4,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 11,
+"seconds": 247
+},
+"r11_c+02": {
+"col": 2,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 26.0,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 11,
+"seconds": 230
+},
+"r11_c+03": {
+"col": 3,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 21.8,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 11,
+"seconds": 208
+},
+"r11_c+04": {
+"col": 4,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 21.5,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 11,
+"seconds": 183
+},
+"r11_c+05": {
+"col": 5,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 20.7,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 11,
+"seconds": 171
+},
+"r12_c+00": {
+"col": 0,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 24.6,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 12,
+"seconds": 153
+},
+"r12_c+01": {
+"col": 1,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 30.3,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 12,
+"seconds": 217
+},
+"r12_c+02": {
+"col": 2,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 26.4,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 12,
+"seconds": 196
+},
+"r12_c+03": {
+"col": 3,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 20.9,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 12,
+"seconds": 166
+},
+"r12_c+04": {
+"col": 4,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 18.0,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 12,
+"seconds": 156
+},
+"r12_c+05": {
+"col": 5,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 18.5,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 12,
+"seconds": 171
+},
+"r13_c+00": {
+"col": 0,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 27.8,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 13,
+"seconds": 194
+},
+"r13_c+01": {
+"col": 1,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 22.7,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 13,
+"seconds": 198
+},
+"r13_c+02": {
+"col": 2,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 26.8,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 13,
+"seconds": 164
+},
+"r13_c+03": {
+"col": 3,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 21.5,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 13,
+"seconds": 183
+},
+"r13_c+04": {
+"col": 4,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 20.0,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 13,
+"seconds": 162
+},
+"r13_c+05": {
+"col": 5,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 17.7,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 13,
+"seconds": 136
 }
 }
