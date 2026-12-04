@@ -1,7 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
-* Stopped by the owner: rows 1-11 studied, row 12 up to column +4. Resumed 2026-12-04: row 12 finished.
+* Stopped by the owner: rows 1-11 studied, row 12 up to column +4. Resumed 2026-12-04: rows 12-15 studied.
 * Grain elevators (tall scalloped silo banks, e.g. on the East Toledo riverfront) are bare stained concrete with no windows. Rows 1-8 studied.
 * Rows 1-7 studied (rows_status.json); row 8 on.
 * Jay: "like gta, the water is infinite around the island" and "make barren land all around map": sea.py lays open Lake Erie out to 60 km round every cell build (outside the island coastline in island.json), carries the river and inland water out 35 km, and covers the rest of the island round the cell with barren land (dormant grass and bare soil). Camera far clip 80 km. DEM fix: cells with no ground returns at all (open lake) wrote 65535 (a 600 m wall); now the lake bed, and 237 bad tiles repaired.
