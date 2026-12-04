@@ -7,7 +7,7 @@ import sys, json, math
 import numpy as np, cv2
 from shapely.geometry import Polygon, MultiPolygon, box
 from shapely import affinity
-from shapely.ops import unary_union
+if "unary_union" not in globals(): from shapely.ops import unary_union   # keep the builder's safe merge when exec'd
 
 
 def main():

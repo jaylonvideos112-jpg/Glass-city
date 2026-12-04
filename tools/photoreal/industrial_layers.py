@@ -8,7 +8,7 @@ import sys, json
 import numpy as np, cv2
 from PIL import Image
 from shapely.geometry import Polygon, MultiPolygon
-from shapely.ops import unary_union
+if "unary_union" not in globals(): from shapely.ops import unary_union   # keep the builder's safe merge when exec'd
 
 OSM, HAG, AER = sys.argv[1:4]; AX0, AY0, AX1, AY1 = map(float, sys.argv[4:8]); OUT = sys.argv[8]; IDS = sys.argv[9:]
 J = json.load(open(OSM)); H = np.load(HAG + "/hag.npz"); hag = np.nan_to_num(H["hag"]); hx0, hy0, cell = float(H["x0"]), float(H["y0"]), float(H["cell"])

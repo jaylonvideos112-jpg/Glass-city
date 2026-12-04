@@ -958,6 +958,7 @@ People: MakeHuman / MPFB2 assets (CC0) · Motion capture: CMU Graphics Lab · Fa
 - **Vertex bloat** (217M verts): trim boxes were about 50% of it. Trim now uses faces-only boxes (`cbox(..., trim=True)`) and one downspout per gutter. Now about 186M verts.
 
 ### Terrain
+- **Clipped shapes can be invalid:** cutting OSM areas to the kept land can leave shapes GEOS rejects ("side location conflict", r07_c+04). build_downtown's `unary_union` cleans its inputs and retries; exec'd modules keep it (`if "unary_union" not in globals(): from shapely.ops import unary_union`), so don't re-import it plainly in a module the builder execs.
 - **Linking shared models:** `bpy.data.libraries.write` must use `path_remap="ABSOLUTE"`, or texture paths in the library come out doubled (`.../photoreal/home/claude/gcwork/photoreal/...`) and the trees render untextured.
 - **Heavy-cell previews on 8 GB:** a 4-view `--render-only` of a dense East Toledo cell (r13_c+01) died at render time twice while a study ran alongside (out of memory, no traceback). The same build with one camera and 16 samples renders fine: render such cells one view at a time.
 - **Fresh work folder:** campus signs write into WORK/photoreal/assets/field_numbers; build_downtown now creates it at start (downtown cells failed without it).

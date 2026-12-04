@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 from shapely.geometry import Polygon, box
-from shapely.ops import unary_union
+if "unary_union" not in globals(): from shapely.ops import unary_union   # keep the builder's safe merge when exec'd
 Image.MAX_IMAGE_PIXELS = None
 osm, hagd, aer, X0, Y0, X1, Y1, OUT = sys.argv[1], sys.argv[2], sys.argv[3], *map(float, sys.argv[4:8]), sys.argv[8]
 ids = sys.argv[9:]

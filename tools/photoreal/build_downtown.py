@@ -43,7 +43,16 @@ def _robust(name):
 for _n in ("difference", "intersection", "union"): _robust(_n)
 from shapely import wkt
 from shapely.geometry import Polygon, MultiPolygon, LineString, Point, box as sbox
-from shapely.ops import unary_union
+from shapely.ops import unary_union as _uu0
+
+
+def unary_union(gs):
+    """unary_union that cleans its inputs and retries on a GEOS topology error (clipped OSM shapes can come out
+    slightly invalid, e.g. r07_c+04 on 2026-12-04)"""
+    gs = list(gs)
+    try: return _uu0(gs)
+    except Exception: return _uu0([g.buffer(0) for g in gs if g is not None])
+
 
 argv = sys.argv[sys.argv.index("--") + 1:]
 AREA, WORK, OUT = (os.path.abspath(a) for a in argv[:3])

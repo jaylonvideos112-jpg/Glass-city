@@ -12,7 +12,7 @@ usage: python3 tools/photoreal/build_cells.py [WORK] [--only rRR_cCCC,...] [--li
 import json, os, subprocess, sys, time, math, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.join(HERE, "..", "..")
-WORK = next((a for a in sys.argv[1:] if not a.startswith("--") and "," not in a and not a.isdigit()), "/home/claude/gcwork")
+WORK = next((a for a in sys.argv[1:] if a.startswith("/")), "/home/claude/gcwork")
 BPY = os.path.join("/home/claude/bpyenv/bin/python")
 ROWS = json.load(open(os.path.join(HERE, "map_rows.json")))
 STATUS = os.path.join(HERE, "cells_status.json")
@@ -52,7 +52,7 @@ def main():
     done = 0
     for r, c, name, off, a in cells():
         t = tag(r, c, name)
-        if t in st or (only and t not in only): continue
+        if (t in st and st[t].get("ok")) or (only and t not in only): continue
         if done >= limit: break
         cd = os.path.join(WORK, "rows", "r%02d_c%+03d" % (r, c)); t0 = time.time()
         if not os.path.exists(os.path.join(cd, "area.json")):

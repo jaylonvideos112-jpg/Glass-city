@@ -9,7 +9,7 @@ terrain. Applies to rectangular two-storey footprints inside WEILER_ZONE (plan m
 import random as _wr
 from mathutils import Vector
 import shapely
-from shapely.ops import unary_union
+if "unary_union" not in globals(): from shapely.ops import unary_union   # keep the builder's safe merge when exec'd
 
 WEILER_ZONE = Polygon([(1335, -2300), (1745, -2300), (1745, -2650), (1335, -2650)])
 WRNG = _wr.Random(7)

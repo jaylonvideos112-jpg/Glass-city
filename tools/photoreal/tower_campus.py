@@ -10,7 +10,7 @@ SPEC: {"key", "name", "game_name", "_research", "buildings": [{"id", "style": {b
 import sys, json
 import numpy as np, cv2
 from shapely.geometry import Polygon
-from shapely.ops import unary_union
+if "unary_union" not in globals(): from shapely.ops import unary_union   # keep the builder's safe merge when exec'd
 
 
 def tiers(pg, hag, x0, y0, cell, band=3.0, min_area=30.0):

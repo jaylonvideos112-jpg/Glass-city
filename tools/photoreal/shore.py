@@ -17,7 +17,7 @@ Needs from build_downtown: water, roads, foot, area, TZ, MB, plain_mat, polys, W
 import math, random
 import numpy as np
 from shapely.geometry import Point, LineString, Polygon
-from shapely.ops import unary_union
+from shapely.ops import unary_union as _sh_uu
 from shapely.prepared import prep as _sh_prep
 
 
@@ -88,7 +88,7 @@ def build_shore():
                         W_ = [(px + x, py + y, z + 0.12 * sz + zz) for x, y, zz in zip(Vx, Vy, Vz)]
                         B.add(m_wet if z + 0.15 * sz < WATER_Z + 0.25 else m_dry, W_, F); n += 1
     B.done("shore_riprap", "ground")
-    SHORE_BAND = unary_union([b_.buffer(0.45) for b_ in band]).difference(water) if band else Polygon()   # no grass on the stone
+    SHORE_BAND = _sh_uu([b_.buffer(0.45) for b_ in band]).difference(water) if band else Polygon()   # no grass on the stone
     return n
 
 
