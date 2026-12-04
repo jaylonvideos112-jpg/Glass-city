@@ -10,7 +10,7 @@
  "satellites": [
   {
    "name": "Sylvania core",
-   "parody": "[SYLVANIA NAME]",
+   "parody": "Pinewick",
    "source": [
     -16100,
     3600,
@@ -21,7 +21,7 @@
     4100,
     -2400
    ],
-   "note": "downtown Sylvania (Main St), Northview High and Southview High"
+   "note": "downtown Pinewick (Sylvania, Main St), Northpoint High (Northview) and Southpoint High (Southview)"
   },
   {
    "name": "Maumee and Perrysburg cores",
@@ -40,7 +40,7 @@
   },
   {
    "name": "Perrysburg High campus",
-   "parody": "Kingsferry High",
+   "parody": "Kingsferry High (Monarchs)",
    "source": [
     -10200,
     -15500,
@@ -55,7 +55,7 @@
   },
   {
    "name": "Clay High campus",
-   "parody": "Clay High's game name",
+   "parody": "Brick High (Masons)",
    "source": [
     9900,
     -450,
