@@ -539,6 +539,81 @@
 "row": 3,
 "seconds": 124
 },
+"r03_c-01": {
+"col": -1,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 26.1,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 3,
+"seconds": 159
+},
+"r03_c-02": {
+"col": -2,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 23.5,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 3,
+"seconds": 190
+},
+"r03_c-03": {
+"col": -3,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 24.6,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 3,
+"seconds": 194
+},
+"r03_c-04": {
+"col": -4,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 20.7,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 3,
+"seconds": 163
+},
+"r03_c-05": {
+"col": -5,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 21.6,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 3,
+"seconds": 165
+},
 "r03_c-06": {
 "col": -6,
 "date": "2026-12-04",
@@ -689,6 +764,141 @@
 "row": 4,
 "seconds": 123
 },
+"r04_c-01": {
+"col": -1,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 20.8,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 4,
+"seconds": 136
+},
+"r04_c-02": {
+"col": -2,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 23.2,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 4,
+"seconds": 160
+},
+"r04_c-03": {
+"col": -3,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 23.7,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 4,
+"seconds": 170
+},
+"r04_c-04": {
+"col": -4,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 24.4,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 4,
+"seconds": 190
+},
+"r04_c-05": {
+"col": -5,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 20.4,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 4,
+"seconds": 150
+},
+"r04_c-06": {
+"col": -6,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 22.4,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 4,
+"seconds": 179
+},
+"r04_c-07": {
+"col": -7,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 21.5,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 4,
+"seconds": 180
+},
+"r04_c-08": {
+"col": -8,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 21.0,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 4,
+"seconds": 156
+},
+"r04_c-09": {
+"col": -9,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 22.2,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 4,
+"seconds": 146
+},
 "r05_c+00": {
 "col": 0,
 "date": "2026-12-04",
@@ -778,6 +988,111 @@
 "rc": 0,
 "row": 5,
 "seconds": 135
+},
+"r05_c-03": {
+"col": -3,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 21.7,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 5,
+"seconds": 163
+},
+"r05_c-04": {
+"col": -4,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 23.9,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 5,
+"seconds": 204
+},
+"r05_c-05": {
+"col": -5,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 24.1,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 5,
+"seconds": 205
+},
+"r05_c-06": {
+"col": -6,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 23.7,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 5,
+"seconds": 199
+},
+"r05_c-07": {
+"col": -7,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 23.3,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 5,
+"seconds": 184
+},
+"r05_c-08": {
+"col": -8,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 21.3,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 5,
+"seconds": 159
+},
+"r05_c-09": {
+"col": -9,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 21.2,
+"offset": [
+0.0,
+0.0
+],
+"ok": true,
+"piece": "main",
+"rc": 0,
+"row": 5,
+"seconds": 153
 },
 "r06_c+00": {
 "col": 0,
