@@ -71,6 +71,7 @@
 - **Vertex bloat** (217M verts): trim boxes were about 50% of it. Trim now uses faces-only boxes (`cbox(..., trim=True)`) and one downspout per gutter. Now about 186M verts.
 
 ### Terrain
+- **Linking shared models:** `bpy.data.libraries.write` must use `path_remap="ABSOLUTE"`, or texture paths in the library come out doubled (`.../photoreal/home/claude/gcwork/photoreal/...`) and the trees render untextured.
 - **Heavy-cell previews on 8 GB:** a 4-view `--render-only` of a dense East Toledo cell (r13_c+01) died at render time twice while a study ran alongside (out of memory, no traceback). The same build with one camera and 16 samples renders fine: render such cells one view at a time.
 - **Fresh work folder:** campus signs write into WORK/photoreal/assets/field_numbers; build_downtown now creates it at start (downtown cells failed without it).
 - **Lake cells with no ground at all:** lidar_hag.py leaves 1e9 where a box has no ground returns; row_cell.py treats that as missing (lake bed 172.5 m). Before the fix those cells wrote 65535 into the DEM (a 600 m block on the horizon).

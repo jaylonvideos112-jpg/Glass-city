@@ -2047,6 +2047,7 @@ SC.view_settings.view_transform = "AgX"
 SC.render.use_simplify = True; SC.cycles.texture_limit_render = OPT.get("tex_limit", "1024")   # memory: 7 GB machine
 bpy.context.scene["gc_piece"] = PIECE; bpy.context.scene["gc_offset"] = list(PIECE_OFF)   # applied when the map is assembled
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
+if OPT.get("cell_out"): exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "slim.py")).read())   # slim cell for the map
 print("saved", OUT)
 if VIEWS:
     sys.stdout.flush()
