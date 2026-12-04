@@ -1,8 +1,9 @@
 """Lake Erie to the horizon round the island, like GTA (owner, 2026-12-02: "I want like gta, the water is infinite around
 the island"). Exec'd by build_downtown.py right after the cell's own water drape.
 
-GLASS CITY is an island (owner decision 2026-11-15): source_data/island.json holds its coastline ("ring", lat/lon) and
-small offshore islets; everything outside is Lake Erie. A cell build used to stop at the cell box, so a preview showed
+GLASS CITY is an island. Since 2026-12-04 the island is the condensed map (layout.py, source_data/map_layout.json): the
+1:1 city, the moved town cores and a 1.5 km empty countryside ring; everything outside is Lake Erie. With layout=off the
+old full island (source_data/island.json) is used. A cell build used to stop at the cell box, so a preview showed
 the lake ending in a hard edge with sky beyond. Now, around the cell:
   * the open lake: a flat water sheet at the game's water level from the cell out to 60 km (past the horizon from any
     preview camera), everywhere outside the island coastline and the islets;
@@ -49,18 +50,26 @@ def _far_mat():
 
 
 def build_sea():
-    isl = json.load(open(os.path.join(REPO, "source_data", "island.json")))
-    land = _SPoly([_ll(a, b) for a, b in isl["ring"]]).buffer(0)
-    land = _suu([land] + [_SPoly([_ll(a, b) for a, b in g]).buffer(0) for g in isl.get("islets", []) if len(g) > 2])
+    if PIECE != "full":     # condensed map: the kept land plus its empty ring, seen from this piece's real coordinates
+        land = land_in_frame(PIECE_OFF)
+    else:
+        isl = json.load(open(os.path.join(REPO, "source_data", "island.json")))
+        land = _SPoly([_ll(a, b) for a, b in isl["ring"]]).buffer(0)
+        land = _suu([land] + [_SPoly([_ll(a, b) for a, b in g]).buffer(0) for g in isl.get("islets", []) if len(g) > 2])
     cx, cy = (X0 + X1) / 2, (Y0 + Y1) / 2
     near = sbox(cx - 35000, cy - 35000, cx + 35000, cy + 35000)
     sea = sbox(cx - 60000, cy - 60000, cx + 60000, cy + 60000).difference(land).difference(area)
-    inland = _suu([g.buffer(0) for g in pickle.load(open(os.path.join(WORK, "lidar", "water.pkl"), "rb")) if g.intersects(near)]
+    inland = _SPoly() if PIECE_OFF != (0.0, 0.0) else _suu([g.buffer(0) for g in pickle.load(open(os.path.join(WORK, "lidar", "water.pkl"), "rb")) if g.intersects(near)]
                   or [_SPoly()]).intersection(near).intersection(land).difference(area)
     far_land = land.intersection(near).difference(area.buffer(-0.5)).difference(inland).difference(area)
     drape("sea", sea.union(inland), MAT_WATER, "ground", flat=WATER_Z, cell=2000.0)
     m_far = _far_mat()
     drape("far_land", far_land, m_far, "ground", dz=0.0, cell=400.0)
+    # the shore of the condensed island: a pale sand-and-stone beach band so land and the silty lake read apart
+    beach = land.boundary.buffer(28).intersection(land).intersection(near).difference(area)
+    if not beach.is_empty:
+        m_b = plain_mat("beach", "", (0.5, 0.46, 0.37), 0.95, 0.0, 1.0)
+        drape("beach", beach, m_b, "ground", dz=0.12, cell=400.0)
     return round(sea.area / 1e6), round(far_land.area / 1e6)
 
 

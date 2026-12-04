@@ -1,0 +1,73 @@
+{
+ "_about": "Condensed GLASS CITY map (owner, 2026-12-04: keep Toledo, Oregon, Northwood and some area north; refineries cut; cut towns brought back small; 'I want east side to be fully accurate'). Plan metres, origin downtown (41.6528, -83.5379), x east, y north. The main map is kept at true 1:1. Each satellite is a town core cut from its real place (source) and moved by offset [dx, dy] to sit against the main map; its buildings stay 1:1, only the miles of suburbs between are dropped. Land = union of the main map and the moved satellites, grown by coast_margin with round corners; everything outside is Lake Erie (sea.py). Read by tools/photoreal/layout.py. empty_ring: a band of mostly empty countryside (fields, woods, dirt roads, a few farms; owner: 'add some empty space like how the GTA V map has empty space around edge of its city') this wide round the land before the shore.",
+ "main_note": "the Toledo Refining (PBF) refinery on the East Toledo / Oregon line stays (owner 2026-12-04, keeps the East Side fully accurate); the Cenovus refinery is cut",
+ "main": [
+  -9000,
+  -6300,
+  6000,
+  7600
+ ],
+ "satellites": [
+  {
+   "name": "Sylvania core",
+   "parody": "[SYLVANIA NAME]",
+   "source": [
+    -16100,
+    3600,
+    -13100,
+    8400
+   ],
+   "offset": [
+    4100,
+    -2400
+   ],
+   "note": "downtown Sylvania (Main St), Northview High and Southview High"
+  },
+  {
+   "name": "Maumee and Perrysburg cores",
+   "parody": "Stonebridge and Kingsferry",
+   "source": [
+    -11200,
+    -12300,
+    -6000,
+    -8800
+   ],
+   "offset": [
+    2650,
+    2500
+   ],
+   "note": "both downtowns facing each other across the Maumee with the Fort Kingsferry (Fort Meigs / Conant St) bridge; offset lines the river up with where it leaves the main map (x about -4350 at y -6300). Refine once rows 19-22 are studied."
+  },
+  {
+   "name": "Perrysburg High campus",
+   "parody": "Kingsferry High",
+   "source": [
+    -10200,
+    -15500,
+    -9000,
+    -14300
+   ],
+   "offset": [
+    4200,
+    4500
+   ],
+   "note": "Kingsferry High (story canon) with its fields; 4 km south of downtown Perrysburg in reality, set just south of the Stonebridge / Kingsferry town"
+  },
+  {
+   "name": "Clay High campus",
+   "parody": "Clay High's game name",
+   "source": [
+    9900,
+    -450,
+    10900,
+    650
+   ],
+   "offset": [
+    -3900,
+    0
+   ],
+   "note": "Oregon's Clay High with its fields; 4 km east in reality, past the Cenovus refinery (cut), set against the east edge of the main map"
+  }
+ ],
+ "empty_ring": 1500
+}

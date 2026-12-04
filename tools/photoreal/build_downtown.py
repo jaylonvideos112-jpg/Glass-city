@@ -51,6 +51,36 @@ OPT = dict(a.split("=", 1) for a in argv[3:] if "=" in a)
 REPO = os.path.join(WORK, "proj")
 D = json.load(open(AREA))
 X0, Y0, X1, Y1 = D["bbox"]
+# condensed map (source_data/map_layout.json, 2026-12-04): keep only the part of this cell that is in the map. piece=NAME
+# picks the main map or a moved town core; the cell is built in real coordinates and PIECE_OFF is applied at assembly.
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "layout.py")).read())
+_pcs = [p_ for p_ in piece_for((X0, Y0, X1, Y1)) if p_[0] == OPT.get("piece", p_[0])]
+if OPT.get("layout") == "off":          # the old full island, uncut (previews of cut areas)
+    PIECE, CLIP, PIECE_OFF = "full", sbox(X0, Y0, X1, Y1), (0.0, 0.0)
+elif not _pcs:
+    print("cell is outside the condensed map: nothing to build"); sys.exit(3)
+else:
+    PIECE, CLIP, PIECE_OFF = _pcs[0]
+    from shapely.prepared import prep as _cprep
+    _CP = _cprep(CLIP)
+    def _clip_lines(lst):
+        out = []
+        for r_ in lst:
+            g_ = LineString(r_["pts"]).intersection(CLIP) if len(r_["pts"]) > 1 else None
+            for q_ in ([] if g_ is None or g_.is_empty else getattr(g_, "geoms", [g_])):
+                if q_.geom_type == "LineString" and len(q_.coords) > 1: out.append(dict(r_, pts=[list(c) for c in q_.coords]))
+        return out
+    def _clip_areas(lst):
+        out = []
+        for a_ in lst:
+            g_ = Polygon(a_["ring"]).buffer(0).intersection(CLIP)
+            for q_ in ([] if g_.is_empty else getattr(g_, "geoms", [g_])):
+                if q_.geom_type == "Polygon" and q_.area > 1: out.append(dict(a_, ring=[list(c) for c in q_.exterior.coords]))
+        return out
+    D["buildings"] = [b_ for b_ in D["buildings"] if _CP.contains(Polygon(b_["ring"]).buffer(0).representative_point())]
+    D["roads"] = _clip_lines(D["roads"]); D["lines"] = _clip_lines(D.get("lines", []))
+    D["areas"] = _clip_areas(D["areas"]); D["points"] = [q_ for q_ in D.get("points", []) if _CP.contains(Point(q_.get("p", (X0 - 1, Y0 - 1))))]
+print("piece", PIECE, "offset", PIECE_OFF, "kept %.0f%% of the cell" % (100 * CLIP.area / max(1.0, (X1 - X0) * (Y1 - Y0))))
 DATUM = 176.0
 WATER_Z = -1.6
 rng = random.Random(11)
@@ -407,7 +437,7 @@ def drape(name, geom, mtl, col, dz=0.0, flat=None, cell=16.0):
 
 
 # ------------------------------------------------------------------ ground: roads, sidewalks, parking, parks, water
-area = sbox(X0, Y0, X1, Y1)
+area = sbox(X0, Y0, X1, Y1).intersection(CLIP)     # only the part of the cell that is in the condensed map
 W_ = {"motorway": 22, "trunk": 18, "primary": 16, "secondary": 14, "tertiary": 12, "residential": 10, "unclassified": 10,
       "service": 6, "motorway_link": 8, "trunk_link": 8, "primary_link": 8, "secondary_link": 8, "living_street": 7}
 road_g, side_g, bridges = [], [], []
@@ -1498,6 +1528,7 @@ print("FARTA stops", nst, "shelters", nsh)
 # in broadleaf.py; Poly Haven tree_small_02 for some small trees; sidewalk trees get a cast-iron grate
 TT = json.load(open(os.path.join(WORK, "lidar", "trees.json")))["trees"]
 TT = TT + [(t[0], t[1], t[2], t[2] * 0.8) for t in globals().get("CS_TREES", [])]   # countryside tree lines, woodlots, yards
+TT = [t for t in TT if PIECE == "full" or _CP.contains(Point(t[0], t[1]))]          # condensed map: kept land only
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "broadleaf.py")).read())     # BROADLEAF variants
 small_tree = gltf_coll("tree_small_02") if os.path.exists(os.path.join(ASSET, "tree_small_02", "tree_small_02.gltf")) else None
 conifers = [(c_, th_) for c_, th_, k_ in CONIFERS]       # procedural spruces and white pines (Poly Haven's are 7-17 M tris)
@@ -2014,6 +2045,7 @@ SC.cycles.max_bounces = 4; SC.cycles.diffuse_bounces = 2; SC.cycles.glossy_bounc
 rx, ry = map(int, OPT.get("res", "1280x720").split("x")); SC.render.resolution_x, SC.render.resolution_y = rx, ry
 SC.view_settings.view_transform = "AgX"
 SC.render.use_simplify = True; SC.cycles.texture_limit_render = OPT.get("tex_limit", "1024")   # memory: 7 GB machine
+bpy.context.scene["gc_piece"] = PIECE; bpy.context.scene["gc_offset"] = list(PIECE_OFF)   # applied when the map is assembled
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("saved", OUT)
 if VIEWS:

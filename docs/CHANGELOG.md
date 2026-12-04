@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Condensed map (Jay, 2026-12-04): source_data/map_layout.json + tools/photoreal/layout.py. Main 1:1 map (Ottawa Hills to Oregon's town, Northwood to Point Place; the East Side fully accurate, Toledo Refining kept), moved town cores (Sylvania with Northview and Southview; Stonebridge and Kingsferry across the Maumee; Kingsferry High and Clay High campuses), a 1.5 km empty countryside ring, then Lake Erie. The builder clips each cell to the kept land (piece=), sea.py draws the new shore with a beach band. Row studies stopped at row 17 (rest is outside the map).
 * Stopped by the owner: rows 1-11 studied, row 12 up to column +4. Resumed 2026-12-04: rows 12-16 studied. New tools/photoreal/row_map.py draws the row map (studied cells blue).
 * Grain elevators (tall scalloped silo banks, e.g. on the East Toledo riverfront) are bare stained concrete with no windows. Rows 1-8 studied.
 * Rows 1-7 studied (rows_status.json); row 8 on.
