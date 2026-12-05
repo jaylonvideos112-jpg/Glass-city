@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* assemble.py: the 300 cells put together into 23 linked 4 km tiles plus one surroundings file (lake, beach, empty ring); moved towns placed with their offsets and a height step so their ground meets the land they now touch.
 * All 300 cell pieces of the condensed map built photoreal (6.0 GB of slim cells + 273 MB shared library). Next: assembly with town offsets, road joins to the moved towns, the countryside ring, Detwiler's golf course.
 * map_progress.py draws the condensed map with built cells in blue. Moved towns use their game names: Pinewick (Sylvania), Brick High (Clay), Kingsferry High (Perrysburg). Area-by-area build under way (East Side first, about 3 minutes and 12-34 MB a cell).
 * Slim cell files (slim.py, cell_out=): 222 MB -> 22 MB a cell by dropping the per-cell horizon surroundings and linking shared models from WORK/photoreal/lib. build_cells.py builds the condensed map area by area (East Side first) with a check picture per cell and cells_status.json.
