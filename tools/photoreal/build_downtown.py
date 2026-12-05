@@ -534,7 +534,7 @@ for r in D["roads"]:
     road_g.append(g)
     if hw not in ("service", "motorway", "motorway_link", "trunk_link") and street_walks(ls, w, r["tags"]):
         pass
-    elif hw not in ("service", "motorway", "motorway_link", "trunk_link"):
+    elif hw not in ("service", "motorway", "motorway_link", "trunk_link") and PIECE != "ring":   # country roads: no walks
         if (hw in ("residential", "unclassified", "living_street", "tertiary", "secondary") and not CORE_T.contains(ls.centroid)
                 and not shopfront_street(ls, w)):
             side_g.append(ls.buffer(w / 2 + 4.0, cap_style="flat").difference(ls.buffer(w / 2 + 2.6, cap_style="flat")))   # tree lawn, then a 1.4 m walk
@@ -1121,7 +1121,7 @@ if not _lf.is_empty:
     MAT_LANDFILL = plain_mat("landfill_cap", "grass_ground", (0.36, 0.52, 0.24), 0.95, 0.0, 4.0)
     drape("landfill", _lf, MAT_LANDFILL, "ground", dz=0.1); NOGRASS.append(_lf)
 NOGRASS_U = unary_union(NOGRASS) if NOGRASS else Polygon()
-rest = rest.difference(NOGRASS_U).difference(SHORE_BAND).difference(roads.buffer(0.16, join_style=2))   # lawns stop at the curb's concrete top
+rest = rest.difference(NOGRASS_U).difference(SHORE_BAND).difference(roads.buffer(1.1 if PIECE == "ring" else 0.16, join_style=2))   # lawns stop at the curb's concrete top (country roads: at the gravel shoulder)
 drape("grass", rest, MAT_GRASS, "ground", dz=0.1)
 # bridges and overpasses not built by hand (bridges.py): a deck between the road heights at its ends, with fascia,
 # girders, parapets (jersey barriers on highways, parapet + rail on streets), lane paint, multi-column bents every
@@ -1135,7 +1135,7 @@ MAT_POLE = plain_mat("lamp_pole", "", (0.03, 0.035, 0.04), 0.5, 0.8, 1.0)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "overpasses.py")).read())
 CB = MB()
 from shapely.geometry.polygon import orient as _orient
-for p in polys(roads.difference(water.buffer(2))):          # the curb runs along the road edge (tree lawns sit behind it)
+for p in (polys(roads.difference(water.buffer(2))) if PIECE != "ring" else []):   # the curb runs along the road edge (tree lawns sit behind it); country roads have none
     for ring in [(_rg := _orient(p, 1.0)).exterior] + list(_rg.interiors):   # road on the left of every ring: outward is right
         cs = list(ring.coords)
         for (ax, ay), (bx, by) in zip(cs, cs[1:]):
@@ -1148,7 +1148,10 @@ CB.done("curbs", "ground")
 # the curb's 16 cm concrete top, draped like the lawns so it meets them (street level, 2026-12-05: the face alone read as
 # a black line from eye level, and lawns lapped over a top built from the road's own heights)
 _ct = roads.buffer(0.16, join_style=2).difference(roads).difference(water.buffer(2)).difference(side_u)
-if not _ct.is_empty: drape("curb_top", _ct, MAT_CURB, "ground", dz=0.15)
+if PIECE == "ring":     # country roads: no curbs, a worn gravel shoulder instead
+    _sh = roads.buffer(1.1, join_style=2).difference(roads).difference(water.buffer(2))
+    if not _sh.is_empty: drape("shoulder", _sh, patchy(plain_mat("shoulder", "gravel_ground_01", (0.62, 0.58, 0.52), 1.0, 0.0, 1.5, bump=1.0), (0.75, 0.72, 0.68), (1.1, 1.05, 0.95), 0.2, 1.2), "ground", dz=0.06)
+elif not _ct.is_empty: drape("curb_top", _ct, MAT_CURB, "ground", dz=0.15)
 
 
 def strip(B, m, ls, off, width, dash=None, gap=None, dz=0.03):
@@ -1448,14 +1451,15 @@ nmeter = 0
 # outside the core: wooden utility poles (one side of the street, ~38 m apart) carrying the wires and a cobra head
 MAT_WOOD = plain_mat("pole_wood", "", (0.2, 0.15, 0.1), 0.9, 0.0, 1.0)
 dirt(MAT_WOOD, 3.0, 0.4, 0.7, 0.6, (0.09, 0.08, 0.07), stretch=(10, 10, 0.3)) if "dirt" in globals() else None
-wpole = src_coll("wood_pole")
+wpole = src_coll("wood_pole" if PIECE != "ring" else "wood_pole_bare")   # country roads: the same poles with no street light
 p2(wpole, "cyl", (0, 0, 5.4), (0.14, 0.14, 5.4), MAT_WOOD, verts=10)
 p2(wpole, "cube", (0, 0, 10.0), (0.05, 1.1, 0.05), MAT_WOOD)                 # crossarm
 for yy in (-0.95, 0.0, 0.95): p2(wpole, "cyl", (0, yy, 10.12), (0.04, 0.04, 0.08), MAT_GALV, verts=6)   # insulators
 p2(wpole, "cyl", (0.35, 0.3, 8.6), (0.3, 0.3, 0.45), MAT_GALV, verts=10)    # pole-top transformer can (some poles)
-p2(wpole, "cyl", (0.9, 0, 7.9), (0.04, 0.04, 0.95), MAT_POLE, (0, math.radians(80), 0))
-p2(wpole, "cube", (1.85, 0, 8.0), (0.38, 0.17, 0.06), MAT_POLE)
-p2(wpole, "cube", (1.85, 0, 7.93), (0.3, 0.12, 0.012), MAT_LED)
+if PIECE != "ring":
+    p2(wpole, "cyl", (0.9, 0, 7.9), (0.04, 0.04, 0.95), MAT_POLE, (0, math.radians(80), 0))
+    p2(wpole, "cube", (1.85, 0, 8.0), (0.38, 0.17, 0.06), MAT_POLE)
+    p2(wpole, "cube", (1.85, 0, 7.93), (0.3, 0.12, 0.012), MAT_LED)
 WIRES = []
 for ls, w, hw in named:
     res_side = 1 if shash((round(ls.coords[0][0]), round(ls.coords[0][1]))) % 2 else -1     # poles on one side only
