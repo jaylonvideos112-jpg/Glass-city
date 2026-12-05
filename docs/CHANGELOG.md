@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* build_cells.py `--worker NAME`: a second builder can run beside the first (each keeps its own scratch file; give each a different `--only` list). Two builders halve the ring rebuild on 2 cores.
 * Seamless edges (owner, 2026-12-05: "I want them seamless"): the ring ground now takes the exact ground height on each city / town edge (20 m grid, closest edge weighted much more), and every ring cell lays a grass skirt tucked under the city's edge so no crack shows where the two meet. The 205 ring cells are rebuilt on the new ground.
 * golf.py: golf courses from the OSM golf tags (Detwiler built as plain lawn): striped fairways, greens with cup and flag, tee boxes with markers, sand bunkers, water hazards; no 3D grass on them. The 27 cells with golf courses are rebuilt.
 * ring_plan.py: the empty ring as invented countryside (country roads, loop road, fields, woodlots, windbreaks, farmsteads, barns, ponds, a junkyard, a gravel pit, a power line), built as 205 ring cells 100 km east and slid back at assembly; the land slopes down to a beach at the shore.

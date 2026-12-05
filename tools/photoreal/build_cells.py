@@ -10,7 +10,7 @@ For every 1 km cell that touches the kept land (layout.py: the 1:1 main map and 
 After the map cells come the countryside ring cells (ring_plan.py: WORK/ring/index.json), built 100 km east of their place
 with the blended ring ground (ground=) and the ring's countryside plan (cs_plan=).
 Cells already in cells_status.json are skipped, so the loop can be stopped and restarted any time.
-usage: python3 tools/photoreal/build_cells.py [WORK] [--only rRR_cCCC,...] [--limit N] [--no-check]"""
+usage: python3 tools/photoreal/build_cells.py [WORK] [--only rRR_cCCC,...] [--limit N] [--no-check] [--worker NAME (a second builder running at the same time: own scratch file)]"""
 import json, os, subprocess, sys, time, math, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.join(HERE, "..", "..")
@@ -68,7 +68,7 @@ def main():
             subprocess.run(["python3", os.path.join(HERE, "row_cell.py"), str(r), str(c), "--no-render"], cwd=REPO, timeout=3600)
         x0, y0, x1, y1 = (ring["x0"] + 100000.0, ring["y0"], ring["x0"] + 101000.0, ring["y0"] + 1000.0) if ring else bbox(r, c); cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
         out = os.path.join(WORK, "cells", t + ".blend"); pic = os.path.join(WORK, "cells", "check", t + ".jpg")
-        args = [BPY, os.path.join(HERE, "build_downtown.py"), "--", os.path.join(cd, "area.json"), WORK, os.path.join(WORK, "cells", "_preview.blend"),
+        args = [BPY, os.path.join(HERE, "build_downtown.py"), "--", os.path.join(cd, "area.json"), WORK, os.path.join(WORK, "cells", "_preview%s.blend" % ("_" + sys.argv[sys.argv.index("--worker") + 1] if "--worker" in sys.argv else "")),
                 "piece=" + name, "cell_out=" + out]
         if ring: args += ["ground=" + os.path.join(WORK, "map", "ring_ground.npz"), "cs_plan=" + os.path.join(WORK, "ring", "ring_plan.json")]
         if "--no-check" not in sys.argv:

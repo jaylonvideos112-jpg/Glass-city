@@ -1047,6 +1047,7 @@ Run `build_city.py` with a small lat/lon bbox into `/tmp/x`, then copy just thos
 - **Don't wipe /tmp wholesale:** git commit signing runs through a helper in /tmp (`gpg.ssh.program`). Deleting it (2026-11-27, freeing disk for the city build) breaks `git commit`; commits since then use `git -c commit.gpgsign=false`.
 - **Disk is tight (~5 GB free):** a full build needs ~1.6 GB in /tmp plus the data/ copy. Clear old renders and pip cache first, not /tmp helpers.
 - **Repeating-pattern artifacts:** never bake low-frequency variation (stains, tone waves) into a tiling texture; it repeats every tile and reads as waves. Put it in world-space shader noise. To A/B lighting causes in screenshots, run with `GC_FX=nossil,nossao,hardsun,bias`.
+- Two build_cells.py runs at once must not share the scratch `_preview.blend` (the second save fails with "Cannot change old file (file saved with @)"): start the second with `--worker B` and a separate `--only` list. One cell build uses about one core, so two builders nearly double the speed on 2 cores.
 
 ## 18. File-by-file index (generated from each file's header)
 
@@ -3818,6 +3819,7 @@ Changes to the development bible made by the project owner. The latest explicit 
 ### Changelog
 
 #### Photoreal Blender map pilot (2026-11-28)
+* build_cells.py `--worker NAME`: a second builder can run beside the first (each keeps its own scratch file; give each a different `--only` list). Two builders halve the ring rebuild on 2 cores.
 * Seamless edges (owner, 2026-12-05: "I want them seamless"): the ring ground now takes the exact ground height on each city / town edge (20 m grid, closest edge weighted much more), and every ring cell lays a grass skirt tucked under the city's edge so no crack shows where the two meet. The 205 ring cells are rebuilt on the new ground.
 * golf.py: golf courses from the OSM golf tags (Detwiler built as plain lawn): striped fairways, greens with cup and flag, tee boxes with markers, sand bunkers, water hazards; no 3D grass on them. The 27 cells with golf courses are rebuilt.
 * ring_plan.py: the empty ring as invented countryside (country roads, loop road, fields, woodlots, windbreaks, farmsteads, barns, ponds, a junkyard, a gravel pit, a power line), built as 205 ring cells 100 km east and slid back at assembly; the land slopes down to a beach at the shore.
