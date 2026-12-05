@@ -1,5 +1,5 @@
 {
- "_about": "Condensed GLASS CITY map (owner, 2026-12-04: keep Toledo, Oregon, Northwood and some area north; refineries cut; cut towns brought back small; 'I want east side to be fully accurate'). Plan metres, origin downtown (41.6528, -83.5379), x east, y north. The main map is kept at true 1:1. Each satellite is a town core cut from its real place (source) and moved by offset [dx, dy] to sit against the main map; its buildings stay 1:1, only the miles of suburbs between are dropped. Land = union of the main map and the moved satellites, grown by coast_margin with round corners; everything outside is Lake Erie (sea.py). Read by tools/photoreal/layout.py. empty_ring: a band of mostly empty countryside (fields, woods, dirt roads, a few farms; owner: 'add some empty space like how the GTA V map has empty space around edge of its city') this wide round the land before the shore.",
+ "_about": "Condensed GLASS CITY map (owner, 2026-12-04: keep Toledo, Oregon, Northwood and some area north; refineries cut; cut towns brought back small; 'I want east side to be fully accurate'). Plan metres, origin downtown (41.6528, -83.5379), x east, y north. The main map is kept at true 1:1. Each satellite is a town core cut from its real place (source) and moved by offset [dx, dy] to sit near the main map, a short stretch of countryside away (the gap lets roads and the river bend to meet; assemble.py builds the joins); its buildings stay 1:1, only the miles of suburbs between are dropped. Land = union of the main map and the moved satellites, grown by coast_margin with round corners; everything outside is Lake Erie (sea.py). Read by tools/photoreal/layout.py. empty_ring: a band of mostly empty countryside (fields, woods, dirt roads, a few farms; owner: 'add some empty space like how the GTA V map has empty space around edge of its city') this wide round the land before the shore.",
  "main_note": "the Toledo Refining (PBF) refinery on the East Toledo / Oregon line stays (owner 2026-12-04, keeps the East Side fully accurate); the Cenovus refinery is cut",
  "main": [
   -9000,
@@ -18,10 +18,11 @@
     8400
    ],
    "offset": [
-    4100,
-    -2400
+    3600,
+    100
    ],
-   "note": "downtown Pinewick (Sylvania, Main St), Northpoint High (Northview) and Southpoint High (Southview)"
+   "note": "downtown Pinewick (Sylvania, Main St), Northpoint High (Northview) and Southpoint High (Southview)",
+   "gap": "500 m of countryside from West Toledo; dy lines West Sylvania Avenue up exactly"
   },
   {
    "name": "Maumee and Perrysburg cores",
@@ -33,10 +34,10 @@
     -8800
    ],
    "offset": [
-    2650,
-    2500
+    2300,
+    1700
    ],
-   "note": "both downtowns facing each other across the Maumee with the Fort Kingsferry (Fort Meigs / Conant St) bridge; offset lines the river up with where it leaves the main map (x about -4350 at y -6300). Refine once rows 19-22 are studied."
+   "note": "both downtowns facing each other across the Maumee with Fort Meigs and the Fort Kingsferry (Conant St) bridge. 800 m of countryside from South Toledo: across the removed land the river and the Anthony Wayne Trail drift apart (river ~870 m, the Trail ~200 m the other way at the old offset), so the gap lets both bend to meet; dx splits the difference"
   },
   {
    "name": "Perrysburg High campus",
@@ -49,9 +50,10 @@
    ],
    "offset": [
     4200,
-    4500
+    3400
    ],
-   "note": "Kingsferry High (story canon) with its fields; 4 km south of downtown Perrysburg in reality, set just south of the Stonebridge / Kingsferry town"
+   "note": "Kingsferry High (story canon) with its fields; 4 km south of downtown Perrysburg in reality, set just south of the Stonebridge / Kingsferry town",
+   "gap": "300 m of countryside below the Stonebridge / Kingsferry town"
   },
   {
    "name": "Clay High campus",
@@ -63,10 +65,11 @@
     650
    ],
    "offset": [
-    -3900,
+    -3600,
     0
    ],
-   "note": "Oregon's Clay High with its fields; 4 km east in reality, past the Cenovus refinery (cut), set against the east edge of the main map"
+   "note": "Oregon's Clay High with its fields; 4 km east in reality, past the Cenovus refinery (cut), set against the east edge of the main map",
+   "gap": "300 m of countryside from Oregon's east edge"
   }
  ],
  "empty_ring": 1500
