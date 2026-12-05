@@ -958,6 +958,10 @@ park_g = parks.intersection(area).difference(roads).difference(foot).difference(
 rest = area.difference(roads).difference(foot).difference(water).difference(side_u).difference(lot_g).difference(plaza_g)
 drape("water", water_g, MAT_WATER, "ground", flat=WATER_Z)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "shore.py")).read())         # riprap on lake / river shores
+if PIECE == "ring":     # a skirt of ring ground tucked 6 m under the city's edge, just below it: no crack at the seam
+    from shapely.affinity import translate as _str
+    _sk = sbox(X0, Y0, X1, Y1).intersection(_str(CORE, RSHIFT, 0)).intersection(_str(LAND.difference(CORE), RSHIFT, 0).buffer(6))
+    if not _sk.is_empty: drape("ring_skirt", _sk, plain_mat("ring_skirt", "grass_ground", (0.45, 0.55, 0.3), 0.95, 0.0, 3.0), "ground", dz=-0.12, cell=8.0)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sea.py")).read())           # Lake Erie to the horizon round the island
 # a soil underlay a little below everything: hairline cracks between the separately draped ground layers showed the
 # sky through them (a thin blue line along the walks, 2026-12-02)

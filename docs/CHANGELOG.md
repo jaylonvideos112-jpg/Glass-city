@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Seamless edges (owner, 2026-12-05: "I want them seamless"): the ring ground now takes the exact ground height on each city / town edge (20 m grid, closest edge weighted much more), and every ring cell lays a grass skirt tucked under the city's edge so no crack shows where the two meet. The 205 ring cells are rebuilt on the new ground.
 * golf.py: golf courses from the OSM golf tags (Detwiler built as plain lawn): striped fairways, greens with cup and flag, tee boxes with markers, sand bunkers, water hazards; no 3D grass on them. The 27 cells with golf courses are rebuilt.
 * ring_plan.py: the empty ring as invented countryside (country roads, loop road, fields, woodlots, windbreaks, farmsteads, barns, ponds, a junkyard, a gravel pit, a power line), built as 205 ring cells 100 km east and slid back at assembly; the land slopes down to a beach at the shore.
 * Moved towns sit a short stretch of countryside away (300-800 m) instead of touching the city; assemble.py joins their roads (curved, real widths, centre lines, kept on their own bank) and bends the Maumee across the gap. Pinewick placed so West Sylvania Avenue lines up exactly.

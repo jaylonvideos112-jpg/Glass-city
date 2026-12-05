@@ -264,11 +264,10 @@ def ring_z(x, y):
     for g in _PARTS:
         d = g.distance(p)
         if d > 2500: continue
-        q = g.exterior.interpolate(g.exterior.project(p)); c = g.centroid
-        qi = Point(q.x + (c.x - q.x) * 0.004, q.y + (c.y - q.y) * 0.004)
-        z = ZF(qi.x, qi.y)
+        q = g.exterior.interpolate(g.exterior.project(p))
+        z = ZF(q.x, q.y)                 # the ground exactly on the edge, so the ring meets the city with no step
         if z is None: continue
-        zs.append(z); ws.append(1.0 / (d + 30.0) ** 2)
+        zs.append(z); ws.append(1.0 / (d + 2.0) ** 2)
     z = float(np.dot(zs, ws) / sum(ws)) if ws else 0.0
     d = _LB.distance(p)                      # the last 250 m slope down to a beach at the water (no cliffs at the shore)
     if d < 250:
@@ -281,18 +280,19 @@ def ring_z(x, y):
 json.dump({"roads": JOIN_LINES_RAW, "water": [[list(c) for c in g.exterior.coords] for g in getattr(JW, "geoms", [JW]) if not g.is_empty]},
           open(os.path.join(OUTD, "joins.json"), "w"))
 _RG = RING_FULL = LAND.difference(CORE)
-_gx0, _gy0, _gx1, _gy1 = [math.floor(v / 40.0) * 40.0 for v in LAND.bounds[:2]] + [math.ceil(v / 40.0) * 40.0 for v in LAND.bounds[2:]]
-_nx, _ny = int((_gx1 - _gx0) / 40) + 1, int((_gy1 - _gy0) / 40) + 1
+_GS = 20.0
+_gx0, _gy0, _gx1, _gy1 = [math.floor(v / _GS) * _GS for v in LAND.bounds[:2]] + [math.ceil(v / _GS) * _GS for v in LAND.bounds[2:]]
+_nx, _ny = int((_gx1 - _gx0) / _GS) + 1, int((_gy1 - _gy0) / _GS) + 1
 _ZG = np.zeros((_ny, _nx), np.float32)
-_near = _RG.buffer(140)
+_near = _RG.buffer(60)
 from shapely.prepared import prep as _prep
 _NP = _prep(_near)
 for j in range(_ny):
-    y = _gy0 + j * 40.0
+    y = _gy0 + j * _GS
     for i in range(_nx):
-        x = _gx0 + i * 40.0
+        x = _gx0 + i * _GS
         if _NP.contains(Point(x, y)): _ZG[j, i] = ring_z(x, y)
-np.savez_compressed(os.path.join(OUTD, "ring_ground.npz"), z=_ZG, x0=_gx0, y0=_gy0, step=40.0)
+np.savez_compressed(os.path.join(OUTD, "ring_ground.npz"), z=_ZG, x0=_gx0, y0=_gy0, step=_GS)
 print("ring ground grid", _ZG.shape)
 beach = LAND.boundary.buffer(28).intersection(LAND)
 mesh_from("beach", beach, lambda x, y: max(WATER_Z + 0.25, ring_z(x, y) + 0.05), M.get("beach"), col, step=50)
