@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Street-level polish (owner, 2026-12-05): `streetcheck.py` renders eye-level views from the driving lane of a built cell. Fixes from the East Side: curbs get a 16 cm pale concrete top draped like the lawns (the face alone read as a black line) and lawns stop at it; lawns get big and small colour patches (`patchy()`) instead of one flat carpet; the underlay that shows through gaps is old asphalt within 8 m of a street (intersections, aprons) and gravel / dirt elsewhere, not a smooth grey slab; gutter puddles are lumpy clumps, not clean half-discs.
 * Whole condensed map built and assembled (2026-12-05): all 205 ring cells rebuilt on the seamless ground, assemble.py re-run: 36 tiles, 505 pieces (300 city / town + 205 ring), 7.2 GB of cells. Seam checked at Brick High too. map_progress.py draws ring cells in green and places towns by the current layout (offsets saved in cells_status.json can be stale; assembly uses the layout).
 * Seam checks on the rebuilt ring (Pinewick west, Stonebridge west, the main map's north and west edges, Kingsferry High): no steps or cracks. Found and removed the leftover placeholder ring ground in surroundings.blend that showed through as brown blobs. assemble.py writes ring_ground.npz atomically.
 * build_cells.py `--worker NAME`: a second builder can run beside the first (each keeps its own scratch file; give each a different `--only` list). Two builders halve the ring rebuild on 2 cores.

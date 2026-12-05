@@ -225,6 +225,29 @@ def plain_mat(name, tex, tint, rough, metal, size, bump=0.8, attr=None, attr_typ
     return m
 
 
+def patchy(m, dark=(0.55, 0.62, 0.42), dry=(1.25, 1.12, 0.72), big=0.07, small=0.45):
+    """street-level realism (owner, 2026-12-05): real lawns and dirt are never one colour. Multiplies the base colour by
+    two noise layers: big patches (~1/big m) between a darker, greener tone and a dry, yellowed one, and small clumps."""
+    nt = m.node_tree; N, Lk = nt.nodes, nt.links; b = N["Principled BSDF"]
+    src = b.inputs["Base Color"].links[0].from_socket if b.inputs["Base Color"].links else None
+    if src is None: return m
+    tc = N.new("ShaderNodeTexCoord")
+    n1 = N.new("ShaderNodeTexNoise"); n1.inputs["Scale"].default_value = big; n1.inputs["Detail"].default_value = 3; n1.inputs["Roughness"].default_value = 0.6
+    n2 = N.new("ShaderNodeTexNoise"); n2.inputs["Scale"].default_value = small; n2.inputs["Detail"].default_value = 5
+    Lk.new(tc.outputs["Object"], n1.inputs["Vector"]); Lk.new(tc.outputs["Object"], n2.inputs["Vector"])
+    ramp = N.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].position = 0.32; ramp.color_ramp.elements[1].position = 0.68
+    ramp.color_ramp.elements[0].color = (*dark, 1); ramp.color_ramp.elements[1].color = (*dry, 1)
+    mid = ramp.color_ramp.elements.new(0.5); mid.color = (1, 1, 1, 1)
+    Lk.new(n1.outputs["Fac"], ramp.inputs["Fac"])
+    m1 = N.new("ShaderNodeMix"); m1.data_type = "RGBA"; m1.blend_type = "MULTIPLY"; m1.inputs["Factor"].default_value = 1
+    Lk.new(src, m1.inputs["A"]); Lk.new(ramp.outputs["Color"], m1.inputs["B"])
+    cl = N.new("ShaderNodeMapRange"); cl.inputs["To Min"].default_value = 0.8; cl.inputs["To Max"].default_value = 1.15; Lk.new(n2.outputs["Fac"], cl.inputs["Value"])
+    m2 = N.new("ShaderNodeMix"); m2.data_type = "RGBA"; m2.blend_type = "MULTIPLY"; m2.inputs["Factor"].default_value = 1
+    Lk.new(m1.outputs["Result"], m2.inputs["A"]); Lk.new(cl.outputs["Result"], m2.inputs["B"])
+    Lk.new(m2.outputs["Result"], b.inputs["Base Color"])
+    return m
+
+
 def glass(name, rgb=(0.05, 0.07, 0.08), rough=0.04):
     m = bpy.data.materials.new(name); m.use_nodes = True
     b = m.node_tree.nodes["Principled BSDF"]
@@ -931,7 +954,7 @@ foot = unary_union(foot_all + ([_CAMPUS_B.intersection(area.buffer(50))] if not 
 # ground layers, cut against each other
 MAT_ASPH = plain_mat("asphalt", "asphalt_02", (0.8, 0.8, 0.8), 0.9, 0.0, 3.0)
 MAT_SIDE = plain_mat("sidewalk", "concrete_pavement", (0.78, 0.76, 0.72), 0.85, 0.0, 1.8)
-MAT_GRASS = plain_mat("grass", "grass_ground", (0.55, 0.75, 0.4), 0.9, 0.0, 2.5)
+MAT_GRASS = patchy(plain_mat("grass", "grass_ground", (0.5, 0.74, 0.36), 0.9, 0.0, 2.5, bump=1.6))   # patchy lawns, not one flat carpet
 MAT_LOT = plain_mat("lot", "asphalt_04", (0.75, 0.75, 0.75), 0.9, 0.0, 3.0)
 MAT_PLAZA = plain_mat("plaza", "brushed_concrete", (0.95, 0.93, 0.9), 0.8, 0.0, 2.5)
 MAT_WATER = bpy.data.materials.new("maumee"); MAT_WATER.use_nodes = True
@@ -965,7 +988,9 @@ if PIECE == "ring":     # a skirt of ring ground tucked 6 m under the city's edg
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sea.py")).read())           # Lake Erie to the horizon round the island
 # a soil underlay a little below everything: hairline cracks between the separately draped ground layers showed the
 # sky through them (a thin blue line along the walks, 2026-12-02)
-drape("underlay", area.difference(water), plain_mat("underlay", "", (0.06, 0.055, 0.045), 1.0, 0.0, 1.0), "ground", dz=-0.15, cell=16.0)
+_UL = area.difference(water); _UN = _UL.intersection(roads.buffer(8.0))   # underlay: whatever shows through gaps
+drape("underlay", _UL.difference(_UN), patchy(plain_mat("underlay", "gravel_ground_01", (0.42, 0.38, 0.33), 1.0, 0.0, 2.0, bump=1.2), (0.6, 0.55, 0.5), (1.15, 1.08, 0.95), 0.15, 0.8), "ground", dz=-0.15, cell=16.0)   # gravel and dirt in yards and lots
+drape("underlay_road", _UN, patchy(plain_mat("underlay_road", "asphalt_04", (0.62, 0.62, 0.6), 0.92, 0.0, 3.0), (0.8, 0.8, 0.8), (1.1, 1.08, 1.04), 0.12, 0.6), "ground", dz=-0.15, cell=16.0)   # old asphalt beside streets (aprons, wide spots)
 drape("roads", road_g2, MAT_ASPH, "ground", dz=0.0)
 drape("sidewalks", side_u, MAT_SIDE, "ground", dz=0.15)
 drape("lots", lot_g, MAT_LOT, "ground", dz=0.02)
@@ -1096,7 +1121,7 @@ if not _lf.is_empty:
     MAT_LANDFILL = plain_mat("landfill_cap", "grass_ground", (0.36, 0.52, 0.24), 0.95, 0.0, 4.0)
     drape("landfill", _lf, MAT_LANDFILL, "ground", dz=0.1); NOGRASS.append(_lf)
 NOGRASS_U = unary_union(NOGRASS) if NOGRASS else Polygon()
-rest = rest.difference(NOGRASS_U).difference(SHORE_BAND)
+rest = rest.difference(NOGRASS_U).difference(SHORE_BAND).difference(roads.buffer(0.16, join_style=2))   # lawns stop at the curb's concrete top
 drape("grass", rest, MAT_GRASS, "ground", dz=0.1)
 # bridges and overpasses not built by hand (bridges.py): a deck between the road heights at its ends, with fascia,
 # girders, parapets (jersey barriers on highways, parapet + rail on streets), lane paint, multi-column bents every
@@ -1109,14 +1134,21 @@ MAT_PAINT_W = plain_mat("paint_white", "", (0.6, 0.6, 0.58), 0.7, 0.0, 1.0)
 MAT_POLE = plain_mat("lamp_pole", "", (0.03, 0.035, 0.04), 0.5, 0.8, 1.0)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "overpasses.py")).read())
 CB = MB()
+from shapely.geometry.polygon import orient as _orient
 for p in polys(roads.difference(water.buffer(2))):          # the curb runs along the road edge (tree lawns sit behind it)
-    for ring in [p.exterior] + list(p.interiors):
+    for ring in [(_rg := _orient(p, 1.0)).exterior] + list(_rg.interiors):   # road on the left of every ring: outward is right
         cs = list(ring.coords)
         for (ax, ay), (bx, by) in zip(cs, cs[1:]):
-            if math.hypot(bx - ax, by - ay) < 0.05: continue
+            L = math.hypot(bx - ax, by - ay)
+            if L < 0.05: continue
             za, zb = TZ(ax, ay), TZ(bx, by)
             CB.add(MAT_CURB, [(ax, ay, za - 0.1), (bx, by, zb - 0.1), (bx, by, zb + 0.15), (ax, ay, za + 0.15)], [[0, 1, 2, 3]])
+
 CB.done("curbs", "ground")
+# the curb's 16 cm concrete top, draped like the lawns so it meets them (street level, 2026-12-05: the face alone read as
+# a black line from eye level, and lawns lapped over a top built from the road's own heights)
+_ct = roads.buffer(0.16, join_style=2).difference(roads).difference(water.buffer(2)).difference(side_u)
+if not _ct.is_empty: drape("curb_top", _ct, MAT_CURB, "ground", dz=0.15)
 
 
 def strip(B, m, ls, off, width, dash=None, gap=None, dz=0.03):
@@ -1906,9 +1938,12 @@ for pgk in polys(roads):
         if ROADS_P.contains(Point(px, py)) and area.contains(Point(px, py)):
             rect(LM["drain"], px, py, a, 0.45, 0.22, 0.036); ndr += 1
             if rng.random() < 0.45:      # standing water at the drain
-                pud = Point(px, py).buffer(rng.uniform(0.6, 1.8), 6)
-                pud = shapely.affinity.scale(pud, rng.uniform(1.2, 2.2), rng.uniform(0.5, 0.9))
-                pud = shapely.affinity.rotate(pud, math.degrees(a)).intersection(roads)
+                # a lumpy puddle stretched along the gutter (a clump of uneven blobs, not one clean ellipse)
+                _L = rng.uniform(1.2, 3.6); _bl = []
+                for _i in range(rng.randint(4, 8)):
+                    _t = rng.uniform(-_L / 2, _L / 2); _w = rng.uniform(0.2, 0.75) * (1 - 0.6 * abs(_t) / _L)
+                    _bl.append(Point(px + math.cos(a) * _t - math.sin(a) * rng.uniform(-0.25, 0.35), py + math.sin(a) * _t + math.cos(a) * rng.uniform(-0.25, 0.35)).buffer(_w, 5))
+                pud = unary_union(_bl).buffer(0.08).buffer(-0.08).intersection(roads)
                 for qq in polys(pud):
                     for t in tris(qq): RB.add(LM["puddle"], [(x, y, TZ(x, y) + 0.032) for x, y in t], [[0, 1, 2]])
         d += rng.uniform(40, 80)
