@@ -292,7 +292,8 @@ for j in range(_ny):
     for i in range(_nx):
         x = _gx0 + i * _GS
         if _NP.contains(Point(x, y)): _ZG[j, i] = ring_z(x, y)
-np.savez_compressed(os.path.join(OUTD, "ring_ground.npz"), z=_ZG, x0=_gx0, y0=_gy0, step=_GS)
+np.savez_compressed(os.path.join(OUTD, "ring_ground.tmp.npz"), z=_ZG, x0=_gx0, y0=_gy0, step=_GS)
+os.replace(os.path.join(OUTD, "ring_ground.tmp.npz"), os.path.join(OUTD, "ring_ground.npz"))   # atomic: builders may be reading it
 print("ring ground grid", _ZG.shape)
 beach = LAND.boundary.buffer(28).intersection(LAND)
 mesh_from("beach", beach, lambda x, y: max(WATER_Z + 0.25, ring_z(x, y) + 0.05), M.get("beach"), col, step=50)

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* Seam checks on the rebuilt ring (Pinewick west, Stonebridge west, the main map's north and west edges, Kingsferry High): no steps or cracks. Found and removed the leftover placeholder ring ground in surroundings.blend that showed through as brown blobs. assemble.py writes ring_ground.npz atomically.
 * build_cells.py `--worker NAME`: a second builder can run beside the first (each keeps its own scratch file; give each a different `--only` list). Two builders halve the ring rebuild on 2 cores.
 * Seamless edges (owner, 2026-12-05: "I want them seamless"): the ring ground now takes the exact ground height on each city / town edge (20 m grid, closest edge weighted much more), and every ring cell lays a grass skirt tucked under the city's edge so no crack shows where the two meet. The 205 ring cells are rebuilt on the new ground.
 * golf.py: golf courses from the OSM golf tags (Detwiler built as plain lawn): striped fairways, greens with cup and flag, tee boxes with markers, sand bunkers, water hazards; no 3D grass on them. The 27 cells with golf courses are rebuilt.
