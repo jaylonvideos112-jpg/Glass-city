@@ -1084,6 +1084,7 @@ SP.done("sports", "ground")
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "bridges.py")).read())       # hand-built bridges (Skyway ...)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rails.py")).read())         # railways: ballast, ties, rails, crossings
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "countryside.py")).read())   # farms, ponds, barns, landfills ... outside the city limits
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "golf.py")).read())          # golf courses from the OSM golf tags
 # landfills (OSM landuse=landfill, e.g. Hoffman Road in the city): rough meadow cap on the LiDAR mounds, no mown lawn
 _lf = unary_union([Polygon(a["ring"]).buffer(0) for a in D["areas"] if a["tags"].get("landuse") == "landfill"] or [Polygon()])
 _lf = _lf.intersection(rest).difference(roads.buffer(1.5))
