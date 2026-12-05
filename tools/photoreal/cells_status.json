@@ -509,6 +509,66 @@
 "row": 2,
 "seconds": 181
 },
+"r02_c-14_sylvania": {
+"col": -14,
+"date": "2026-12-04",
+"kept_m2": 878040,
+"mb": 21.2,
+"offset": [
+4100,
+-2400
+],
+"ok": true,
+"piece": "Sylvania core",
+"rc": 0,
+"row": 2,
+"seconds": 94
+},
+"r02_c-15_sylvania": {
+"col": -15,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 20.0,
+"offset": [
+4100,
+-2400
+],
+"ok": true,
+"piece": "Sylvania core",
+"rc": 0,
+"row": 2,
+"seconds": 104
+},
+"r02_c-16_sylvania": {
+"col": -16,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 18.6,
+"offset": [
+4100,
+-2400
+],
+"ok": true,
+"piece": "Sylvania core",
+"rc": 0,
+"row": 2,
+"seconds": 98
+},
+"r02_c-17_sylvania": {
+"col": -17,
+"date": "2026-12-04",
+"kept_m2": 97560,
+"mb": 15.7,
+"offset": [
+4100,
+-2400
+],
+"ok": true,
+"piece": "Sylvania core",
+"rc": 0,
+"row": 2,
+"seconds": 42
+},
 "r03_c+00": {
 "col": 0,
 "date": "2026-12-04",
@@ -733,6 +793,66 @@
 "rc": 0,
 "row": 3,
 "seconds": 182
+},
+"r03_c-14_sylvania": {
+"col": -14,
+"date": "2026-12-04",
+"kept_m2": 878040,
+"mb": 20.5,
+"offset": [
+4100,
+-2400
+],
+"ok": true,
+"piece": "Sylvania core",
+"rc": 0,
+"row": 3,
+"seconds": 104
+},
+"r03_c-15_sylvania": {
+"col": -15,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 19.3,
+"offset": [
+4100,
+-2400
+],
+"ok": true,
+"piece": "Sylvania core",
+"rc": 0,
+"row": 3,
+"seconds": 118
+},
+"r03_c-16_sylvania": {
+"col": -16,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 19.2,
+"offset": [
+4100,
+-2400
+],
+"ok": true,
+"piece": "Sylvania core",
+"rc": 0,
+"row": 3,
+"seconds": 105
+},
+"r03_c-17_sylvania": {
+"col": -17,
+"date": "2026-12-04",
+"kept_m2": 97560,
+"mb": 15.8,
+"offset": [
+4100,
+-2400
+],
+"ok": true,
+"piece": "Sylvania core",
+"rc": 0,
+"row": 3,
+"seconds": 45
 },
 "r04_c+00": {
 "col": 0,
@@ -959,6 +1079,66 @@
 "row": 4,
 "seconds": 146
 },
+"r04_c-14_sylvania": {
+"col": -14,
+"date": "2026-12-04",
+"kept_m2": 878040,
+"mb": 19.1,
+"offset": [
+4100,
+-2400
+],
+"ok": true,
+"piece": "Sylvania core",
+"rc": 0,
+"row": 4,
+"seconds": 97
+},
+"r04_c-15_sylvania": {
+"col": -15,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 19.4,
+"offset": [
+4100,
+-2400
+],
+"ok": true,
+"piece": "Sylvania core",
+"rc": 0,
+"row": 4,
+"seconds": 117
+},
+"r04_c-16_sylvania": {
+"col": -16,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 19.3,
+"offset": [
+4100,
+-2400
+],
+"ok": true,
+"piece": "Sylvania core",
+"rc": 0,
+"row": 4,
+"seconds": 101
+},
+"r04_c-17_sylvania": {
+"col": -17,
+"date": "2026-12-04",
+"kept_m2": 97560,
+"mb": 15.7,
+"offset": [
+4100,
+-2400
+],
+"ok": true,
+"piece": "Sylvania core",
+"rc": 0,
+"row": 4,
+"seconds": 43
+},
 "r05_c+00": {
 "col": 0,
 "date": "2026-12-04",
@@ -1183,6 +1363,66 @@
 "rc": 0,
 "row": 5,
 "seconds": 153
+},
+"r05_c-14_sylvania": {
+"col": -14,
+"date": "2026-12-04",
+"kept_m2": 850140,
+"mb": 19.0,
+"offset": [
+4100,
+-2400
+],
+"ok": true,
+"piece": "Sylvania core",
+"rc": 0,
+"row": 5,
+"seconds": 85
+},
+"r05_c-15_sylvania": {
+"col": -15,
+"date": "2026-12-04",
+"kept_m2": 944600,
+"mb": 19.3,
+"offset": [
+4100,
+-2400
+],
+"ok": true,
+"piece": "Sylvania core",
+"rc": 0,
+"row": 5,
+"seconds": 80
+},
+"r05_c-16_sylvania": {
+"col": -16,
+"date": "2026-12-04",
+"kept_m2": 944600,
+"mb": 19.6,
+"offset": [
+4100,
+-2400
+],
+"ok": true,
+"piece": "Sylvania core",
+"rc": 0,
+"row": 5,
+"seconds": 81
+},
+"r05_c-17_sylvania": {
+"col": -17,
+"date": "2026-12-04",
+"kept_m2": 94460,
+"mb": 15.8,
+"offset": [
+4100,
+-2400
+],
+"ok": true,
+"piece": "Sylvania core",
+"rc": 0,
+"row": 5,
+"seconds": 41
 },
 "r06_c+00": {
 "col": 0,
@@ -1724,6 +1964,36 @@
 "row": 8,
 "seconds": 137
 },
+"r08_c+09_clay": {
+"col": 9,
+"date": "2026-12-04",
+"kept_m2": 780,
+"mb": 0.1,
+"offset": [
+-3900,
+0
+],
+"ok": true,
+"piece": "Clay High campus",
+"rc": 0,
+"row": 8,
+"seconds": 33
+},
+"r08_c+10_clay": {
+"col": 10,
+"date": "2026-12-04",
+"kept_m2": 7020,
+"mb": 5.0,
+"offset": [
+-3900,
+0
+],
+"ok": true,
+"piece": "Clay High campus",
+"rc": 0,
+"row": 8,
+"seconds": 35
+},
 "r08_c-01": {
 "col": -1,
 "date": "2026-12-04",
@@ -1949,6 +2219,36 @@
 "row": 9,
 "seconds": 173
 },
+"r09_c+09_clay": {
+"col": 9,
+"date": "2026-12-04",
+"kept_m2": 97560,
+"mb": 15.5,
+"offset": [
+-3900,
+0
+],
+"ok": true,
+"piece": "Clay High campus",
+"rc": 0,
+"row": 9,
+"seconds": 39
+},
+"r09_c+10_clay": {
+"col": 10,
+"date": "2026-12-04",
+"kept_m2": 878040,
+"mb": 18.0,
+"offset": [
+-3900,
+0
+],
+"ok": true,
+"piece": "Clay High campus",
+"rc": 0,
+"row": 9,
+"seconds": 59
+},
 "r09_c-01": {
 "col": -1,
 "date": "2026-12-04",
@@ -2173,6 +2473,36 @@
 "rc": 0,
 "row": 10,
 "seconds": 183
+},
+"r10_c+09_clay": {
+"col": 9,
+"date": "2026-12-04",
+"kept_m2": 11660,
+"mb": 0.1,
+"offset": [
+-3900,
+0
+],
+"ok": true,
+"piece": "Clay High campus",
+"rc": 0,
+"row": 10,
+"seconds": 34
+},
+"r10_c+10_clay": {
+"col": 10,
+"date": "2026-12-04",
+"kept_m2": 104940,
+"mb": 15.5,
+"offset": [
+-3900,
+0
+],
+"ok": true,
+"piece": "Clay High campus",
+"rc": 0,
+"row": 10,
+"seconds": 39
 },
 "r10_c-01": {
 "col": -1,
@@ -3658,5 +3988,515 @@
 "rc": 0,
 "row": 16,
 "seconds": 96
+},
+"r18_c-07_maumee": {
+"col": -7,
+"date": "2026-12-04",
+"kept_m2": 313800,
+"mb": 0.5,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 18,
+"seconds": 90
+},
+"r18_c-08_maumee": {
+"col": -8,
+"date": "2026-12-04",
+"kept_m2": 313800,
+"mb": 16.6,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 18,
+"seconds": 116
+},
+"r18_c-09_maumee": {
+"col": -9,
+"date": "2026-12-04",
+"kept_m2": 313800,
+"mb": 16.8,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 18,
+"seconds": 118
+},
+"r18_c-10_maumee": {
+"col": -10,
+"date": "2026-12-04",
+"kept_m2": 313800,
+"mb": 17.1,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 18,
+"seconds": 108
+},
+"r18_c-11_maumee": {
+"col": -11,
+"date": "2026-12-04",
+"kept_m2": 313800,
+"mb": 23.3,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 18,
+"seconds": 103
+},
+"r18_c-12_maumee": {
+"col": -12,
+"date": "2026-12-04",
+"kept_m2": 62760,
+"mb": 0.8,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 18,
+"seconds": 87
+},
+"r19_c-07_maumee": {
+"col": -7,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 31.8,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 19,
+"seconds": 126
+},
+"r19_c-08_maumee": {
+"col": -8,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 21.0,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 19,
+"seconds": 109
+},
+"r19_c-09_maumee": {
+"col": -9,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 16.9,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 19,
+"seconds": 114
+},
+"r19_c-10_maumee": {
+"col": -10,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 21.7,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 19,
+"seconds": 148
+},
+"r19_c-11_maumee": {
+"col": -11,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 29.1,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 19,
+"seconds": 140
+},
+"r19_c-12_maumee": {
+"col": -12,
+"date": "2026-12-04",
+"kept_m2": 195120,
+"mb": 17.2,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 19,
+"seconds": 96
+},
+"r20_c-07_maumee": {
+"col": -7,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 19.6,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 20,
+"seconds": 153
+},
+"r20_c-08_maumee": {
+"col": -8,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 22.8,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 20,
+"seconds": 161
+},
+"r20_c-09_maumee": {
+"col": -9,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 27.7,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 20,
+"seconds": 143
+},
+"r20_c-10_maumee": {
+"col": -10,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 24.8,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 20,
+"seconds": 136
+},
+"r20_c-11_maumee": {
+"col": -11,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 19.2,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 20,
+"seconds": 156
+},
+"r20_c-12_maumee": {
+"col": -12,
+"date": "2026-12-04",
+"kept_m2": 195120,
+"mb": 15.9,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 20,
+"seconds": 94
+},
+"r21_c-07_maumee": {
+"col": -7,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 19.4,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 21,
+"seconds": 146
+},
+"r21_c-08_maumee": {
+"col": -8,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 19.0,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 21,
+"seconds": 159
+},
+"r21_c-09_maumee": {
+"col": -9,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 20.1,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 21,
+"seconds": 134
+},
+"r21_c-10_maumee": {
+"col": -10,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 18.1,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 21,
+"seconds": 129
+},
+"r21_c-11_maumee": {
+"col": -11,
+"date": "2026-12-04",
+"kept_m2": 975600,
+"mb": 17.3,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 21,
+"seconds": 129
+},
+"r21_c-12_maumee": {
+"col": -12,
+"date": "2026-12-04",
+"kept_m2": 195120,
+"mb": 0.4,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 21,
+"seconds": 96
+},
+"r22_c-07_maumee": {
+"col": -7,
+"date": "2026-12-04",
+"kept_m2": 259400,
+"mb": 16.7,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 22,
+"seconds": 98
+},
+"r22_c-08_maumee": {
+"col": -8,
+"date": "2026-12-04",
+"kept_m2": 259400,
+"mb": 16.4,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 22,
+"seconds": 102
+},
+"r22_c-09_maumee": {
+"col": -9,
+"date": "2026-12-04",
+"kept_m2": 259400,
+"mb": 16.7,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 22,
+"seconds": 89
+},
+"r22_c-10_maumee": {
+"col": -10,
+"date": "2026-12-04",
+"kept_m2": 259400,
+"mb": 16.1,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 22,
+"seconds": 94
+},
+"r22_c-11_maumee": {
+"col": -11,
+"date": "2026-12-04",
+"kept_m2": 259400,
+"mb": 16.2,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 22,
+"seconds": 99
+},
+"r22_c-12_maumee": {
+"col": -12,
+"date": "2026-12-04",
+"kept_m2": 51880,
+"mb": 5.2,
+"offset": [
+2650,
+2500
+],
+"ok": true,
+"piece": "Maumee and Perrysburg cores",
+"rc": 0,
+"row": 22,
+"seconds": 90
+},
+"r24_c-10_perrysburg": {
+"col": -10,
+"date": "2026-12-04",
+"kept_m2": 667400,
+"mb": 18.7,
+"offset": [
+4200,
+4500
+],
+"ok": true,
+"piece": "Perrysburg High campus",
+"rc": 0,
+"row": 24,
+"seconds": 110
+},
+"r24_c-11_perrysburg": {
+"col": -11,
+"date": "2026-12-04",
+"kept_m2": 133480,
+"mb": 16.3,
+"offset": [
+4200,
+4500
+],
+"ok": true,
+"piece": "Perrysburg High campus",
+"rc": 0,
+"row": 24,
+"seconds": 91
+},
+"r25_c-10_perrysburg": {
+"col": -10,
+"date": "2026-12-04",
+"kept_m2": 532600,
+"mb": 17.3,
+"offset": [
+4200,
+4500
+],
+"ok": true,
+"piece": "Perrysburg High campus",
+"rc": 0,
+"row": 25,
+"seconds": 99
+},
+"r25_c-11_perrysburg": {
+"col": -11,
+"date": "2026-12-04",
+"kept_m2": 106520,
+"mb": 0.1,
+"offset": [
+4200,
+4500
+],
+"ok": true,
+"piece": "Perrysburg High campus",
+"rc": 0,
+"row": 25,
+"seconds": 82
 }
 }

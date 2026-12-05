@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* All 300 cell pieces of the condensed map built photoreal (6.0 GB of slim cells + 273 MB shared library). Next: assembly with town offsets, road joins to the moved towns, the countryside ring, Detwiler's golf course.
 * map_progress.py draws the condensed map with built cells in blue. Moved towns use their game names: Pinewick (Sylvania), Brick High (Clay), Kingsferry High (Perrysburg). Area-by-area build under way (East Side first, about 3 minutes and 12-34 MB a cell).
 * Slim cell files (slim.py, cell_out=): 222 MB -> 22 MB a cell by dropping the per-cell horizon surroundings and linking shared models from WORK/photoreal/lib. build_cells.py builds the condensed map area by area (East Side first) with a check picture per cell and cells_status.json.
 * Condensed map (Jay, 2026-12-04): source_data/map_layout.json + tools/photoreal/layout.py. Main 1:1 map (Ottawa Hills to Oregon's town, Northwood to Point Place; the East Side fully accurate, Toledo Refining kept), moved town cores (Sylvania with Northview and Southview; Stonebridge and Kingsferry across the Maumee; Kingsferry High and Clay High campuses), a 1.5 km empty countryside ring, then Lake Erie. The builder clips each cell to the kept land (piece=), sea.py draws the new shore with a beach band. Row studies stopped at row 17 (rest is outside the map).
