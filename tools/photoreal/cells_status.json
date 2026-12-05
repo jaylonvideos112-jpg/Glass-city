@@ -4498,5 +4498,56 @@
 "rc": 0,
 "row": 25,
 "seconds": 82
+},
+"ring_-14_2": {
+"col": null,
+"date": "2026-12-04",
+"kept_m2": 369399,
+"mb": 0.3,
+"offset": [
+-100000.0,
+0.0
+],
+"ok": true,
+"piece": "ring",
+"rc": 0,
+"row": null,
+"seconds": 97,
+"x0": -14000,
+"y0": 2000
+},
+"ring_-14_3": {
+"col": null,
+"date": "2026-12-04",
+"kept_m2": 959650,
+"mb": 0.8,
+"offset": [
+-100000.0,
+0.0
+],
+"ok": true,
+"piece": "ring",
+"rc": 0,
+"row": null,
+"seconds": 161,
+"x0": -14000,
+"y0": 3000
+},
+"ring_-14_4": {
+"col": null,
+"date": "2026-12-04",
+"kept_m2": 1000000,
+"mb": 0.8,
+"offset": [
+-100000.0,
+0.0
+],
+"ok": true,
+"piece": "ring",
+"rc": 0,
+"row": null,
+"seconds": 167,
+"x0": -14000,
+"y0": 4000
 }
 }

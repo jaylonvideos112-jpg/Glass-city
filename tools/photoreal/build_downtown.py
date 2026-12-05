@@ -64,8 +64,15 @@ X0, Y0, X1, Y1 = D["bbox"]
 # picks the main map or a moved town core; the cell is built in real coordinates and PIECE_OFF is applied at assembly.
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "layout.py")).read())
 _pcs = [p_ for p_ in piece_for((X0, Y0, X1, Y1)) if p_[0] == OPT.get("piece", p_[0])]
+RSHIFT = 100000.0
 if OPT.get("layout") == "off":          # the old full island, uncut (previews of cut areas)
     PIECE, CLIP, PIECE_OFF = "full", sbox(X0, Y0, X1, Y1), (0.0, 0.0)
+elif OPT.get("piece") == "ring":        # a cell of the empty countryside ring, built 100 km east of its place (ring_plan.py)
+    from shapely.affinity import translate as _rtr
+    PIECE, PIECE_OFF = "ring", (-RSHIFT, 0.0)
+    CLIP = sbox(X0, Y0, X1, Y1).intersection(_rtr(LAND.difference(CORE), RSHIFT, 0))
+    from shapely.prepared import prep as _cprep
+    _CP = _cprep(CLIP)
 elif not _pcs:
     print("cell is outside the condensed map: nothing to build"); sys.exit(3)
 else:
@@ -119,7 +126,15 @@ def _tile(cx, cy):
     return _dem[(cx, cy)]
 
 
+_RG = np.load(OPT["ground"]) if OPT.get("ground") else None     # ring cells: the blended ring ground (assemble.py)
+
+
 def TZ(x, y):
+    if _RG is not None:
+        gx = (x - RSHIFT - float(_RG["x0"])) / float(_RG["step"]); gy = (y - float(_RG["y0"])) / float(_RG["step"])
+        Z = _RG["z"]; i0 = min(max(int(math.floor(gx)), 0), Z.shape[1] - 2); j0 = min(max(int(math.floor(gy)), 0), Z.shape[0] - 2)
+        fx = min(max(gx - i0, 0.0), 1.0); fy = min(max(gy - j0, 0.0), 1.0)
+        return float(Z[j0, i0] * (1 - fx) * (1 - fy) + Z[j0, i0 + 1] * fx * (1 - fy) + Z[j0 + 1, i0] * (1 - fx) * fy + Z[j0 + 1, i0 + 1] * fx * fy)
     gx = x / 4.0 - 0.5; gy = y / 4.0 - 0.5
     i0 = math.floor(gx); j0 = math.floor(gy); fx = gx - i0; fy = gy - j0
     v = 0.0
@@ -505,7 +520,8 @@ for r in D["roads"]:
 roads = unary_union(road_g).buffer(1.0).buffer(-1.0).intersection(area)
 # the river: the same water polygons the game uses (OSM water + the Maumee relation, lidar/water.pkl)
 water = unary_union([g.buffer(0) for g in pickle.load(open(os.path.join(WORK, "lidar", "water.pkl"), "rb"))
-                     if g.intersects(area)] or [Polygon()]).intersection(area)
+                     if g.intersects(area)] + [Polygon(a_["ring"]).buffer(0) for a_ in D["areas"] if a_["tags"].get("natural") == "water"]
+                    or [Polygon()]).intersection(area)
 parking = unary_union([Polygon(a["ring"]).buffer(0) for a in D["areas"] if a["tags"].get("amenity") == "parking"] or [Polygon()])
 parks = unary_union([Polygon(a["ring"]).buffer(0) for a in D["areas"] if a["tags"].get("leisure") in ("park", "garden", "pitch")
                      or a["tags"].get("landuse") in ("grass", "recreation_ground")] or [Polygon()])

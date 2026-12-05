@@ -1,6 +1,7 @@
 # Changelog
 
 ## Photoreal Blender map pilot (2026-11-28)
+* ring_plan.py: the empty ring as invented countryside (country roads, loop road, fields, woodlots, windbreaks, farmsteads, barns, ponds, a junkyard, a gravel pit, a power line), built as 205 ring cells 100 km east and slid back at assembly; the land slopes down to a beach at the shore.
 * Moved towns sit a short stretch of countryside away (300-800 m) instead of touching the city; assemble.py joins their roads (curved, real widths, centre lines, kept on their own bank) and bends the Maumee across the gap. Pinewick placed so West Sylvania Avenue lines up exactly.
 * assemble.py: the 300 cells put together into 23 linked 4 km tiles plus one surroundings file (lake, beach, empty ring); moved towns placed with their offsets and a height step so their ground meets the land they now touch.
 * All 300 cell pieces of the condensed map built photoreal (6.0 GB of slim cells + 273 MB shared library). Next: assembly with town offsets, road joins to the moved towns, the countryside ring, Detwiler's golf course.

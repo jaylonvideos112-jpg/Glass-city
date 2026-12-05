@@ -11,7 +11,7 @@ Reads tools/photoreal/landmarks/countryside.json (made by countryside_plan.py) a
   wind turbines and transmission lines (lattice towers, sagging wires). Tree lines and woodlots go into CS_TREES,
   which the tree pass plants with the LiDAR trees; CS_FOOT keeps LiDAR trees out of the new buildings."""
 from shapely.prepared import prep
-CSP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "landmarks", "countryside.json")))
+CSP = json.load(open(OPT["cs_plan"] if OPT.get("cs_plan") else os.path.join(os.path.dirname(os.path.abspath(__file__)), "landmarks", "countryside.json")))   # ring cells: ring_plan.py
 CS = MB(); CS_TREES = []; CS_FOOT = []; CS_FIELDS = []
 _csr = random.Random(77)
 _AREA_P = prep(area); _FOOT_PP = prep(foot.buffer(4)) if not foot.is_empty else None; _ROAD_PP = prep(roads.buffer(2))

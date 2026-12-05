@@ -186,7 +186,7 @@ def bezier(p0, d0, p3, d3, n=48):
     return [(1 - t) ** 3 * p0 + 3 * (1 - t) ** 2 * t * p1 + 3 * (1 - t) * t ** 2 * p2 + t ** 3 * p3 for t in [i / n for i in range(n + 1)]]
 
 
-JOIN_ROADS, JOIN_LINES, JOIN_WATER = [], [], []
+JOIN_ROADS, JOIN_LINES, JOIN_WATER, JOIN_LINES_RAW = [], [], [], []
 for town, tedge, nb, nedge in gap_pairs():
     TE, NE = piece_ends(town, tedge), piece_ends(nb, nedge)
     gapv = Vector((nedge.centroid.x - tedge.centroid.x, nedge.centroid.y - tedge.centroid.y, 0)); gapd = gapv.normalized()
@@ -238,6 +238,7 @@ for town, tedge, nb, nedge in gap_pairs():
                 for _ in range(3): pts = [pts[0]] + [((pts[m - 1][0] + pts[m][0] + pts[m + 1][0]) / 3, (pts[m - 1][1] + pts[m][1] + pts[m + 1][1]) / 3) for m in range(1, len(pts) - 1)] + [pts[-1]]
                 cl = _LS(pts)
         JOIN_ROADS.append(cl.buffer(WID[a[2]] / 2, cap_style=2))
+        JOIN_LINES_RAW.append({"pts": [list(c) for c in cl.coords], "tags": {"highway": a[2], "name": a[3] or b[3], **({"oneway": "yes"} if a[4] else {})}})
         if MAJ[a[2]] <= 4 and not a[4]: JOIN_LINES.append(cl.buffer(0.08, cap_style=2))
         print("join %-30s %-30s %s %.0f m" % ((a[3] or a[2])[:30], (b[3] or b[2])[:30], town, cl.length))
 JR = _uu(JOIN_ROADS) if JOIN_ROADS else Polygon(); JW = _uu(JOIN_WATER) if JOIN_WATER else Polygon()
@@ -254,6 +255,7 @@ mesh_from("sea", sea, lambda x, y: WATER_Z, M.get("maumee"), col, step=4000)
 
 
 _PARTS = [MAIN] + [s["dst"] for s in SATS]
+_LB = LAND.boundary
 
 
 def ring_z(x, y):
@@ -267,24 +269,52 @@ def ring_z(x, y):
         z = ZF(qi.x, qi.y)
         if z is None: continue
         zs.append(z); ws.append(1.0 / (d + 30.0) ** 2)
-    return float(np.dot(zs, ws) / sum(ws)) if ws else 0.0
+    z = float(np.dot(zs, ws) / sum(ws)) if ws else 0.0
+    d = _LB.distance(p)                      # the last 250 m slope down to a beach at the water (no cliffs at the shore)
+    if d < 250:
+        t = d / 250.0; t = t * t * (3 - 2 * t)
+        z = (WATER_Z + 0.5) + (z - (WATER_Z + 0.5)) * t
+    return z
 
 
+# exports for the ring cells (ring_plan.py, build_cells.py): the joins and the ring ground heights on a 40 m grid
+json.dump({"roads": JOIN_LINES_RAW, "water": [[list(c) for c in g.exterior.coords] for g in getattr(JW, "geoms", [JW]) if not g.is_empty]},
+          open(os.path.join(OUTD, "joins.json"), "w"))
+_RG = RING_FULL = LAND.difference(CORE)
+_gx0, _gy0, _gx1, _gy1 = [math.floor(v / 40.0) * 40.0 for v in LAND.bounds[:2]] + [math.ceil(v / 40.0) * 40.0 for v in LAND.bounds[2:]]
+_nx, _ny = int((_gx1 - _gx0) / 40) + 1, int((_gy1 - _gy0) / 40) + 1
+_ZG = np.zeros((_ny, _nx), np.float32)
+_near = _RG.buffer(140)
+from shapely.prepared import prep as _prep
+_NP = _prep(_near)
+for j in range(_ny):
+    y = _gy0 + j * 40.0
+    for i in range(_nx):
+        x = _gx0 + i * 40.0
+        if _NP.contains(Point(x, y)): _ZG[j, i] = ring_z(x, y)
+np.savez_compressed(os.path.join(OUTD, "ring_ground.npz"), z=_ZG, x0=_gx0, y0=_gy0, step=40.0)
+print("ring ground grid", _ZG.shape)
 beach = LAND.boundary.buffer(28).intersection(LAND)
-mesh_from("beach", beach, lambda x, y: max(WATER_Z + 0.3, ring_z(x, y) - 0.3), M.get("beach"), col, step=200)
+mesh_from("beach", beach, lambda x, y: max(WATER_Z + 0.25, ring_z(x, y) + 0.05), M.get("beach"), col, step=50)
 ring = LAND.difference(CORE).difference(beach)
 ring = ring.difference(JW)
-mesh_from("ring", ring, ring_z, M.get("far_land"), col, step=100)
-if not JW.is_empty: mesh_from("join_water", JW.intersection(LAND), lambda x, y: WATER_Z, M.get("maumee"), col, step=200)
-if not JR.is_empty: mesh_from("join_roads", JR.intersection(LAND), lambda x, y: ring_z(x, y) + 0.1 if not JW.contains(Point(x, y)) else max(ring_z(x, y) + 0.1, WATER_Z + 5.0), M.get("asphalt"), col, step=20)
-if JOIN_LINES: mesh_from("join_lines", _uu(JOIN_LINES).intersection(LAND).difference(JW), lambda x, y: ring_z(x, y) + 0.13, M.get("paint_yellow"), col, step=20)
+RING_BUILT = any(v["piece"] == "ring" for v in ST.values())      # the ring cells carry the ring ground, roads and water
+if not RING_BUILT: mesh_from("ring", ring, ring_z, M.get("far_land"), col, step=100)
+if not JW.is_empty and not RING_BUILT: mesh_from("join_water", JW.intersection(LAND), lambda x, y: WATER_Z, M.get("maumee"), col, step=200)
+if not JR.is_empty and not RING_BUILT: mesh_from("join_roads", JR.intersection(LAND), lambda x, y: ring_z(x, y) + 0.1 if not JW.contains(Point(x, y)) else max(ring_z(x, y) + 0.1, WATER_Z + 5.0), M.get("asphalt"), col, step=20)
+if JOIN_LINES and not RING_BUILT: mesh_from("join_lines", _uu(JOIN_LINES).intersection(LAND).difference(JW), lambda x, y: ring_z(x, y) + 0.13, M.get("paint_yellow"), col, step=20)
 SUR = os.path.join(OUTD, "surroundings.blend")
 bpy.ops.wm.save_as_mainfile(filepath=SUR, compress=True)
 print("surroundings", round(os.path.getsize(SUR) / 1e6, 1), "MB")
 
 
 # ---- cells -> final positions
+RSHIFT = 100000.0       # ring cells are built 100 km east (no real data there) and slid back here
+
+
 def piece_geom(v):
+    if v["piece"] == "ring":
+        x0, y0 = v["x0"], v["y0"]; return x0 + 500.0, y0 + 500.0, (-RSHIFT, 0.0, 0.0)
     y1 = ROWS["north"] - (v["row"] - 1) * ROWS["band"]; cell = box(v["col"] * 1000.0, y1 - ROWS["band"], v["col"] * 1000.0 + 1000.0, y1)
     clip = cell.intersection(MAIN if v["piece"] == "main" else next(s["src"] for s in SATS if s["name"] == v["piece"]))
     o = OFF[v["piece"]]; c = clip.centroid
