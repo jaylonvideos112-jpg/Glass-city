@@ -10,3 +10,5 @@ __pycache__/
 # test / benchmark output
 tests/out/
 assets_src/
+tools/photoreal/cells_status.json.lock
+tools/photoreal/cells_status.json.*.tmp

@@ -79,11 +79,13 @@ def main():
         if os.path.exists(pic.replace(".jpg", ".png")):
             subprocess.run(["python3", "-c", "import cv2,sys;cv2.imwrite(sys.argv[2],cv2.imread(sys.argv[1]),[1,88])", pic.replace(".jpg", ".png"), pic])
             os.remove(pic.replace(".jpg", ".png"))
+        import fcntl; _lk = open(STATUS + ".lock", "w"); fcntl.flock(_lk, fcntl.LOCK_EX)   # builders take turns: no lost entries
         st = json.load(open(STATUS)) if os.path.exists(STATUS) else {}
         st[t] = {**({"x0": ring["x0"], "y0": ring["y0"]} if ring else {}), "row": r, "col": c, "piece": name, "offset": list(off), "kept_m2": round(a), "ok": ok, "rc": rc,
                  "mb": round(os.path.getsize(out) / 1e6, 1) if ok else 0, "seconds": round(time.time() - t0),
                  "date": datetime.date.today().isoformat()}
         _tmp = STATUS + ".%d.tmp" % os.getpid(); json.dump(st, open(_tmp, "w"), indent=0, sort_keys=True); os.replace(_tmp, STATUS)   # own temp per builder
+        fcntl.flock(_lk, fcntl.LOCK_UN); _lk.close()
         print("[%s] %s %s %.0fs %s MB" % (time.strftime("%H:%M"), t, "ok" if ok else "FAILED rc=%s" % rc, time.time() - t0, st[t]["mb"]), flush=True)
         done += 1
 
