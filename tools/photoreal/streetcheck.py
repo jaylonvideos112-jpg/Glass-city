@@ -68,4 +68,5 @@ for k, (x, y, dx, dy, nm) in enumerate(pick, 1):
     co.rotation_euler = (tgt - co.location).to_track_quat("-Z", "Y").to_euler()
     SC.render.filepath = "%s_%d.png" % (OUTP, k); bpy.ops.render.render(write_still=True)
     log.append({"view": k, "x": round(sx), "y": round(sy), "street": nm, "file": SC.render.filepath}); print("view", log[-1])
+    json.dump(log, open(OUTP + "_views.json", "w"), indent=1)   # as it goes: a long render may be stopped
 json.dump(log, open(OUTP + "_views.json", "w"), indent=1)

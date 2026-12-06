@@ -1122,6 +1122,15 @@ if not _lf.is_empty:
     drape("landfill", _lf, MAT_LANDFILL, "ground", dz=0.1); NOGRASS.append(_lf)
 NOGRASS_U = unary_union(NOGRASS) if NOGRASS else Polygon()
 rest = rest.difference(NOGRASS_U).difference(SHORE_BAND).difference(roads.buffer(1.1 if PIECE == "ring" else 0.16, join_style=2))   # lawns stop at the curb's concrete top (country roads: at the gravel shoulder)
+# street level (2026-12-05): between the curb and a big building's face (shops, offices, apartment blocks: footprint over
+# 400 m2) a thin strip of lawn is really paved walk, as downtown and on commercial streets
+if PIECE != "ring":
+    _bigf = unary_union([q for q in _BP if q.area > 400]) if _BP else Polygon()
+    _pave = rest.intersection(roads.buffer(7.0)).intersection(_bigf.buffer(5.0)) if not _bigf.is_empty else Polygon()
+    if not _bigf.is_empty:     # downtown core: walks run from the curb all the way to the building face
+        _pave = _pave.union(rest.intersection(CORE_T).intersection(roads.buffer(9.0)).intersection(_bigf.buffer(14.0)))
+    if not _pave.is_empty and _pave.area > 1:
+        drape("walk_fill", _pave, MAT_SIDE, "ground", dz=0.15); rest = rest.difference(_pave)
 drape("grass", rest, MAT_GRASS, "ground", dz=0.1)
 # bridges and overpasses not built by hand (bridges.py): a deck between the road heights at its ends, with fascia,
 # girders, parapets (jersey barriers on highways, parapet + rail on streets), lane paint, multi-column bents every
