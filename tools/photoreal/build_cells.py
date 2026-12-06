@@ -83,7 +83,7 @@ def main():
         st[t] = {**({"x0": ring["x0"], "y0": ring["y0"]} if ring else {}), "row": r, "col": c, "piece": name, "offset": list(off), "kept_m2": round(a), "ok": ok, "rc": rc,
                  "mb": round(os.path.getsize(out) / 1e6, 1) if ok else 0, "seconds": round(time.time() - t0),
                  "date": datetime.date.today().isoformat()}
-        json.dump(st, open(STATUS + ".tmp", "w"), indent=0, sort_keys=True); os.replace(STATUS + ".tmp", STATUS)
+        _tmp = STATUS + ".%d.tmp" % os.getpid(); json.dump(st, open(_tmp, "w"), indent=0, sort_keys=True); os.replace(_tmp, STATUS)   # own temp per builder
         print("[%s] %s %s %.0fs %s MB" % (time.strftime("%H:%M"), t, "ok" if ok else "FAILED rc=%s" % rc, time.time() - t0, st[t]["mb"]), flush=True)
         done += 1
 
