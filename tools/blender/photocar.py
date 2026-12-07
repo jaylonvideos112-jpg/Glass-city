@@ -660,7 +660,7 @@ def patch(body, name, poly, view, mat, off=0.002, res=0.008, bulge=0.0, mirror=F
             for (u, v) in pts:
                 h = T.ray_cast(Vector((5 if view == "front" else -5, u * side, v)), Vector((-1 if view == "front" else 1, 0, 0)))[0]
                 if h is not None: xs.append(h.x)
-            xlim = (max(xs) - 0.5) if view == "front" and xs else (min(xs) + 0.5) if xs else None
+            xlim = (max(xs) - 0.75) if view == "front" and xs else (min(xs) + 0.75) if xs else None
         for (u, v) in pts:
             if view == "front": o, d = Vector((5, u * side, v)), Vector((-1, 0, 0))
             elif view == "rear": o, d = Vector((-5, u * side, v)), Vector((1, 0, 0))
