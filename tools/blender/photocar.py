@@ -786,7 +786,7 @@ def front_rear(body, S, front_x):
     if F["amber"]: patch(body, "turn_amber", rrect(*F["amber"]), "front", AMB, off=0.0045, mirror=True)
     patch(body, "headlamp_lens", hl, "front", LENS, off=0.011, bulge=0.008, mirror=True)
     # lower intake with fogs
-    patch(body, "lower_intake", rrect(*F["intake"]), "front", HON, off=0.004)
+    if F["intake"]: patch(body, "lower_intake", rrect(*F["intake"]), "front", HON, off=0.004)
     if F["fog"]:
         fy, fz, fr = F["fog"]
         patch(body, "fog_bezel", circ(fy, fz, fr * 1.4), "front", BLK, off=0.004, mirror=True)
