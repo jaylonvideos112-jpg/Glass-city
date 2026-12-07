@@ -455,6 +455,7 @@ LiDAR heights and roofs, landmarks, Anthony Wayne Bridge and Skyway, ballparks, 
 ## v0.1: downtown prototype
 
 ## Polish pass 3
+- 2026-12-07: the side cut-off for face outlines is replaced by a wrap-depth limit: a front or rear outline may wrap at most 0.5 m round the corner (keeps wraparound lamps whole, stops long smears along the sides). Cars built under the cut-off are rebuilt.
 - 2026-12-07: lamp and grille outlines seen from the front or rear no longer land on the body side (rays hitting a surface facing sideways are dropped); the Halcyon and Drifter lamps had smeared a dark band along the fender and red streaks on the rear quarter.
 - 2026-12-07: `tools/blender/variety_check.py` renders eight parked copies of a car as collection instances to check per-copy paint. Note: a single object's random value comes from its name, so studio previews of `body` always show the same colour; instances in the map each get their own.
 - 2026-12-07: car specs for fleet ranks 21-100 (79 new models; rank 86 repeats rank 46's car). New `rescale()` resizes any proven body (sedan, SUV, pickup, off-roader, van) including pickup beds and off-roader doors, with face kits per body kind (grilles: wide, trapezoid, slim, chrome, waterfall, split, hexagon, oval; lamps: swept, box, tall, slit, twin-round; tails: wide, vertical, rings). `FLEET100` lists the model for each rank. Builds queue with `/home/claude/runall.sh` (one at a time, skips built ones).

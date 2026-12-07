@@ -655,6 +655,12 @@ def patch(body, name, poly, view, mat, off=0.002, res=0.008, bulge=0.0, mirror=F
     obs = []
     for side in ((1, -1) if mirror else (1,)):
         bm = bmesh.new(); V = []
+        if view in ("front", "rear"):       # an outline may wrap round a corner, but never smear far along the body side
+            xs = []
+            for (u, v) in pts:
+                h = T.ray_cast(Vector((5 if view == "front" else -5, u * side, v)), Vector((-1 if view == "front" else 1, 0, 0)))[0]
+                if h is not None: xs.append(h.x)
+            xlim = (max(xs) - 0.5) if view == "front" and xs else (min(xs) + 0.5) if xs else None
         for (u, v) in pts:
             if view == "front": o, d = Vector((5, u * side, v)), Vector((-1, 0, 0))
             elif view == "rear": o, d = Vector((-5, u * side, v)), Vector((1, 0, 0))
@@ -664,7 +670,7 @@ def patch(body, name, poly, view, mat, off=0.002, res=0.008, bulge=0.0, mirror=F
             # only the near surface counts: a ray that slips past an edge must not land on the far side
             if hit is None or (view == "side" and hit.y * side < 0.1) or (view == "front" and hit.x < 0) or (view == "rear" and hit.x > 0):
                 V.append(None); continue
-            if view in ("front", "rear") and abs(nrm.y) > 0.96:    # grazing on the body side: a lamp must not smear along the fender
+            if view in ("front", "rear") and xlim is not None and ((view == "front" and hit.x < xlim) or (view == "rear" and hit.x > xlim)):
                 V.append(None); continue
             b = bulge * max(0.0, 1 - ((u - cu) / max(ru, 1e-3)) ** 2) * max(0.0, 1 - ((v - cv) / max(rv, 1e-3)) ** 2)
             V.append(bm.verts.new(hit + nrm * (off + b)))
