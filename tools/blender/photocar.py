@@ -67,6 +67,21 @@ def resample(poly, n):
 
 
 # ------------------------------------------------------------------ the models (parody makes, real-world segment proportions)
+FACE_DEFAULT = dict(      # the Halden Fairway's face; other sedans override pieces in their spec's "face"
+    grille=(-0.40, 0.555, 0.40, 0.745, 0.05), grille_mesh=(-0.37, 0.575, 0.37, 0.725, 0.035), bars=(0.608, 0.65, 0.692), bar_half=0.355,
+    split_bar=None, badge=None,
+    hl=[(0.43, 0.60), (0.56, 0.595), (0.70, 0.62), (0.80, 0.67), (0.855, 0.74), (0.84, 0.79), (0.70, 0.775), (0.55, 0.755), (0.44, 0.735), (0.42, 0.68)],
+    proj=[(0.52, 0.69), (0.655, 0.69)], proj_r=0.029,
+    drl=[(0.45, 0.735), (0.60, 0.752), (0.74, 0.765), (0.82, 0.772), (0.82, 0.760), (0.74, 0.752), (0.60, 0.74), (0.45, 0.724)],
+    amber=(0.735, 0.655, 0.815, 0.69, 0.012), intake=(-0.55, 0.27, 0.55, 0.42, 0.05), fog=(0.66, 0.355, 0.045),
+    tail=[(0.46, 0.82), (0.84, 0.83), (0.895, 0.88), (0.89, 0.97), (0.80, 0.99), (0.50, 0.985), (0.45, 0.94)],
+    tail_white=(0.58, 0.85, 0.70, 0.90, 0.012), tail_round=None,
+    tail_side=[(0.005, 0.83), (0.14, 0.86), (0.17, 0.95), (0.03, 0.985), (0.0, 0.97)],
+    rear_line=0.80, rear_line_w=0.86, hood_z=0.80, trunk_z=1.005, doors=((1.73, 2.78), (2.80, 3.70)), door_z=(0.62, 0.30),
+    handles=(2.60, 3.52), handle_z=0.90, rocker=(1.85, 3.75, 0.255, 0.29), fuel=(4.05, 0.86), lid=(4.3, 4.62),
+    valance=(-0.78, 0.25, 0.78, 0.42, 0.05), reflector=(0.70, 0.4625), exhaust=(-0.55, 0.27))
+
+
 SPECS = {
     # Halden Fairway: 2006-12 mid-size front-drive sedan style (fleet rank 9). 4.83 x 1.83 x 1.45 m, wheelbase 2.73 m,
     # 225/50R17 (tyre 0.67 m). Wedgy three-box: long hood, fast windscreen, short high deck.
@@ -191,12 +206,198 @@ SPECS["overmark_trailhand"] = dict(
          (4.40, 1.81), (4.55, 1.80), (4.59, 1.70), (4.60, 1.40)],
     belt=[(0, 0.98), (0.10, 1.20), (1.4, 1.235), (4.5, 1.25), (4.60, 1.22)],
     bot=[(0, 0.62), (0.08, 0.58), (0.5, 0.58), (4.3, 0.60), (4.6, 0.64)],
-    plan_p=(14.0, 16.0), roof_w=0.93, cowl=1.40, deck=4.58, flare=0.0, crease_dz=0.12, ws_half=0.78, ws_nz_min=0.0,
+    plan_p=(14.0, 16.0), roof_w=0.93, cowl=1.40, deck=4.58, flare=0.0, crease_dz=0.12, ws_half=0.80, ws_nz_min=0.0, ws_curve=0.0, ws_base=0.035,
     dlo=[(1.58, 1.29), (1.60, 1.70), (1.66, 1.75), (4.30, 1.75), (4.42, 1.72), (4.43, 1.29)], b_pillar=2.62,
     grille_z=(0.70, 1.10), lamp=(0.62, 0.92, 0.085), hood_z=1.22, belt_z=1.25, hinges=(1.62, 2.64), doors=((1.60, 2.62), (2.64, 3.52)), handles=(2.45, 3.35), handle_z=1.18,
     mirror_s=1.70, mirror_scale=1.1, floor=0.78, dash_z=1.15, dash_s=1.60, seat_f=2.25, seat_r=3.15, wheel_y=0.40,
-    plate_f=0.80, plate_r=0.72, details="jeep", plate="GLC 5512", lugs=5, spokes=5, twin=False, chrome_wheels=False, belt_trim="black",
+    plate_f=0.55, plate_r=0.55, details="jeep", plate="GLC 5512", lugs=5, spokes=5, twin=False, chrome_wheels=False, belt_trim="black",
     hardtop=True, spare_z=1.0)
+
+
+# Swerve Grand Convoy: 2008-20 minivan style (fleet rank 7). 5.15 x 1.95 x 1.75 m, wheelbase 3.08 m, 225/65R17
+# (tyre 0.72 m). A tall box: short sloping hood, long roof, near-vertical lift gate; three side windows (front door,
+# sliding door, quarter), sliding-door track, a three-bar chrome grille, tall lamps up the rear pillars.
+SPECS["swerve_grand_convoy"] = dict(
+    L=5.15, W=1.95, front_oh=0.97, wb=3.08, tyre_r=0.36, rim_r=0.216, tyre_w=0.225, track_in=0.13,
+    top=[(0, 0.66), (0.04, 0.78), (0.2, 0.90), (0.7, 1.00), (1.08, 1.06), (1.30, 1.22), (1.62, 1.52), (1.88, 1.70), (2.1, 1.745),
+         (4.6, 1.75), (4.95, 1.735), (5.08, 1.70), (5.13, 1.55), (5.15, 1.05)],
+    belt=[(0, 0.64), (0.3, 0.82), (1.05, 1.04), (2.2, 1.08), (4.6, 1.11), (5.15, 1.08)],
+    bot=[(0, 0.30), (0.12, 0.22), (0.55, 0.18), (4.7, 0.19), (5.05, 0.28), (5.15, 0.40)],
+    plan_p=(5.5, 12.0), roof_w=0.86, cowl=1.08, deck=5.16, flare=0.012, crease_dz=0.10, ws_half=0.76, ws_base=0.12, ws_curve=0.05,
+    dlo=[(1.32, 1.10), (1.64, 1.50), (1.90, 1.66), (4.62, 1.67), (4.90, 1.60), (4.98, 1.14)], b_pillar=2.30, pillars=[2.30, 3.62],
+    mirror_s=1.42, seat_f=2.05, seat_r=3.30, dash_s=1.40, floor=0.42, dash_z=1.00, plate="GLC 8126", spokes=5, twin=True,
+    face=dict(grille=(-0.42, 0.56, 0.42, 0.78, 0.05), grille_frame_mat="chrome", grille_mesh=(-0.39, 0.58, 0.39, 0.76, 0.03),
+              bars=(0.62, 0.67, 0.72), bar_half=0.38, split_bar=None, badge=(0.0, 0.67, 0.05),
+              hl=[(0.45, 0.66), (0.60, 0.65), (0.76, 0.68), (0.86, 0.75), (0.90, 0.84), (0.84, 0.86), (0.66, 0.82), (0.50, 0.79), (0.44, 0.74)],
+              proj=[(0.58, 0.74), (0.72, 0.76)], proj_r=0.032, drl=None, amber=(0.78, 0.76, 0.86, 0.81, 0.012),
+              intake=(-0.55, 0.30, 0.55, 0.46, 0.05), fog=(0.70, 0.39, 0.04),
+              tail=[(0.80, 0.98), (0.955, 1.00), (0.965, 1.58), (0.88, 1.60), (0.80, 1.52)], tail_white=(0.83, 1.10, 0.94, 1.18, 0.012), tail_side=None,
+              rear_line=0.70, rear_line_w=0.90, hood_z=0.83, trunk_z=1.08, doors=((1.30, 2.28), (2.32, 3.60)), door_z=(0.60, 0.30),
+              handles=(2.10, 2.45), handle_z=0.98, rocker=(1.40, 4.10, 0.27, 0.305), fuel=(4.30, 0.95), lid=(4.3, 4.6),
+              valance=(-0.80, 0.28, 0.80, 0.46, 0.05), reflector=(0.74, 0.52), exhaust=(-0.60, 0.29),
+              hatch=(0.78, 0.62, 1.70), slider=(3.62, 4.70, 1.06)),
+)
+
+
+# Bulward Haul 1500: 2009-18 full-size crew-cab pickup style (fleet rank 8). 5.82 x 2.02 x 1.96 m, wheelbase 3.57 m,
+# 275/55R20 (tyre 0.81 m). Big-rig look: the hood stands well above the dropped fenders, a huge chrome-framed grille
+# split into upper and lower halves by a heavy body-height bar (no crosshair), tall lamps with an inboard notch.
+SPECS["bulward_haul"] = variant("corvane_stockman", L=5.82, W=2.02, front_oh=0.96, wb=3.57, tyre_r=0.405, rim_r=0.254, tyre_w=0.275, cab_len=3.80,
+    top=[(0, 1.02), (0.03, 1.26), (0.10, 1.38), (0.5, 1.42), (1.1, 1.43), (1.50, 1.44), (1.72, 1.60), (2.0, 1.85), (2.25, 1.945),
+         (2.6, 1.96), (3.50, 1.955), (3.70, 1.94), (3.77, 1.87), (3.80, 1.47)],
+    belt=[(0, 1.00), (0.15, 1.24), (1.0, 1.29), (1.5, 1.33), (2.0, 1.37), (3.8, 1.39)],
+    bot=[(0, 0.48), (0.12, 0.46), (0.45, 0.54), (3.8, 0.56)],
+    plan_p=(9.0, 16.0), flare=0.035, crease_dz=0.15,
+    dlo=[(1.80, 1.42), (2.10, 1.81), (2.32, 1.88), (3.52, 1.88), (3.66, 1.83), (3.67, 1.42)], b_pillar=2.78,
+    bed=dict(top=[(0, 1.39), (1.99, 1.39)], belt=[(0, 1.35), (1.99, 1.35)], bot=[(0, 0.60), (1.99, 0.64)], plan_p=(16.0, 14.0), roof_w=0.9),
+    floor=0.72, dash_z=1.30, plate="GLC 4480", plate_f=0.62, plate_r=0.56, spokes=6, twin=True, chrome_wheels=False,
+    face=dict(grille=(-0.56, 0.70, 0.56, 1.30, 0.06), grille_mesh=(-0.51, 0.75, 0.51, 1.25, 0.03),
+              bars=[(-0.56, 0.96, 0.56, 1.06, 0.03)], badge=(0.0, 1.01, 0.075),
+              hl=[(0.59, 0.95), (0.97, 0.93), (0.975, 1.24), (0.70, 1.245), (0.66, 1.19), (0.59, 1.18)],
+              cells=[(0.71, 1.09, 0.92, 1.21), (0.62, 0.97, 0.80, 1.08)], amber=(0.83, 0.97, 0.95, 1.10, 0.02),
+              bumper_z=0.62, bumper_h=0.30, tail=(0.83, 0.86, 0.99, 1.36, 0.025), tail_white=(0.86, 1.00, 0.96, 1.08, 0.012),
+              tailgate=(0.80, 0.70, 1.37), handle_z=1.26, door_handle_z=1.24, hood_z=1.36))
+
+
+def scaled(base, L=None, W=None, H=None, **kw):
+    """a new model from a proven body: lengths along the car scale with L, heights with H, widths with W (silhouette,
+    glass, seats, and every outline in the face), then the given keys override"""
+    B = SPECS[base]; kL = (L or B["L"]) / B["L"]; kW = (W or B["W"]) / B["W"]; kH = H / max(z for _, z in B["top"]) if H else 1.0
+    v = dict(B); v["L"], v["W"] = B["L"] * kL, B["W"] * kW
+    for k in ("top", "belt", "bot", "dlo"): v[k] = [(a * kL, b * kH) for a, b in B[k]]
+    for k in ("cowl", "deck", "b_pillar", "mirror_s", "seat_f", "seat_r", "dash_s", "front_oh", "wb"):
+        if k in B: v[k] = B[k] * kL
+    if "pillars" in B: v["pillars"] = [q * kL for q in B["pillars"]]
+    for k in ("floor", "dash_z", "plate_f", "plate_r"):
+        if k in B: v[k] = B[k] * kH
+    if "ws_half" in B: v["ws_half"] = B["ws_half"] * kW
+    F = dict(FACE_DEFAULT); F.update(B.get("face", {})); G = {}
+    for k, val in F.items():
+        if val is None or isinstance(val, str): G[k] = val
+        elif k in ("doors",): G[k] = tuple((a * kL, b * kL) for a, b in val)
+        elif k in ("handles",): G[k] = tuple(a * kL for a in val)
+        elif k == "rocker": G[k] = (val[0] * kL, val[1] * kL, val[2] * kH, val[3] * kH)
+        elif k in ("fuel",): G[k] = (val[0] * kL, val[1] * kH)
+        elif k == "lid": G[k] = tuple(a * kL for a in val)
+        elif k == "slider": G[k] = (val[0] * kL, val[1] * kL, val[2] * kH)
+        elif k in ("tail_side",): G[k] = [(a * kL, b * kH) for a, b in val]
+        elif k in ("bars",): G[k] = tuple(z * kH for z in val)
+        elif k in ("bar_half", "rear_line_w"): G[k] = val * kW
+        elif k in ("hood_z", "trunk_z", "handle_z", "rear_line"): G[k] = val * kH
+        elif k in ("door_z",): G[k] = tuple(z * kH for z in val)
+        elif k in ("proj_r",): G[k] = val * min(kW, kH)
+        elif k == "hatch": G[k] = (val[0] * kW, val[1] * kH, val[2] * kH)
+        elif k == "slots": G[k] = (val[0], val[1] * kW)
+        elif k in ("fog", "badge"): G[k] = (val[0] * kW, val[1] * kH, val[2])
+        elif k in ("reflector", "exhaust"): G[k] = (val[0] * kW, val[1] * kH)
+        elif isinstance(val, (tuple, list)) and val and isinstance(val[0], (tuple, list)):
+            G[k] = [tuple([q[0] * kW, q[1] * kH] + [x * min(kW, kH) for x in q[2:]]) for q in val]
+        elif isinstance(val, (tuple, list)) and len(val) in (4, 5):   # rounded box (u0, v0, u1, v1[, r])
+            G[k] = (val[0] * kW, val[1] * kH, val[2] * kW, val[3] * kH) + tuple(val[4:])
+        else: G[k] = val
+    face = kw.pop("face", {}); G.update(face); v["face"] = G; v.update(kw)
+    return v
+
+
+# Overmark Freedom: 2002-07 compact SUV style (fleet rank 10; the 2008-12 years share it). 4.50 x 1.82 x 1.82 m,
+# wheelbase 2.65 m, 235/70R16 (tyre 0.73 m). Rounded box, round lamps beside a five-slot grille, black flares, the
+# spare on the swing gate. Built with the off-roader parts, but a body-colour roof.
+SPECS["overmark_freedom"] = dict(
+    type="jeep", L=4.42, W=1.78, front_oh=0.80, wb=2.65, tyre_r=0.365, rim_r=0.203, tyre_w=0.235, track_in=0.12,
+    top=[(0, 0.86), (0.03, 1.00), (0.12, 1.08), (0.8, 1.13), (1.15, 1.16), (1.32, 1.30), (1.60, 1.58), (1.85, 1.75), (2.1, 1.80),
+         (4.10, 1.79), (4.28, 1.76), (4.38, 1.66), (4.42, 1.30)],
+    belt=[(0, 0.84), (0.12, 1.05), (1.15, 1.13), (2.0, 1.16), (4.3, 1.20), (4.42, 1.15)],
+    bot=[(0, 0.46), (0.10, 0.42), (0.5, 0.42), (4.1, 0.44), (4.42, 0.50)],
+    plan_p=(7.0, 12.0), roof_w=0.84, cowl=1.15, deck=4.40, flare=0.0, crease_dz=0.10, ws_half=0.74, ws_base=0.10, ws_curve=0.05,
+    dlo=[(1.35, 1.20), (1.62, 1.55), (1.88, 1.70), (3.95, 1.70), (4.20, 1.62), (4.25, 1.22)], b_pillar=2.38, pillars=[2.38, 3.40],
+    grille_z=(0.74, 1.02), lamp=(0.58, 0.95, 0.085), hood_z=1.10, belt_z=1.16, hinges=(), doors=((1.36, 2.38), (2.40, 3.38)), handles=(2.25, 3.25), handle_z=1.06,
+    mirror_s=1.45, floor=0.60, dash_z=1.05, dash_s=1.45, seat_f=2.10, seat_r=3.05, wheel_y=0.38, chrome_bezel=True,
+    plate_f=0.50, plate_r=0.62, details="jeep", plate="GLC 0277", lugs=5, spokes=5, twin=True, chrome_wheels=False, belt_trim="black", spare_z=1.05)
+
+# Overmark Grand Ridgeback: 2011-21 mid-size SUV style (fleet rank 11). 4.82 x 1.94 x 1.76 m, wheelbase 2.92 m,
+# 265/60R18 (tyre 0.77 m). Smooth wedge, a chrome-framed grille of six tall slots, swept lamps, a lift gate.
+SPECS["overmark_grand_ridgeback"] = dict(
+    L=4.82, W=1.94, front_oh=0.92, wb=2.92, tyre_r=0.385, rim_r=0.229, tyre_w=0.265, track_in=0.13,
+    top=[(0, 0.80), (0.04, 0.95), (0.15, 1.04), (0.7, 1.10), (1.30, 1.15), (1.55, 1.36), (1.82, 1.62), (2.05, 1.73), (2.3, 1.765),
+         (3.9, 1.745), (4.40, 1.68), (4.66, 1.55), (4.76, 1.30), (4.82, 1.06)],
+    belt=[(0, 0.78), (0.2, 1.02), (1.3, 1.12), (2.2, 1.16), (4.4, 1.22), (4.82, 1.05)],
+    bot=[(0, 0.40), (0.12, 0.33), (0.55, 0.30), (4.4, 0.32), (4.82, 0.48)],
+    plan_p=(6.5, 9.5), roof_w=0.82, cowl=1.30, deck=4.79, flare=0.02, crease_dz=0.11, ws_half=0.76,
+    dlo=[(1.58, 1.18), (1.86, 1.55), (2.10, 1.68), (3.85, 1.66), (4.30, 1.50), (4.42, 1.24)], b_pillar=2.58, pillars=[2.58, 3.65],
+    mirror_s=1.68, seat_f=2.30, seat_r=3.25, dash_s=1.65, floor=0.52, dash_z=1.07, plate="GLC 9154", spokes=5, twin=True,
+    face=dict(grille=(-0.40, 0.74, 0.40, 1.02, 0.04), grille_frame_mat="chrome", grille_mesh=(-0.37, 0.76, 0.37, 1.00, 0.03), bars=(), bar_half=0.36,
+              slots=(6, 0.040), slot_panel="body", badge=None,
+              hl=[(0.44, 0.88), (0.62, 0.87), (0.82, 0.90), (0.93, 0.97), (0.93, 1.03), (0.80, 1.03), (0.60, 1.02), (0.45, 1.00)],
+              proj=[(0.62, 0.955), (0.76, 0.96)], proj_r=0.03, drl=[(0.46, 0.885), (0.62, 0.878), (0.82, 0.905), (0.82, 0.893), (0.62, 0.866), (0.46, 0.873)],
+              amber=None, intake=(-0.55, 0.40, 0.55, 0.62, 0.05), fog=(0.72, 0.52, 0.045),
+              tail=[(0.62, 1.10), (0.92, 1.10), (0.95, 1.20), (0.90, 1.24), (0.62, 1.22)], tail_white=(0.66, 1.13, 0.78, 1.17, 0.01), tail_side=[(0.01, 1.10), (0.20, 1.12), (0.22, 1.22), (0.02, 1.24)],
+              rear_line=0.92, rear_line_w=0.90, hood_z=1.06, trunk_z=1.22, doors=((1.56, 2.58), (2.60, 3.62)), door_z=(0.70, 0.40),
+              handles=(2.42, 3.45), handle_z=1.06, rocker=(1.60, 3.70, 0.36, 0.40), fuel=(4.05, 1.08), lid=(4.3, 4.6),
+              valance=(-0.80, 0.36, 0.80, 0.56, 0.05), reflector=(0.75, 0.62), exhaust=(-0.62, 0.38), hatch=(0.74, 0.70, 1.62)))
+
+# Grand Ridgeback 2005-10 (fleet rank 12): boxier, upright, round-cornered square lamps, chrome slot grille.
+SPECS["overmark_grand_ridgeback_05"] = variant("overmark_grand_ridgeback", L=4.75, W=1.87, wb=2.78, tyre_r=0.37, rim_r=0.216,
+    top=[(0, 0.82), (0.03, 0.98), (0.12, 1.07), (0.7, 1.12), (1.28, 1.16), (1.48, 1.34), (1.75, 1.63), (1.98, 1.74), (2.2, 1.765),
+         (4.2, 1.755), (4.55, 1.72), (4.70, 1.58), (4.74, 1.30), (4.75, 1.06)],
+    plan_p=(9.0, 12.0), dlo=[(1.52, 1.18), (1.78, 1.56), (2.02, 1.70), (4.15, 1.69), (4.48, 1.58), (4.55, 1.24)], b_pillar=2.50, pillars=[2.50, 3.55], plate="GLC 2116",
+    face=dict(grille=(-0.40, 0.72, 0.40, 1.04, 0.05), slots=(6, 0.042), slot_panel="chrome",
+              hl=(0.45, 0.86, 0.80, 1.04, 0.04), proj=[(0.55, 0.95), (0.70, 0.95)], drl=None, amber=(0.73, 0.88, 0.79, 1.02, 0.015),
+              tail=[(0.70, 0.98), (0.88, 0.98), (0.90, 1.40), (0.72, 1.40)], tail_side=None, hatch=(0.68, 0.70, 1.66)))
+
+# Bulward Haul 1500, 2002-08 (fleet rank 13): the same big-rig layout, a little smaller and older (amber lamps below).
+SPECS["bulward_haul_02"] = variant("bulward_haul", L=5.70, wb=3.56, tyre_r=0.39, rim_r=0.229, plate="GLC 3047", chrome_wheels=True, twin=False,
+    face=dict(hl=(0.60, 1.00, 0.96, 1.22, 0.03), cells=[(0.62, 1.03, 0.78, 1.20), (0.80, 1.03, 0.94, 1.20)], amber=(0.62, 0.93, 0.94, 0.99, 0.015)))
+
+
+# Corvane Drifter: 2011-16 compact sedan style (fleet rank 14). 4.60 x 1.80 x 1.48 m, wheelbase 2.69 m, 215/60R16.
+# Two-port face: a slim upper grille with a chrome bar and badge over a big lower grille; lamps sweeping into the fenders.
+SPECS["corvane_drifter"] = scaled("halden_fairway", L=4.60, W=1.80, H=1.48, tyre_r=0.33, rim_r=0.203, tyre_w=0.215, plate="GLC 5730", spokes=5, twin=False,
+    face=dict(grille=(-0.36, 0.64, 0.36, 0.735, 0.03), grille_mesh=(-0.34, 0.65, 0.34, 0.725, 0.02), bars=(0.688,), bar_half=0.36, badge=(0.0, 0.688, 0.05),
+              split_bar=None, intake=(-0.46, 0.30, 0.46, 0.55, 0.06), fog=(0.62, 0.40, 0.04),
+              hl=[(0.40, 0.64), (0.58, 0.635), (0.74, 0.66), (0.86, 0.72), (0.88, 0.80), (0.80, 0.80), (0.62, 0.77), (0.44, 0.75), (0.39, 0.70)]))
+
+# Corvane Halcyon: 2010-17 compact crossover style (fleet rank 15). 4.77 x 1.84 x 1.76 m, wheelbase 2.86 m, 235/65R17.
+SPECS["corvane_halcyon"] = scaled("overmark_grand_ridgeback", L=4.77, W=1.84, H=1.76, tyre_r=0.37, rim_r=0.216, tyre_w=0.235, plate="GLC 6658", spokes=6, twin=False,
+    face=dict(slots=None, grille=(-0.36, 0.86, 0.36, 1.00, 0.03), grille_mesh=(-0.34, 0.87, 0.34, 0.99, 0.02), bars=(0.93,), bar_half=0.36, badge=(0.0, 0.93, 0.055),
+              intake=(-0.50, 0.42, 0.50, 0.78, 0.06), fog=(0.66, 0.55, 0.045),
+              hl=[(0.40, 0.86), (0.60, 0.85), (0.80, 0.88), (0.92, 0.96), (0.92, 1.03), (0.78, 1.03), (0.58, 1.01), (0.41, 1.00)],
+              tail=[(0.60, 1.02), (0.88, 1.02), (0.92, 1.12), (0.92, 1.32), (0.80, 1.34), (0.62, 1.18)], tail_side=None))
+
+# Halden Wayfarer: 2002-10 mid-size body-on-frame SUV style (fleet rank 16). 4.81 x 1.87 x 1.82 m, wheelbase 2.89 m.
+# Upright box, a chrome two-bar grille, tall tail lamps up the D-pillars, black lower cladding.
+SPECS["halden_wayfarer"] = scaled("overmark_grand_ridgeback_05", L=4.81, W=1.87, H=1.82, tyre_r=0.375, rim_r=0.216, tyre_w=0.235, plate="GLC 2941", spokes=5, twin=True,
+    face=dict(slots=None, grille=(-0.40, 0.74, 0.40, 1.08, 0.05), grille_frame_mat="chrome", grille_mesh=(-0.37, 0.77, 0.37, 1.05, 0.03), bars=(0.86, 0.96), bar_half=0.39,
+              badge=(0.0, 0.91, 0.06), hl=(0.44, 0.86, 0.82, 1.06, 0.03), proj=[(0.54, 0.96), (0.68, 0.96)], amber=(0.74, 0.88, 0.80, 1.04, 0.015),
+              tail=[(0.74, 0.98), (0.90, 0.98), (0.91, 1.45), (0.76, 1.45)]))
+
+# Corvane Sandbar: 2008-12 mid-size sedan style (fleet rank 17). 4.87 x 1.78 x 1.45 m, wheelbase 2.85 m, 215/55R17.
+SPECS["corvane_sandbar"] = scaled("halden_fairway", L=4.87, W=1.78, H=1.45, tyre_r=0.335, rim_r=0.216, tyre_w=0.215, plate="GLC 4402", spokes=10, twin=False,
+    face=dict(grille=(-0.38, 0.62, 0.38, 0.73, 0.03), grille_mesh=(-0.36, 0.63, 0.36, 0.72, 0.02), bars=(0.675,), bar_half=0.38, badge=(0.0, 0.675, 0.05),
+              intake=(-0.45, 0.30, 0.45, 0.53, 0.06),
+              hl=[(0.42, 0.63), (0.60, 0.625), (0.76, 0.65), (0.86, 0.70), (0.88, 0.77), (0.80, 0.78), (0.62, 0.755), (0.44, 0.74), (0.41, 0.69)],
+              tail=[(0.50, 0.84), (0.86, 0.85), (0.89, 0.91), (0.87, 0.99), (0.52, 0.99)], tail_white=None,
+              tail_rings=[(0.62, 0.92, 0.05), (0.77, 0.92, 0.05)]))
+
+# Takumi Corsa: 2007-11 mid-size sedan style (fleet rank 18). 4.81 x 1.82 x 1.47 m, wheelbase 2.78 m, 215/60R16.
+SPECS["takumi_corsa"] = scaled("halden_fairway", L=4.81, W=1.82, H=1.47, tyre_r=0.335, rim_r=0.203, tyre_w=0.215, plate="GLC 7703", spokes=5, twin=True,
+    face=dict(grille=(-0.33, 0.58, 0.33, 0.73, 0.06), bars=(0.62, 0.655, 0.69), bar_half=0.31, badge=(0.0, 0.655, 0.045),
+              intake=(-0.52, 0.28, 0.52, 0.43, 0.05),
+              hl=[(0.38, 0.62), (0.56, 0.61), (0.74, 0.63), (0.86, 0.69), (0.88, 0.77), (0.78, 0.78), (0.58, 0.75), (0.40, 0.73)]))
+
+# Kreisler 400: 2005-10 full-size rear-drive sedan style (fleet rank 19). 5.02 x 1.88 x 1.48 m, wheelbase 3.05 m,
+# 225/60R18. Slab sides, a high belt and a low chopped greenhouse, a big upright chrome egg-crate grille, square lamps.
+SPECS["kreisler_400"] = scaled("corvane_dutchess", L=5.02, W=1.88, H=1.48, tyre_r=0.355, rim_r=0.229, tyre_w=0.225, plate="GLC 4000", spokes=7, twin=True,
+    belt=[(0, 0.66), (0.3, 0.85), (1.6, 1.02), (2.5, 1.06), (4.0, 1.10), (4.8, 1.09), (5.02, 0.95)], plan_p=(9.0, 10.0),
+    face=dict(split_bar=None, badge=(0.0, 0.83, 0.05), grille=(-0.38, 0.52, 0.38, 0.82, 0.04), grille_frame_mat="chrome", grille_mesh=(-0.35, 0.54, 0.35, 0.80, 0.03),
+              bars=(0.60, 0.67, 0.74), bar_half=0.35, hl=(0.44, 0.68, 0.84, 0.80, 0.025), proj=[(0.56, 0.74), (0.72, 0.74)], amber=(0.78, 0.70, 0.83, 0.78, 0.01),
+              tail=[(0.54, 0.90), (0.90, 0.90), (0.92, 1.04), (0.56, 1.04)], tail_rings=None))
+
+# Corvane Garnet: 2005-10 compact sedan style (fleet rank 20). 4.58 x 1.73 x 1.45 m, wheelbase 2.63 m, 195/65R15.
+SPECS["corvane_garnet"] = scaled("halden_fairway", L=4.58, W=1.73, H=1.45, tyre_r=0.315, rim_r=0.19, tyre_w=0.195, plate="GLC 1182", spokes=5, twin=False,
+    face=dict(grille=(-0.34, 0.60, 0.34, 0.70, 0.03), bars=(0.65,), bar_half=0.34, badge=(0.0, 0.65, 0.045), split_bar=None,
+              intake=(-0.44, 0.30, 0.44, 0.50, 0.06), fog=None,
+              hl=[(0.40, 0.62), (0.58, 0.615), (0.74, 0.64), (0.84, 0.70), (0.85, 0.76), (0.76, 0.76), (0.58, 0.735), (0.41, 0.72)],
+              tail_rings=[(0.66, 0.92, 0.055)]))
 
 
 # ------------------------------------------------------------------ body
@@ -321,7 +522,7 @@ def inside(poly, x, y):
 
 def ws_bottom(S, y):
     """the windscreen's lower edge: a gentle curve, further back at the sides"""
-    return S["cowl"] + 0.10 + 0.08 * (y / S.get("ws_half", 0.72)) ** 2
+    return S["cowl"] + S.get("ws_base", 0.10) + S.get("ws_curve", 0.08) * (y / S.get("ws_half", 0.72)) ** 2
 
 
 def glass_regions(body, S, front_x):
@@ -337,7 +538,7 @@ def glass_regions(body, S, front_x):
         top = interp(S["top"], s); belt = interp(S["belt"], s)
         if c.z < belt + 0.02: continue
         if abs(n.y) > 0.45 and inside(poly, s, c.z):
-            R["pillar" if abs(s - bp) < 0.04 else "side"].append(f.index)
+            R["pillar" if any(abs(s - q) < 0.04 for q in S.get("pillars", [bp])) else "side"].append(f.index)
         elif n.x > 0.22 and ws_bottom(S, c.y) < s < dlo_top[2][0] - 0.02 and abs(n.y) < 0.5 and S.get("ws_nz_min", 0.3) < n.z < 0.93 and abs(c.y) < S.get("ws_half", 0.72):
             R["front"].append(f.index)
         elif n.x < -0.22 and dlo_top[-3][0] + 0.02 < s < S["deck"] - 0.03 and abs(n.y) < 0.55 and n.z < 0.93:
@@ -531,21 +732,6 @@ def cowl_wipers(body, S, front_x, TEX, BLK):
     T = T_body
 
 
-FACE_DEFAULT = dict(      # the Halden Fairway's face; other sedans override pieces in their spec's "face"
-    grille=(-0.40, 0.555, 0.40, 0.745, 0.05), grille_mesh=(-0.37, 0.575, 0.37, 0.725, 0.035), bars=(0.608, 0.65, 0.692), bar_half=0.355,
-    split_bar=None, badge=None,
-    hl=[(0.43, 0.60), (0.56, 0.595), (0.70, 0.62), (0.80, 0.67), (0.855, 0.74), (0.84, 0.79), (0.70, 0.775), (0.55, 0.755), (0.44, 0.735), (0.42, 0.68)],
-    proj=[(0.52, 0.69), (0.655, 0.69)], proj_r=0.029,
-    drl=[(0.45, 0.735), (0.60, 0.752), (0.74, 0.765), (0.82, 0.772), (0.82, 0.760), (0.74, 0.752), (0.60, 0.74), (0.45, 0.724)],
-    amber=(0.735, 0.655, 0.815, 0.69, 0.012), intake=(-0.55, 0.27, 0.55, 0.42, 0.05), fog=(0.66, 0.355, 0.045),
-    tail=[(0.46, 0.82), (0.84, 0.83), (0.895, 0.88), (0.89, 0.97), (0.80, 0.99), (0.50, 0.985), (0.45, 0.94)],
-    tail_white=(0.58, 0.85, 0.70, 0.90, 0.012), tail_round=None,
-    tail_side=[(0.005, 0.83), (0.14, 0.86), (0.17, 0.95), (0.03, 0.985), (0.0, 0.97)],
-    rear_line=0.80, rear_line_w=0.86, hood_z=0.80, trunk_z=1.005, doors=((1.73, 2.78), (2.80, 3.70)), door_z=(0.62, 0.30),
-    handles=(2.60, 3.52), handle_z=0.90, rocker=(1.85, 3.75, 0.255, 0.29), fuel=(4.05, 0.86), lid=(4.3, 4.62),
-    valance=(-0.78, 0.25, 0.78, 0.42, 0.05), reflector=(0.70, 0.4625), exhaust=(-0.55, 0.27))
-
-
 def front_rear(body, S, front_x):
     """sedan face and tail from the spec's "face" (Halden Fairway defaults): grille (bars or a split grille with a body
     bar and badge), headlamps (housing, reflector rings, projectors, light strip, amber, clear lens), lower intake with
@@ -566,6 +752,12 @@ def front_rear(body, S, front_x):
     patch(body, "grille_mesh", rrect(*F["grille_mesh"]), "front", HON, off=0.006)
     for zc in F["bars"]:
         patch(body, "grille_bar", rrect(-F["bar_half"], zc - 0.0075, F["bar_half"], zc + 0.0075, 0.006), "front", CHR, off=0.012, bulge=0.003)
+    if F.get("slots"):           # vertical slots (an original count: never seven) in a body-colour or chrome panel
+        n, sw = F["slots"]; g0, gz0, g1, gz1, _ = F["grille_mesh"]
+        patch(body, "slot_panel", rrect(*F["grille_mesh"]), "front", CHR if F.get("slot_panel") == "chrome" else body.data.materials[0], off=0.008)
+        for k in range(n):
+            yc = g0 + (g1 - g0) * (k + 0.5) / n
+            patch(body, "grille_slot", rrect(yc - sw / 2, gz0 + 0.02, yc + sw / 2, gz1 - 0.02, min(sw / 2, 0.03)), "front", HON, off=0.011)
     if F["split_bar"]:          # a body-colour bar splitting the grille, carrying a plain original badge
         u0, v0, u1, v1, r = F["split_bar"]
         patch(body, "split_bar", rrect(u0, v0, u1, v1, r), "front", body.data.materials[0], off=0.010, bulge=0.004)
@@ -622,17 +814,26 @@ def front_rear(body, S, front_x):
     hz = F["hood_z"]; W2 = S["W"] / 2
     line_patch(body, "hood_line", [(-0.70, hz - 0.01), (-0.35, hz), (0.0, hz + 0.005), (0.35, hz), (0.70, hz - 0.01)], "front", GAP)
     tz = F["trunk_z"]
-    line_patch(body, "trunk_line", [(-0.66, tz), (0.0, tz + 0.005), (0.66, tz)], "rear", GAP)
+    if F.get("hatch"):           # a lift gate: its outline on the back instead of a trunk lid
+        hw_, hz0, hz1 = F["hatch"]
+        line_patch(body, "hatch_line", [(-hw_, hz0), (-hw_ - 0.01, hz1), (hw_ + 0.01, hz1), (hw_, hz0), (-hw_, hz0)], "rear", GAP)
+        patch(body, "hatch_handle", rrect(-0.12, hz0 + 0.12, 0.12, hz0 + 0.16, 0.012), "rear", CHR, off=0.006, bulge=0.004)
+    else:
+        line_patch(body, "trunk_line", [(-0.66, tz), (0.0, tz + 0.005), (0.66, tz)], "rear", GAP)
     dm, db = F["door_z"]
     for d0, d1 in F["doors"]:
         doors = [(sx(d0), interp(S["belt"], d0) + 0.01), (sx(d0) - 0.01, dm), (sx(d0) + 0.03, db), (sx(d1) - 0.02, db - 0.01), (sx(d1), dm), (sx(d1) + 0.01, interp(S["belt"], d1) + 0.01)]
         line_patch(body, "door_line", doors, "side", GAP, mirror=True)
     hood = [(sx(0.30), W2 - 0.10)] + [(sx(d), W2 - 0.085) for d in (0.6, 1.0, 1.3, S["cowl"] - 0.04)]
     line_patch(body, "hood_side_line", hood, "top", GAP, w=0.0035, mirror=True)
-    deck0 = S["deck"] + 0.06; l0, l1 = F["lid"]
-    lid = [(sx(deck0), W2 - 0.11), (sx(l0), W2 - 0.10), (sx(l1), W2 - 0.10), (sx(S["L"] - 0.012), W2 - 0.16)]
-    line_patch(body, "trunk_side_line", lid, "top", GAP, w=0.0035, mirror=True)
-    line_patch(body, "trunk_front_line", [(sx(deck0), -(W2 - 0.11)), (sx(deck0 - 0.004), 0.0), (sx(deck0), W2 - 0.11)], "top", GAP, w=0.0035)
+    if not F.get("hatch"):
+        deck0 = S["deck"] + 0.06; l0, l1 = F["lid"]
+        lid = [(sx(deck0), W2 - 0.11), (sx(l0), W2 - 0.10), (sx(l1), W2 - 0.10), (sx(S["L"] - 0.012), W2 - 0.16)]
+        line_patch(body, "trunk_side_line", lid, "top", GAP, w=0.0035, mirror=True)
+        line_patch(body, "trunk_front_line", [(sx(deck0), -(W2 - 0.11)), (sx(deck0 - 0.004), 0.0), (sx(deck0), W2 - 0.11)], "top", GAP, w=0.0035)
+    if F.get("slider"):          # sliding-door track along the rear quarter, under the back side window
+        t0, t1, tz_ = F["slider"]
+        line_patch(body, "slider_track", [(sx(t0), tz_), (sx(t1), tz_ + 0.005)], "side", BLK, w=0.012, off=0.004, mirror=True)
     fs, fz = F["fuel"]
     line_patch(body, "fuel_door", [(sx(fs) + 0.08 * math.cos(a), fz + 0.08 * math.sin(a)) for a in [2 * math.pi * k / 24 for k in range(25)]], "side", GAP, w=0.003)
     hz2 = F["handle_z"]
@@ -655,7 +856,7 @@ def jeep_details(body, S, front_x):
     gz0, gz1 = S["grille_z"]
     for k in range(5):                      # five tall slots
         yc = (k - 2) * 0.115
-        patch(body, "grille_slot", rrect(yc - 0.034, gz0, yc + 0.034, gz1, 0.03), "front", TEX, off=0.003)
+        patch(body, "grille_slot", rrect(yc - 0.042, gz0, yc + 0.042, gz1, 0.035), "front", TEX, off=0.003)
     hy, hz, hr = S["lamp"]
     patch(body, "lamp_bezel", circ(hy, hz, hr * 1.25), "front", CHR if S.get("chrome_bezel") else BLK, off=0.004, bulge=0.004, mirror=True)
     patch(body, "lamp_bowl", circ(hy, hz, hr), "front", BOWL, off=0.006, bulge=0.008, mirror=True)
@@ -1126,7 +1327,7 @@ def build(model, opts):
         ht = mat_plain("hardtop", (0.02, 0.02, 0.022), 0.6)
         body.data.materials.append(ht); hi = len(body.data.materials) - 1
         for f in body.data.polygons:
-            if f.center.z > S["dlo"][2][1] + 0.02: f.material_index = hi
+            if f.center.z > S["belt_z"] + 0.04 and front_x - f.center.x > S["cowl"] + 0.22 and f.material_index == 0: f.material_index = hi
     paint = body.data.materials[0]; paint.use_nodes = True
     hexc = opts.get("paint", "#5b6470").lstrip("#"); rgb = tuple((int(hexc[k:k + 2], 16) / 255.0) ** 2.2 for k in (0, 2, 4))
     car_paint(paint, rgb, int(opts.get("year", 2010)))
@@ -1134,7 +1335,7 @@ def build(model, opts):
          "fabric": mat_plain("fabric", (0.045, 0.045, 0.05), 0.95), "dash": mat_plain("dash", (0.03, 0.03, 0.032), 0.6),
          "carpet": mat_plain("carpet", (0.03, 0.03, 0.03), 1.0)}
     mirrors(S, front_x, M, paint)
-    if pickup: plates(S, front_x, M, bpy.data.objects["front_bumper"], bpy.data.objects["rear_bumper"])
+    if pickup or S.get("type") == "jeep": plates(S, front_x, M, bpy.data.objects["front_bumper"], bpy.data.objects["rear_bumper"])
     else: plates(S, front_x, M)
     interior(S, front_x, M)
     belt_trim(body, S, front_x)
