@@ -1132,6 +1132,7 @@ if PIECE != "ring":
     if not _pave.is_empty and _pave.area > 1:
         drape("walk_fill", _pave, MAT_SIDE, "ground", dz=0.15); rest = rest.difference(_pave)
 drape("grass", rest, MAT_GRASS, "ground", dz=0.1)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lawn3d.py")).read())   # 3D grass blades near any camera
 # bridges and overpasses not built by hand (bridges.py): a deck between the road heights at its ends, with fascia,
 # girders, parapets (jersey barriers on highways, parapet + rail on streets), lane paint, multi-column bents every
 # ~30 m where the gap below is over 4 m (kept off the roads underneath), and abutment walls where the ends stand high

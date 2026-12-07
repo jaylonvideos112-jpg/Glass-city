@@ -75,7 +75,7 @@ def main():
             args += ["render=" + pic.replace(".jpg", ".png"), "cam=%.0f,%.0f,260:%.0f,%.0f,0" % (x0 - 150, y0 - 250, cx, cy), "lens=30", "res=960x540", "samples=16"]
         log = open(os.path.join(WORK, "cells", t + ".log"), "w")
         rc = subprocess.run(args, cwd=REPO, stdout=log, stderr=subprocess.STDOUT, env=dict(os.environ, GC_NO_CROWD="1"), timeout=5400).returncode
-        ok = os.path.exists(out)
+        ok = rc == 0 and os.path.exists(out) and os.path.getmtime(out) >= t0   # a failed build must not pass on an old file
         if os.path.exists(pic.replace(".jpg", ".png")):
             subprocess.run(["python3", "-c", "import cv2,sys;cv2.imwrite(sys.argv[2],cv2.imread(sys.argv[1]),[1,88])", pic.replace(".jpg", ".png"), pic])
             os.remove(pic.replace(".jpg", ".png"))
