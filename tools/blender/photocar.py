@@ -664,7 +664,7 @@ def patch(body, name, poly, view, mat, off=0.002, res=0.008, bulge=0.0, mirror=F
             # only the near surface counts: a ray that slips past an edge must not land on the far side
             if hit is None or (view == "side" and hit.y * side < 0.1) or (view == "front" and hit.x < 0) or (view == "rear" and hit.x > 0):
                 V.append(None); continue
-            if view in ("front", "rear") and abs(nrm.y) > 0.85:    # grazing on the body side: a lamp must not smear along the fender
+            if view in ("front", "rear") and abs(nrm.y) > 0.96:    # grazing on the body side: a lamp must not smear along the fender
                 V.append(None); continue
             b = bulge * max(0.0, 1 - ((u - cu) / max(ru, 1e-3)) ** 2) * max(0.0, 1 - ((v - cv) / max(rv, 1e-3)) ** 2)
             V.append(bm.verts.new(hit + nrm * (off + b)))
