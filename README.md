@@ -1055,6 +1055,11 @@ Run `build_city.py` with a small lat/lon bbox into `/tmp/x`, then copy just thos
 - Geometry Nodes (bpy 5.1): in Distribute Points on Faces' random mode the Density input is the field (Density Factor is for Poisson). The Active Camera node works inside linked collection instances, but the modifier sees its object's own coordinates, so a cell placed by an offset must subtract that offset from the camera position. Check a GN effect in a linked scene by counting `depsgraph.object_instances`.
 - photocar.py: section profiles must stay gentle (a too-sharp crease folds the surface and the exact boolean for the wheel arches then deletes big chunks); measure the real half-width before trimming boolean leftovers (flares make the body wider than W); details hitting a glass hole need their own target (wipers ray-cast onto the windscreen object, not the body).
 
+### Car fleet specs (photocar.py, 2026-12-07)
+- `rescale(base, L, W, H, kit=[...], face={...}, **keys)` makes a model from a proven body: lengths scale with L, widths with W, heights with H, for the body lines, glass, doors, pickup bed and cab, off-roader lamps and grille, and every outline of the face. `kit` dicts are in the base car's coordinates (scaled with it); `face=` values are final.
+- Helpers `sedan()`, `suv()`, `pickup()` pick kits by name: grille `SG`/`UG`/`PG`, lamps `SH`/`UH`/`PH`, tails `ST`/`UT`. Sedan kits are in Halden Fairway coordinates and are shifted onto the Dutchess body with `_shift()`.
+- `FLEET100` maps fleet rank (index + 1) to model. Paint is random per parked copy unless `paint=#rrggbb`; `trim=B` gives the second trim.
+
 ## 18. File-by-file index (generated from each file's header)
 
 ### Game scripts (`scripts/`)
@@ -4281,6 +4286,7 @@ LiDAR heights and roofs, landmarks, Anthony Wayne Bridge and Skyway, ballparks, 
 #### v0.1: downtown prototype
 
 #### Polish pass 3
+- 2026-12-07: car specs for fleet ranks 21-100 (79 new models; rank 86 repeats rank 46's car). New `rescale()` resizes any proven body (sedan, SUV, pickup, off-roader, van) including pickup beds and off-roader doors, with face kits per body kind (grilles: wide, trapezoid, slim, chrome, waterfall, split, hexagon, oval; lamps: swept, box, tall, slit, twin-round; tails: wide, vertical, rings). `FLEET100` lists the model for each rank. Builds queue with `/home/claude/runall.sh` (one at a time, skips built ones).
 - 2026-12-07: cars get variety. Each parked copy picks its paint from the real US colour mix (white, black, grey, silver, blue, red, beige, green...) and its own amount of dirt, from Object Info Random; parts in the body colour are joined into the body so a car is one colour. New `trim=B` option: pickups get steel wheels and a toolbox, SUVs and minivans roof rails with crossbars, sedans a spoiler, dark wheels and tint. `paint=#rrggbb` still fixes a colour for previews. Fleet capped at 100 models.
 - Player is visible in the driver's seat (legless seated body) through tinted see-through windows on drivable cars.
 - Bowling has a graphical aim meter (red / yellow / green sweet spot) instead of a text bar.

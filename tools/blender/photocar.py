@@ -912,6 +912,276 @@ PICKUP_FACE_DEFAULT = dict(     # the Corvane Stockman 1500's face (2007-13 styl
     tailgate=(0.78, 0.66, 1.31), handle_z=1.19, door_handle_z=1.19, hood_z=1.258)
 
 
+# ------------------------------------------------------------------ fleet ranks 21-100 (owner 2026-12-07: "Cap at 100 but make variety of those ones")
+def _sface(F, kL, kW, kH):
+    """scale every outline in a face: u (across) with W, z (up) with H, s (along) with L"""
+    G = {}
+    for k, val in F.items():
+        if val is None or isinstance(val, (str, bool)): G[k] = val
+        elif k == "doors": G[k] = tuple((a * kL, b * kL) for a, b in val)
+        elif k in ("handles", "lid"): G[k] = tuple(a * kL for a in val)
+        elif k == "rocker": G[k] = (val[0] * kL, val[1] * kL, val[2] * kH, val[3] * kH)
+        elif k == "fuel": G[k] = (val[0] * kL, val[1] * kH)
+        elif k == "slider": G[k] = (val[0] * kL, val[1] * kL, val[2] * kH)
+        elif k == "tail_side": G[k] = [(a * kL, b * kH) for a, b in val]
+        elif k == "bars" and val and not isinstance(val[0], (tuple, list)): G[k] = tuple(z * kH for z in val)
+        elif k in ("bar_half", "rear_line_w"): G[k] = val * kW
+        elif isinstance(val, (int, float)) and (k.endswith("_z") or k.endswith("_h") or k == "rear_line"): G[k] = val * kH
+        elif k == "door_z": G[k] = tuple(z * kH for z in val)
+        elif k == "proj_r": G[k] = val * min(kW, kH)
+        elif k == "hatch": G[k] = (val[0] * kW, val[1] * kH, val[2] * kH)
+        elif k == "tailgate": G[k] = (val[0] * kW, val[1] * kH, val[2] * kH)
+        elif k == "slots": G[k] = (val[0], val[1] * kW)
+        elif isinstance(val, (tuple, list)) and val and isinstance(val[0], (tuple, list)):
+            G[k] = [(q[0] * kW, q[1] * kH, q[2] * kW, q[3] * kH) + tuple(q[4:]) if len(q) in (4, 5)
+                    else tuple([q[0] * kW, q[1] * kH] + [x * min(kW, kH) for x in q[2:]]) for q in val]
+        elif isinstance(val, (tuple, list)) and len(val) in (4, 5): G[k] = (val[0] * kW, val[1] * kH, val[2] * kW, val[3] * kH) + tuple(val[4:])
+        elif isinstance(val, (tuple, list)) and len(val) in (2, 3): G[k] = (val[0] * kW, val[1] * kH) + tuple(x * min(kW, kH) for x in val[2:])
+        else: G[k] = val
+    return G
+
+
+def rescale(base, L=None, W=None, H=None, kit=(), **kw):
+    """scaled() for every kind of body (sedan, SUV, pickup, off-roader): a proven body resized to a new model's length,
+    width and height. kit: face dicts in the BASE car's coordinates (merged, then scaled with the body); face=: final values"""
+    B = SPECS[base]; kL = (L or B["L"]) / B["L"]; kW = (W or B["W"]) / B["W"]; kH = H / max(z for _, z in B["top"]) if H else 1.0
+    v = dict(B); v["L"], v["W"] = B["L"] * kL, B["W"] * kW
+    for k in ("top", "belt", "bot", "dlo"): v[k] = [(a * kL, b * kH) for a, b in B[k]]
+    for k in ("cowl", "deck", "b_pillar", "mirror_s", "seat_f", "seat_r", "dash_s", "front_oh", "wb", "cab_len", "bed_gap"):
+        if k in B: v[k] = B[k] * kL
+    for k in ("pillars", "hinges", "handles"):
+        if k in B: v[k] = tuple(q * kL for q in B[k])
+    if "doors" in B: v["doors"] = tuple((a * kL, b * kL) for a, b in B["doors"])
+    for k in ("floor", "dash_z", "plate_f", "plate_r", "hood_z", "belt_z", "handle_z", "spare_z"):
+        if k in B: v[k] = B[k] * kH
+    if "grille_z" in B: v["grille_z"] = tuple(z * kH for z in B["grille_z"])
+    if "lamp" in B: v["lamp"] = (B["lamp"][0] * kW, B["lamp"][1] * kH, B["lamp"][2] * min(kW, kH))
+    if "ws_half" in B: v["ws_half"] = B["ws_half"] * kW
+    if "bed" in B:
+        bd = dict(B["bed"])
+        for k in ("top", "belt", "bot"): bd[k] = [(a * kL, b * kH) for a, b in bd[k]]
+        v["bed"] = bd
+    if B.get("details") != "jeep" or B.get("face"):
+        F = dict(PICKUP_FACE_DEFAULT if B.get("type") == "pickup" else FACE_DEFAULT); F.update(B.get("face", {}))
+        for k in kit: F.update(k)
+        G = _sface(F, kL, kW, kH); G.update(kw.pop("face", {})); v["face"] = G
+    v.update(kw)
+    return v
+
+
+def _shift(d, dz=0.0, ku=1.0):
+    """move a sedan face kit (Halden Fairway coordinates) onto another sedan body: lift by dz, widen by ku"""
+    o = {}
+    for k, val in d.items():
+        if k == "bars" and val and not isinstance(val[0], (tuple, list)): o[k] = tuple(z + dz for z in val)
+        elif k == "bar_half": o[k] = val * ku
+        elif isinstance(val, (tuple, list)) and val and isinstance(val[0], (tuple, list)): o[k] = [(q[0] * ku, q[1] + dz) + tuple(q[2:]) if len(q) in (2, 3) else (q[0] * ku, q[1] + dz, q[2] * ku, q[3] + dz) + tuple(q[4:]) for q in val]
+        elif isinstance(val, (tuple, list)) and len(val) in (4, 5): o[k] = (val[0] * ku, val[1] + dz, val[2] * ku, val[3] + dz) + tuple(val[4:])
+        elif isinstance(val, (tuple, list)) and len(val) == 3: o[k] = (val[0] * ku, val[1] + dz, val[2])
+        else: o[k] = val
+    return o
+
+
+# sedan kits (Halden Fairway coordinates: grille band 0.55-0.75 m, lamp band 0.59-0.80 m, half width ~0.9 m)
+SG = dict(
+    wide3=dict(),
+    trap=dict(grille=(-0.44, 0.38, 0.44, 0.70, 0.10), grille_mesh=(-0.41, 0.40, 0.41, 0.68, 0.08), bars=(0.47, 0.54, 0.61), bar_half=0.40, intake=None, badge=(0.0, 0.73, 0.045)),
+    slim=dict(grille=(-0.34, 0.66, 0.34, 0.74, 0.03), grille_mesh=(-0.32, 0.67, 0.32, 0.73, 0.02), bars=(0.70,), bar_half=0.34, badge=(0.0, 0.70, 0.045), intake=(-0.46, 0.28, 0.46, 0.55, 0.06)),
+    chrome=dict(grille=(-0.38, 0.58, 0.38, 0.75, 0.04), grille_frame_mat="chrome", grille_mesh=(-0.35, 0.60, 0.35, 0.73, 0.03), bars=(0.63, 0.665, 0.70), bar_half=0.35, badge=(0.0, 0.665, 0.05)),
+    waterfall=dict(grille=(-0.32, 0.52, 0.32, 0.76, 0.06), grille_frame_mat="chrome", grille_mesh=(-0.29, 0.54, 0.29, 0.74, 0.03), bars=(0.57, 0.61, 0.65, 0.69, 0.73), bar_half=0.29, badge=(0.0, 0.72, 0.05)),
+    split=dict(grille=(-0.40, 0.63, 0.40, 0.74, 0.04), grille_mesh=(-0.38, 0.64, 0.38, 0.73, 0.03), split_bar=(-0.46, 0.55, 0.46, 0.62, 0.03), bars=(0.685,), bar_half=0.38, badge=(0.0, 0.585, 0.05)),
+    hexa=dict(grille=(-0.42, 0.42, 0.42, 0.72, 0.12), grille_mesh=(-0.39, 0.44, 0.39, 0.70, 0.10), bars=(0.50, 0.57, 0.64), bar_half=0.38, intake=None, badge=(0.0, 0.70, 0.045)),
+    oval=dict(grille=(-0.30, 0.56, 0.30, 0.72, 0.08), grille_mesh=(-0.28, 0.575, 0.28, 0.705, 0.07), bars=(0.64,), bar_half=0.28, badge=(0.0, 0.64, 0.045), intake=(-0.52, 0.27, 0.52, 0.46, 0.05)),
+)
+SH = dict(
+    swept=dict(),
+    box=dict(hl=(0.44, 0.62, 0.84, 0.77, 0.03), proj=[(0.54, 0.695), (0.70, 0.695)], drl=None, amber=(0.76, 0.64, 0.82, 0.75, 0.012)),
+    tall=dict(hl=[(0.48, 0.60), (0.70, 0.60), (0.85, 0.66), (0.87, 0.80), (0.74, 0.80), (0.50, 0.75)], proj=[(0.58, 0.69), (0.74, 0.71)], drl=None),
+    slit=dict(hl=[(0.42, 0.66), (0.60, 0.66), (0.78, 0.69), (0.86, 0.74), (0.85, 0.785), (0.70, 0.765), (0.52, 0.735), (0.43, 0.715)], proj=[(0.58, 0.71), (0.72, 0.73)], proj_r=0.024, drl=None),
+    round2=dict(hl=(0.44, 0.63, 0.86, 0.77, 0.06), proj=[(0.53, 0.70), (0.72, 0.70)], proj_r=0.040, drl=None, amber=None),
+)
+ST = dict(
+    std=dict(),
+    wide=dict(tail=[(0.30, 0.84), (0.86, 0.85), (0.90, 0.92), (0.88, 0.99), (0.32, 0.99)], tail_white=(0.40, 0.86, 0.52, 0.90, 0.01), tail_rings=None),
+    vert=dict(tail=[(0.66, 0.80), (0.88, 0.82), (0.90, 0.98), (0.70, 0.99)], tail_white=(0.72, 0.84, 0.84, 0.88, 0.01), tail_rings=None),
+    rings=dict(tail_white=None, tail_rings=[(0.60, 0.915, 0.05), (0.76, 0.915, 0.05)]),
+    round=dict(tail_white=None, tail_rings=[(0.70, 0.915, 0.055)]),
+)
+# SUV kits (Overmark Grand Ridgeback coordinates: grille 0.74-1.02 m, lamps 0.86-1.03 m, half width ~0.97 m)
+UG = dict(
+    bar2=dict(slots=None, grille=(-0.42, 0.80, 0.42, 1.02, 0.04), grille_frame_mat="chrome", grille_mesh=(-0.39, 0.82, 0.39, 1.00, 0.03), bars=(0.87, 0.95), bar_half=0.40, badge=(0.0, 0.91, 0.06)),
+    split=dict(slots=None, grille=(-0.40, 0.89, 0.40, 1.02, 0.03), grille_mesh=(-0.38, 0.90, 0.38, 1.01, 0.02), split_bar=(-0.46, 0.80, 0.46, 0.875, 0.03), bars=(0.955,), bar_half=0.38, badge=(0.0, 0.8375, 0.06)),
+    trap=dict(slots=None, grille=(-0.46, 0.56, 0.46, 0.96, 0.10), grille_mesh=(-0.43, 0.58, 0.43, 0.94, 0.08), bars=(0.66, 0.76, 0.86), bar_half=0.42, intake=None, badge=(0.0, 0.93, 0.05)),
+    chrome_big=dict(slots=None, grille=(-0.48, 0.66, 0.48, 1.04, 0.05), grille_frame_mat="chrome", grille_mesh=(-0.45, 0.69, 0.45, 1.01, 0.03), bars=(0.78, 0.90), bar_half=0.46, badge=(0.0, 0.84, 0.07), intake=(-0.55, 0.40, 0.55, 0.58, 0.05)),
+    slim=dict(slots=None, grille=(-0.36, 0.92, 0.36, 1.02, 0.03), grille_mesh=(-0.34, 0.93, 0.34, 1.01, 0.02), bars=(0.97,), bar_half=0.36, badge=(0.0, 0.97, 0.05), intake=(-0.52, 0.44, 0.52, 0.82, 0.07)),
+    slots=dict(),
+)
+UH = dict(
+    swept=dict(),
+    box=dict(hl=(0.48, 0.88, 0.88, 1.04, 0.035), proj=[(0.58, 0.96), (0.76, 0.96)], amber=(0.80, 0.89, 0.86, 1.02, 0.012)),
+    tall=dict(hl=[(0.50, 0.86), (0.80, 0.86), (0.93, 0.93), (0.93, 1.05), (0.52, 1.04)], proj=[(0.62, 0.95), (0.78, 0.95)]),
+    slit=dict(hl=[(0.44, 0.95), (0.66, 0.95), (0.86, 0.98), (0.93, 1.03), (0.80, 1.045), (0.46, 1.02)], proj=[(0.62, 0.99), (0.76, 1.00)], proj_r=0.024),
+)
+UT = dict(
+    std=dict(),
+    tall=dict(tail=[(0.72, 0.98), (0.90, 0.98), (0.92, 1.42), (0.74, 1.42)]),
+    wide=dict(tail=[(0.50, 1.08), (0.92, 1.08), (0.94, 1.20), (0.52, 1.22)]),
+)
+# pickup kits (Corvane Stockman coordinates: grille 0.74-1.19 m, lamps 0.83-1.18 m)
+PG = dict(
+    bar=dict(),
+    big=dict(grille=(-0.62, 0.70, 0.62, 1.26, 0.05), grille_mesh=(-0.57, 0.74, 0.57, 1.22, 0.03), bars=[(-0.62, 0.95, 0.62, 1.03, 0.03)], badge=(0.0, 0.99, 0.07)),
+    mesh=dict(grille=(-0.54, 0.76, 0.54, 1.16, 0.06), grille_mesh=(-0.50, 0.79, 0.50, 1.13, 0.04), bars=[], badge=(0.0, 1.10, 0.05)),
+    three=dict(grille=(-0.56, 0.74, 0.56, 1.20, 0.04), grille_mesh=(-0.52, 0.77, 0.52, 1.17, 0.025),
+               bars=[(-0.55, 0.80, 0.55, 0.86, 0.02), (-0.55, 0.94, 0.55, 1.01, 0.025), (-0.55, 1.08, 0.55, 1.14, 0.02)], badge=(0.0, 0.975, 0.065)),
+)
+PH = dict(
+    box=dict(),
+    tall=dict(hl=[(0.60, 0.82), (0.96, 0.82), (0.97, 1.21), (0.66, 1.21), (0.60, 1.10)], cells=[(0.66, 0.86, 0.92, 1.01), (0.68, 1.04, 0.92, 1.17)], amber=None),
+    wide=dict(hl=(0.60, 0.92, 0.97, 1.16, 0.04), cells=[(0.63, 0.95, 0.78, 1.13), (0.80, 0.95, 0.94, 1.13)], amber=(0.62, 0.84, 0.94, 0.90, 0.015)),
+)
+
+
+def _plate(rank): return "GLC %04d" % ((rank * 7919) % 9000 + 1000)
+
+
+def sedan(rank, base, L, W, H, tyre, g="wide3", h="swept", t="std", spokes=5, twin=False, **kw):
+    dz, ku = {"halden_fairway": (0.0, 1.0), "corvane_dutchess": (0.035, 1.05), "kreisler_400": (0.0, 1.0)}.get(base, (0.0, 1.0))
+    kits = [_shift(SG[g], dz, ku), _shift(SH[h], dz, ku), _shift(ST[t], dz, ku)] if base != "kreisler_400" else []
+    return rescale(base, L, W, H, kit=kits, tyre_r=tyre[0], rim_r=tyre[1], tyre_w=tyre[2], plate=_plate(rank), spokes=spokes, twin=twin, **kw)
+
+
+def suv(rank, base, L, W, H, tyre, g="bar2", h="swept", t="std", spokes=5, twin=False, **kw):
+    kits = [UG[g], UH[h], UT[t]] if SPECS[base].get("details") != "jeep" else []
+    return rescale(base, L, W, H, kit=kits, tyre_r=tyre[0], rim_r=tyre[1], tyre_w=tyre[2], plate=_plate(rank), spokes=spokes, twin=twin, **kw)
+
+
+def pickup(rank, base, L, W, H, tyre, g="bar", h="box", spokes=6, twin=False, **kw):
+    kits = [PG[g], PH[h]]
+    return rescale(base, L, W, H, kit=kits, tyre_r=tyre[0], rim_r=tyre[1], tyre_w=tyre[2], plate=_plate(rank), spokes=spokes, twin=twin, **kw)
+
+
+T15, T16, T17, T18, T20 = (0.315, 0.19, 0.205), (0.33, 0.203, 0.215), (0.345, 0.216, 0.225), (0.37, 0.229, 0.245), (0.40, 0.254, 0.275)
+TS16, TS17, TS18 = (0.36, 0.203, 0.235), (0.375, 0.216, 0.245), (0.385, 0.229, 0.255)
+TP16, TP17, TP18 = (0.37, 0.203, 0.245), (0.392, 0.216, 0.265), (0.40, 0.229, 0.275)
+F = SPECS
+# sedans: mid-size from the Fairway, full-size from the Dutchess / 400; dimensions are each segment's real ones
+F["nasso_ultima"] = sedan(23, "halden_fairway", 4.82, 1.80, 1.47, T16, "chrome", "swept", "wide", spokes=5, twin=True)
+F["hanzo_civet"] = sedan(25, "halden_fairway", 4.49, 1.75, 1.43, T15, "slim", "slit", "wide", spokes=7)
+F["takumi_corsa_12"] = sedan(28, "halden_fairway", 4.81, 1.82, 1.47, T16, "slim", "slit", "vert", spokes=10)
+F["hanzo_harmony"] = sedan(29, "halden_fairway", 4.93, 1.84, 1.47, T17, "chrome", "tall", "std", spokes=5, twin=True)
+F["halden_fairway_13"] = sedan(34, "halden_fairway", 4.87, 1.85, 1.47, T17, "trap", "slit", "wide", spokes=10)
+F["pontier_p6"] = sedan(36, "halden_fairway", 4.80, 1.79, 1.46, T17, "split", "tall", "wide", spokes=5)
+F["hanzo_harmony_03"] = sedan(37, "halden_fairway", 4.81, 1.82, 1.45, T16, "chrome", "box", "vert", spokes=6, twin=True)
+F["nasso_ultima_13"] = sedan(43, "halden_fairway", 4.86, 1.83, 1.47, T17, "chrome", "slit", "std", spokes=10)
+F["takumi_coralia"] = sedan(44, "halden_fairway", 4.53, 1.70, 1.48, T15, "oval", "box", "wide", spokes=6)
+F["halden_glance"] = sedan(45, "halden_fairway", 4.54, 1.82, 1.47, T16, "trap", "slit", "vert", spokes=5, twin=True)
+F["hanzo_harmony_13"] = sedan(48, "halden_fairway", 4.87, 1.85, 1.47, T17, "chrome", "slit", "wide", spokes=10)
+F["hanzo_civet_12"] = sedan(49, "halden_fairway", 4.50, 1.75, 1.43, T15, "slim", "tall", "wide", spokes=5)
+F["kreisler_lakeside"] = sedan(57, "halden_fairway", 4.84, 1.79, 1.47, T16, "waterfall", "tall", "wide", spokes=7, twin=True)
+F["pellam_sonnet"] = sedan(60, "halden_fairway", 4.82, 1.83, 1.47, T17, "hexa", "slit", "std", spokes=5, twin=True)
+F["pellam_elara"] = sedan(64, "halden_fairway", 4.55, 1.78, 1.44, T16, "hexa", "slit", "vert", spokes=5)
+F["takumi_coralia_09"] = sedan(65, "halden_fairway", 4.54, 1.76, 1.47, T16, "oval", "swept", "wide", spokes=6)
+F["halden_glance_08"] = sedan(66, "halden_fairway", 4.48, 1.71, 1.48, T15, "split", "box", "wide", spokes=5)
+F["takumi_coralia_14"] = sedan(79, "halden_fairway", 4.64, 1.78, 1.46, T16, "trap", "slit", "wide", spokes=10)
+F["swerve_nimbus"] = sedan(80, "halden_fairway", 4.85, 1.79, 1.39, T15, "split", "tall", "round", spokes=6)
+F["halden_glance_00"] = sedan(81, "halden_fairway", 4.37, 1.70, 1.43, T15, "oval", "tall", "vert", spokes=5)
+F["hanzo_civet_01"] = sedan(83, "halden_fairway", 4.44, 1.70, 1.43, T15, "slim", "box", "wide", spokes=4)
+F["pontier_grand_tour"] = sedan(87, "halden_fairway", 4.73, 1.79, 1.40, T15, "split", "slit", "wide", spokes=5)
+F["corvane_sandbar_16"] = sedan(88, "halden_fairway", 4.92, 1.85, 1.46, T17, "slim", "slit", "wide", spokes=10)
+F["corvane_cadet"] = sedan(93, "halden_fairway", 4.59, 1.69, 1.38, T15, "split", "box", "round", spokes=5)
+F["nasso_centro"] = sedan(96, "halden_fairway", 4.63, 1.76, 1.50, T16, "chrome", "swept", "std", spokes=5)
+F["hanzo_civet_16"] = sedan(100, "halden_fairway", 4.65, 1.80, 1.42, T17, "trap", "slit", "vert", spokes=10, twin=True)
+F["halden_wildhorse"] = sedan(75, "halden_fairway", 4.78, 1.88, 1.38, T18, "trap", "round2", "vert", spokes=5, twin=True,
+                               b_pillar=3.30, face=dict(doors=((1.70, 3.10),), handles=(2.95,)))
+F["corvane_dutchess_00"] = sedan(46, "corvane_dutchess", 5.08, 1.85, 1.43, T16, "split", "box", "wide", spokes=5)
+F["bewick_lerapier"] = sedan(47, "corvane_dutchess", 5.08, 1.87, 1.45, T16, "waterfall", "box", "wide", spokes=10, chrome_wheels=True)
+F["halden_bullock"] = sedan(50, "corvane_dutchess", 5.02, 1.85, 1.43, T16, "oval", "tall", "std", spokes=5)
+F["pontier_grand_slam"] = sedan(52, "corvane_dutchess", 4.99, 1.85, 1.41, T16, "split", "slit", "wide", spokes=5, twin=True)
+F["mercurio_grand_duke"] = sedan(61, "corvane_dutchess", 5.38, 1.98, 1.47, T16, "waterfall", "box", "vert", spokes=8, chrome_wheels=True)
+F["halden_bullock_10"] = sedan(68, "corvane_dutchess", 5.15, 1.94, 1.54, T18, "trap", "slit", "wide", spokes=5, twin=True)
+F["bewick_geneva"] = sedan(71, "corvane_dutchess", 5.16, 1.87, 1.47, T17, "waterfall", "tall", "wide", spokes=7)
+F["bewick_centennial"] = sedan(91, "corvane_dutchess", 4.95, 1.85, 1.43, T15, "waterfall", "box", "wide", spokes=10)
+F["swerve_thunderer"] = sedan(67, "kreisler_400", 5.04, 1.91, 1.48, T18, spokes=5, twin=True,
+    face=dict(grille=(-0.40, 0.62, 0.40, 0.78, 0.03), grille_frame_mat=None, grille_mesh=(-0.38, 0.63, 0.38, 0.77, 0.02), bars=(0.70,), bar_half=0.38,
+              hl=[(0.46, 0.64), (0.86, 0.66), (0.88, 0.78), (0.46, 0.78)], proj=[(0.58, 0.71), (0.74, 0.71)], intake=(-0.50, 0.30, 0.50, 0.52, 0.05),
+              tail=[(0.20, 0.92), (0.92, 0.92), (0.93, 1.02), (0.20, 1.02)]))
+F["swerve_thunderer_06"] = sedan(69, "kreisler_400", 5.08, 1.89, 1.48, T17, spokes=5,
+    face=dict(grille=(-0.36, 0.52, 0.36, 0.80, 0.04), grille_frame_mat="chrome", grille_mesh=(-0.34, 0.54, 0.34, 0.78, 0.03), bars=(0.66,), bar_half=0.34,
+              hl=(0.42, 0.66, 0.86, 0.80, 0.03), tail=[(0.56, 0.90), (0.92, 0.90), (0.93, 1.03), (0.58, 1.03)]))
+F["kreisler_400_11"] = sedan(76, "kreisler_400", 5.04, 1.90, 1.49, T18, spokes=10, twin=True,
+    face=dict(grille=(-0.40, 0.50, 0.40, 0.80, 0.06), bars=(0.58, 0.65, 0.72), hl=[(0.44, 0.68), (0.86, 0.66), (0.88, 0.80), (0.46, 0.80)],
+              tail=[(0.40, 0.92), (0.92, 0.92), (0.93, 1.04), (0.42, 1.04)]))
+# SUVs and crossovers: from the Grand Ridgeback (2011 smooth / 2005 boxy) and the Halcyon
+F["halden_wayfarer_11"] = suv(26, "overmark_grand_ridgeback", 5.01, 2.00, 1.80, TS18, "chrome_big", "slit", "wide", spokes=6)
+F["corvane_pathcutter"] = suv(27, "overmark_grand_ridgeback_05", 4.87, 1.90, 1.80, TS17, "split", "box", "tall", spokes=6, twin=True)
+F["corvane_halcyon_05"] = suv(32, "overmark_grand_ridgeback", 4.80, 1.81, 1.70, TS16, "split", "swept", "tall", spokes=5)
+F["hanzo_krv"] = suv(38, "corvane_halcyon", 4.55, 1.82, 1.66, TS17, "chrome_big", "slit", "tall", spokes=5, twin=True)
+F["corvane_superior"] = suv(39, "overmark_grand_ridgeback_05", 5.13, 2.01, 1.95, TS18, "split", "box", "tall", spokes=6, chrome_wheels=True)
+F["halden_getaway"] = suv(40, "corvane_halcyon", 4.52, 1.84, 1.68, TS17, "trap", "slit", "wide", spokes=5, twin=True)
+F["halden_getaway_08"] = suv(42, "overmark_grand_ridgeback_05", 4.44, 1.81, 1.72, TS16, "bar2", "box", "tall", spokes=5)
+F["overmark_grand_ridgeback_99"] = suv(51, "overmark_grand_ridgeback_05", 4.61, 1.84, 1.76, TS16, "slots", "box", "wide", spokes=5)
+F["hanzo_krv_07"] = suv(53, "corvane_halcyon", 4.53, 1.82, 1.68, TS17, "bar2", "slit", "tall", spokes=5)
+F["satellite_vista"] = suv(56, "corvane_halcyon", 4.55, 1.81, 1.69, TS16, "split", "tall", "tall", spokes=5)
+F["kreisler_pb_cruisette"] = suv(58, "overmark_grand_ridgeback_05", 4.29, 1.71, 1.60, T16, "bar2", "tall", "tall", spokes=5)
+F["halden_ledge"] = suv(62, "overmark_grand_ridgeback", 4.68, 1.93, 1.70, TS18, "bar2", "slit", "wide", spokes=7, twin=True)
+F["gmt_appalachia"] = suv(70, "overmark_grand_ridgeback", 5.10, 1.98, 1.80, TS18, "chrome_big", "box", "tall", spokes=6)
+F["takumi_tav4"] = suv(72, "corvane_halcyon", 4.60, 1.82, 1.68, TS17, "slim", "slit", "tall", spokes=5, twin=True)
+F["nasso_bandit"] = suv(73, "corvane_halcyon", 4.64, 1.84, 1.68, TS17, "trap", "slit", "wide", spokes=10)
+F["bewick_gathering"] = suv(78, "corvane_halcyon", 4.75, 1.88, 1.73, TS16, "bar2", "tall", "tall", spokes=7)
+F["takumi_tav4_13"] = suv(82, "corvane_halcyon", 4.57, 1.85, 1.66, TS17, "slim", "slit", "wide", spokes=5)
+F["swerve_roamer"] = suv(84, "corvane_halcyon", 4.89, 1.83, 1.69, TS17, "split", "box", "wide", spokes=5, twin=True)
+F["corvane_superior_00"] = suv(85, "overmark_grand_ridgeback_05", 5.05, 1.96, 1.90, TS16, "split", "box", "tall", spokes=5)
+F["corvane_crossway"] = suv(90, "overmark_grand_ridgeback", 5.21, 1.99, 1.80, TS18, "split", "slit", "tall", spokes=6, twin=True)
+F["overmark_ridgeback_14"] = suv(92, "corvane_halcyon", 4.62, 1.86, 1.67, TS17, "slots", "slit", "wide", spokes=5)
+F["corvane_scorcher"] = suv(94, "overmark_grand_ridgeback_05", 4.62, 1.72, 1.65, TS16, "split", "box", "tall", spokes=5)
+F["gmt_emissary"] = suv(95, "overmark_grand_ridgeback_05", 4.87, 1.90, 1.82, TS17, "chrome_big", "box", "tall", spokes=6)
+F["nasso_bandit_08"] = suv(98, "corvane_halcyon", 4.65, 1.80, 1.66, TS16, "chrome_big", "swept", "tall", spokes=5)
+F["corvane_halcyon_18"] = suv(99, "corvane_halcyon", 4.65, 1.84, 1.66, TS17, "split", "slit", "wide", spokes=10, twin=True)
+# off-roaders with the round-lamp face
+F["overmark_minuteman"] = suv(55, "overmark_freedom", 4.41, 1.76, 1.66, TS16, spokes=5)
+F["overmark_ridgeback"] = suv(59, "overmark_freedom", 4.24, 1.76, 1.63, (0.35, 0.19, 0.225), spokes=6, lamp=(0.60, 0.92, 0.075))
+F["overmark_trailhand_97"] = rescale("overmark_trailhand", 3.88, 1.74, 1.76, tyre_r=0.38, rim_r=0.19, tyre_w=0.235, plate=_plate(24), spokes=5,
+                                     wb=2.37, doors=((1.35, 2.40),), handles=(2.25,), hinges=(1.37,), b_pillar=2.40, hardtop=False, soft_top=True)
+# minivans and full-size vans
+F["kreisler_country_club"] = rescale("swerve_grand_convoy", 5.14, 1.95, 1.73, plate=_plate(21), spokes=7, twin=True,
+    face=dict(grille=(-0.44, 0.52, 0.44, 0.78, 0.05), grille_frame_mat="chrome", bars=(0.58, 0.63, 0.68, 0.73), bar_half=0.41, badge=(0.0, 0.70, 0.05)))
+F["swerve_grand_convoy_01"] = rescale("swerve_grand_convoy", 5.10, 1.99, 1.75, plate=_plate(41), spokes=5,
+    face=dict(grille=(-0.30, 0.56, 0.30, 0.76, 0.06), grille_mesh=(-0.28, 0.58, 0.28, 0.74, 0.04), bars=(0.66,), bar_half=0.28,
+              hl=[(0.36, 0.64), (0.80, 0.66), (0.90, 0.78), (0.40, 0.78)], tail=[(0.84, 0.98), (0.96, 1.00), (0.965, 1.40), (0.86, 1.40)]))
+F["halden_e_hauler"] = rescale("swerve_grand_convoy", 5.50, 2.01, 2.10, tyre_r=0.37, rim_r=0.203, tyre_w=0.245, plate=_plate(63), spokes=8, twin=False, rim="steel",
+    face=dict(grille=(-0.45, 0.70, 0.45, 0.98, 0.04), grille_frame_mat="chrome", bars=(0.79, 0.89), bar_half=0.43, hl=(0.50, 0.80, 0.90, 1.00, 0.02), slider=None))
+F["corvane_courier"] = rescale("swerve_grand_convoy", 5.69, 2.01, 2.10, tyre_r=0.37, rim_r=0.203, tyre_w=0.245, plate=_plate(89), spokes=8, twin=False, rim="steel",
+    face=dict(grille=(-0.50, 0.66, 0.50, 0.98, 0.05), grille_frame_mat="chrome", bars=(0.82,), bar_half=0.48, badge=(0.0, 0.82, 0.07), hl=(0.54, 0.82, 0.92, 1.00, 0.03), slider=None))
+# pickups
+F["corvane_stockman_14"] = pickup(22, "corvane_stockman", 5.84, 2.03, 1.88, TP18, "big", "tall", spokes=6, twin=True)
+F["halden_workhorse_97"] = pickup(30, "corvane_stockman_99", 5.60, 2.00, 1.80, TP16, "mesh", "wide", spokes=5)
+F["halden_workhorse_15"] = pickup(31, "halden_workhorse", 5.89, 2.03, 1.93, TP18, "three", "tall", spokes=6, twin=True)
+F["halden_warden"] = pickup(33, "corvane_stockman_99", 5.15, 1.76, 1.72, (0.36, 0.19, 0.225), "three", "box", spokes=5)
+F["gmt_summit"] = pickup(35, "corvane_stockman", 5.84, 2.03, 1.88, TP17, "big", "box", spokes=6, chrome_wheels=False)
+F["takumi_rainier"] = pickup(54, "corvane_stockman_99", 5.29, 1.84, 1.78, TP16, "mesh", "wide", spokes=6, twin=True)
+F["takumi_taiga"] = pickup(74, "bulward_haul", 5.81, 2.03, 1.94, TP18, "big", "wide", spokes=5, twin=True)
+F["halden_workhorse_250"] = pickup(77, "halden_workhorse", 6.21, 2.03, 2.02, (0.41, 0.229, 0.275), "three", "tall", spokes=8, rim="steel")
+F["corvane_s_pack"] = pickup(97, "corvane_stockman_99", 4.97, 1.73, 1.62, (0.35, 0.19, 0.225), "bar", "wide", spokes=5)
+del F
+
+FLEET100 = ["corvane_stockman", "corvane_dutchess", "halden_workhorse", "halden_workhorse_04", "corvane_stockman_99", "overmark_trailhand",
+    "swerve_grand_convoy", "bulward_haul", "halden_fairway", "overmark_freedom", "overmark_grand_ridgeback", "overmark_grand_ridgeback_05",
+    "bulward_haul_02", "corvane_drifter", "corvane_halcyon", "halden_wayfarer", "corvane_sandbar", "takumi_corsa", "kreisler_400", "corvane_garnet",
+    "kreisler_country_club", "corvane_stockman_14", "nasso_ultima", "overmark_trailhand_97", "hanzo_civet", "halden_wayfarer_11", "corvane_pathcutter",
+    "takumi_corsa_12", "hanzo_harmony", "halden_workhorse_97", "halden_workhorse_15", "corvane_halcyon_05", "halden_warden", "halden_fairway_13",
+    "gmt_summit", "pontier_p6", "hanzo_harmony_03", "hanzo_krv", "corvane_superior", "halden_getaway", "swerve_grand_convoy_01", "halden_getaway_08",
+    "nasso_ultima_13", "takumi_coralia", "halden_glance", "corvane_dutchess_00", "bewick_lerapier", "hanzo_harmony_13", "hanzo_civet_12", "halden_bullock",
+    "overmark_grand_ridgeback_99", "pontier_grand_slam", "hanzo_krv_07", "takumi_rainier", "overmark_minuteman", "satellite_vista", "kreisler_lakeside",
+    "kreisler_pb_cruisette", "overmark_ridgeback", "pellam_sonnet", "mercurio_grand_duke", "halden_ledge", "halden_e_hauler", "pellam_elara",
+    "takumi_coralia_09", "halden_glance_08", "swerve_thunderer", "halden_bullock_10", "swerve_thunderer_06", "gmt_appalachia", "bewick_geneva",
+    "takumi_tav4", "nasso_bandit", "takumi_taiga", "halden_wildhorse", "kreisler_400_11", "halden_workhorse_250", "bewick_gathering", "takumi_coralia_14",
+    "swerve_nimbus", "halden_glance_00", "takumi_tav4_13", "hanzo_civet_01", "swerve_roamer", "corvane_superior_00", "corvane_dutchess_00",
+    "pontier_grand_tour", "corvane_sandbar_16", "corvane_courier", "corvane_crossway", "bewick_centennial", "overmark_ridgeback_14", "corvane_cadet",
+    "corvane_scorcher", "gmt_emissary", "nasso_centro", "corvane_s_pack", "nasso_bandit_08", "corvane_halcyon_18", "hanzo_civet_16"]
+# fleet rank -> model (rank 86 repeats rank 46's car: it shares the body and is parked as its second trim)
+
+
 def pickup_details(cab, bed, S, front_x):
     """Corvane Stockman face and pickup hardware: chrome-framed two-tier grille with a full-width bar, stacked square
     lamps, chrome bumpers (front and rear, with a step pad), running boards, tailgate with handle, vertical tail lamps"""
