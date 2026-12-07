@@ -96,7 +96,7 @@ SPECS = {
         dlo=[(1.80, 1.37), (2.10, 1.74), (2.32, 1.81), (3.52, 1.81), (3.66, 1.76), (3.67, 1.37)], b_pillar=2.79,
         bed=dict(top=[(0, 1.34), (1.99, 1.34)], belt=[(0, 1.30), (1.99, 1.30)], bot=[(0, 0.56), (1.99, 0.60)], plan_p=(16.0, 14.0), roof_w=0.9),
         ws_half=0.80, mirror_s=1.95, mirror_scale=1.45, mirror_tall=1.5, floor=0.66, dash_z=1.22, dash_s=1.86, seat_f=2.55, seat_r=3.35, wheel_y=0.42,
-        plate_f=0.60, plate_r=0.52, details="pickup", plate="GLC 2290",
+        plate_f=0.60, plate_r=0.52, details="pickup", plate="GLC 2290", lugs=6, spokes=6, twin=False, chrome_wheels=True, belt_trim="black",
     ),
 }
 
@@ -119,7 +119,7 @@ def body_surface(S, M=230, N=40):
         fl = 1 + S.get("flare", 0.02) * (math.exp(-((s - sf) / 0.55) ** 2) + math.exp(-((s - sr) / 0.55) ** 2))
         zc = belt - S.get("crease_dz", 0.11)            # a character line along the side, just above the door handles
         low = [(0.0, zb), (0.80 * w, zb), (0.965 * w * fl, zb + 0.045), (w * 0.992 * fl, zb + min(0.17, 0.33 * (belt - zb))), (w * fl, zm),
-               (w * 1.002 * min(fl, 1.004), zc - 0.025), (w * 0.993, zc + 0.022), (0.976 * w, belt - 0.025), (0.962 * w, belt)]
+               (w * 1.002 * min(fl, 1.004), zc - 0.025), (w * 0.993, zc + 0.022), (0.988 * w, belt - 0.022), (0.962 * w, belt)]
         hood = [(0.915 * w, lerp(belt, top, 0.45)), (0.62 * w, lerp(belt, top, 0.86)), (0.32 * w, lerp(belt, top, 0.97)), (0.12 * w, top - 0.002), (0.0, top)]
         gh = [(0.905 * w, belt + 0.03), (lerp(0.90 * w, wr, 0.55), belt + 0.55 * u), (wr, top - 0.045), (wr * 0.62, top - 0.008), (0.0, top)]
         up = [(lerp(a[0], b[0], g), lerp(a[1], b[1], g)) for a, b in zip(hood, gh)]
@@ -306,8 +306,8 @@ def trim_tube(name, loops, mat, r=0.012):
 
 def mat_glass():
     m = bpy.data.materials.new("car_glass"); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value = (0.02, 0.025, 0.03, 1); b.inputs["Roughness"].default_value = 0.02
-    b.inputs["Transmission Weight"].default_value = 0.85; b.inputs["IOR"].default_value = 1.52
+    b.inputs["Base Color"].default_value = (0.20, 0.24, 0.23, 1); b.inputs["Roughness"].default_value = 0.0
+    b.inputs["Transmission Weight"].default_value = 0.92; b.inputs["IOR"].default_value = 1.52     # light green-grey tint, sharp reflections
     return m
 
 
@@ -439,81 +439,112 @@ def cowl_wipers(body, S, front_x, TEX, BLK):
     T = T_body
 
 
+FACE_DEFAULT = dict(      # the Halden Fairway's face; other sedans override pieces in their spec's "face"
+    grille=(-0.40, 0.555, 0.40, 0.745, 0.05), grille_mesh=(-0.37, 0.575, 0.37, 0.725, 0.035), bars=(0.608, 0.65, 0.692), bar_half=0.355,
+    split_bar=None, badge=None,
+    hl=[(0.43, 0.60), (0.56, 0.595), (0.70, 0.62), (0.80, 0.67), (0.855, 0.74), (0.84, 0.79), (0.70, 0.775), (0.55, 0.755), (0.44, 0.735), (0.42, 0.68)],
+    proj=[(0.52, 0.69), (0.655, 0.69)], proj_r=0.029,
+    drl=[(0.45, 0.735), (0.60, 0.752), (0.74, 0.765), (0.82, 0.772), (0.82, 0.760), (0.74, 0.752), (0.60, 0.74), (0.45, 0.724)],
+    amber=(0.735, 0.655, 0.815, 0.69, 0.012), intake=(-0.55, 0.27, 0.55, 0.42, 0.05), fog=(0.66, 0.355, 0.045),
+    tail=[(0.46, 0.82), (0.84, 0.83), (0.895, 0.88), (0.89, 0.97), (0.80, 0.99), (0.50, 0.985), (0.45, 0.94)],
+    tail_white=(0.58, 0.85, 0.70, 0.90, 0.012), tail_round=None,
+    tail_side=[(0.005, 0.83), (0.14, 0.86), (0.17, 0.95), (0.03, 0.985), (0.0, 0.97)],
+    rear_line=0.80, rear_line_w=0.86, hood_z=0.80, trunk_z=1.005, doors=((1.73, 2.78), (2.80, 3.70)), door_z=(0.62, 0.30),
+    handles=(2.60, 3.52), handle_z=0.90, rocker=(1.85, 3.75, 0.255, 0.29), fuel=(4.05, 0.86), lid=(4.3, 4.62),
+    valance=(-0.78, 0.25, 0.78, 0.42, 0.05), reflector=(0.70, 0.4625), exhaust=(-0.55, 0.27))
+
+
 def front_rear(body, S, front_x):
-    """Halden Fairway face: three-bar chrome grille in a black frame, swept headlamps (clear lens over a chrome bowl,
-    twin projectors), black lower intake with round fogs, plate; tail: big wraparound lamps, plate recess, shut lines"""
-    F = S.get("face", {}); sx = lambda sd: front_x - sd
+    """sedan face and tail from the spec's "face" (Halden Fairway defaults): grille (bars or a split grille with a body
+    bar and badge), headlamps (housing, reflector rings, projectors, light strip, amber, clear lens), lower intake with
+    fogs; tail lamps (or round twin lamps), bumper seams, shut lines, handles, rocker, valance, reflectors, exhaust"""
+    F = dict(FACE_DEFAULT); F.update(S.get("face", {})); sx = lambda sd: front_x - sd
     BLK = mat_plain("trim_black", (0.012, 0.012, 0.013), 0.35); TEX = mat_plain("plastic_textured", (0.02, 0.02, 0.022), 0.75)
     CHR = mat_plain("chrome_trim", (0.9, 0.9, 0.92), 0.05, metal=1.0); GAP = mat_plain("shut_line", (0.005, 0.005, 0.005), 0.9)
     LENS = mat_lens(); RED = mat_lens((0.75, 0.015, 0.01), tint=0.35); AMB = mat_lens((0.9, 0.5, 0.05), tint=0.4)
     BOWL = mat_plain("lamp_bowl", (0.8, 0.8, 0.82), 0.12, metal=1.0)
-    # grille: black frame, mesh inside, three chrome bars
-    patch(body, "grille_frame", rrect(-0.40, 0.555, 0.40, 0.745, 0.05), "front", BLK, off=0.004)
     HON = mat_plain("honeycomb", (0.015, 0.015, 0.016), 0.5)
     nt = HON.node_tree; vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.feature = "DISTANCE_TO_EDGE"; vo.inputs["Scale"].default_value = 90
     tcn = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tcn.outputs["Object"], vo.inputs["Vector"])
     bpn = nt.nodes.new("ShaderNodeBump"); bpn.inputs["Strength"].default_value = 0.9; bpn.invert = True
     nt.links.new(vo.outputs["Distance"], bpn.inputs["Height"]); nt.links.new(bpn.outputs["Normal"], nt.nodes["Principled BSDF"].inputs["Normal"])
-    patch(body, "grille_mesh", rrect(-0.37, 0.575, 0.37, 0.725, 0.035), "front", HON, off=0.005)
-    for zc in (0.608, 0.65, 0.692):
-        patch(body, "grille_bar", rrect(-0.355, zc - 0.0075, 0.355, zc + 0.0075, 0.006), "front", CHR, off=0.012, bulge=0.003)
-    # headlamps: swept outline, chrome bowl under a clear lens, two projector lenses
-    hl = [(0.43, 0.60), (0.56, 0.595), (0.70, 0.62), (0.80, 0.67), (0.855, 0.74), (0.84, 0.79), (0.70, 0.775), (0.55, 0.755), (0.44, 0.735), (0.42, 0.68)]
+    circ = lambda yc, zc, r, n=28: [(yc + r * math.cos(a), zc + r * math.sin(a)) for a in [2 * math.pi * k / n for k in range(n)]]
+    # grille
+    patch(body, "grille_frame", rrect(*F["grille"]), "front", F.get("grille_frame_mat") == "chrome" and CHR or BLK, off=0.004)
+    patch(body, "grille_mesh", rrect(*F["grille_mesh"]), "front", HON, off=0.006)
+    for zc in F["bars"]:
+        patch(body, "grille_bar", rrect(-F["bar_half"], zc - 0.0075, F["bar_half"], zc + 0.0075, 0.006), "front", CHR, off=0.012, bulge=0.003)
+    if F["split_bar"]:          # a body-colour bar splitting the grille, carrying a plain original badge
+        u0, v0, u1, v1, r = F["split_bar"]
+        patch(body, "split_bar", rrect(u0, v0, u1, v1, r), "front", body.data.materials[0], off=0.010, bulge=0.004)
+    if F["badge"]:
+        bu, bv, bw = F["badge"]
+        patch(body, "badge", [(bu - bw, bv + bw * 0.45), (bu + bw, bv + bw * 0.45), (bu + bw * 1.1, bv), (bu, bv - bw * 0.6), (bu - bw * 1.1, bv)], "front",
+              mat_plain("badge", (0.25, 0.26, 0.28), 0.12, metal=1.0), off=0.016, bulge=0.003)
+    # headlamps
+    hl = F["hl"]
     HOUS = mat_plain("lamp_housing", (0.05, 0.05, 0.055), 0.35, metal=0.6)
     patch(body, "headlamp_housing", hl, "front", HOUS, off=0.002, mirror=True)
-    circ = lambda yc, zc, r, n=28: [(yc + r * math.cos(a), zc + r * math.sin(a)) for a in [2 * math.pi * k / n for k in range(n)]]
     PROJ = mat_plain("projector_lens", (0.02, 0.022, 0.025), 0.03); PROJ.node_tree.nodes["Principled BSDF"].inputs["Coat Weight"].default_value = 1.0
-    for yc in (0.52, 0.655):
-        patch(body, "reflector_ring", circ(yc, 0.69, 0.046), "front", BOWL, off=0.0035, bulge=0.002, mirror=True)
-        patch(body, "projector", circ(yc, 0.69, 0.029), "front", PROJ, off=0.006, bulge=0.006, mirror=True)
-    patch(body, "drl_strip", [(0.45, 0.735), (0.60, 0.752), (0.74, 0.765), (0.82, 0.772), (0.82, 0.760), (0.74, 0.752), (0.60, 0.74), (0.45, 0.724)], "front", BOWL, off=0.004, mirror=True)
-    patch(body, "turn_amber", rrect(0.735, 0.655, 0.815, 0.69, 0.012), "front", AMB, off=0.0045, mirror=True)
+    for yc, zc in F["proj"]:
+        patch(body, "reflector_ring", circ(yc, zc, F["proj_r"] * 1.6), "front", BOWL, off=0.0035, bulge=0.002, mirror=True)
+        patch(body, "projector", circ(yc, zc, F["proj_r"]), "front", PROJ, off=0.006, bulge=0.006, mirror=True)
+    if F["drl"]: patch(body, "drl_strip", F["drl"], "front", BOWL, off=0.004, mirror=True)
+    if F["amber"]: patch(body, "turn_amber", rrect(*F["amber"]), "front", AMB, off=0.0045, mirror=True)
     patch(body, "headlamp_lens", hl, "front", LENS, off=0.011, bulge=0.008, mirror=True)
     # lower intake with fogs
-    patch(body, "lower_intake", rrect(-0.55, 0.27, 0.55, 0.42, 0.05), "front", HON, off=0.004)
-    patch(body, "fog_bezel", [(0.66 + 0.065 * math.cos(a), 0.355 + 0.06 * math.sin(a)) for a in [2 * math.pi * k / 28 for k in range(28)]], "front", BLK, off=0.004, mirror=True)
-    patch(body, "fog_bowl", [(0.66 + 0.045 * math.cos(a), 0.355 + 0.045 * math.sin(a)) for a in [2 * math.pi * k / 28 for k in range(28)]], "front", BOWL, off=0.005, mirror=True)
-    patch(body, "fog_lens", [(0.66 + 0.045 * math.cos(a), 0.355 + 0.045 * math.sin(a)) for a in [2 * math.pi * k / 28 for k in range(28)]], "front", LENS, off=0.007, bulge=0.004, mirror=True)
-    # tail lamps: wrap from the back onto the rear quarter
-    tl = [(0.46, 0.82), (0.84, 0.83), (0.895, 0.88), (0.89, 0.97), (0.80, 0.99), (0.50, 0.985), (0.45, 0.94)]
-    patch(body, "tail_bowl", tl, "rear", BOWL, off=0.002, mirror=True)
-    patch(body, "tail_red", tl, "rear", RED, off=0.008, bulge=0.004, mirror=True)
-    # bumper cover seams: across the tail below the lamps and round to the rear arch; across the nose under the lamps
-    line_patch(body, "rear_bumper_line", [(-0.86, 0.80), (-0.4, 0.805), (0.0, 0.806), (0.4, 0.805), (0.86, 0.80)], "rear", GAP, w=0.0035)
-    line_patch(body, "rear_bumper_side", [(-S["L"] / 2 + 0.01, 0.80), (-S["L"] / 2 + 0.30, 0.79), (-S["L"] / 2 + 0.55, 0.70)], "side", GAP, w=0.0035, mirror=True)
-    patch(body, "tail_white", rrect(0.58, 0.85, 0.70, 0.90, 0.012), "rear", LENS, off=0.0075, mirror=True)
+    patch(body, "lower_intake", rrect(*F["intake"]), "front", HON, off=0.004)
+    if F["fog"]:
+        fy, fz, fr = F["fog"]
+        patch(body, "fog_bezel", circ(fy, fz, fr * 1.4), "front", BLK, off=0.004, mirror=True)
+        patch(body, "fog_bowl", circ(fy, fz, fr), "front", BOWL, off=0.005, mirror=True)
+        patch(body, "fog_lens", circ(fy, fz, fr), "front", LENS, off=0.007, bulge=0.004, mirror=True)
+    # tail lamps
+    if F["tail_round"]:          # twin round lamps (a big-sedan signature)
+        for yc, zc, r in F["tail_round"]:
+            patch(body, "tail_bowl", circ(yc, zc, r * 1.12), "rear", BOWL, off=0.002, mirror=True)
+            patch(body, "tail_red", circ(yc, zc, r), "rear", RED, off=0.009, bulge=0.006, mirror=True)
+            patch(body, "tail_ring", circ(yc, zc, r * 0.45), "rear", BOWL, off=0.010, mirror=True)
+    else:
+        patch(body, "tail_bowl", F["tail"], "rear", BOWL, off=0.002, mirror=True)
+        patch(body, "tail_red", F["tail"], "rear", RED, off=0.008, bulge=0.004, mirror=True)
+        if F["tail_white"]: patch(body, "tail_white", rrect(*F["tail_white"]), "rear", LENS, off=0.0075, mirror=True)
     Lb = S["L"]
-    patch(body, "tail_side", [(-Lb / 2 + 0.005, 0.83), (-Lb / 2 + 0.14, 0.86), (-Lb / 2 + 0.17, 0.95), (-Lb / 2 + 0.03, 0.985), (-Lb / 2, 0.97)], "side", RED, off=0.005, mirror=True)
+    if F["tail_side"]: patch(body, "tail_side", [(-Lb / 2 + u, v) for u, v in F["tail_side"]], "side", RED, off=0.005, mirror=True)
+    rz, rw = F["rear_line"], F["rear_line_w"]
+    line_patch(body, "rear_bumper_line", [(-rw, rz), (-0.4, rz + 0.005), (0.0, rz + 0.006), (0.4, rz + 0.005), (rw, rz)], "rear", GAP, w=0.0035)
+    line_patch(body, "rear_bumper_side", [(-Lb / 2 + 0.01, rz), (-Lb / 2 + 0.30, rz - 0.01), (-Lb / 2 + 0.55, rz - 0.10)], "side", GAP, w=0.0035, mirror=True)
     cowl_wipers(body, S, front_x, TEX, BLK)
-    # rear: plate recess and black lower valance
-    patch(body, "rear_valance", rrect(-0.78, 0.25, 0.78, 0.42, 0.05), "rear", TEX, off=0.003)
-    for yc in (0.70,):     # amber-red reflectors in the bumper corners and a chrome exhaust tip
-        patch(body, "reflector", rrect(yc - 0.06, 0.45, yc + 0.06, 0.475, 0.01), "rear", RED, off=0.004, mirror=True)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.038, depth=0.12, location=(-S["L"] / 2 + 0.03, -0.55, 0.27), rotation=(0, math.pi / 2, 0))
+    patch(body, "rear_valance", rrect(*F["valance"]), "rear", TEX, off=0.003)
+    ry, rzz = F["reflector"]
+    patch(body, "reflector", rrect(ry - 0.06, rzz - 0.0125, ry + 0.06, rzz + 0.0125, 0.01), "rear", RED, off=0.004, mirror=True)
+    ey, ez = F["exhaust"]
+    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.038, depth=0.12, location=(-S["L"] / 2 + 0.03, ey, ez), rotation=(0, math.pi / 2, 0))
     ex = bpy.context.active_object; ex.name = "exhaust"; ex.data.materials.append(CHR)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.03, depth=0.125, location=(-S["L"] / 2 + 0.03, -0.55, 0.27), rotation=(0, math.pi / 2, 0))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.03, depth=0.125, location=(-S["L"] / 2 + 0.03, ey, ez), rotation=(0, math.pi / 2, 0))
     ei = bpy.context.active_object; ei.name = "exhaust_in"; ei.data.materials.append(BLK)
-    # shut lines: hood, trunk, doors, fuel door
-    sx = lambda sd: front_x - sd
-    line_patch(body, "hood_line", [(-0.70, 0.79), (-0.35, 0.80), (0.0, 0.805), (0.35, 0.80), (0.70, 0.79)], "front", GAP)
-    line_patch(body, "trunk_line", [(-0.66, 1.005), (0.0, 1.01), (0.66, 1.005)], "rear", GAP)
-    for d0, d1 in ((1.73, 2.78), (2.80, 3.70)):
-        doors = [(sx(d0), interp(S["belt"], d0) + 0.01), (sx(d0) - 0.01, 0.62), (sx(d0) + 0.03, 0.30), (sx(d1) - 0.02, 0.29), (sx(d1), 0.62), (sx(d1) + 0.01, interp(S["belt"], d1) + 0.01)]
+    # shut lines
+    hz = F["hood_z"]; W2 = S["W"] / 2
+    line_patch(body, "hood_line", [(-0.70, hz - 0.01), (-0.35, hz), (0.0, hz + 0.005), (0.35, hz), (0.70, hz - 0.01)], "front", GAP)
+    tz = F["trunk_z"]
+    line_patch(body, "trunk_line", [(-0.66, tz), (0.0, tz + 0.005), (0.66, tz)], "rear", GAP)
+    dm, db = F["door_z"]
+    for d0, d1 in F["doors"]:
+        doors = [(sx(d0), interp(S["belt"], d0) + 0.01), (sx(d0) - 0.01, dm), (sx(d0) + 0.03, db), (sx(d1) - 0.02, db - 0.01), (sx(d1), dm), (sx(d1) + 0.01, interp(S["belt"], d1) + 0.01)]
         line_patch(body, "door_line", doors, "side", GAP, mirror=True)
-    # hood and trunk lid outlines seen from above (the lid edges run a hand's width in from the sides)
-    W2 = S["W"] / 2
     hood = [(sx(0.30), W2 - 0.10)] + [(sx(d), W2 - 0.085) for d in (0.6, 1.0, 1.3, S["cowl"] - 0.04)]
     line_patch(body, "hood_side_line", hood, "top", GAP, w=0.0035, mirror=True)
-    deck0 = S["deck"] + 0.06
-    lid = [(sx(deck0), W2 - 0.11), (sx(4.3), W2 - 0.10), (sx(4.62), W2 - 0.10), (sx(S["L"] - 0.012), W2 - 0.16)]
+    deck0 = S["deck"] + 0.06; l0, l1 = F["lid"]
+    lid = [(sx(deck0), W2 - 0.11), (sx(l0), W2 - 0.10), (sx(l1), W2 - 0.10), (sx(S["L"] - 0.012), W2 - 0.16)]
     line_patch(body, "trunk_side_line", lid, "top", GAP, w=0.0035, mirror=True)
     line_patch(body, "trunk_front_line", [(sx(deck0), -(W2 - 0.11)), (sx(deck0 - 0.004), 0.0), (sx(deck0), W2 - 0.11)], "top", GAP, w=0.0035)
-    fc = (sx(4.05), 0.86)
-    line_patch(body, "fuel_door", [(fc[0] + 0.08 * math.cos(a), fc[1] + 0.08 * math.sin(a)) for a in [2 * math.pi * k / 24 for k in range(25)]], "side", GAP, w=0.003)
-    # door handles (body-colour scoops with a chrome strip) and a body-side moulding
-    for d in (2.60, 3.52):
-        patch(body, "handle", rrect(sx(d) - 0.075, 0.885, sx(d) + 0.075, 0.915, 0.012), "side", CHR, off=0.008, bulge=0.006, mirror=True)
-    patch(body, "rocker", [(sx(1.85), 0.255), (sx(3.75), 0.255), (sx(3.75), 0.29), (sx(1.85), 0.29)], "side", TEX, off=0.003, mirror=True)
+    fs, fz = F["fuel"]
+    line_patch(body, "fuel_door", [(sx(fs) + 0.08 * math.cos(a), fz + 0.08 * math.sin(a)) for a in [2 * math.pi * k / 24 for k in range(25)]], "side", GAP, w=0.003)
+    hz2 = F["handle_z"]
+    for d in F["handles"]:
+        patch(body, "handle", rrect(sx(d) - 0.075, hz2 - 0.015, sx(d) + 0.075, hz2 + 0.015, 0.012), "side", CHR, off=0.008, bulge=0.006, mirror=True)
+    r0, r1, rz0, rz1 = F["rocker"]
+    patch(body, "rocker", [(sx(r0), rz0), (sx(r1), rz0), (sx(r1), rz1), (sx(r0), rz1)], "side", TEX, off=0.003, mirror=True)
 
 
 def pickup_details(cab, bed, S, front_x):
@@ -579,6 +610,64 @@ def pickup_details(cab, bed, S, front_x):
     cowl_wipers(cab, S, front_x, TEX, BLK)
 
 
+def belt_trim(body, S, front_x):
+    """the strip along the bottom of the side windows (chrome on sedans, black on trucks) and a black frame along the
+    top of the door glass: the window surround that makes the greenhouse read as real"""
+    sx = lambda sd: front_x - sd
+    m = mat_plain("belt_chrome", (0.88, 0.88, 0.9), 0.06, metal=1.0) if S.get("belt_trim", "chrome") == "chrome" else mat_plain("belt_black", (0.012, 0.012, 0.013), 0.3)
+    d = S["dlo"]; s0, s1 = d[0][0], d[-1][0]
+    pts = [(sx(s0 + (s1 - s0) * k / 30), interp(S["belt"], s0 + (s1 - s0) * k / 30) + 0.038) for k in range(31)]
+    line_patch(body, "belt_trim", pts, "side", m, w=0.018, off=0.006, mirror=True)
+
+
+def underbody(S, front_x, pickup):
+    """what shows under the car: frame rails or floor pan, axles and differential, driveshaft, exhaust with muffler,
+    fuel tank, suspension arms, and on a pickup the spare tyre hung under the bed"""
+    U = mat_plain("undercoat", (0.025, 0.025, 0.026), 0.8); R = mat_plain("rusty_steel", (0.10, 0.07, 0.05), 0.75, metal=0.5)
+    EX = mat_plain("exhaust_steel", (0.30, 0.28, 0.26), 0.5, metal=1.0)
+    L = S["L"]; xf = front_x - S["front_oh"]; xr = xf - S["wb"]; r = S["tyre_r"]
+    zb = min(z for _, z in S["bot"]) if not pickup else 0.50
+    def cyl(name, a, b, rad, mat, v=16):
+        a, b = Vector(a), Vector(b); d = b - a
+        bpy.ops.mesh.primitive_cylinder_add(vertices=v, radius=rad, depth=d.length, location=(a + b) / 2)
+        o = bpy.context.active_object; o.name = name; o.rotation_euler = d.to_track_quat("Z", "Y").to_euler(); o.data.materials.append(mat)
+        for pp in o.data.polygons: pp.use_smooth = True
+        return o
+    if pickup:
+        for sgn in (1, -1):
+            box("frame_rail", ((front_x - 0.45 + (-L / 2 + 0.25)) / 2, sgn * 0.50, zb - 0.06), (front_x - 0.45 - (-L / 2 + 0.25), 0.075, 0.20), U, bevel=0.01, sub=0)
+            box("leaf_spring", (xr, sgn * 0.52, r - 0.02), (1.35, 0.065, 0.05), R, bevel=0.01, sub=0)
+        for xc in (xf - 0.2, (xf + xr) / 2, xr + 0.55, -L / 2 + 0.35):
+            box("crossmember", (xc, 0, zb - 0.06), (0.07, 1.0, 0.14), U, bevel=0.01, sub=0)
+        cyl("rear_axle", (xr, -0.80, r), (xr, 0.80, r), 0.045, R)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.15, location=(xr, 0, r)); df = bpy.context.active_object; df.name = "differential"; df.scale = (1.0, 0.8, 0.9); df.data.materials.append(R)
+        cyl("driveshaft", (xf - 1.30, 0, r + 0.08), (xr + 0.12, 0, r + 0.01), 0.04, EX)
+        box("fuel_tank", ((xf + xr) / 2 - 0.3, -0.72, zb - 0.12), (0.9, 0.42, 0.26), U, bevel=0.03, sub=1)
+        # spare tyre slung under the bed behind the axle
+        bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=r * 0.98, depth=S["tyre_w"], location=(-L / 2 + 0.62, 0, zb - 0.05))
+        sp = bpy.context.active_object; sp.name = "spare"; sp.data.materials.append(mat_plain("spare_rubber", (0.025, 0.025, 0.026), 0.85))
+        box("front_crossmember", (xf, 0, r + 0.02), (0.20, 1.2, 0.14), U, bevel=0.02, sub=0)
+        for sgn in (1, -1):
+            box("tow_hook", (front_x - 0.02, sgn * 0.55, 0.42), (0.10, 0.03, 0.09), mat_plain("tow_red", (0.5, 0.04, 0.03), 0.4), bevel=0.01, sub=0)
+        box("hitch", (-L / 2 - 0.05, 0, 0.44), (0.28, 0.07, 0.07), U, bevel=0.005, sub=0)
+        ex_y = -0.45; ex_end = -L / 2 + 0.15
+    else:
+        box("floor_pan", ((xf + xr) / 2, 0, zb + 0.03), (S["wb"] + 0.6, S["W"] - 0.30, 0.03), U, bevel=0.0, sub=0)
+        box("front_subframe", (xf, 0, r - 0.02), (0.55, 1.15, 0.10), U, bevel=0.02, sub=0)
+        box("rear_subframe", (xr, 0, r - 0.02), (0.45, 1.15, 0.10), U, bevel=0.02, sub=0)
+        for sgn in (1, -1):
+            cyl("control_arm", (xf - 0.15, sgn * 0.35, r - 0.06), (xf, sgn * (S["W"] / 2 - 0.30), r - 0.04), 0.022, R)
+            cyl("drive_shaft", (xf, sgn * 0.12, r), (xf, sgn * (S["W"] / 2 - 0.28), r), 0.025, EX)
+        box("fuel_tank", (xr + 0.55, 0, zb + 0.10), (0.55, 0.95, 0.20), U, bevel=0.03, sub=1)
+        ex_y = -0.55; ex_end = -L / 2 + 0.10
+    # exhaust: pipe along the floor, a muffler near the back, then the tip
+    cyl("exhaust_pipe", (xf - 0.6, -0.15, zb + 0.02), ((xf + xr) / 2, -0.25, zb + 0.02), 0.028, EX)
+    cyl("exhaust_pipe", ((xf + xr) / 2, -0.25, zb + 0.02), (xr + 0.3, ex_y, zb + 0.04), 0.028, EX)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.11, depth=0.55, location=(xr - 0.45, ex_y, zb + 0.08), rotation=(0, math.pi / 2, 0))
+    mu = bpy.context.active_object; mu.name = "muffler"; mu.scale = (1, 1.4, 1); mu.data.materials.append(EX)
+    cyl("exhaust_pipe", (xr - 0.72, ex_y, zb + 0.08), (ex_end, ex_y, S.get("exhaust_z", zb + 0.06)), 0.028, EX)
+
+
 # ------------------------------------------------------------------ mirrors, plates, interior
 def box(name, loc, size, mat, bevel=0.02, sub=2, rot=(0, 0, 0)):
     bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=rot); o = bpy.context.active_object; o.name = name
@@ -617,7 +706,7 @@ def plates(S, front_x, M, front_obj=None, rear_obj=None):
         hit, nrm, _, _ = T.ray_cast(Vector((5 * sgn, 0, zc)), Vector((-sgn, 0, 0)))
         if hit is None: continue
         bpy.ops.mesh.primitive_plane_add(size=1, location=hit + Vector((0.017 * sgn, 0, 0)), rotation=(math.pi / 2, 0, math.pi / 2 if sgn > 0 else -math.pi / 2))
-        pl = bpy.context.active_object; pl.scale = (0.305, 0.152, 1); bpy.ops.object.transform_apply(scale=True)
+        pl = bpy.context.active_object; pl.name = "plate"; pl.scale = (0.305, 0.152, 1); bpy.ops.object.transform_apply(scale=True)
         pl.data.materials.append(m); out.append(pl)
         box("plate_frame", hit + Vector((0.007 * sgn, 0, 0)), (0.014, 0.33, 0.175), M["black"], bevel=0.004, sub=0)
     return out
@@ -706,18 +795,19 @@ def wheel(S, M):
     # rim barrel and lip
     rim = lathe("rim_barrel", [(rr - 0.01, -h * 0.75), (rr, -h * 0.72), (rr, h * 0.70), (rr + 0.012, h * 0.74), (rr + 0.012, h * 0.80), (rr - 0.008, h * 0.82)], 96, M["rim"])
     # the face: a disc in polar cells, five spokes kept, windows between them cut away, then given depth
-    bm = bmesh.new(); NR, NA = 14, 240; r0 = 0.05; yf = h * 0.90
+    NS, TWIN, NL = S.get("spokes", 5), S.get("twin", True), S.get("lugs", 5)
+    bm = bmesh.new(); NR, NA = 14, 240; r0 = 0.05 if NL == 5 else 0.07; yf = h * 0.90
     # concave face: the hub sits ~4 cm deeper than the rim edge
     V = [[bm.verts.new((lerp(r0, rr - 0.004, i / (NR - 1)) * math.cos(2 * math.pi * k / NA), yf - 0.042 * (1 - i / (NR - 1)) ** 1.4,
                         lerp(r0, rr - 0.004, i / (NR - 1)) * math.sin(2 * math.pi * k / NA))) for k in range(NA)] for i in range(NR)]
     for i in range(NR - 1):
         for k in range(NA):
             a = 2 * math.pi * (k + 0.5) / NA; rad = lerp(r0, rr, (i + 0.5) / (NR - 1)); q = rad / rr
-            ph = (a * 5 / (2 * math.pi)) % 1.0
+            ph = (a * NS / (2 * math.pi)) % 1.0
             # five twin spokes: two arms per fifth that split as they reach the rim
-            split = 0.11 * max(0.0, (q - 0.30) / 0.70) ** 1.1; arm = 0.26 - 0.10 * q        # arms join near the hub, split toward the rim
+            split = (0.11 * max(0.0, (q - 0.30) / 0.70) ** 1.1) if TWIN else 0.0; arm = (0.26 - 0.10 * q) if TWIN else (0.30 - 0.04 * q)   # twin arms split toward the rim
             d1, d2 = abs(ph - (0.5 - split)), abs(ph - (0.5 + split))
-            spoke = min(d1, d2) < arm / 2 or rad < 0.085 or rad > rr - 0.024
+            spoke = min(d1, d2) < arm / 2 or rad < (0.085 if NL == 5 else 0.105) or rad > rr - 0.024
             if spoke: bm.faces.new((V[i][k], V[i][(k + 1) % NA], V[i + 1][(k + 1) % NA], V[i + 1][k]))
     # hub disc in the middle
     c = bm.verts.new((0, yf + 0.004, 0))
@@ -731,11 +821,12 @@ def wheel(S, M):
     for p in face.data.polygons: p.use_smooth = True
     parts = [tyre, rim, face]
     # five lug nuts and a centre cap
-    for k in range(5):
-        a = 2 * math.pi * k / 5 + math.pi / 5
-        bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=0.011, depth=0.02, location=(0.055 * math.cos(a), yf + 0.012, 0.055 * math.sin(a)), rotation=(math.pi / 2, 0, 0))
+    lr = 0.055 if NL == 5 else 0.0695          # 5 x 114.3 on cars, 6 x 139.7 on trucks
+    for k in range(NL):
+        a = 2 * math.pi * k / NL + math.pi / NL
+        bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=0.012, depth=0.022, location=(lr * math.cos(a), yf + 0.012, lr * math.sin(a)), rotation=(math.pi / 2, 0, 0))
         n = bpy.context.active_object; n.data.materials.append(M["chrome"]); parts.append(n)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.032, depth=0.012, location=(0, yf + 0.012, 0), rotation=(math.pi / 2, 0, 0))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.032 if NL == 5 else 0.05, depth=0.012 if NL == 5 else 0.03, location=(0, yf + 0.012, 0), rotation=(math.pi / 2, 0, 0))
     cap = bpy.context.active_object; cap.data.materials.append(M["rim"]); parts.append(cap)
     # brake disc and caliper behind the spokes
     bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=0.152, depth=0.028, location=(0, -0.03, 0), rotation=(math.pi / 2, 0, 0))
@@ -748,15 +839,24 @@ def wheel(S, M):
     return tyre
 
 
-def wheel_mats():
-    M = {}
-    t = mat_plain("tyre_rubber", (0.022, 0.022, 0.023), 0.78)
+def wheel_mats(S=None):
+    M = {}; S = S or {}
+    t = mat_plain("tyre_rubber", (0.025, 0.025, 0.026), 0.82)
     nt = t.node_tree; N, L = nt.nodes, nt.links; b = N["Principled BSDF"]
-    tc = N.new("ShaderNodeTexCoord"); wv = N.new("ShaderNodeTexWave"); wv.wave_type = "RINGS"; wv.inputs["Scale"].default_value = 40
-    L.new(tc.outputs["Object"], wv.inputs["Vector"]); bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.25; bp.inputs["Distance"].default_value = 0.002
-    L.new(wv.outputs["Fac"], bp.inputs["Height"]); L.new(bp.outputs["Normal"], b.inputs["Normal"])
+    tc = N.new("ShaderNodeTexCoord")
+    # tread blocks: a voronoi cell pattern on the tread (bigger, deeper blocks on truck all-terrain tyres)
+    vo = N.new("ShaderNodeTexVoronoi"); vo.feature = "DISTANCE_TO_EDGE"; vo.inputs["Scale"].default_value = 28 if S.get("type") == "pickup" else 55
+    L.new(tc.outputs["Object"], vo.inputs["Vector"])
+    st = N.new("ShaderNodeMath"); st.operation = "LESS_THAN"; st.inputs[1].default_value = 0.06; L.new(vo.outputs["Distance"], st.inputs[0])
+    sep = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Object"], sep.inputs[0])
+    rr = N.new("ShaderNodeVectorMath"); rr.operation = "LENGTH"; cxz = N.new("ShaderNodeCombineXYZ")
+    L.new(sep.outputs["X"], cxz.inputs["X"]); L.new(sep.outputs["Z"], cxz.inputs["Z"]); L.new(cxz.outputs[0], rr.inputs[0])
+    on = N.new("ShaderNodeMath"); on.operation = "GREATER_THAN"; on.inputs[1].default_value = S.get("tyre_r", 0.34) - 0.02; L.new(rr.outputs["Value"], on.inputs[0])
+    mm = N.new("ShaderNodeMath"); mm.operation = "MULTIPLY"; L.new(st.outputs[0], mm.inputs[0]); L.new(on.outputs[0], mm.inputs[1])
+    bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.9; bp.inputs["Distance"].default_value = 0.004; bp.invert = True
+    L.new(mm.outputs[0], bp.inputs["Height"]); L.new(bp.outputs["Normal"], b.inputs["Normal"])
     M["tyre"] = t
-    M["rim"] = mat_plain("alloy", (0.72, 0.73, 0.74), 0.16, metal=1.0)
+    M["rim"] = mat_plain("alloy", (0.86, 0.86, 0.87), 0.05, metal=1.0) if S.get("chrome_wheels") else mat_plain("alloy", (0.72, 0.73, 0.74), 0.16, metal=1.0)
     M["chrome"] = mat_plain("chrome", (0.9, 0.9, 0.9), 0.06, metal=1.0)
     M["disc"] = mat_plain("brake_disc", (0.22, 0.21, 0.2), 0.55, metal=1.0)
     M["caliper"] = mat_plain("caliper", (0.08, 0.08, 0.085), 0.5, metal=0.3)
@@ -764,7 +864,7 @@ def wheel_mats():
 
 
 def place_wheels(S, xf, xr):
-    M = wheel_mats(); proto = wheel(S, M); out = []
+    M = wheel_mats(S); proto = wheel(S, M); out = []
     yw = S["W"] / 2 - 0.05 - S["tyre_w"] / 2
     for x in (xf, xr):
         for sgn in (1, -1):
@@ -864,6 +964,8 @@ def build(model, opts):
     if pickup: plates(S, front_x, M, bpy.data.objects["front_bumper"], bpy.data.objects["rear_bumper"])
     else: plates(S, front_x, M)
     interior(S, front_x, M)
+    belt_trim(body, S, front_x)
+    underbody(S, front_x, pickup)
     return body
 
 
@@ -873,6 +975,11 @@ if __name__ == "__main__":
     opts = dict(x.split("=", 1) for x in a[2:] if "=" in x)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     build(model, opts)
+    if out.endswith(".blend"):          # full materials (layered paint, grime): what the map links
+        bpy.context.preferences.filepaths.save_version = 0
+        for im in bpy.data.images:          # the plate is drawn at build time: keep it inside the file
+            if im.filepath and im.filepath.startswith("/tmp"): im.pack()
+        bpy.ops.wm.save_as_mainfile(filepath=out, compress=True); print("saved", out)
     if out.endswith(".glb"):
         bpy.ops.export_scene.gltf(filepath=out, export_format="GLB", use_selection=False, export_apply=True)
         print("exported", out, round(os.path.getsize(out) / 1e6, 1), "MB")
