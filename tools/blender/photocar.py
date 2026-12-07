@@ -82,6 +82,32 @@ SPECS = {
         dlo=[(1.78, 1.00), (2.10, 1.31), (2.40, 1.395), (3.25, 1.375), (3.62, 1.17), (3.72, 1.03)],   # side glass outline (s, z), top run
         b_pillar=2.78, c_pillar_w=0.10,
     ),
+    # Corvane Dutchess: 2006-13 full-size front-drive sedan style (fleet rank 2). 5.09 x 1.85 x 1.49 m, wheelbase 2.81 m,
+    # 225/60R16 (tyre 0.68 m). Soft rounded three-box, long front and rear overhangs, high round tail with a decklid lip;
+    # split grille (chrome-framed upper bar grille, body-colour bar with an original shield badge, lower mesh),
+    # big swept headlamps, wide tail lamps each with two round elements.
+    "corvane_dutchess": dict(
+        L=5.09, W=1.85, front_oh=1.05, wb=2.81, tyre_r=0.338, rim_r=0.203, tyre_w=0.225, track_in=0.13,
+        top=[(0, 0.62), (0.04, 0.71), (0.18, 0.79), (0.6, 0.86), (1.2, 0.92), (1.62, 0.975), (1.85, 1.12), (2.15, 1.36),
+             (2.45, 1.475), (2.9, 1.49), (3.3, 1.47), (3.72, 1.32), (4.10, 1.12), (4.25, 1.105), (4.80, 1.10), (4.98, 1.085), (5.05, 1.03), (5.08, 0.97), (5.09, 0.92)],
+        belt=[(0, 0.60), (0.3, 0.77), (1.6, 0.95), (2.5, 0.995), (4.1, 1.05), (4.85, 1.05), (5.09, 0.90)],
+        bot=[(0, 0.30), (0.12, 0.22), (0.55, 0.175), (4.55, 0.175), (4.95, 0.26), (5.09, 0.36)],
+        plan_p=(5.5, 8.5), roof_w=0.745, cowl=1.62, deck=4.10, flare=0.014, crease_dz=0.10,
+        dlo=[(1.88, 1.00), (2.20, 1.33), (2.50, 1.425), (3.38, 1.41), (3.80, 1.20), (3.92, 1.04)], b_pillar=2.92,
+        mirror_s=1.97, seat_f=2.55, seat_r=3.45, dash_s=1.98, plate="GLC 6031", spokes=7, twin=False,
+        face=dict(
+            grille=(-0.46, 0.60, 0.46, 0.76, 0.05), grille_frame_mat="chrome", grille_mesh=(-0.43, 0.62, 0.43, 0.74, 0.03), bars=(0.655, 0.705), bar_half=0.42,
+            split_bar=(-0.50, 0.53, 0.50, 0.595, 0.03), badge=(0.0, 0.565, 0.055),
+            hl=[(0.50, 0.62), (0.64, 0.615), (0.78, 0.64), (0.87, 0.69), (0.90, 0.76), (0.86, 0.80), (0.70, 0.79), (0.55, 0.78), (0.48, 0.73)],
+            proj=[(0.60, 0.71), (0.74, 0.715)], proj_r=0.033, drl=None, amber=(0.80, 0.68, 0.875, 0.73, 0.012),
+            intake=(-0.48, 0.30, 0.48, 0.48, 0.05), fog=(0.68, 0.40, 0.042),
+            tail=[(0.48, 0.86), (0.86, 0.865), (0.905, 0.92), (0.90, 1.02), (0.80, 1.045), (0.52, 1.04), (0.47, 0.98)],
+            tail_white=None, tail_round=None, tail_rings=[(0.60, 0.955, 0.055), (0.78, 0.955, 0.055)],
+            tail_side=[(0.005, 0.87), (0.15, 0.89), (0.18, 0.99), (0.03, 1.03), (0.0, 1.01)],
+            rear_line=0.84, rear_line_w=0.88, hood_z=0.81, trunk_z=1.06, doors=((1.83, 2.92), (2.94, 3.85)), door_z=(0.62, 0.30),
+            handles=(2.72, 3.65), handle_z=0.92, rocker=(1.95, 3.90, 0.26, 0.295), fuel=(4.25, 0.89), lid=(4.5, 4.85),
+            valance=(-0.80, 0.27, 0.80, 0.44, 0.05), reflector=(0.72, 0.49), exhaust=(-0.58, 0.28)),
+    ),
     # Corvane Stockman 1500: 2007-13 full-size crew-cab pickup style, short bed (fleet rank 1). 5.84 x 2.03 x 1.88 m,
     # wheelbase 3.65 m, 265/70R17 (tyre 0.79 m). Tall flat nose, upright two-tier chrome grille with a body-height bar,
     # stacked square lamps, crew cab with a near-vertical back, separate bed with vertical tail lamps on the corners.
@@ -98,7 +124,79 @@ SPECS = {
         ws_half=0.80, mirror_s=1.95, mirror_scale=1.45, mirror_tall=1.5, floor=0.66, dash_z=1.22, dash_s=1.86, seat_f=2.55, seat_r=3.35, wheel_y=0.42,
         plate_f=0.60, plate_r=0.52, details="pickup", plate="GLC 2290", lugs=6, spokes=6, twin=False, chrome_wheels=True, belt_trim="black",
     ),
+    # Halden Workhorse 150: 2009-14 full-size crew-cab pickup style (fleet rank 3). 5.89 x 2.01 x 1.93 m, wheelbase
+    # 3.68 m, 265/60R18 (tyre 0.79 m). Very tall upright nose, a big grille of three thick chrome bars, tall lamps with
+    # a stepped lower edge, chrome bumper with a body-colour upper, stepped hood power dome, vertical tail lamps.
+    "halden_workhorse": dict(
+        type="pickup", L=5.89, W=2.01, front_oh=0.95, wb=3.68, tyre_r=0.394, rim_r=0.229, tyre_w=0.265, track_in=0.13,
+        cab_len=3.85, bed_gap=0.05,
+        top=[(0, 1.02), (0.03, 1.24), (0.09, 1.34), (0.5, 1.37), (1.1, 1.385), (1.52, 1.40), (1.74, 1.56), (2.02, 1.82), (2.28, 1.915),
+             (2.6, 1.93), (3.55, 1.925), (3.74, 1.91), (3.82, 1.84), (3.85, 1.48)],
+        belt=[(0, 1.01), (0.12, 1.31), (1.5, 1.36), (2.0, 1.38), (3.85, 1.395)],
+        bot=[(0, 0.46), (0.12, 0.44), (0.45, 0.52), (3.85, 0.54)],
+        plan_p=(10.0, 16.0), roof_w=0.82, cowl=1.52, deck=3.83, flare=0.03, crease_dz=0.17,
+        dlo=[(1.82, 1.42), (2.12, 1.79), (2.34, 1.86), (3.57, 1.86), (3.71, 1.81), (3.72, 1.42)], b_pillar=2.81,
+        bed=dict(top=[(0, 1.39), (1.99, 1.39)], belt=[(0, 1.35), (1.99, 1.35)], bot=[(0, 0.58), (1.99, 0.62)], plan_p=(16.0, 14.0), roof_w=0.9),
+        ws_half=0.80, mirror_s=1.97, mirror_scale=1.5, mirror_tall=1.55, floor=0.70, dash_z=1.27, dash_s=1.88, seat_f=2.58, seat_r=3.38, wheel_y=0.42,
+        plate_f=0.62, plate_r=0.54, details="pickup", plate="GLC 7715", lugs=6, spokes=6, twin=True, chrome_wheels=False, belt_trim="black",
+        face=dict(grille=(-0.56, 0.72, 0.56, 1.25, 0.04), surround="chrome", grille_mesh=(-0.52, 0.75, 0.52, 1.22, 0.025),
+                  bars=[(-0.55, 0.79, 0.55, 0.855, 0.025), (-0.55, 0.955, 0.55, 1.035, 0.03), (-0.55, 1.13, 0.55, 1.195, 0.025)], badge=(0.0, 0.995, 0.07),
+                  hl=[(0.585, 0.97), (0.70, 0.90), (0.96, 0.875), (0.975, 1.25), (0.585, 1.25)],
+                  cells=[(0.63, 1.10, 0.84, 1.22), (0.66, 0.96, 0.84, 1.07)], amber=(0.865, 1.06, 0.955, 1.235, 0.02),
+                  bumper_z=0.61, bumper_h=0.32, tail=(0.82, 0.86, 0.99, 1.36, 0.025), tail_white=(0.85, 1.02, 0.96, 1.10, 0.012),
+                  tailgate=(0.80, 0.70, 1.37), handle_z=1.25, door_handle_z=1.23, hood_z=1.31),
+    ),
 }
+
+
+def variant(base, **kw):
+    """a model year generation built from another spec: copy it and change what differs"""
+    v = dict(SPECS[base]); f = dict(v.get("face", {})); f.update(kw.pop("face", {})); v.update(kw); v["face"] = f
+    return v
+
+
+# Halden Workhorse 150, 2004-08 (fleet rank 4): squarer, slightly lower cab, a tall chrome-framed grille with one heavy
+# centre bar and a mesh inside, plain rectangular lamps, a deeper chrome bumper.
+SPECS["halden_workhorse_04"] = variant("halden_workhorse", L=5.69, wb=3.53, tyre_r=0.38, rim_r=0.216, cab_len=3.75,
+    top=[(0, 1.00), (0.03, 1.22), (0.09, 1.31), (0.5, 1.335), (1.1, 1.35), (1.50, 1.36), (1.72, 1.52), (2.0, 1.78), (2.25, 1.875),
+         (2.6, 1.89), (3.45, 1.885), (3.64, 1.87), (3.72, 1.80), (3.75, 1.45)],
+    belt=[(0, 0.99), (0.12, 1.28), (1.5, 1.33), (2.0, 1.355), (3.75, 1.37)],
+    dlo=[(1.80, 1.40), (2.10, 1.75), (2.32, 1.82), (3.47, 1.82), (3.61, 1.78), (3.62, 1.40)], b_pillar=2.76, plate="GLC 3308", twin=False, chrome_wheels=True,
+    bed=dict(top=[(0, 1.365), (1.89, 1.365)], belt=[(0, 1.33), (1.89, 1.33)], bot=[(0, 0.58), (1.89, 0.62)], plan_p=(16.0, 14.0), roof_w=0.9),
+    face=dict(grille=(-0.55, 0.74, 0.55, 1.22, 0.06), grille_mesh=(-0.50, 0.78, 0.50, 1.18, 0.03),
+              bars=[(-0.55, 0.95, 0.55, 1.04, 0.035)], badge=(0.0, 0.995, 0.075),
+              hl=(0.58, 0.88, 0.95, 1.21, 0.03), cells=[(0.61, 0.99, 0.80, 1.18), (0.61, 0.90, 0.80, 0.975)], amber=(0.83, 0.90, 0.93, 1.18, 0.02),
+              bumper_z=0.60, bumper_h=0.34, tail=(0.82, 0.84, 0.99, 1.33, 0.03), tailgate=(0.80, 0.69, 1.34), handle_z=1.22, door_handle_z=1.21, hood_z=1.285))
+
+# Corvane Stockman 1500, 1999-2006 (fleet rank 5): rounder, lower nose, a two-tier grille split by a wide body-height
+# chrome bar, composite lamps above amber parking lamps, a smaller chrome bumper, softer cab corners.
+SPECS["corvane_stockman_99"] = variant("corvane_stockman", L=5.71, W=1.99, wb=3.65, tyre_r=0.375, rim_r=0.203, cab_len=3.72,
+    top=[(0, 0.96), (0.04, 1.13), (0.14, 1.215), (0.5, 1.25), (1.1, 1.27), (1.50, 1.29), (1.74, 1.47), (2.02, 1.73), (2.28, 1.83),
+         (2.6, 1.85), (3.45, 1.845), (3.64, 1.83), (3.70, 1.76), (3.72, 1.42)],
+    belt=[(0, 0.95), (0.18, 1.20), (1.5, 1.26), (2.0, 1.29), (3.72, 1.31)],
+    plan_p=(6.5, 14.0), flare=0.02,
+    dlo=[(1.82, 1.34), (2.12, 1.71), (2.34, 1.78), (3.46, 1.78), (3.60, 1.73), (3.60, 1.34)], b_pillar=2.74, plate="GLC 1964", spokes=5,
+    bed=dict(top=[(0, 1.31), (1.94, 1.31)], belt=[(0, 1.27), (1.94, 1.27)], bot=[(0, 0.55), (1.94, 0.59)], plan_p=(16.0, 12.0), roof_w=0.9),
+    face=dict(grille=(-0.55, 0.76, 0.55, 1.13, 0.05), grille_mesh=(-0.51, 0.79, 0.51, 1.10, 0.03),
+              bars=[(-0.62, 0.915, 0.62, 0.985, 0.025)], badge=(0.0, 0.95, 0.06),
+              hl=(0.58, 0.96, 0.93, 1.14, 0.03), cells=[(0.61, 0.98, 0.76, 1.12), (0.77, 0.98, 0.90, 1.12)], amber=(0.60, 0.80, 0.92, 0.94, 0.02),
+              bumper_z=0.58, bumper_h=0.27, tail=(0.83, 0.78, 0.985, 1.25, 0.03), tailgate=(0.80, 0.64, 1.28), handle_z=1.15, door_handle_z=1.15, hood_z=1.20))
+
+
+# Overmark Trailhand: 2007-18 four-door off-roader style (fleet rank 6). 4.75 x 1.88 x 1.80 m, wheelbase 2.95 m,
+# 255/75R17 (tyre 0.79 m). Slab-sided box, near-vertical flat windscreen, flat hood with latches, black hardtop.
+SPECS["overmark_trailhand"] = dict(
+    type="jeep", L=4.60, W=1.80, front_oh=0.72, wb=2.95, tyre_r=0.392, rim_r=0.216, tyre_w=0.255, track_in=0.12,
+    top=[(0, 1.00), (0.015, 1.17), (0.06, 1.22), (0.8, 1.225), (1.38, 1.24), (1.43, 1.42), (1.50, 1.70), (1.56, 1.80), (1.7, 1.815),
+         (4.40, 1.81), (4.55, 1.80), (4.59, 1.70), (4.60, 1.40)],
+    belt=[(0, 0.98), (0.10, 1.20), (1.4, 1.235), (4.5, 1.25), (4.60, 1.22)],
+    bot=[(0, 0.62), (0.08, 0.58), (0.5, 0.58), (4.3, 0.60), (4.6, 0.64)],
+    plan_p=(14.0, 16.0), roof_w=0.93, cowl=1.40, deck=4.58, flare=0.0, crease_dz=0.12, ws_half=0.78, ws_nz_min=0.0,
+    dlo=[(1.58, 1.29), (1.60, 1.70), (1.66, 1.75), (4.30, 1.75), (4.42, 1.72), (4.43, 1.29)], b_pillar=2.62,
+    grille_z=(0.70, 1.10), lamp=(0.62, 0.92, 0.085), hood_z=1.22, belt_z=1.25, hinges=(1.62, 2.64), doors=((1.60, 2.62), (2.64, 3.52)), handles=(2.45, 3.35), handle_z=1.18,
+    mirror_s=1.70, mirror_scale=1.1, floor=0.78, dash_z=1.15, dash_s=1.60, seat_f=2.25, seat_r=3.15, wheel_y=0.40,
+    plate_f=0.80, plate_r=0.72, details="jeep", plate="GLC 5512", lugs=5, spokes=5, twin=False, chrome_wheels=False, belt_trim="black",
+    hardtop=True, spare_z=1.0)
 
 
 # ------------------------------------------------------------------ body
@@ -240,7 +338,7 @@ def glass_regions(body, S, front_x):
         if c.z < belt + 0.02: continue
         if abs(n.y) > 0.45 and inside(poly, s, c.z):
             R["pillar" if abs(s - bp) < 0.04 else "side"].append(f.index)
-        elif n.x > 0.22 and ws_bottom(S, c.y) < s < dlo_top[2][0] - 0.02 and abs(n.y) < 0.5 and 0.3 < n.z < 0.93 and abs(c.y) < S.get("ws_half", 0.72):
+        elif n.x > 0.22 and ws_bottom(S, c.y) < s < dlo_top[2][0] - 0.02 and abs(n.y) < 0.5 and S.get("ws_nz_min", 0.3) < n.z < 0.93 and abs(c.y) < S.get("ws_half", 0.72):
             R["front"].append(f.index)
         elif n.x < -0.22 and dlo_top[-3][0] + 0.02 < s < S["deck"] - 0.03 and abs(n.y) < 0.55 and n.z < 0.93:
             R["rear"].append(f.index)
@@ -410,16 +508,10 @@ def cowl_wipers(body, S, front_x, TEX, BLK):
     # cowl: black plastic grille strip along the base of the windscreen, two wiper arms parked on the glass
     cs = S["cowl"]
     T = bvh(body)
-    bmc = bmesh.new(); ring = []
-    for k in range(41):
-        yy = (-1 + 2 * k / 40) * (S.get("ws_half", 0.72) - 0.06)
-        for ds in (-0.13, -0.006):
-            o = Vector((sx(ws_bottom(S, yy) + ds), yy, 3.0)); hit, nrm, _, _ = T.ray_cast(o, Vector((0, 0, -1)))
-            ring.append(bmc.verts.new(hit + nrm * 0.004) if hit else None)
-    for k in range(40):
-        q = [ring[2 * k], ring[2 * k + 1], ring[2 * k + 3], ring[2 * k + 2]]
-        if all(q): bmc.faces.new(q)
-    mec = bpy.data.meshes.new("cowl"); bmc.to_mesh(mec); bmc.free(); oc = bpy.data.objects.new("cowl", mec); bpy.context.scene.collection.objects.link(oc); mec.materials.append(TEX)
+    hw_ = S.get("ws_half", 0.72) - 0.06
+    ys = [-hw_ + 2 * hw_ * k / 30 for k in range(31)]
+    poly = [(sx(ws_bottom(S, y) - 0.13), y) for y in ys] + [(sx(ws_bottom(S, y) - 0.006), y) for y in reversed(ys)]
+    patch(body, "cowl", poly, "top", TEX, off=0.006, res=0.012)
     gfront = bpy.data.objects.get("glass_front")
     if gfront is not None:
         bmg = bmesh.new(); bmg.from_mesh(gfront.data); TG = BVHTree.FromBMesh(bmg); bmg.free()
@@ -509,6 +601,9 @@ def front_rear(body, S, front_x):
         patch(body, "tail_bowl", F["tail"], "rear", BOWL, off=0.002, mirror=True)
         patch(body, "tail_red", F["tail"], "rear", RED, off=0.008, bulge=0.004, mirror=True)
         if F["tail_white"]: patch(body, "tail_white", rrect(*F["tail_white"]), "rear", LENS, off=0.0075, mirror=True)
+        for yc, zc, r in F.get("tail_rings") or []:      # round elements inside the lamp: a chrome ring round a deeper red disc
+            patch(body, "tail_ring", circ(yc, zc, r), "rear", BOWL, off=0.0045, mirror=True)
+            patch(body, "tail_core", circ(yc, zc, r * 0.78), "rear", mat_lens((0.5, 0.01, 0.01), tint=0.6), off=0.0055, mirror=True)
     Lb = S["L"]
     if F["tail_side"]: patch(body, "tail_side", [(-Lb / 2 + u, v) for u, v in F["tail_side"]], "side", RED, off=0.005, mirror=True)
     rz, rw = F["rear_line"], F["rear_line_w"]
@@ -547,6 +642,74 @@ def front_rear(body, S, front_x):
     patch(body, "rocker", [(sx(r0), rz0), (sx(r1), rz0), (sx(r1), rz1), (sx(r0), rz1)], "side", TEX, off=0.003, mirror=True)
 
 
+def jeep_details(body, S, front_x):
+    """Overmark Trailhand: a flat body-colour grille panel with five tall slots (an original count) and round lamps
+    beside them, black flared fenders standing off the body, a steel bumper with tow hooks, hood latches, exposed door
+    hinges, tube steps, a black hardtop, square tail lamps and the spare wheel on the tailgate"""
+    sx = lambda sd: front_x - sd; W2 = S["W"] / 2; L = S["L"]
+    BLK = mat_plain("trim_black", (0.012, 0.012, 0.013), 0.35); TEX = mat_plain("plastic_textured", (0.025, 0.025, 0.027), 0.8)
+    CHR = mat_plain("chrome_trim", (0.9, 0.9, 0.92), 0.05, metal=1.0); GAP = mat_plain("shut_line", (0.005, 0.005, 0.005), 0.9)
+    LENS = mat_lens(); RED = mat_lens((0.75, 0.015, 0.01), tint=0.35); AMB = mat_lens((0.9, 0.5, 0.05), tint=0.4)
+    BOWL = mat_plain("lamp_bowl", (0.8, 0.8, 0.82), 0.12, metal=1.0); STEEL = mat_plain("steel_black", (0.02, 0.02, 0.022), 0.55, metal=0.4)
+    circ = lambda yc, zc, r, n=32: [(yc + r * math.cos(a), zc + r * math.sin(a)) for a in [2 * math.pi * k / n for k in range(n)]]
+    gz0, gz1 = S["grille_z"]
+    for k in range(5):                      # five tall slots
+        yc = (k - 2) * 0.115
+        patch(body, "grille_slot", rrect(yc - 0.034, gz0, yc + 0.034, gz1, 0.03), "front", TEX, off=0.003)
+    hy, hz, hr = S["lamp"]
+    patch(body, "lamp_bezel", circ(hy, hz, hr * 1.25), "front", CHR if S.get("chrome_bezel") else BLK, off=0.004, bulge=0.004, mirror=True)
+    patch(body, "lamp_bowl", circ(hy, hz, hr), "front", BOWL, off=0.006, bulge=0.008, mirror=True)
+    patch(body, "lamp_lens", circ(hy, hz, hr), "front", LENS, off=0.012, bulge=0.014, mirror=True)
+    patch(body, "parking_amber", circ(0.42, gz0 + 0.04, 0.03, 20), "front", AMB, off=0.004, mirror=True)
+    # fender flares: black bands standing off the body round each wheel, with a downward lip
+    xf = front_x - S["front_oh"]; xr = xf - S["wb"]; R = S["tyre_r"] + 0.07
+    for x in (xf, xr):
+        for sgn in (1, -1):
+            bm = bmesh.new(); segs = 40; rows = []
+            for k in range(segs + 1):
+                a = math.pi * (0.0 + 1.0 * k / segs); ca, sa = math.cos(a), math.sin(a)
+                ring = []
+                for rr_, yy in ((R, W2 - 0.06), (R, W2 + 0.09), (R + 0.13, W2 + 0.11), (R + 0.16, W2 - 0.01)):
+                    ring.append(bm.verts.new((x + rr_ * ca, sgn * yy, S["tyre_r"] + 0.05 + rr_ * sa)))
+                rows.append(ring)
+            for k in range(segs):
+                for j in range(3): bm.faces.new((rows[k][j], rows[k + 1][j], rows[k + 1][j + 1], rows[k][j + 1]))
+            me = bpy.data.meshes.new("flare"); bm.to_mesh(me); bm.free(); ob = bpy.data.objects.new("fender_flare", me)
+            bpy.context.scene.collection.objects.link(ob); me.materials.append(TEX)
+            for pp in me.polygons: pp.use_smooth = True
+    # steel bumpers, tow hooks, tube steps
+    box("front_bumper", (front_x + 0.05, 0, 0.55), (0.24, S["W"] - 0.05, 0.20), STEEL, bevel=0.02, sub=1)
+    box("rear_bumper", (-L / 2 - 0.02, 0, 0.55), (0.20, S["W"] - 0.25, 0.18), STEEL, bevel=0.02, sub=1)
+    for sgn in (1, -1):
+        box("tow_hook", (front_x + 0.18, sgn * 0.48, 0.55), (0.08, 0.035, 0.10), mat_plain("tow_red", (0.5, 0.04, 0.03), 0.4), bevel=0.01, sub=0)
+        box("step_tube", (front_x - S["front_oh"] - S["wb"] / 2, sgn * (W2 + 0.03), 0.44), (S["wb"] - 0.95, 0.07, 0.06), STEEL, bevel=0.03, sub=2)
+        box("hood_latch", (sx(S["cowl"] - 0.25), sgn * (W2 - 0.02), S["hood_z"] - 0.02), (0.05, 0.03, 0.09), BLK, bevel=0.01, sub=1)
+        for d in S["hinges"]:
+            box("door_hinge", (sx(d), sgn * (W2 + 0.005), 1.0), (0.07, 0.02, 0.05), BLK, bevel=0.005, sub=0)
+            box("door_hinge", (sx(d), sgn * (W2 + 0.005), 0.70), (0.07, 0.02, 0.05), BLK, bevel=0.005, sub=0)
+    # doors, handles
+    for d0, d1 in S["doors"]:
+        line_patch(body, "door_line", [(sx(d0), S["belt_z"] + 0.02), (sx(d0), 0.62), (sx(d1), 0.62), (sx(d1), S["belt_z"] + 0.02)], "side", GAP, mirror=True)
+    for d in S["handles"]:
+        patch(body, "handle", rrect(sx(d) - 0.07, S["handle_z"] - 0.02, sx(d) + 0.07, S["handle_z"] + 0.02, 0.012), "side", BLK, off=0.008, bulge=0.005, mirror=True)
+    # square tail lamps on the rear corners, tailgate seam
+    patch(body, "tail_red", rrect(0.78, 0.70, 0.92, 0.95, 0.015), "rear", RED, off=0.008, bulge=0.004, mirror=True)
+    patch(body, "tail_white", rrect(0.80, 0.72, 0.90, 0.78, 0.01), "rear", LENS, off=0.0095, mirror=True)
+    line_patch(body, "tailgate_line", [(-0.72, 0.62), (-0.72, S["belt_z"] + 0.03), (0.70, S["belt_z"] + 0.03), (0.70, 0.62), (-0.72, 0.62)], "rear", GAP)
+    # the spare wheel on the tailgate
+    M = wheel_mats(S); spare = wheel(S, M); spare.name = "spare_wheel"
+    spare.location = (-L / 2 - S["tyre_w"] / 2 - 0.06, 0.0, S.get("spare_z", 1.0)); spare.rotation_euler = (0, 0, math.pi / 2)
+    cowl_wipers(body, S, front_x, TEX, BLK)
+
+
+PICKUP_FACE_DEFAULT = dict(     # the Corvane Stockman 1500's face (2007-13 style)
+    grille=(-0.58, 0.74, 0.58, 1.19, 0.05), surround="chrome", grille_mesh=(-0.535, 0.78, 0.535, 1.15, 0.03),
+    bars=[(-0.60, 0.925, 0.60, 1.005, 0.02)], badge=(0.0, 0.965, 0.055),
+    hl=(0.60, 0.83, 0.96, 1.18, 0.035), cells=[(0.63, 0.995, 0.82, 1.15), (0.63, 0.855, 0.82, 0.98)], amber=(0.845, 0.86, 0.94, 1.15, 0.02),
+    bumper_z=0.60, bumper_h=0.30, tail=(0.80, 0.80, 0.985, 1.30, 0.025), tail_white=(0.83, 0.96, 0.95, 1.05, 0.012),
+    tailgate=(0.78, 0.66, 1.31), handle_z=1.19, door_handle_z=1.19, hood_z=1.258)
+
+
 def pickup_details(cab, bed, S, front_x):
     """Corvane Stockman face and pickup hardware: chrome-framed two-tier grille with a full-width bar, stacked square
     lamps, chrome bumpers (front and rear, with a step pad), running boards, tailgate with handle, vertical tail lamps"""
@@ -560,24 +723,27 @@ def pickup_details(cab, bed, S, front_x):
     tcn = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tcn.outputs["Object"], vo.inputs["Vector"])
     bpn = nt.nodes.new("ShaderNodeBump"); bpn.inputs["Strength"].default_value = 0.9; bpn.invert = True
     nt.links.new(vo.outputs["Distance"], bpn.inputs["Height"]); nt.links.new(bpn.outputs["Normal"], nt.nodes["Principled BSDF"].inputs["Normal"])
-    # grille: chrome surround, honeycomb, a full-width bar across the middle with a plain badge plate (no real badge)
-    patch(cab, "grille_surround", rrect(-0.58, 0.74, 0.58, 1.19, 0.05), "front", CHR, off=0.005)
-    patch(cab, "grille_mesh", rrect(-0.535, 0.78, 0.535, 1.15, 0.03), "front", HON, off=0.010)
-    patch(cab, "grille_bar", rrect(-0.60, 0.925, 0.60, 1.005, 0.02), "front", CHR, off=0.016)
-    # an original Corvane badge: a small dark-chrome shield (no real maker's emblem)
-    shield = [(-0.055, 1.005), (0.055, 1.005), (0.06, 0.975), (0.0, 0.935), (-0.06, 0.975)]
+    F = dict(PICKUP_FACE_DEFAULT); F.update(S.get("face", {}))
+    # grille: surround, honeycomb or slots, chrome bars, an original shield badge (no real maker's emblem)
+    patch(cab, "grille_surround", rrect(*F["grille"]), "front", CHR if F["surround"] == "chrome" else BLK, off=0.005)
+    patch(cab, "grille_mesh", rrect(*F["grille_mesh"]), "front", HON, off=0.010)
+    for (u0, v0, u1, v1, r) in F["bars"]:
+        patch(cab, "grille_bar", rrect(u0, v0, u1, v1, r), "front", CHR, off=0.016, bulge=F.get("bar_bulge", 0.0))
+    bu, bv, bw = F["badge"]
+    shield = [(bu - bw, bv + bw * 0.55), (bu + bw, bv + bw * 0.55), (bu + bw * 1.1, bv + bw * 0.05), (bu, bv - bw * 0.7), (bu - bw * 1.1, bv + bw * 0.05)]
     patch(cab, "badge", shield, "front", mat_plain("badge", (0.22, 0.23, 0.25), 0.15, metal=1.0), off=0.026, bulge=0.003)
-    # stacked lamps in a chrome-lined housing, amber turn signal on the outside
-    hl = rrect(0.60, 0.83, 0.96, 1.18, 0.035)
+    # lamps: housing, reflector cells with bulbs, amber signal, clear lens
+    hl = rrect(*F["hl"]) if not isinstance(F["hl"][0], (tuple, list)) else F["hl"]
     patch(cab, "headlamp_housing", hl, "front", HOUS, off=0.003, mirror=True)
-    for z0, z1 in ((0.995, 1.15), (0.855, 0.98)):
-        patch(cab, "lamp_cell", rrect(0.63, z0, 0.82, z1, 0.02), "front", BOWL, off=0.005, bulge=0.004, mirror=True)
-        circ = [(0.725 + 0.042 * math.cos(a), (z0 + z1) / 2 + 0.042 * math.sin(a)) for a in [2 * math.pi * k / 24 for k in range(24)]]
+    for (u0, v0, u1, v1) in F["cells"]:
+        patch(cab, "lamp_cell", rrect(u0, v0, u1, v1, 0.02), "front", BOWL, off=0.005, bulge=0.004, mirror=True)
+        cr = min(u1 - u0, v1 - v0) * 0.28
+        circ = [((u0 + u1) / 2 + cr * math.cos(a), (v0 + v1) / 2 + cr * math.sin(a)) for a in [2 * math.pi * k / 24 for k in range(24)]]
         patch(cab, "lamp_bulb", circ, "front", mat_plain("bulb_glass", (0.02, 0.022, 0.025), 0.03, coat=1.0), off=0.008, bulge=0.006, mirror=True)
-    patch(cab, "turn_amber", rrect(0.845, 0.86, 0.94, 1.15, 0.02), "front", AMB, off=0.006, mirror=True)
+    if F["amber"]: patch(cab, "turn_amber", rrect(*F["amber"]), "front", AMB, off=0.006, mirror=True)
     patch(cab, "headlamp_lens", hl, "front", LENS, off=0.012, bulge=0.008, mirror=True)
     # chrome bumpers as their own parts
-    fb = box("front_bumper", (front_x - 0.03, 0, 0.60), (0.32, S["W"] - 0.05, 0.30), CHR, bevel=0.07, sub=2)
+    fb = box("front_bumper", (front_x - 0.03, 0, F["bumper_z"]), (0.32, S["W"] - 0.05, F["bumper_h"]), CHR if F.get("bumper", "chrome") == "chrome" else TEX, bevel=0.07, sub=2)
     box("air_dam", (front_x - 0.10, 0, 0.43), (0.26, S["W"] - 0.34, 0.09), TEX, bevel=0.02, sub=1)
     for sgn in (1, -1):
         bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.055, depth=0.03, location=(front_x + 0.13, sgn * 0.74, 0.57), rotation=(0, math.pi / 2, 0))
@@ -588,23 +754,24 @@ def pickup_details(cab, bed, S, front_x):
     for sgn in (1, -1):
         box("running_board", (front_x - 2.55, sgn * (W2 - 0.03), 0.45), (2.3, 0.20, 0.055), TEX, bevel=0.015, sub=1)
     # shut lines: hood, doors, tailgate
-    line_patch(cab, "hood_line", [(-0.85, 1.255), (0.0, 1.262), (0.85, 1.255)], "front", GAP)
+    line_patch(cab, "hood_line", [(-0.85, F["hood_z"] - 0.003), (0.0, F["hood_z"] + 0.004), (0.85, F["hood_z"] - 0.003)], "front", GAP)
     hood = [(sx(0.20), W2 - 0.09)] + [(sx(d), W2 - 0.07) for d in (0.6, 1.0, 1.3, S["cowl"] - 0.04)]
     line_patch(cab, "hood_side_line", hood, "top", GAP, w=0.0035, mirror=True)
     for d0, d1 in ((1.76, 2.78), (2.80, 3.68)):
         doors = [(sx(d0), interp(S["belt"], d0) + 0.01), (sx(d0) - 0.01, 0.9), (sx(d0) + 0.02, 0.58), (sx(d1) - 0.02, 0.57), (sx(d1), 0.9), (sx(d1) + 0.01, interp(S["belt"], d1) + 0.01)]
         line_patch(cab, "door_line", doors, "side", GAP, mirror=True)
     for d in (2.62, 3.52):
-        patch(cab, "handle", rrect(sx(d) - 0.09, 1.17, sx(d) + 0.09, 1.21, 0.015), "side", CHR, off=0.009, bulge=0.006, mirror=True)
-    line_patch(bed, "tailgate_line", [(-0.78, 0.66), (-0.785, 1.31), (0.785, 1.31), (0.78, 0.66), (-0.78, 0.66)], "rear", GAP)
-    patch(bed, "tailgate_handle", rrect(-0.13, 1.17, 0.13, 1.235, 0.015), "rear", CHR, off=0.008, bulge=0.005)
+        patch(cab, "handle", rrect(sx(d) - 0.09, F["door_handle_z"] - 0.02, sx(d) + 0.09, F["door_handle_z"] + 0.02, 0.015), "side", CHR, off=0.009, bulge=0.006, mirror=True)
+    tw, tz0, tz1 = F["tailgate"]
+    line_patch(bed, "tailgate_line", [(-tw, tz0), (-tw - 0.005, tz1), (tw + 0.005, tz1), (tw, tz0), (-tw, tz0)], "rear", GAP)
+    patch(bed, "tailgate_handle", rrect(-0.13, F["handle_z"] - 0.03, 0.13, F["handle_z"] + 0.035, 0.015), "rear", CHR, off=0.008, bulge=0.005)
     fc = (sx(4.25), 1.05)
     line_patch(bed, "fuel_door", [(fc[0] + 0.085 * math.cos(a), fc[1] + 0.085 * math.sin(a)) for a in [2 * math.pi * k / 24 for k in range(25)]], "side", GAP, w=0.003)
     # vertical tail lamps on the bed corners, wrapping onto the sides
-    tl = rrect(0.80, 0.80, 0.985, 1.30, 0.025)
+    tl = rrect(*F["tail"])
     patch(bed, "tail_bowl", tl, "rear", BOWL, off=0.002, mirror=True)
     patch(bed, "tail_red", tl, "rear", RED, off=0.008, bulge=0.004, mirror=True)
-    patch(bed, "tail_white", rrect(0.83, 0.96, 0.95, 1.05, 0.012), "rear", LENS, off=0.0095, mirror=True)
+    if F["tail_white"]: patch(bed, "tail_white", rrect(*F["tail_white"]), "rear", LENS, off=0.0095, mirror=True)
     # third brake light on the cab roof edge
     patch(cab, "chmsl", rrect(-0.22, 1.835, 0.22, 1.865, 0.01), "rear", RED, off=0.006)
     cowl_wipers(cab, S, front_x, TEX, BLK)
@@ -953,7 +1120,13 @@ def build(model, opts):
     trim_tube("glass_seal", trims, RUB)
     place_wheels(S, xf, xr)
     if pickup: pickup_details(body, bed, S, front_x)
+    elif S.get("type") == "jeep": jeep_details(body, S, front_x)
     else: front_rear(body, S, front_x)
+    if S.get("hardtop"):        # a black textured hardtop: every roof face above the side glass
+        ht = mat_plain("hardtop", (0.02, 0.02, 0.022), 0.6)
+        body.data.materials.append(ht); hi = len(body.data.materials) - 1
+        for f in body.data.polygons:
+            if f.center.z > S["dlo"][2][1] + 0.02: f.material_index = hi
     paint = body.data.materials[0]; paint.use_nodes = True
     hexc = opts.get("paint", "#5b6470").lstrip("#"); rgb = tuple((int(hexc[k:k + 2], 16) / 255.0) ** 2.2 for k in (0, 2, 4))
     car_paint(paint, rgb, int(opts.get("year", 2010)))
