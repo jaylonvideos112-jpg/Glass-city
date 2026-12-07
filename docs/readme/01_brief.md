@@ -505,7 +505,7 @@ The owner moved to a new Claude account. Everything below is the state at handof
 
 **Next steps, in order:**
 0. **Map (owner, 2026-12-01: "Get back to the map")**: photoreal bridges (Skyway and Axton Wayne done; then MLK / Cherry St, Craig, the rest), then the Weiler Homes pilot leftovers, then the Godot conversion path.
-1. **Build the 200 cars** (PAUSED 2026-12-01 at #14, owner: "we're gonna need a lot better models for cars so let's not worry about that yet"; map first). About 18 Bully-style body families (`body` in `source_data/toledo_fleet.json`):
+1. **Build the 200 cars** (RESUMED 2026-12-06 with a new photoreal builder, `tools/blender/photocar.py`: `bpyenv/bin/python tools/blender/photocar.py -- MODEL OUT.glb preview=PNG paint=#rrggbb year=YYYY cam=x,y,z`; first model halden_fairway, awaiting the owner's look; earlier PAUSED 2026-12-01 at #14, owner: "we're gonna need a lot better models for cars so let's not worry about that yet"; map first). About 18 Bully-style body families (`body` in `source_data/toledo_fleet.json`):
    - each of the 200 gets its own proportions, grille, lights and bumpers from `parody_make` / `parody_model`;
    - wear (fade, rust, dents, a mismatched door) comes from the model year (`year_weights`);
    - traffic and parked cars then spawn by `weight`;
