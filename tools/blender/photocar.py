@@ -82,6 +82,22 @@ SPECS = {
         dlo=[(1.78, 1.00), (2.10, 1.31), (2.40, 1.395), (3.25, 1.375), (3.62, 1.17), (3.72, 1.03)],   # side glass outline (s, z), top run
         b_pillar=2.78, c_pillar_w=0.10,
     ),
+    # Corvane Stockman 1500: 2007-13 full-size crew-cab pickup style, short bed (fleet rank 1). 5.84 x 2.03 x 1.88 m,
+    # wheelbase 3.65 m, 265/70R17 (tyre 0.79 m). Tall flat nose, upright two-tier chrome grille with a body-height bar,
+    # stacked square lamps, crew cab with a near-vertical back, separate bed with vertical tail lamps on the corners.
+    "corvane_stockman": dict(
+        type="pickup", L=5.84, W=2.03, front_oh=0.93, wb=3.65, tyre_r=0.392, rim_r=0.216, tyre_w=0.265, track_in=0.13,
+        cab_len=3.80, bed_gap=0.05,
+        top=[(0, 0.98), (0.03, 1.17), (0.10, 1.265), (0.5, 1.30), (1.1, 1.315), (1.50, 1.335), (1.72, 1.50), (2.0, 1.76), (2.25, 1.865),
+             (2.6, 1.885), (3.50, 1.88), (3.70, 1.865), (3.77, 1.80), (3.80, 1.45)],
+        belt=[(0, 0.97), (0.15, 1.24), (1.5, 1.30), (2.0, 1.33), (3.8, 1.345)],
+        bot=[(0, 0.44), (0.12, 0.42), (0.45, 0.50), (3.8, 0.52)],
+        plan_p=(9.0, 16.0), roof_w=0.82, cowl=1.50, deck=3.78, flare=0.028, crease_dz=0.16,
+        dlo=[(1.80, 1.37), (2.10, 1.74), (2.32, 1.81), (3.52, 1.81), (3.66, 1.76), (3.67, 1.37)], b_pillar=2.79,
+        bed=dict(top=[(0, 1.34), (1.99, 1.34)], belt=[(0, 1.30), (1.99, 1.30)], bot=[(0, 0.56), (1.99, 0.60)], plan_p=(16.0, 14.0), roof_w=0.9),
+        ws_half=0.80, mirror_s=1.95, mirror_scale=1.45, mirror_tall=1.5, floor=0.66, dash_z=1.22, dash_s=1.86, seat_f=2.55, seat_r=3.35, wheel_y=0.42,
+        plate_f=0.60, plate_r=0.52, details="pickup", plate="GLC 2290",
+    ),
 }
 
 
@@ -99,7 +115,7 @@ def body_surface(S, M=230, N=40):
         wr = w * S["roof_w"]
         zm = zb + 0.45 * (belt - zb)
         # fender flares: the lower body swells a little round each wheel (sculpted wheel arches)
-        sf, sr = S["front_oh"], S["front_oh"] + S["wb"]
+        sf, sr = S["front_oh"] - S.get("s0", 0.0), S["front_oh"] + S["wb"] - S.get("s0", 0.0)
         fl = 1 + S.get("flare", 0.02) * (math.exp(-((s - sf) / 0.55) ** 2) + math.exp(-((s - sr) / 0.55) ** 2))
         zc = belt - S.get("crease_dz", 0.11)            # a character line along the side, just above the door handles
         low = [(0.0, zb), (0.80 * w, zb), (0.965 * w * fl, zb + 0.045), (w * 0.992 * fl, zb + min(0.17, 0.33 * (belt - zb))), (w * fl, zm),
@@ -207,7 +223,7 @@ def inside(poly, x, y):
 
 def ws_bottom(S, y):
     """the windscreen's lower edge: a gentle curve, further back at the sides"""
-    return S["cowl"] + 0.10 + 0.08 * (y / 0.72) ** 2
+    return S["cowl"] + 0.10 + 0.08 * (y / S.get("ws_half", 0.72)) ** 2
 
 
 def glass_regions(body, S, front_x):
@@ -224,7 +240,7 @@ def glass_regions(body, S, front_x):
         if c.z < belt + 0.02: continue
         if abs(n.y) > 0.45 and inside(poly, s, c.z):
             R["pillar" if abs(s - bp) < 0.04 else "side"].append(f.index)
-        elif n.x > 0.22 and ws_bottom(S, c.y) < s < dlo_top[2][0] - 0.02 and abs(n.y) < 0.5 and 0.3 < n.z < 0.93 and abs(c.y) < 0.72:
+        elif n.x > 0.22 and ws_bottom(S, c.y) < s < dlo_top[2][0] - 0.02 and abs(n.y) < 0.5 and 0.3 < n.z < 0.93 and abs(c.y) < S.get("ws_half", 0.72):
             R["front"].append(f.index)
         elif n.x < -0.22 and dlo_top[-3][0] + 0.02 < s < S["deck"] - 0.03 and abs(n.y) < 0.55 and n.z < 0.93:
             R["rear"].append(f.index)
@@ -305,9 +321,10 @@ def mat_plain(name, rgb, rough, metal=0.0, coat=0.0):
 # ------------------------------------------------------------------ projected detail patches (lamps, grille, shut lines)
 _BVH = {}
 def bvh(body):
-    if "t" not in _BVH:
-        bm = bmesh.new(); bm.from_mesh(body.data); _BVH["t"] = BVHTree.FromBMesh(bm); bm.free()
-    return _BVH["t"]
+    if body.name not in _BVH:
+        bm = bmesh.new(); bm.from_mesh(body.data); _BVH[body.name] = BVHTree.FromBMesh(bm); bm.free()
+    _BVH["t"] = _BVH[body.name]
+    return _BVH[body.name]
 
 
 def rrect(u0, v0, u1, v1, r, n=6):
@@ -345,7 +362,9 @@ def patch(body, name, poly, view, mat, off=0.002, res=0.008, bulge=0.0, mirror=F
             elif view == "top": o, d = Vector((u, v * side, 4)), Vector((0, 0, -1))
             else: o, d = Vector((u, 3 * side, v)), Vector((0, -side, 0))
             hit, nrm, _, _ = T.ray_cast(o, d)
-            if hit is None: V.append(None); continue
+            # only the near surface counts: a ray that slips past an edge must not land on the far side
+            if hit is None or (view == "side" and hit.y * side < 0.1) or (view == "front" and hit.x < 0) or (view == "rear" and hit.x > 0):
+                V.append(None); continue
             b = bulge * max(0.0, 1 - ((u - cu) / max(ru, 1e-3)) ** 2) * max(0.0, 1 - ((v - cv) / max(rv, 1e-3)) ** 2)
             V.append(bm.verts.new(hit + nrm * (off + b)))
         for a, b_, c in tri:
@@ -363,7 +382,12 @@ def patch(body, name, poly, view, mat, off=0.002, res=0.008, bulge=0.0, mirror=F
 
 
 def line_patch(body, name, pts, view, mat, w=0.004, off=0.0015, mirror=False):
-    """a thin groove / shut line along a 2D polyline in a view"""
+    """a thin groove / shut line along a 2D polyline in a view (a closed outline is drawn as open pieces, so it is
+    never filled in)"""
+    if len(pts) > 3 and math.dist(pts[0], pts[-1]) < 1e-6:
+        n = len(pts) - 1; k = max(2, n // 4); out = []
+        for a in range(0, n, k): out += line_patch(body, name, pts[a:min(n, a + k) + 1], view, mat, w, off, mirror)
+        return out
     poly = []
     L = len(pts)
     left, right = [], []
@@ -379,6 +403,40 @@ def mat_lens(rgb=(0.95, 0.95, 0.95), tint=0.0):
     b.inputs["Base Color"].default_value = (*rgb, 1); b.inputs["Roughness"].default_value = 0.02
     b.inputs["Transmission Weight"].default_value = 1.0 - tint; b.inputs["IOR"].default_value = 1.49
     return m
+
+
+def cowl_wipers(body, S, front_x, TEX, BLK):
+    sx = lambda sd: front_x - sd
+    # cowl: black plastic grille strip along the base of the windscreen, two wiper arms parked on the glass
+    cs = S["cowl"]
+    T = bvh(body)
+    bmc = bmesh.new(); ring = []
+    for k in range(41):
+        yy = (-1 + 2 * k / 40) * (S.get("ws_half", 0.72) - 0.06)
+        for ds in (-0.13, -0.006):
+            o = Vector((sx(ws_bottom(S, yy) + ds), yy, 3.0)); hit, nrm, _, _ = T.ray_cast(o, Vector((0, 0, -1)))
+            ring.append(bmc.verts.new(hit + nrm * 0.004) if hit else None)
+    for k in range(40):
+        q = [ring[2 * k], ring[2 * k + 1], ring[2 * k + 3], ring[2 * k + 2]]
+        if all(q): bmc.faces.new(q)
+    mec = bpy.data.meshes.new("cowl"); bmc.to_mesh(mec); bmc.free(); oc = bpy.data.objects.new("cowl", mec); bpy.context.scene.collection.objects.link(oc); mec.materials.append(TEX)
+    gfront = bpy.data.objects.get("glass_front")
+    if gfront is not None:
+        bmg = bmesh.new(); bmg.from_mesh(gfront.data); TG = BVHTree.FromBMesh(bmg); bmg.free()
+    else:
+        TG = T
+    T_body = T; T = TG
+    kw_ = S.get("ws_half", 0.72) / 0.72
+    for yy0, yy1 in ((-0.62 * kw_, 0.02), (0.02, 0.66 * kw_)):     # wiper arms resting along the bottom of the glass
+        pts = []
+        for k in range(12):
+            yy = lerp(yy0, yy1, k / 11); hit, nrm, _, _ = T.ray_cast(Vector((sx(ws_bottom(S, yy) + 0.05 + 0.10 * k / 11), yy, 3.0)), Vector((0, 0, -1)))
+            if hit: pts.append(hit + nrm * 0.008)
+        if len(pts) > 2:
+            cu = bpy.data.curves.new("wiper", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = 0.005; sp = cu.splines.new("POLY"); sp.points.add(len(pts) - 1)
+            for i2, p2 in enumerate(pts): sp.points[i2].co = (p2.x, p2.y, p2.z, 1)
+            wo = bpy.data.objects.new("wiper", cu); bpy.context.scene.collection.objects.link(wo); cu.materials.append(BLK)
+    T = T_body
 
 
 def front_rear(body, S, front_x):
@@ -426,35 +484,7 @@ def front_rear(body, S, front_x):
     patch(body, "tail_white", rrect(0.58, 0.85, 0.70, 0.90, 0.012), "rear", LENS, off=0.0075, mirror=True)
     Lb = S["L"]
     patch(body, "tail_side", [(-Lb / 2 + 0.005, 0.83), (-Lb / 2 + 0.14, 0.86), (-Lb / 2 + 0.17, 0.95), (-Lb / 2 + 0.03, 0.985), (-Lb / 2, 0.97)], "side", RED, off=0.005, mirror=True)
-    # cowl: black plastic grille strip along the base of the windscreen, two wiper arms parked on the glass
-    cs = S["cowl"]
-    T = bvh(body)
-    bmc = bmesh.new(); ring = []
-    for k in range(41):
-        yy = -0.66 + 1.32 * k / 40
-        for ds in (-0.13, -0.006):
-            o = Vector((sx(ws_bottom(S, yy) + ds), yy, 3.0)); hit, nrm, _, _ = T.ray_cast(o, Vector((0, 0, -1)))
-            ring.append(bmc.verts.new(hit + nrm * 0.004) if hit else None)
-    for k in range(40):
-        q = [ring[2 * k], ring[2 * k + 1], ring[2 * k + 3], ring[2 * k + 2]]
-        if all(q): bmc.faces.new(q)
-    mec = bpy.data.meshes.new("cowl"); bmc.to_mesh(mec); bmc.free(); oc = bpy.data.objects.new("cowl", mec); bpy.context.scene.collection.objects.link(oc); mec.materials.append(TEX)
-    gfront = bpy.data.objects.get("glass_front")
-    if gfront is not None:
-        bmg = bmesh.new(); bmg.from_mesh(gfront.data); TG = BVHTree.FromBMesh(bmg); bmg.free()
-    else:
-        TG = T
-    T_body = T; T = TG
-    for yy0, yy1 in ((-0.62, 0.02), (0.02, 0.66)):     # wiper arms resting along the bottom of the glass
-        pts = []
-        for k in range(12):
-            yy = lerp(yy0, yy1, k / 11); hit, nrm, _, _ = T.ray_cast(Vector((sx(ws_bottom(S, yy) + 0.05 + 0.10 * k / 11), yy, 3.0)), Vector((0, 0, -1)))
-            if hit: pts.append(hit + nrm * 0.008)
-        if len(pts) > 2:
-            cu = bpy.data.curves.new("wiper", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = 0.005; sp = cu.splines.new("POLY"); sp.points.add(len(pts) - 1)
-            for i2, p2 in enumerate(pts): sp.points[i2].co = (p2.x, p2.y, p2.z, 1)
-            wo = bpy.data.objects.new("wiper", cu); bpy.context.scene.collection.objects.link(wo); cu.materials.append(BLK)
-    T = T_body
+    cowl_wipers(body, S, front_x, TEX, BLK)
     # rear: plate recess and black lower valance
     patch(body, "rear_valance", rrect(-0.78, 0.25, 0.78, 0.42, 0.05), "rear", TEX, off=0.003)
     for yc in (0.70,):     # amber-red reflectors in the bumper corners and a chrome exhaust tip
@@ -486,6 +516,69 @@ def front_rear(body, S, front_x):
     patch(body, "rocker", [(sx(1.85), 0.255), (sx(3.75), 0.255), (sx(3.75), 0.29), (sx(1.85), 0.29)], "side", TEX, off=0.003, mirror=True)
 
 
+def pickup_details(cab, bed, S, front_x):
+    """Corvane Stockman face and pickup hardware: chrome-framed two-tier grille with a full-width bar, stacked square
+    lamps, chrome bumpers (front and rear, with a step pad), running boards, tailgate with handle, vertical tail lamps"""
+    sx = lambda sd: front_x - sd; W2 = S["W"] / 2; L = S["L"]
+    BLK = mat_plain("trim_black", (0.012, 0.012, 0.013), 0.35); TEX = mat_plain("plastic_textured", (0.02, 0.02, 0.022), 0.75)
+    CHR = mat_plain("chrome_trim", (0.9, 0.9, 0.92), 0.05, metal=1.0); GAP = mat_plain("shut_line", (0.005, 0.005, 0.005), 0.9)
+    LENS = mat_lens(); RED = mat_lens((0.75, 0.015, 0.01), tint=0.35); AMB = mat_lens((0.9, 0.5, 0.05), tint=0.4)
+    BOWL = mat_plain("lamp_bowl", (0.8, 0.8, 0.82), 0.12, metal=1.0); HOUS = mat_plain("lamp_housing", (0.05, 0.05, 0.055), 0.35, metal=0.6)
+    HON = mat_plain("honeycomb", (0.015, 0.015, 0.016), 0.5)
+    nt = HON.node_tree; vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.feature = "DISTANCE_TO_EDGE"; vo.inputs["Scale"].default_value = 60
+    tcn = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tcn.outputs["Object"], vo.inputs["Vector"])
+    bpn = nt.nodes.new("ShaderNodeBump"); bpn.inputs["Strength"].default_value = 0.9; bpn.invert = True
+    nt.links.new(vo.outputs["Distance"], bpn.inputs["Height"]); nt.links.new(bpn.outputs["Normal"], nt.nodes["Principled BSDF"].inputs["Normal"])
+    # grille: chrome surround, honeycomb, a full-width bar across the middle with a plain badge plate (no real badge)
+    patch(cab, "grille_surround", rrect(-0.58, 0.74, 0.58, 1.19, 0.05), "front", CHR, off=0.005)
+    patch(cab, "grille_mesh", rrect(-0.535, 0.78, 0.535, 1.15, 0.03), "front", HON, off=0.010)
+    patch(cab, "grille_bar", rrect(-0.60, 0.925, 0.60, 1.005, 0.02), "front", CHR, off=0.016)
+    # an original Corvane badge: a small dark-chrome shield (no real maker's emblem)
+    shield = [(-0.055, 1.005), (0.055, 1.005), (0.06, 0.975), (0.0, 0.935), (-0.06, 0.975)]
+    patch(cab, "badge", shield, "front", mat_plain("badge", (0.22, 0.23, 0.25), 0.15, metal=1.0), off=0.026, bulge=0.003)
+    # stacked lamps in a chrome-lined housing, amber turn signal on the outside
+    hl = rrect(0.60, 0.83, 0.96, 1.18, 0.035)
+    patch(cab, "headlamp_housing", hl, "front", HOUS, off=0.003, mirror=True)
+    for z0, z1 in ((0.995, 1.15), (0.855, 0.98)):
+        patch(cab, "lamp_cell", rrect(0.63, z0, 0.82, z1, 0.02), "front", BOWL, off=0.005, bulge=0.004, mirror=True)
+        circ = [(0.725 + 0.042 * math.cos(a), (z0 + z1) / 2 + 0.042 * math.sin(a)) for a in [2 * math.pi * k / 24 for k in range(24)]]
+        patch(cab, "lamp_bulb", circ, "front", mat_plain("bulb_glass", (0.02, 0.022, 0.025), 0.03, coat=1.0), off=0.008, bulge=0.006, mirror=True)
+    patch(cab, "turn_amber", rrect(0.845, 0.86, 0.94, 1.15, 0.02), "front", AMB, off=0.006, mirror=True)
+    patch(cab, "headlamp_lens", hl, "front", LENS, off=0.012, bulge=0.008, mirror=True)
+    # chrome bumpers as their own parts
+    fb = box("front_bumper", (front_x - 0.03, 0, 0.60), (0.32, S["W"] - 0.05, 0.30), CHR, bevel=0.07, sub=2)
+    box("air_dam", (front_x - 0.10, 0, 0.43), (0.26, S["W"] - 0.34, 0.09), TEX, bevel=0.02, sub=1)
+    for sgn in (1, -1):
+        bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.055, depth=0.03, location=(front_x + 0.13, sgn * 0.74, 0.57), rotation=(0, math.pi / 2, 0))
+        fg = bpy.context.active_object; fg.name = "fog"; fg.data.materials.append(LENS)
+    rb = box("rear_bumper", (-L / 2 + 0.03, 0, 0.56), (0.30, S["W"] - 0.05, 0.27), CHR, bevel=0.07, sub=2)
+    box("step_pad", (-L / 2 - 0.005, 0, 0.705), (0.20, 0.70, 0.02), TEX, bevel=0.005, sub=0)
+    # running boards
+    for sgn in (1, -1):
+        box("running_board", (front_x - 2.55, sgn * (W2 - 0.03), 0.45), (2.3, 0.20, 0.055), TEX, bevel=0.015, sub=1)
+    # shut lines: hood, doors, tailgate
+    line_patch(cab, "hood_line", [(-0.85, 1.255), (0.0, 1.262), (0.85, 1.255)], "front", GAP)
+    hood = [(sx(0.20), W2 - 0.09)] + [(sx(d), W2 - 0.07) for d in (0.6, 1.0, 1.3, S["cowl"] - 0.04)]
+    line_patch(cab, "hood_side_line", hood, "top", GAP, w=0.0035, mirror=True)
+    for d0, d1 in ((1.76, 2.78), (2.80, 3.68)):
+        doors = [(sx(d0), interp(S["belt"], d0) + 0.01), (sx(d0) - 0.01, 0.9), (sx(d0) + 0.02, 0.58), (sx(d1) - 0.02, 0.57), (sx(d1), 0.9), (sx(d1) + 0.01, interp(S["belt"], d1) + 0.01)]
+        line_patch(cab, "door_line", doors, "side", GAP, mirror=True)
+    for d in (2.62, 3.52):
+        patch(cab, "handle", rrect(sx(d) - 0.09, 1.17, sx(d) + 0.09, 1.21, 0.015), "side", CHR, off=0.009, bulge=0.006, mirror=True)
+    line_patch(bed, "tailgate_line", [(-0.78, 0.66), (-0.785, 1.31), (0.785, 1.31), (0.78, 0.66), (-0.78, 0.66)], "rear", GAP)
+    patch(bed, "tailgate_handle", rrect(-0.13, 1.17, 0.13, 1.235, 0.015), "rear", CHR, off=0.008, bulge=0.005)
+    fc = (sx(4.25), 1.05)
+    line_patch(bed, "fuel_door", [(fc[0] + 0.085 * math.cos(a), fc[1] + 0.085 * math.sin(a)) for a in [2 * math.pi * k / 24 for k in range(25)]], "side", GAP, w=0.003)
+    # vertical tail lamps on the bed corners, wrapping onto the sides
+    tl = rrect(0.80, 0.80, 0.985, 1.30, 0.025)
+    patch(bed, "tail_bowl", tl, "rear", BOWL, off=0.002, mirror=True)
+    patch(bed, "tail_red", tl, "rear", RED, off=0.008, bulge=0.004, mirror=True)
+    patch(bed, "tail_white", rrect(0.83, 0.96, 0.95, 1.05, 0.012), "rear", LENS, off=0.0095, mirror=True)
+    # third brake light on the cab roof edge
+    patch(cab, "chmsl", rrect(-0.22, 1.835, 0.22, 1.865, 0.01), "rear", RED, off=0.006)
+    cowl_wipers(cab, S, front_x, TEX, BLK)
+
+
 # ------------------------------------------------------------------ mirrors, plates, interior
 def box(name, loc, size, mat, bevel=0.02, sub=2, rot=(0, 0, 0)):
     bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=rot); o = bpy.context.active_object; o.name = name
@@ -513,13 +606,14 @@ def plate_texture(path, text):
     im.save(path)
 
 
-def plates(S, front_x, M):
+def plates(S, front_x, M, front_obj=None, rear_obj=None):
     path = "/tmp/photocar_plate.png"; plate_texture(path, S.get("plate", "GLC 4417"))
     m = bpy.data.materials.new("plate"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
     t = nt.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(path); nt.links.new(t.outputs["Color"], b.inputs["Base Color"])
     b.inputs["Roughness"].default_value = 0.35; b.inputs["Metallic"].default_value = 0.3
-    T = _BVH["t"]; out = []
+    out = []
     for sgn, zc in ((1, S.get("plate_f", 0.40)), (-1, S.get("plate_r", 0.66))):
+        T = bvh(front_obj if sgn > 0 else rear_obj) if (front_obj and rear_obj) else _BVH["t"]
         hit, nrm, _, _ = T.ray_cast(Vector((5 * sgn, 0, zc)), Vector((-sgn, 0, 0)))
         if hit is None: continue
         bpy.ops.mesh.primitive_plane_add(size=1, location=hit + Vector((0.017 * sgn, 0, 0)), rotation=(math.pi / 2, 0, math.pi / 2 if sgn > 0 else -math.pi / 2))
@@ -533,25 +627,26 @@ def mirrors(S, front_x, M, paint):
     s0 = S.get("mirror_s", 1.86); x = front_x - s0; z = interp(S["belt"], s0) + 0.05
     for sgn in (1, -1):
         y = sgn * (S["W"] / 2 + 0.07)
-        box("mirror_cap", (x, y, z), (0.10, 0.17, 0.11), paint, bevel=0.035, sub=2)
+        k = S.get("mirror_scale", 1.0); y = sgn * (S["W"] / 2 + 0.07 * k)
+        box("mirror_cap", (x, y, z), (0.10 * k, 0.17 * k, 0.11 * k * S.get("mirror_tall", 1.0)), S.get("mirror_mat") or paint, bevel=0.035, sub=2)
         box("mirror_base", (x + 0.02, sgn * (S["W"] / 2 - 0.03), z - 0.03), (0.13, 0.09, 0.06), M["black"], bevel=0.01, sub=1)
-        g = box("mirror_glass", (x - 0.051, y, z), (0.004, 0.15, 0.09), M["mirror"], bevel=0.02, sub=1)
+        g = box("mirror_glass", (x - 0.051 * k, y, z), (0.004, 0.15 * k, 0.09 * k * S.get("mirror_tall", 1.0)), M["mirror"], bevel=0.02, sub=1)
 
 
 def interior(S, front_x, M):
     """seats, dash, wheel and console: what you see through the glass"""
     fx = front_x; T = M["fabric"]; P = M["dash"]
-    xs_f = fx - S.get("seat_f", 2.42); xs_r = fx - S.get("seat_r", 3.30); fl = 0.36
+    xs_f = fx - S.get("seat_f", 2.42); xs_r = fx - S.get("seat_r", 3.30); fl = S.get("floor", 0.36); dz = S.get("dash_z", 0.93)
     for yc in (0.36, -0.36):
         box("seat_cushion", (xs_f, yc, fl + 0.18), (0.50, 0.50, 0.13), T, bevel=0.04)
         box("seat_back", (xs_f - 0.24, yc, fl + 0.52), (0.13, 0.50, 0.62), T, bevel=0.05, rot=(0, math.radians(-14), 0))
         box("headrest", (xs_f - 0.32, yc, fl + 0.90), (0.09, 0.26, 0.17), T, bevel=0.04)
     box("rear_cushion", (xs_r, 0, fl + 0.17), (0.48, 1.30, 0.13), T, bevel=0.04)
     box("rear_back", (xs_r - 0.27, 0, fl + 0.50), (0.13, 1.30, 0.56), T, bevel=0.05, rot=(0, math.radians(-20), 0))
-    box("console", ((xs_f + fx - 1.8) / 2, 0, fl + 0.18), (0.7, 0.20, 0.20), P, bevel=0.03)
-    box("dash", (fx - 1.86, 0, 0.93), (0.42, S["W"] - 0.16, 0.20), P, bevel=0.05, rot=(0, math.radians(-8), 0))
+    box("console", ((xs_f + fx - S.get("dash_s", 1.86)) / 2, 0, fl + 0.18), (0.7, 0.20, 0.20), P, bevel=0.03)
+    box("dash", (fx - S.get("dash_s", 1.86), 0, dz), (0.42, S["W"] - 0.16, 0.20), P, bevel=0.05, rot=(0, math.radians(-8), 0))
     box("floor", ((xs_f + xs_r) / 2, 0, fl), (2.2, S["W"] - 0.2, 0.04), M["carpet"], bevel=0, sub=0)
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.19, minor_radius=0.016, location=(fx - 2.02, 0.37, 0.98), rotation=(0, math.radians(68), 0))
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.19, minor_radius=0.016, location=(fx - S.get("dash_s", 1.86) - 0.16, S.get("wheel_y", 0.37), dz + 0.05), rotation=(0, math.radians(68), 0))
     w = bpy.context.active_object; w.name = "steering_wheel"; w.data.materials.append(M["black"])
     for pp in w.data.polygons: pp.use_smooth = True
 
@@ -704,14 +799,42 @@ def preview(path, cam=(5.2, 4.0, 1.25), look=(0.2, 0, 0.6), lens=38, samples=64)
     SC.render.filepath = path; bpy.ops.render.render(write_still=True)
 
 
+def make_bed(S, front_x, paint, liner):
+    """pickup bed: its own loft behind the cab, hollowed by a boolean box; the inside becomes bed liner"""
+    s0 = S["cab_len"] + S["bed_gap"]; B = dict(S); B.update(S["bed"]); B["L"] = S["L"] - s0; B["s0"] = s0
+    bed = mesh_from_rows("bed", body_surface(B, M=120), front_x - s0)
+    bed.data.materials.append(paint); bed.data.materials.append(liner)
+    bedl = mat_plain("bed_liner", (0.03, 0.03, 0.032), 0.85); bed.data.materials.append(bedl)
+    x0, x1 = front_x - s0 - 0.06, front_x - S["L"] + 0.05; hw = S["W"] / 2 - 0.085
+    bpy.ops.mesh.primitive_cube_add(size=1, location=((x0 + x1) / 2, 0, 0.82 + 1.0)); c = bpy.context.active_object
+    c.scale = (x0 - x1, 2 * hw, 2.0)
+    bo = bed.modifiers.new("hollow", "BOOLEAN"); bo.operation = "DIFFERENCE"; bo.object = c; bo.solver = "EXACT"
+    apply_all(bed); bpy.data.objects.remove(c)
+    bm = bmesh.new(); bm.from_mesh(bed.data)
+    for f in bm.faces:
+        q = f.calc_center_median()
+        if x1 - 0.002 < q.x < x0 + 0.002 and abs(q.y) < hw + 0.002 and q.z > 0.80: f.material_index = 2
+    bm.to_mesh(bed.data); bm.free()
+    return bed
+
+
 def build(model, opts):
     S = SPECS[model]; front_x = S["L"] / 2
-    rows = body_surface(S)
+    pickup = S.get("type") == "pickup"
+    if pickup:
+        C = dict(S); C["L"] = S["cab_len"]
+        rows = body_surface(C)
+    else:
+        rows = body_surface(S)
     body = mesh_from_rows("body", rows, front_x)
     smooth(body)
     body.data.materials.append(bpy.data.materials.new("paint")); body.data.materials.append(bpy.data.materials.new("liner_black"))
     xf, xr = cut_arches(body, S, front_x)
     outward(body); smooth(body)
+    bed = None
+    if pickup:
+        bed = make_bed(S, front_x, body.data.materials[0], body.data.materials[1])
+        cut_arches(bed, S, front_x); outward(bed); smooth(bed)
     black = body.data.materials[1]; black.use_nodes = True
     black.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.012, 0.012, 0.012, 1); black.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.9
     for o in liners(S, xf, xr): o.data.materials.append(black)
@@ -729,14 +852,18 @@ def build(model, opts):
     bmesh.ops.delete(bm, geom=[bm.faces[i] for i in sorted(set(allidx))], context="FACES"); bm.to_mesh(body.data); bm.free()
     trim_tube("glass_seal", trims, RUB)
     place_wheels(S, xf, xr)
-    front_rear(body, S, front_x)
+    if pickup: pickup_details(body, bed, S, front_x)
+    else: front_rear(body, S, front_x)
     paint = body.data.materials[0]; paint.use_nodes = True
     hexc = opts.get("paint", "#5b6470").lstrip("#"); rgb = tuple((int(hexc[k:k + 2], 16) / 255.0) ** 2.2 for k in (0, 2, 4))
     car_paint(paint, rgb, int(opts.get("year", 2010)))
     M = {"black": mat_plain("trim_black2", (0.012, 0.012, 0.013), 0.4), "mirror": mat_plain("mirror", (0.9, 0.9, 0.9), 0.02, metal=1.0),
          "fabric": mat_plain("fabric", (0.045, 0.045, 0.05), 0.95), "dash": mat_plain("dash", (0.03, 0.03, 0.032), 0.6),
          "carpet": mat_plain("carpet", (0.03, 0.03, 0.03), 1.0)}
-    mirrors(S, front_x, M, paint); plates(S, front_x, M); interior(S, front_x, M)
+    mirrors(S, front_x, M, paint)
+    if pickup: plates(S, front_x, M, bpy.data.objects["front_bumper"], bpy.data.objects["rear_bumper"])
+    else: plates(S, front_x, M)
+    interior(S, front_x, M)
     return body
 
 
