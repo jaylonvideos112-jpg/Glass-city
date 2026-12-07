@@ -33,6 +33,7 @@ def slim_save(path):
             if par.library is None and lc.name in par.children: par.children.unlink(lc)
         bpy.data.collections.remove(c); nlink += 1
     bpy.data.orphans_purge(do_local_ids=True, do_linked_ids=False, do_recursive=True)
+    bpy.context.preferences.filepaths.save_version = 0   # no .blend1 backups (they doubled the work folder to 15 GB)
     bpy.ops.wm.save_as_mainfile(filepath=path, compress=True, copy=True)
     print("slim cell saved", path, "%.1f MB" % (os.path.getsize(path) / 1e6), "linked sources", nlink)
 

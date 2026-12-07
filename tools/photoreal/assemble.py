@@ -305,6 +305,7 @@ if not JW.is_empty and not RING_BUILT: mesh_from("join_water", JW.intersection(L
 if not JR.is_empty and not RING_BUILT: mesh_from("join_roads", JR.intersection(LAND), lambda x, y: ring_z(x, y) + 0.1 if not JW.contains(Point(x, y)) else max(ring_z(x, y) + 0.1, WATER_Z + 5.0), M.get("asphalt"), col, step=20)
 if JOIN_LINES and not RING_BUILT: mesh_from("join_lines", _uu(JOIN_LINES).intersection(LAND).difference(JW), lambda x, y: ring_z(x, y) + 0.13, M.get("paint_yellow"), col, step=20)
 SUR = os.path.join(OUTD, "surroundings.blend")
+bpy.context.preferences.filepaths.save_version = 0   # no .blend1 backups (they doubled the work folder to 15 GB)
 bpy.ops.wm.save_as_mainfile(filepath=SUR, compress=True)
 print("surroundings", round(os.path.getsize(SUR) / 1e6, 1), "MB")
 
