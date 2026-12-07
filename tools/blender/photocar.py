@@ -1148,7 +1148,7 @@ F["nasso_bandit_08"] = suv(98, "corvane_halcyon", 4.65, 1.80, 1.66, TS16, "chrom
 F["corvane_halcyon_18"] = suv(99, "corvane_halcyon", 4.65, 1.84, 1.66, TS17, "split", "slit", "wide", spokes=10, twin=True)
 # off-roaders with the round-lamp face
 F["overmark_minuteman"] = suv(55, "overmark_freedom", 4.41, 1.76, 1.66, TS16, spokes=5)
-F["overmark_ridgeback"] = suv(59, "overmark_freedom", 4.24, 1.76, 1.63, (0.35, 0.19, 0.225), spokes=6, lamp=(0.60, 0.92, 0.075))
+F["overmark_ridgeback"] = suv(59, "overmark_freedom", 4.24, 1.76, 1.63, (0.35, 0.19, 0.225), spokes=6, lamp=(0.55, 0.84, 0.072))
 F["overmark_trailhand_97"] = rescale("overmark_trailhand", 3.88, 1.74, 1.76, tyre_r=0.38, rim_r=0.19, tyre_w=0.235, plate=_plate(24), spokes=5,
                                      wb=2.37, doors=((1.35, 2.40),), handles=(2.25,), hinges=(1.37,), b_pillar=2.40, hardtop=False, soft_top=True)
 # minivans and full-size vans
