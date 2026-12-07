@@ -455,6 +455,7 @@ LiDAR heights and roofs, landmarks, Anthony Wayne Bridge and Skyway, ballparks, 
 ## v0.1: downtown prototype
 
 ## Polish pass 3
+- 2026-12-07: cars get variety. Each parked copy picks its paint from the real US colour mix (white, black, grey, silver, blue, red, beige, green...) and its own amount of dirt, from Object Info Random; parts in the body colour are joined into the body so a car is one colour. New `trim=B` option: pickups get steel wheels and a toolbox, SUVs and minivans roof rails with crossbars, sedans a spoiler, dark wheels and tint. `paint=#rrggbb` still fixes a colour for previews. Fleet capped at 100 models.
 - Player is visible in the driver's seat (legless seated body) through tinted see-through windows on drivable cars.
 - Bowling has a graphical aim meter (red / yellow / green sweet spot) instead of a text bar.
 - Inter is the project-wide UI font.

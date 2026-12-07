@@ -765,8 +765,9 @@ def front_rear(body, S, front_x):
         bu, bv, bw = F["badge"]
         patch(body, "badge", [(bu - bw, bv + bw * 0.45), (bu + bw, bv + bw * 0.45), (bu + bw * 1.1, bv), (bu, bv - bw * 0.6), (bu - bw * 1.1, bv)], "front",
               mat_plain("badge", (0.25, 0.26, 0.28), 0.12, metal=1.0), off=0.016, bulge=0.003)
-    # headlamps
-    hl = F["hl"]
+    # headlamps (an outline, or a rounded box (u0, v0, u1, v1, r))
+    asp = lambda q: rrect(*q) if not isinstance(q[0], (tuple, list)) else q
+    hl = asp(F["hl"]); F["tail"] = asp(F["tail"])
     HOUS = mat_plain("lamp_housing", (0.05, 0.05, 0.055), 0.35, metal=0.6)
     patch(body, "headlamp_housing", hl, "front", HOUS, off=0.002, mirror=True)
     PROJ = mat_plain("projector_lens", (0.02, 0.022, 0.025), 0.03); PROJ.node_tree.nodes["Principled BSDF"].inputs["Coat Weight"].default_value = 1.0
@@ -1108,8 +1109,15 @@ def interior(S, front_x, M):
     for pp in w.data.polygons: pp.use_smooth = True
 
 
-def car_paint(m, rgb, year=2010):
-    """metallic base with fine flake bumps, a glossy clear coat, and road grime that builds up low on the body"""
+PALETTE = [     # (share of the road, colour): the real US colour mix, most common first (linear RGB)
+    (0.25, (0.80, 0.80, 0.79)), (0.19, (0.012, 0.012, 0.013)), (0.15, (0.12, 0.125, 0.13)), (0.13, (0.45, 0.46, 0.47)),
+    (0.08, (0.02, 0.05, 0.16)), (0.01, (0.10, 0.16, 0.28)), (0.09, (0.32, 0.02, 0.02)), (0.02, (0.12, 0.01, 0.015)),
+    (0.035, (0.38, 0.32, 0.22)), (0.015, (0.10, 0.06, 0.035)), (0.02, (0.03, 0.08, 0.04)), (0.01, (0.35, 0.27, 0.10))]
+
+
+def car_paint(m, rgb, year=2010, random_paint=False):
+    """metallic base with fine flake bumps, a glossy clear coat, and road grime that builds up low on the body.
+    random_paint: every parked copy picks its colour from PALETTE and its own amount of dirt (Object Info Random)"""
     nt = m.node_tree; N, L = nt.nodes, nt.links; b = N["Principled BSDF"]
     for x in list(N):
         if x.type not in ("BSDF_PRINCIPLED", "OUTPUT_MATERIAL"): N.remove(x)
@@ -1128,6 +1136,21 @@ def car_paint(m, rgb, year=2010):
     nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 3; nz.inputs["Detail"].default_value = 8; L.new(tc.outputs["Object"], nz.inputs["Vector"])
     mul = N.new("ShaderNodeMath"); mul.operation = "MULTIPLY"; L.new(low.outputs["Result"], mul.inputs[0]); L.new(nz.outputs["Fac"], mul.inputs[1])
     mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.inputs["A"].default_value = (*rgb, 1); mx.inputs["B"].default_value = (0.18, 0.15, 0.11, 1)
+    if random_paint:
+        oi = N.new("ShaderNodeObjectInfo"); ramp = N.new("ShaderNodeValToRGB"); ramp.color_ramp.interpolation = "CONSTANT"
+        E = ramp.color_ramp.elements
+        # one stop per colour, at the running share of the road (each colour holds until the next stop)
+        acc = 0.0; stops = []
+        for share, col in PALETTE: stops.append((acc, col)); acc += share
+        for e in list(E)[1:]: E.remove(e)
+        E[0].position = 0.0; E[0].color = (*stops[0][1], 1)
+        for p0, col in stops[1:]: e = E.new(min(p0, 0.999)); e.color = (*col, 1)
+        L.new(oi.outputs["Random"], ramp.inputs["Fac"]); L.new(ramp.outputs["Color"], mx.inputs["A"])
+        # a second number from the same random for how dirty this copy is (clean to filthy)
+        r2 = N.new("ShaderNodeMath"); r2.operation = "MULTIPLY"; r2.inputs[1].default_value = 7.31; L.new(oi.outputs["Random"], r2.inputs[0])
+        fr = N.new("ShaderNodeMath"); fr.operation = "FRACT"; L.new(r2.outputs[0], fr.inputs[0])
+        dm = N.new("ShaderNodeMapRange"); dm.inputs["To Min"].default_value = 0.03; dm.inputs["To Max"].default_value = 0.12 + 0.5 * age
+        L.new(fr.outputs[0], dm.inputs["Value"]); L.new(dm.outputs["Result"], low.inputs["To Max"])
     L.new(mul.outputs["Value"], mx.inputs["Factor"]); L.new(mx.outputs["Result"], b.inputs["Base Color"])
     rg = N.new("ShaderNodeMapRange"); rg.inputs["To Min"].default_value = 0.30; rg.inputs["To Max"].default_value = 0.85
     L.new(mul.outputs["Value"], rg.inputs["Value"]); L.new(rg.outputs["Result"], b.inputs["Roughness"])
@@ -1224,7 +1247,10 @@ def wheel_mats(S=None):
     bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.9; bp.inputs["Distance"].default_value = 0.004; bp.invert = True
     L.new(mm.outputs[0], bp.inputs["Height"]); L.new(bp.outputs["Normal"], b.inputs["Normal"])
     M["tyre"] = t
-    M["rim"] = mat_plain("alloy", (0.86, 0.86, 0.87), 0.05, metal=1.0) if S.get("chrome_wheels") else mat_plain("alloy", (0.72, 0.73, 0.74), 0.16, metal=1.0)
+    rim = S.get("rim", "chrome" if S.get("chrome_wheels") else "alloy")
+    M["rim"] = {"chrome": lambda: mat_plain("alloy", (0.86, 0.86, 0.87), 0.05, metal=1.0),
+                "steel": lambda: mat_plain("steel_wheel", (0.16, 0.16, 0.17), 0.45, metal=0.6),
+                "dark": lambda: mat_plain("dark_alloy", (0.05, 0.05, 0.055), 0.25, metal=1.0)}.get(rim, lambda: mat_plain("alloy", (0.72, 0.73, 0.74), 0.16, metal=1.0))()
     M["chrome"] = mat_plain("chrome", (0.9, 0.9, 0.9), 0.06, metal=1.0)
     M["disc"] = mat_plain("brake_disc", (0.22, 0.21, 0.2), 0.55, metal=1.0)
     M["caliper"] = mat_plain("caliper", (0.08, 0.08, 0.085), 0.5, metal=0.3)
@@ -1286,8 +1312,51 @@ def make_bed(S, front_x, paint, liner):
     return bed
 
 
+def trim_b(S):
+    """the second trim of a model: other wheels and an accessory that fits its kind"""
+    if S.get("type") == "pickup": t = dict(acc=["toolbox"], rim="steel", chrome_wheels=False, spokes=8, twin=False)
+    elif S.get("type") == "jeep": t = dict(acc=["roof_rack"], rim="dark")
+    elif S.get("face", {}).get("hatch"): t = dict(acc=["roof_rails"], rim="dark", spokes=10, twin=False)
+    else: t = dict(acc=["spoiler"], rim="dark", spokes=10, twin=False, tint=True)
+    t.update(S.get("trim_b", {})); return t
+
+
+def accessories(S, front_x, paint):
+    """toolbox across a pickup bed, roof rails (and crossbars), a decklid spoiler"""
+    acc = S.get("acc", []); L = S["L"]; W2 = S["W"] / 2
+    if "toolbox" in acc:
+        dp = mat_plain("diamond_plate", (0.62, 0.62, 0.63), 0.28, metal=1.0)
+        nt = dp.node_tree; vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 120
+        tc = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tc.outputs["Object"], vo.inputs["Vector"])
+        bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.6; nt.links.new(vo.outputs["Distance"], bp.inputs["Height"])
+        nt.links.new(bp.outputs["Normal"], nt.nodes["Principled BSDF"].inputs["Normal"])
+        rail = interp(S["bed"]["top"], 0.1)
+        box("toolbox", (front_x - S["cab_len"] - S["bed_gap"] - 0.27, 0, rail + 0.11), (0.48, S["W"] - 0.06, 0.30), dp, bevel=0.01, sub=0)
+    if "roof_rails" in acc or "roof_rack" in acc:
+        d = S["dlo"]; s0, s1 = d[2][0] + 0.10, d[3][0] - 0.05; zt = max(z for _, z in S["top"])
+        yr = W2 * S.get("roof_w", 0.8) - 0.06; BLK = mat_plain("rail_black", (0.02, 0.02, 0.022), 0.4, metal=0.3)
+        for sgn in (1, -1):
+            box("roof_rail", (front_x - (s0 + s1) / 2, sgn * yr, zt + 0.045), (s1 - s0, 0.035, 0.035), BLK, bevel=0.01, sub=1)
+        if "roof_rack" in acc or True:
+            for f in (0.3, 0.75):
+                box("crossbar", (front_x - lerp(s0, s1, f), 0, zt + 0.075), (0.04, 2 * yr + 0.06, 0.025), BLK, bevel=0.008, sub=1)
+    if "spoiler" in acc:
+        zt = interp(S["top"], L - 0.12)
+        box("spoiler", (-L / 2 + 0.10, 0, zt + 0.02), (0.10, S["W"] * 0.62, 0.03), paint, bevel=0.012, sub=2)
+
+
+def join_painted(body):
+    """every part in the body colour joins the body, so a parked copy gets one colour (Object Info Random)"""
+    pm = body.data.materials[0]
+    parts = [o for o in bpy.context.scene.objects if o is not body and o.type == "MESH" and any(m == pm for m in o.data.materials)]
+    if parts:
+        with bpy.context.temp_override(active_object=body, selected_editable_objects=[body] + parts, object=body, selected_objects=[body] + parts):
+            bpy.ops.object.join()
+
+
 def build(model, opts):
-    S = SPECS[model]; front_x = S["L"] / 2
+    S = dict(SPECS[model]); front_x = S["L"] / 2
+    if opts.get("trim", "A") == "B": S.update(trim_b(S))
     pickup = S.get("type") == "pickup"
     if pickup:
         C = dict(S); C["L"] = S["cab_len"]
@@ -1329,8 +1398,11 @@ def build(model, opts):
         for f in body.data.polygons:
             if f.center.z > S["belt_z"] + 0.04 and front_x - f.center.x > S["cowl"] + 0.22 and f.material_index == 0: f.material_index = hi
     paint = body.data.materials[0]; paint.use_nodes = True
-    hexc = opts.get("paint", "#5b6470").lstrip("#"); rgb = tuple((int(hexc[k:k + 2], 16) / 255.0) ** 2.2 for k in (0, 2, 4))
-    car_paint(paint, rgb, int(opts.get("year", 2010)))
+    hexc = (opts.get("paint") if opts.get("paint", "random") != "random" else "#5b6470").lstrip("#"); rgb = tuple((int(hexc[k:k + 2], 16) / 255.0) ** 2.2 for k in (0, 2, 4))
+    car_paint(paint, rgb, int(opts.get("year", 2010)), random_paint=opts.get("paint", "random") == "random")
+    if S.get("tint"):
+        g = bpy.data.materials.get("car_glass")
+        if g: g.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0.55
     M = {"black": mat_plain("trim_black2", (0.012, 0.012, 0.013), 0.4), "mirror": mat_plain("mirror", (0.9, 0.9, 0.9), 0.02, metal=1.0),
          "fabric": mat_plain("fabric", (0.045, 0.045, 0.05), 0.95), "dash": mat_plain("dash", (0.03, 0.03, 0.032), 0.6),
          "carpet": mat_plain("carpet", (0.03, 0.03, 0.03), 1.0)}
@@ -1340,6 +1412,8 @@ def build(model, opts):
     interior(S, front_x, M)
     belt_trim(body, S, front_x)
     underbody(S, front_x, pickup)
+    accessories(S, front_x, paint)
+    join_painted(body)
     return body
 
 
