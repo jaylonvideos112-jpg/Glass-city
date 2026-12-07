@@ -109,7 +109,7 @@ SPECS = {
         bot=[(0, 0.30), (0.12, 0.22), (0.55, 0.175), (4.55, 0.175), (4.95, 0.26), (5.09, 0.36)],
         plan_p=(5.5, 8.5), roof_w=0.745, cowl=1.62, deck=4.10, flare=0.014, crease_dz=0.10,
         dlo=[(1.88, 1.00), (2.20, 1.33), (2.50, 1.425), (3.38, 1.41), (3.80, 1.20), (3.92, 1.04)], b_pillar=2.92,
-        mirror_s=1.97, seat_f=2.55, seat_r=3.45, dash_s=1.98, plate="GLC 6031", spokes=7, twin=False,
+        mirror_s=1.97, seat_f=2.55, seat_r=3.45, dash_s=1.98, plate="GLC 6031", spokes=7, twin=False, wrap=1.2,
         face=dict(
             grille=(-0.46, 0.60, 0.46, 0.76, 0.05), grille_frame_mat="chrome", grille_mesh=(-0.43, 0.62, 0.43, 0.74, 0.03), bars=(0.655, 0.705), bar_half=0.42,
             split_bar=(-0.50, 0.53, 0.50, 0.595, 0.03), badge=(0.0, 0.565, 0.055),
@@ -635,6 +635,9 @@ def rrect(u0, v0, u1, v1, r, n=6):
     return pts
 
 
+WRAP = [0.75]     # how far (m) a front / rear outline may wrap round the corner; set per car in build()
+
+
 def patch(body, name, poly, view, mat, off=0.002, res=0.008, bulge=0.0, mirror=False):
     """a 2D outline in a view ('front': (y, z) seen from +x; 'rear': (y, z) from -x; 'side': (x, z) from +y) laid onto
     the body surface. The outline itself (resampled) plus a grid of points inside it are triangulated (Delaunay), so
@@ -660,7 +663,7 @@ def patch(body, name, poly, view, mat, off=0.002, res=0.008, bulge=0.0, mirror=F
             for (u, v) in pts:
                 h = T.ray_cast(Vector((5 if view == "front" else -5, u * side, v)), Vector((-1 if view == "front" else 1, 0, 0)))[0]
                 if h is not None: xs.append(h.x)
-            xlim = (max(xs) - 0.75) if view == "front" and xs else (min(xs) + 0.75) if xs else None
+            xlim = (max(xs) - WRAP[0]) if view == "front" and xs else (min(xs) + WRAP[0]) if xs else None
         for (u, v) in pts:
             if view == "front": o, d = Vector((5, u * side, v)), Vector((-1, 0, 0))
             elif view == "rear": o, d = Vector((-5, u * side, v)), Vector((1, 0, 0))
@@ -1056,6 +1059,7 @@ def _plate(rank): return "GLC %04d" % ((rank * 7919) % 9000 + 1000)
 def sedan(rank, base, L, W, H, tyre, g="wide3", h="swept", t="std", spokes=5, twin=False, **kw):
     dz, ku = {"halden_fairway": (0.0, 1.0), "corvane_dutchess": (0.035, 1.05), "kreisler_400": (0.0, 1.0)}.get(base, (0.0, 1.0))
     kits = [_shift(SG[g], dz, ku), _shift(SH[h], dz, ku), _shift(ST[t], dz, ku)] if base != "kreisler_400" else []
+    if base == "corvane_dutchess": kw.setdefault("wrap", 1.2)      # its lamps sweep far back along the fenders
     return rescale(base, L, W, H, kit=kits, tyre_r=tyre[0], rim_r=tyre[1], tyre_w=tyre[2], plate=_plate(rank), spokes=spokes, twin=twin, **kw)
 
 
@@ -1633,7 +1637,7 @@ def join_painted(body):
 
 
 def build(model, opts):
-    S = dict(SPECS[model]); front_x = S["L"] / 2
+    S = dict(SPECS[model]); front_x = S["L"] / 2; WRAP[0] = S.get("wrap", 0.75)
     if opts.get("trim", "A") == "B": S.update(trim_b(S))
     pickup = S.get("type") == "pickup"
     if pickup:
