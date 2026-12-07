@@ -71,8 +71,8 @@ SPECS = {
     # Halden Fairway: 2006-12 mid-size front-drive sedan style (fleet rank 9). 4.83 x 1.83 x 1.45 m, wheelbase 2.73 m,
     # 225/50R17 (tyre 0.67 m). Wedgy three-box: long hood, fast windscreen, short high deck.
     "halden_fairway": dict(
-        L=4.83, W=1.83, front_oh=0.98, wb=2.73, tyre_r=0.335, rim_r=0.216, tyre_w=0.225, track_in=0.13,
-        top=[(0, 0.60), (0.04, 0.70), (0.18, 0.78), (0.6, 0.85), (1.15, 0.92), (1.50, 0.975), (1.75, 1.10), (2.05, 1.32),
+        L=4.83, W=1.83, front_oh=0.96, wb=2.73, tyre_r=0.338, rim_r=0.229, tyre_w=0.225, track_in=0.13,
+        top=[(0, 0.57), (0.035, 0.67), (0.16, 0.76), (0.6, 0.84), (1.15, 0.92), (1.50, 0.975), (1.75, 1.10), (2.05, 1.32),
              (2.35, 1.435), (2.75, 1.45), (3.15, 1.43), (3.55, 1.30), (3.92, 1.10), (4.05, 1.075), (4.55, 1.07), (4.76, 1.06), (4.805, 1.035), (4.825, 0.98), (4.83, 0.93)],
         belt=[(0, 0.58), (0.3, 0.76), (1.5, 0.94), (2.4, 0.985), (3.9, 1.04), (4.6, 1.035), (4.83, 0.92)],
         bot=[(0, 0.28), (0.12, 0.20), (0.5, 0.165), (4.35, 0.165), (4.7, 0.25), (4.83, 0.34)],
@@ -97,8 +97,13 @@ def body_surface(S, M=230, N=40):
         belt = min(interp(S["belt"], s), top - 0.035)
         u = top - belt; g = sstep(0.03, 0.16, u)                # 0 on hood / deck, 1 along the greenhouse
         wr = w * S["roof_w"]
-        zm = zb + 0.55 * (belt - zb)
-        low = [(0.0, zb), (0.80 * w, zb), (0.965 * w, zb + 0.045), (w * 0.995, zb + min(0.17, 0.33 * (belt - zb))), (w * 1.0, zm), (0.993 * w, belt - 0.07), (0.968 * w, belt)]
+        zm = zb + 0.45 * (belt - zb)
+        # fender flares: the lower body swells a little round each wheel (sculpted wheel arches)
+        sf, sr = S["front_oh"], S["front_oh"] + S["wb"]
+        fl = 1 + S.get("flare", 0.02) * (math.exp(-((s - sf) / 0.55) ** 2) + math.exp(-((s - sr) / 0.55) ** 2))
+        zc = belt - S.get("crease_dz", 0.11)            # a character line along the side, just above the door handles
+        low = [(0.0, zb), (0.80 * w, zb), (0.965 * w * fl, zb + 0.045), (w * 0.992 * fl, zb + min(0.17, 0.33 * (belt - zb))), (w * fl, zm),
+               (w * 1.002 * min(fl, 1.004), zc - 0.025), (w * 0.993, zc + 0.022), (0.976 * w, belt - 0.025), (0.962 * w, belt)]
         hood = [(0.915 * w, lerp(belt, top, 0.45)), (0.62 * w, lerp(belt, top, 0.86)), (0.32 * w, lerp(belt, top, 0.97)), (0.12 * w, top - 0.002), (0.0, top)]
         gh = [(0.905 * w, belt + 0.03), (lerp(0.90 * w, wr, 0.55), belt + 0.55 * u), (wr, top - 0.045), (wr * 0.62, top - 0.008), (0.0, top)]
         up = [(lerp(a[0], b[0], g), lerp(a[1], b[1], g)) for a, b in zip(hood, gh)]
@@ -168,6 +173,7 @@ def liners(S, xf, xr):
 def cut_arches(body, S, front_x):
     """wheel openings: a boolean cylinder per axle, slightly bigger than the tyre and raised (real arch gap)"""
     xf = front_x - S["front_oh"]; xr = xf - S["wb"]; R = S["tyre_r"] + 0.055
+    real_half = max(abs(v.co.y) for v in body.data.vertices)        # flares make the body a touch wider than W
     cut = []
     for x in (xf, xr):
         bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=R, depth=S["W"] + 0.4, location=(x, 0, S["tyre_r"] + 0.03), rotation=(math.pi / 2, 0, 0))
@@ -175,7 +181,7 @@ def cut_arches(body, S, front_x):
         bo = body.modifiers.new("arch", "BOOLEAN"); bo.operation = "DIFFERENCE"; bo.object = c; bo.solver = "EXACT"
         apply_all(body); bpy.data.objects.remove(c)
     # the exact boolean adds the cutter's walls: drop anything outside the body sides, mark the arch walls as liner
-    bm = bmesh.new(); bm.from_mesh(body.data); half = S["W"] / 2
+    bm = bmesh.new(); bm.from_mesh(body.data); half = real_half
     def wall(f):          # a face of the cutter's cylinder: on the radius, facing the axle, normal across the car
         c = f.calc_center_median()
         for x in (xf, xr):
@@ -199,6 +205,11 @@ def inside(poly, x, y):
     return c
 
 
+def ws_bottom(S, y):
+    """the windscreen's lower edge: a gentle curve, further back at the sides"""
+    return S["cowl"] + 0.10 + 0.08 * (y / 0.72) ** 2
+
+
 def glass_regions(body, S, front_x):
     """classify body faces: side windows (inside the daylight opening, split by the B-pillar), windscreen, rear screen,
     blacked-out pillar. Returns {region: [face indices]}"""
@@ -213,7 +224,7 @@ def glass_regions(body, S, front_x):
         if c.z < belt + 0.02: continue
         if abs(n.y) > 0.45 and inside(poly, s, c.z):
             R["pillar" if abs(s - bp) < 0.04 else "side"].append(f.index)
-        elif n.x > 0.22 and S["cowl"] + 0.03 < s < dlo_top[2][0] - 0.02 and abs(n.y) < 0.55 and n.z < 0.93:
+        elif n.x > 0.22 and ws_bottom(S, c.y) < s < dlo_top[2][0] - 0.02 and abs(n.y) < 0.5 and 0.3 < n.z < 0.93 and abs(c.y) < 0.72:
             R["front"].append(f.index)
         elif n.x < -0.22 and dlo_top[-3][0] + 0.02 < s < S["deck"] - 0.03 and abs(n.y) < 0.55 and n.z < 0.93:
             R["rear"].append(f.index)
@@ -380,19 +391,30 @@ def front_rear(body, S, front_x):
     BOWL = mat_plain("lamp_bowl", (0.8, 0.8, 0.82), 0.12, metal=1.0)
     # grille: black frame, mesh inside, three chrome bars
     patch(body, "grille_frame", rrect(-0.40, 0.555, 0.40, 0.745, 0.05), "front", BLK, off=0.004)
-    patch(body, "grille_mesh", rrect(-0.37, 0.575, 0.37, 0.725, 0.035), "front", TEX, off=0.006)
-    for zc in (0.605, 0.65, 0.695):
-        patch(body, "grille_bar", rrect(-0.36, zc - 0.011, 0.36, zc + 0.011, 0.008), "front", CHR, off=0.011)
+    HON = mat_plain("honeycomb", (0.015, 0.015, 0.016), 0.5)
+    nt = HON.node_tree; vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.feature = "DISTANCE_TO_EDGE"; vo.inputs["Scale"].default_value = 90
+    tcn = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tcn.outputs["Object"], vo.inputs["Vector"])
+    bpn = nt.nodes.new("ShaderNodeBump"); bpn.inputs["Strength"].default_value = 0.9; bpn.invert = True
+    nt.links.new(vo.outputs["Distance"], bpn.inputs["Height"]); nt.links.new(bpn.outputs["Normal"], nt.nodes["Principled BSDF"].inputs["Normal"])
+    patch(body, "grille_mesh", rrect(-0.37, 0.575, 0.37, 0.725, 0.035), "front", HON, off=0.005)
+    for zc in (0.608, 0.65, 0.692):
+        patch(body, "grille_bar", rrect(-0.355, zc - 0.0075, 0.355, zc + 0.0075, 0.006), "front", CHR, off=0.012, bulge=0.003)
     # headlamps: swept outline, chrome bowl under a clear lens, two projector lenses
     hl = [(0.43, 0.60), (0.56, 0.595), (0.70, 0.62), (0.80, 0.67), (0.855, 0.74), (0.84, 0.79), (0.70, 0.775), (0.55, 0.755), (0.44, 0.735), (0.42, 0.68)]
-    patch(body, "headlamp_bowl", hl, "front", BOWL, off=0.003, mirror=True)
-    patch(body, "headlamp_lens", hl, "front", LENS, off=0.009, bulge=0.006, mirror=True)
-    for yc in (0.52, 0.66):
-        patch(body, "projector", [(yc + 0.034 * math.cos(a), 0.69 + 0.034 * math.sin(a)) for a in [2 * math.pi * k / 20 for k in range(20)]], "front", BLK, off=0.0055, mirror=True)
-    patch(body, "turn_amber", rrect(0.72, 0.66, 0.82, 0.70, 0.012), "front", AMB, off=0.0058, mirror=True)
+    HOUS = mat_plain("lamp_housing", (0.05, 0.05, 0.055), 0.35, metal=0.6)
+    patch(body, "headlamp_housing", hl, "front", HOUS, off=0.002, mirror=True)
+    circ = lambda yc, zc, r, n=28: [(yc + r * math.cos(a), zc + r * math.sin(a)) for a in [2 * math.pi * k / n for k in range(n)]]
+    PROJ = mat_plain("projector_lens", (0.02, 0.022, 0.025), 0.03); PROJ.node_tree.nodes["Principled BSDF"].inputs["Coat Weight"].default_value = 1.0
+    for yc in (0.52, 0.655):
+        patch(body, "reflector_ring", circ(yc, 0.69, 0.046), "front", BOWL, off=0.0035, bulge=0.002, mirror=True)
+        patch(body, "projector", circ(yc, 0.69, 0.029), "front", PROJ, off=0.006, bulge=0.006, mirror=True)
+    patch(body, "drl_strip", [(0.45, 0.735), (0.60, 0.752), (0.74, 0.765), (0.82, 0.772), (0.82, 0.760), (0.74, 0.752), (0.60, 0.74), (0.45, 0.724)], "front", BOWL, off=0.004, mirror=True)
+    patch(body, "turn_amber", rrect(0.735, 0.655, 0.815, 0.69, 0.012), "front", AMB, off=0.0045, mirror=True)
+    patch(body, "headlamp_lens", hl, "front", LENS, off=0.011, bulge=0.008, mirror=True)
     # lower intake with fogs
-    patch(body, "lower_intake", rrect(-0.55, 0.27, 0.55, 0.42, 0.05), "front", TEX, off=0.004)
+    patch(body, "lower_intake", rrect(-0.55, 0.27, 0.55, 0.42, 0.05), "front", HON, off=0.004)
     patch(body, "fog_bezel", [(0.66 + 0.065 * math.cos(a), 0.355 + 0.06 * math.sin(a)) for a in [2 * math.pi * k / 28 for k in range(28)]], "front", BLK, off=0.004, mirror=True)
+    patch(body, "fog_bowl", [(0.66 + 0.045 * math.cos(a), 0.355 + 0.045 * math.sin(a)) for a in [2 * math.pi * k / 28 for k in range(28)]], "front", BOWL, off=0.005, mirror=True)
     patch(body, "fog_lens", [(0.66 + 0.045 * math.cos(a), 0.355 + 0.045 * math.sin(a)) for a in [2 * math.pi * k / 28 for k in range(28)]], "front", LENS, off=0.007, bulge=0.004, mirror=True)
     # tail lamps: wrap from the back onto the rear quarter
     tl = [(0.46, 0.82), (0.84, 0.83), (0.895, 0.88), (0.89, 0.97), (0.80, 0.99), (0.50, 0.985), (0.45, 0.94)]
@@ -401,7 +423,6 @@ def front_rear(body, S, front_x):
     # bumper cover seams: across the tail below the lamps and round to the rear arch; across the nose under the lamps
     line_patch(body, "rear_bumper_line", [(-0.86, 0.80), (-0.4, 0.805), (0.0, 0.806), (0.4, 0.805), (0.86, 0.80)], "rear", GAP, w=0.0035)
     line_patch(body, "rear_bumper_side", [(-S["L"] / 2 + 0.01, 0.80), (-S["L"] / 2 + 0.30, 0.79), (-S["L"] / 2 + 0.55, 0.70)], "side", GAP, w=0.0035, mirror=True)
-    line_patch(body, "front_bumper_side", [(S["L"] / 2 - 0.02, 0.585), (S["L"] / 2 - 0.30, 0.60), (S["L"] / 2 - 0.62, 0.66)], "side", GAP, w=0.0035, mirror=True)
     patch(body, "tail_white", rrect(0.58, 0.85, 0.70, 0.90, 0.012), "rear", LENS, off=0.0075, mirror=True)
     Lb = S["L"]
     patch(body, "tail_side", [(-Lb / 2 + 0.005, 0.83), (-Lb / 2 + 0.14, 0.86), (-Lb / 2 + 0.17, 0.95), (-Lb / 2 + 0.03, 0.985), (-Lb / 2, 0.97)], "side", RED, off=0.005, mirror=True)
@@ -410,25 +431,38 @@ def front_rear(body, S, front_x):
     T = bvh(body)
     bmc = bmesh.new(); ring = []
     for k in range(41):
-        yy = -0.74 + 1.48 * k / 40
-        for ds in (0.03, 0.14):
-            o = Vector((sx(cs + ds), yy, 3.0)); hit, nrm, _, _ = T.ray_cast(o, Vector((0, 0, -1)))
+        yy = -0.66 + 1.32 * k / 40
+        for ds in (-0.13, -0.006):
+            o = Vector((sx(ws_bottom(S, yy) + ds), yy, 3.0)); hit, nrm, _, _ = T.ray_cast(o, Vector((0, 0, -1)))
             ring.append(bmc.verts.new(hit + nrm * 0.004) if hit else None)
     for k in range(40):
         q = [ring[2 * k], ring[2 * k + 1], ring[2 * k + 3], ring[2 * k + 2]]
         if all(q): bmc.faces.new(q)
     mec = bpy.data.meshes.new("cowl"); bmc.to_mesh(mec); bmc.free(); oc = bpy.data.objects.new("cowl", mec); bpy.context.scene.collection.objects.link(oc); mec.materials.append(TEX)
+    gfront = bpy.data.objects.get("glass_front")
+    if gfront is not None:
+        bmg = bmesh.new(); bmg.from_mesh(gfront.data); TG = BVHTree.FromBMesh(bmg); bmg.free()
+    else:
+        TG = T
+    T_body = T; T = TG
     for yy0, yy1 in ((-0.62, 0.02), (0.02, 0.66)):     # wiper arms resting along the bottom of the glass
         pts = []
         for k in range(12):
-            yy = lerp(yy0, yy1, k / 11); hit, nrm, _, _ = T.ray_cast(Vector((sx(cs + 0.17 + 0.10 * k / 11), yy, 3.0)), Vector((0, 0, -1)))
-            if hit: pts.append(hit + nrm * 0.015)
+            yy = lerp(yy0, yy1, k / 11); hit, nrm, _, _ = T.ray_cast(Vector((sx(ws_bottom(S, yy) + 0.05 + 0.10 * k / 11), yy, 3.0)), Vector((0, 0, -1)))
+            if hit: pts.append(hit + nrm * 0.008)
         if len(pts) > 2:
-            cu = bpy.data.curves.new("wiper", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = 0.007; sp = cu.splines.new("POLY"); sp.points.add(len(pts) - 1)
+            cu = bpy.data.curves.new("wiper", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = 0.005; sp = cu.splines.new("POLY"); sp.points.add(len(pts) - 1)
             for i2, p2 in enumerate(pts): sp.points[i2].co = (p2.x, p2.y, p2.z, 1)
             wo = bpy.data.objects.new("wiper", cu); bpy.context.scene.collection.objects.link(wo); cu.materials.append(BLK)
+    T = T_body
     # rear: plate recess and black lower valance
-    patch(body, "rear_valance", rrect(-0.70, 0.24, 0.70, 0.36, 0.04), "rear", TEX, off=0.003)
+    patch(body, "rear_valance", rrect(-0.78, 0.25, 0.78, 0.42, 0.05), "rear", TEX, off=0.003)
+    for yc in (0.70,):     # amber-red reflectors in the bumper corners and a chrome exhaust tip
+        patch(body, "reflector", rrect(yc - 0.06, 0.45, yc + 0.06, 0.475, 0.01), "rear", RED, off=0.004, mirror=True)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.038, depth=0.12, location=(-S["L"] / 2 + 0.03, -0.55, 0.27), rotation=(0, math.pi / 2, 0))
+    ex = bpy.context.active_object; ex.name = "exhaust"; ex.data.materials.append(CHR)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.03, depth=0.125, location=(-S["L"] / 2 + 0.03, -0.55, 0.27), rotation=(0, math.pi / 2, 0))
+    ei = bpy.context.active_object; ei.name = "exhaust_in"; ei.data.materials.append(BLK)
     # shut lines: hood, trunk, doors, fuel door
     sx = lambda sd: front_x - sd
     line_patch(body, "hood_line", [(-0.70, 0.79), (-0.35, 0.80), (0.0, 0.805), (0.35, 0.80), (0.70, 0.79)], "front", GAP)
@@ -438,7 +472,7 @@ def front_rear(body, S, front_x):
         line_patch(body, "door_line", doors, "side", GAP, mirror=True)
     # hood and trunk lid outlines seen from above (the lid edges run a hand's width in from the sides)
     W2 = S["W"] / 2
-    hood = [(sx(0.07), W2 - 0.20)] + [(sx(d), W2 - 0.085) for d in (0.35, 0.8, 1.2, S["cowl"] - 0.04)]
+    hood = [(sx(0.30), W2 - 0.10)] + [(sx(d), W2 - 0.085) for d in (0.6, 1.0, 1.3, S["cowl"] - 0.04)]
     line_patch(body, "hood_side_line", hood, "top", GAP, w=0.0035, mirror=True)
     deck0 = S["deck"] + 0.06
     lid = [(sx(deck0), W2 - 0.11), (sx(4.3), W2 - 0.10), (sx(4.62), W2 - 0.10), (sx(S["L"] - 0.012), W2 - 0.16)]
@@ -577,14 +611,18 @@ def wheel(S, M):
     # rim barrel and lip
     rim = lathe("rim_barrel", [(rr - 0.01, -h * 0.75), (rr, -h * 0.72), (rr, h * 0.70), (rr + 0.012, h * 0.74), (rr + 0.012, h * 0.80), (rr - 0.008, h * 0.82)], 96, M["rim"])
     # the face: a disc in polar cells, five spokes kept, windows between them cut away, then given depth
-    bm = bmesh.new(); NR, NA = 10, 160; r0 = 0.05; yf = h * 0.86
-    V = [[bm.verts.new((lerp(r0, rr - 0.004, i / (NR - 1)) * math.cos(2 * math.pi * k / NA), yf - 0.025 * (i / (NR - 1)) ** 2,
+    bm = bmesh.new(); NR, NA = 14, 240; r0 = 0.05; yf = h * 0.90
+    # concave face: the hub sits ~4 cm deeper than the rim edge
+    V = [[bm.verts.new((lerp(r0, rr - 0.004, i / (NR - 1)) * math.cos(2 * math.pi * k / NA), yf - 0.042 * (1 - i / (NR - 1)) ** 1.4,
                         lerp(r0, rr - 0.004, i / (NR - 1)) * math.sin(2 * math.pi * k / NA))) for k in range(NA)] for i in range(NR)]
     for i in range(NR - 1):
         for k in range(NA):
-            a = 2 * math.pi * (k + 0.5) / NA; rad = lerp(r0, rr, (i + 0.5) / (NR - 1))
-            ph = (a * 5 / (2 * math.pi)) % 1.0; half = 0.30 - 0.12 * (rad / rr)      # spokes taper outward (share of each fifth)
-            spoke = min(ph, 1 - ph) < half / 2 or rad < 0.085 or rad > rr - 0.02
+            a = 2 * math.pi * (k + 0.5) / NA; rad = lerp(r0, rr, (i + 0.5) / (NR - 1)); q = rad / rr
+            ph = (a * 5 / (2 * math.pi)) % 1.0
+            # five twin spokes: two arms per fifth that split as they reach the rim
+            split = 0.11 * max(0.0, (q - 0.30) / 0.70) ** 1.1; arm = 0.26 - 0.10 * q        # arms join near the hub, split toward the rim
+            d1, d2 = abs(ph - (0.5 - split)), abs(ph - (0.5 + split))
+            spoke = min(d1, d2) < arm / 2 or rad < 0.085 or rad > rr - 0.024
             if spoke: bm.faces.new((V[i][k], V[i][(k + 1) % NA], V[i + 1][(k + 1) % NA], V[i + 1][k]))
     # hub disc in the middle
     c = bm.verts.new((0, yf + 0.004, 0))
@@ -592,8 +630,8 @@ def wheel(S, M):
     loose = [v for v in bm.verts if not v.link_faces]; bmesh.ops.delete(bm, geom=loose, context="VERTS")
     me = bpy.data.meshes.new("rim_face"); bm.to_mesh(me); bm.free()
     face = bpy.data.objects.new("rim_face", me); bpy.context.scene.collection.objects.link(face); me.materials.append(M["rim"])
-    so = face.modifiers.new("thick", "SOLIDIFY"); so.thickness = 0.022; so.offset = -1
-    bv = face.modifiers.new("bev", "BEVEL"); bv.width = 0.003; bv.segments = 2; bv.limit_method = "ANGLE"
+    so = face.modifiers.new("thick", "SOLIDIFY"); so.thickness = 0.03; so.offset = -1
+    bv = face.modifiers.new("bev", "BEVEL"); bv.width = 0.004; bv.segments = 2; bv.limit_method = "ANGLE"
     apply_all(face)
     for p in face.data.polygons: p.use_smooth = True
     parts = [tyre, rim, face]
@@ -605,10 +643,10 @@ def wheel(S, M):
     bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.032, depth=0.012, location=(0, yf + 0.012, 0), rotation=(math.pi / 2, 0, 0))
     cap = bpy.context.active_object; cap.data.materials.append(M["rim"]); parts.append(cap)
     # brake disc and caliper behind the spokes
-    bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=rr - 0.035, depth=0.026, location=(0, -0.01, 0), rotation=(math.pi / 2, 0, 0))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=0.152, depth=0.028, location=(0, -0.03, 0), rotation=(math.pi / 2, 0, 0))
     dsc = bpy.context.active_object; dsc.data.materials.append(M["disc"]); parts.append(dsc)
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(-(rr - 0.06) * 0.7, 0.02, (rr - 0.06) * 0.7), rotation=(0, math.radians(45), 0))
-    cal = bpy.context.active_object; cal.scale = (0.05, 0.05, 0.11); cal.data.materials.append(M["caliper"]); parts.append(cal)
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(-0.105, -0.005, 0.105), rotation=(0, math.radians(45), 0))
+    cal = bpy.context.active_object; cal.scale = (0.045, 0.06, 0.10); cal.data.materials.append(M["caliper"]); parts.append(cal)
     with bpy.context.temp_override(active_object=tyre, selected_editable_objects=parts, object=tyre, selected_objects=parts):
         bpy.ops.object.join()
     tyre.name = "wheel"
@@ -623,9 +661,9 @@ def wheel_mats():
     L.new(tc.outputs["Object"], wv.inputs["Vector"]); bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.25; bp.inputs["Distance"].default_value = 0.002
     L.new(wv.outputs["Fac"], bp.inputs["Height"]); L.new(bp.outputs["Normal"], b.inputs["Normal"])
     M["tyre"] = t
-    M["rim"] = mat_plain("alloy", (0.62, 0.63, 0.64), 0.22, metal=1.0)
+    M["rim"] = mat_plain("alloy", (0.72, 0.73, 0.74), 0.16, metal=1.0)
     M["chrome"] = mat_plain("chrome", (0.9, 0.9, 0.9), 0.06, metal=1.0)
-    M["disc"] = mat_plain("brake_disc", (0.35, 0.33, 0.31), 0.45, metal=1.0)
+    M["disc"] = mat_plain("brake_disc", (0.22, 0.21, 0.2), 0.55, metal=1.0)
     M["caliper"] = mat_plain("caliper", (0.08, 0.08, 0.085), 0.5, metal=0.3)
     return M
 
@@ -708,6 +746,9 @@ if __name__ == "__main__":
     opts = dict(x.split("=", 1) for x in a[2:] if "=" in x)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     build(model, opts)
+    if out.endswith(".glb"):
+        bpy.ops.export_scene.gltf(filepath=out, export_format="GLB", use_selection=False, export_apply=True)
+        print("exported", out, round(os.path.getsize(out) / 1e6, 1), "MB")
     if opts.get("preview"):
         kw = {"samples": int(opts.get("samples", 48))}
         if opts.get("cam"): kw["cam"] = tuple(map(float, opts["cam"].split(",")))
