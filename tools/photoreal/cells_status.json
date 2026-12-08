@@ -2221,9 +2221,9 @@
 },
 "r09_c+09_clay": {
 "col": 9,
-"date": "2026-12-06",
+"date": "2026-12-08",
 "kept_m2": 97560,
-"mb": 15.5,
+"mb": 15.6,
 "offset": [
 -3600,
 0
@@ -2232,7 +2232,7 @@
 "piece": "Clay High campus",
 "rc": 0,
 "row": 9,
-"seconds": 60
+"seconds": 39
 },
 "r09_c+10_clay": {
 "col": 10,
