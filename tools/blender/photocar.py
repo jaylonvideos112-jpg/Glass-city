@@ -1082,7 +1082,8 @@ def sedan(rank, base, L, W, H, tyre, g="wide3", h="swept", t="std", spokes=5, tw
 
 
 def suv(rank, base, L, W, H, tyre, g="bar2", h="swept", t="std", spokes=5, twin=False, **kw):
-    kits = [UG[g], UH[h], UT[t]] if SPECS[base].get("details") != "jeep" else []
+    B = SPECS[base]; kw_, kh_ = B["W"] / 1.94, max(z for _, z in B["top"]) / 1.765     # kits are in Grand Ridgeback coordinates
+    kits = [_sface(k, 1.0, kw_, kh_) for k in (UG[g], UH[h], UT[t])] if B.get("details") != "jeep" else []
     return rescale(base, L, W, H, kit=kits, tyre_r=tyre[0], rim_r=tyre[1], tyre_w=tyre[2], plate=_plate(rank), spokes=spokes, twin=twin, **kw)
 
 
@@ -1240,6 +1241,11 @@ def reshape(base, rake=0.0, roof_drop=0.0, hood_dz=0.0, glass_dz=0.0, kick=0.0):
     v["top"] = fix([move(a, b) for a, b in v["top"]])
     v["belt"] = fix([(a, b + kick * sstep(0.55 * L, 0.90 * L, a) + hood_dz * sstep(0.0, 0.25, a) * (1 - sstep(cw - 0.10, cw + 0.25, a))) for a, b in B0])
     v["dlo"] = [move(a, b, glass=True) for a, b in v["dlo"]]
+    if hood_dz and v.get("face"):           # the face moves with the hood (lamps stay just under its edge)
+        F = dict(v["face"]); keys = [k for k in ("grille", "grille_mesh", "bars", "badge", "hl", "proj", "amber", "drl", "split_bar") if F.get(k)]
+        F.update(_shift({k: F[k] for k in keys}, dz=hood_dz * 0.9))
+        if F.get("hood_z"): F["hood_z"] += hood_dz * 0.9
+        v["face"] = F
     return v
 
 
