@@ -1,7 +1,8 @@
 """Add rivers and creeks to built map cells in place (no rebuild), the same way build_downtown.py now does on a build
 (rivers.py). Owner, 2026-12-08: map leftovers, "the smaller river crossings".
 
-usage: bpyenv/bin/python -I tools/photoreal/add_rivers.py -- WORK [CELL_TAG ...] [--worker N/M]
+usage: bpyenv/bin/python -I tools/photoreal/add_rivers.py -- WORK [CELL_TAG ...] [--worker N/M] [--relevel]
+(--relevel: only lift older creek water in cells already done, see relevel_water)
 
 For each cell (default: every main / town cell whose OSM data has a river, canal or stream; ring cells have none):
   * rivers.py works out the river ribbons and their water levels from the DEM (WORK/lidar/dem) and the cell's
@@ -25,10 +26,13 @@ WORK = argv[0]; worker = None
 if "--worker" in argv:
     i = argv.index("--worker"); worker = tuple(int(x) for x in argv[i + 1].split("/")); argv = argv[:i] + argv[i + 2:]
 HERE = os.path.dirname(os.path.abspath(__file__))
+RELEVEL = "--relevel" in argv; argv = [a for a in argv if a != "--relevel"]
 tags = argv[1:]
 if not tags:
     f = os.path.join(WORK, "river_cells.txt")
     tags = open(f).read().split(",") if os.path.exists(f) else []
+    f2 = os.path.join(WORK, "river_cells2.txt")
+    if os.path.exists(f2): tags += [t for t in open(f2).read().split(",") if t]
 if worker: tags = tags[worker[0]::worker[1]]
 
 DATUM = 176.0; WATER_Z = -1.6
@@ -69,11 +73,74 @@ def water_mat():
     m = bpy.data.materials.new("maumee"); m.diffuse_color = (0.2, 0.18, 0.1, 1); return m
 
 
+_BIG = None
+
+
+def banks_under_bridges(RIB):
+    """the DEM holds bridge decks, so the ground draped under a bridge stood at deck height and, with the river cut out,
+    hung in wedges under it: every ground vertex within 25 m of the water that has a deck right above it (within 6 m)
+    comes down to a bank sloping from the water's edge (river level + 0.3 m, rising 0.5 m per metre away)"""
+    from mathutils import Vector
+    sc = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get()
+    g = bpy.data.collections.get("ground"); near = prep(RIB.buffer(25.0)); n = 0
+    decks = [o for o in bpy.data.objects if o.type == "MESH" and (o.name.startswith(("overpass", "bridge", "deck")) or
+             any(c.name == "bridge" for c in o.users_collection))]
+    if not decks: return 0
+    hide = [o for o in sc.objects if o not in decks and not o.hide_viewport]       # trees, cars, wires...: only decks count
+    for o in hide: o.hide_viewport = True
+    dg.update()
+    for o in (list(g.objects) if g else []):
+        if o.type != "MESH" or o.name.startswith(("roads", "road_", "sidewalk", "curb", "water", "pool")): continue
+        ch = False
+        for v in o.data.vertices:
+            x, y, z = v.co
+            if not near.contains(Point(x, y)): continue
+            ok, loc, nor, i, ob, mx = sc.ray_cast(dg, Vector((x, y, z - 0.5)), Vector((0, 0, 1)), distance=6.5)
+            if not ok or not ob.name.startswith(tuple(d.name.split(".")[0] for d in decks)): continue
+            zt = RIVER_Z(x, y) + 0.3 + 0.5 * RIB.distance(Point(x, y))
+            if zt < z: v.co.z = zt; n += 1; ch = True
+        if ch: o.data.update()
+    for o in hide: o.hide_viewport = False
+    return n
+
+
+def relevel_water():
+    """lift the cell's older water (OSM creek polygons drawn at the lake's level) to its river's level wherever a river
+    station is within 60 m, except big water (20 ha+: the Maumee, the lake), as build_downtown does on a build"""
+    global _BIG
+    if _BIG is None:
+        import pickle
+        from shapely.ops import unary_union as _u
+        _BIG = prep(_u([g.buffer(0) for g in pickle.load(open(os.path.join(WORK, "lidar", "water.pkl"), "rb")) if g.buffer(0).area >= 200000.0]))
+    n = 0
+    wr = bpy.data.objects.get("water_river")
+    if wr is not None:                       # the river water itself at the (now lake-aware) river level
+        for v in wr.data.vertices:
+            z = RIVER_Z(v.co.x, v.co.y)
+            if abs(z - v.co.z) > 0.005: v.co.z = z; n += 1
+    for o in [o for o in bpy.data.objects if o.type == "MESH" and o.name.startswith("water") and o.name != "water_river" and o.library is None]:
+        for v in o.data.vertices:
+            z = RIVER_Z(v.co.x, v.co.y)
+            if abs(z - v.co.z) > 0.01 and not _BIG.contains(Point(v.co.x, v.co.y)): v.co.z = z; n += 1
+    return n
+
+
 done = 0
 for tag in tags:
     path = os.path.join(WORK, "cells", tag + ".blend")
     if not os.path.exists(path): continue
     bpy.ops.wm.open_mainfile(filepath=path); sc = bpy.context.scene
+    if RELEVEL:          # cells done before relevel_water() lifted whole creek polygons: lift them now
+        if sc.get("gc_banks") or not bpy.data.objects.get("water_river"): continue
+        D = json.load(open(os.path.join(WORK, "rows", re.match(r"r\d+_c[+-]\d+", tag).group(0), "area.json")))
+        area = sbox(*D["bbox"]); water = Polygon()
+        exec(open(os.path.join(HERE, "rivers.py")).read())
+        nv = relevel_water()
+        from shapely.ops import unary_union as _uu2
+        nb = banks_under_bridges(_uu2(RIVER_RIBBONS)) if RIVER_RIBBONS else 0; sc["gc_relevel3"] = 1; sc["gc_banks"] = 1
+        print("banks under bridges", tag, nb, flush=True)
+        bpy.context.preferences.filepaths.save_version = 0; bpy.ops.wm.save_as_mainfile(filepath=path, compress=True)
+        print("relevel", tag, nv, "vertices", flush=True); continue
     if sc.get("gc_rivers") or bpy.data.objects.get("water_river"): continue
     D = json.load(open(os.path.join(WORK, "rows", re.match(r"r\d+_c[+-]\d+", tag).group(0), "area.json")))   # town pieces: r02_c-14_sylvania
     x0, y0, x1, y1 = D["bbox"]; area = sbox(x0, y0, x1, y1); water = Polygon()
@@ -138,9 +205,7 @@ for tag in tags:
             bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.002)
             bm.to_mesh(o.data)
         bm.free()
-    for o in [o for o in bpy.data.objects if o.type == "MESH" and o.name.startswith("water") and o.library is None]:
-        for v in o.data.vertices:
-            if RPW.contains(Point(v.co.x, v.co.y)): v.co.z = max(v.co.z, RIVER_Z(v.co.x, v.co.y))
+    relevel_water(); banks_under_bridges(RIB); sc["gc_banks"] = 1
     if moved:
         bmesh.ops.remove_doubles(wb, verts=wb.verts, dist=0.01)
         me = bpy.data.meshes.new("water_river"); wb.to_mesh(me); me.materials.append(water_mat())

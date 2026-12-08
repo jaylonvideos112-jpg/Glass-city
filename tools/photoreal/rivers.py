@@ -14,7 +14,7 @@ OSM waterway=river / canal / stream line (not culverts or tunnels):
     RIVER_KIND reach), and always at least the minimum half-width: under bridges the DEM holds the deck, so the
     stretch carries on from the station before;
   * the ribbon is added to `water`. Water polygons of under 20 ha (creek and river reaches, ponds by them) are then
-    drawn at the level of their nearest station (RIVER_Z); bigger water (the Maumee, the lake) stays flat at WATER_Z.
+    drawn at the level of their nearest station (RIVER_Z; within 0.8 m of the lake it is the lake's level, river_level()); bigger water (the Maumee, the lake) stays flat at WATER_Z.
 Needs from build_downtown: D, area, water, TZ, WATER_Z. Gives: water (updated), RIVER_Z(x, y), RIVER_RIBBONS.
 """
 import numpy as _np
@@ -73,7 +73,17 @@ def RIVER_Z(x, y):
     """the water level at (x, y): its nearest river station's level (never below the lake's)"""
     if _RKD is None: return WATER_Z
     d, i = _RKD.query((x, y))
-    return max(WATER_Z, float(_RLV[i])) if d < 60.0 else WATER_Z      # TZ heights are already relative to DATUM
+    if d >= 60.0: return WATER_Z
+    return river_level(float(_RLV[i]))         # TZ heights are already relative to DATUM
+
+
+def river_level(lv):
+    """the lower reaches are drowned river mouths at Lake Erie's level: a DEM level within 0.8 m of the lake is the lake,
+    blending into the measured level over the next metre (no step where a creek meets the Maumee, none further up)"""
+    e = lv - WATER_Z
+    if e <= 0.8: return WATER_Z
+    if e >= 1.8: return lv
+    return WATER_Z + (e - 0.8) * 1.8
 
 
 print("rivers: %d reaches, %d stations" % (len(RIVER_RIBBONS), len(_RST)))
