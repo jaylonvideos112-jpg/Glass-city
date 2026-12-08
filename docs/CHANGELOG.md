@@ -2,6 +2,7 @@
 
 ## 2026-12-08 — Ohio is Glassilion; sign-name picks
 - Owner: every in-game "Ohio" is now **Glassilion**. Applied to the picks (Ohio CAT → Glassilion DOG, Tugboat Ohio → Tugboat Glassilion); no visible Ohio text exists in the game yet.
+- Owner follow-up: names that had "Ohio" before a pick changed them also go Glassilion: The Glassilion Theatre (was The Buckeye), Northwest Glassilion Psychiatric Hospital, Glassilion Skate, Glassilion State Highway Patrol, Deductible Mutual of Glassilion, Golden Touch Auto of Glassilion, Glassilion BMV, The Glassilion Building, Glassilion Bell Building; landmark game names updated (Ohio Theatre, Glassilion Turnpike Stone Ridge River Bridge).
 - New `source_data/name_picks.json`: group rules (churches same faith new name, parks new names, public buildings swap in town names) and ~50 landmark and business picks (MediPro Health, Mercer Health, The Sweetheart, Glass County Courthouse, Wonder Works, Pinkwool, GCRC, Planet Fatness…). About 140 one-off businesses still to pick.
 
 ## Photoreal Blender map pilot (2026-11-28)

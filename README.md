@@ -173,7 +173,7 @@ It is the owner's passion project for his own city.
 - **Businesses, brands, banks, cars, sports teams, media:** always made-up parody names. **Every real business gets a non-copyrighted variant.** Real names are used only internally, for placement.
   - The owner wants to be **asked** to pick names, given a few options with one marked as recommended.
   - Examples: the Eastwood Theater is **EASTGATE**; the baseball team is the Glass City Swamp Rats; the payment app is "GlassPay" (placeholder).
-  - **The state of Ohio is Glassilion** (owner, 2026-12-08): anything in the game that names the state (licence plates, route shields, "Ohio ___" businesses, state agencies, the Tugboat Ohio) says Glassilion instead. Real "Ohio" stays only in internal reference notes.
+  - **The state of Ohio is Glassilion** (owner, 2026-12-08): anything in the game that names the state (licence plates, route shields, "Ohio ___" businesses, state agencies, the Tugboat Ohio) says Glassilion instead. This also overrides earlier picks that dropped the word: any real name with "Ohio" in it keeps its shape with Glassilion (Ohio Theatre is **The Glassilion Theatre**, Northwest Ohio Psychiatric Hospital is **Northwest Glassilion Psychiatric Hospital**, Medical Mutual of Ohio is Deductible Mutual of Glassilion, Ohio BMV is Glassilion BMV, the Ohio Turnpike is the **Glassilion Turnpike**). Real "Ohio" stays only in internal reference notes.
   - Sign-name picks from the 2026-12-08 survey are in `source_data/name_picks.json` (rules for churches/parks/public buildings plus each landmark and business the owner picked).
   - Bar brands: Shot Clock, The Salty Hull, Cardboard Club, Easy Pour, Velvet Mile, Erie Tiki, Neon Coyote, Alligator Club, plus cheap dives.
 
@@ -1855,7 +1855,7 @@ Top-level keys: `_about`, `main_note`, `main`, `satellites`, `empty_ring`
 Abbot Acorn Adler Ainsley Alder Alcott Allard Alton Amber Ames Anders Archer Arden Arlo Ashby Ashcroft Ashford Ashton Aspen Astor Atwell Auburn Avery Axton Bailey Baker Baldwin Banner Barclay Barlow Barnes Barrow Bartlett Barton Baxter Bayard Beacon Beaumont Becker Bedford Beecher Bellamy Belmont Benson Bentley Berkeley Bexley Bingham Birch Bishop Blackwell Blaine Blair Blake Bliss Bloom Bolton Booker Boone Bowen Bradley Brady Bramble Brandt Brantley Braxton Brewer Briar Bridger Brighton Brinkley Bristol Brock Brooks Brookside Bryant Buckley Burke Burrows Butler Byers Byron Cabot Caldwell Calloway Calvert Camden Cameron Campbell Canfield Cardiff Carlisle Carlton Carmody Carroll Carson Carver Casey Castle Cedar Chadwick Chandler Chapel Chapman Charlton Chase Chester Clancy Clark Clayborne Clayton Clement Clifford Clinton Clover Cobb Coburn Cole Colfax Collier Colton Conley Conrad Conway Cooper Corbin Cordell Cornell Corwin Cosgrove Coventry Crandall Crawford Creighton Crosby Cullen Curtis Dalton Danforth Darby Darrow Davenport Dawson Dayton Deacon Dean Decker Delaney Denham Denver Derby Devlin Dexter Dillon Dixon Dobbs Donnelly Dorsey Dover Doyle Drake Draper Dudley Duffy Duncan Dunmore Durant Eastman Easton Eaton Eckert Edgar Elbert Eldon Ellery Ellison Elmore Elwood Emerson Endicott Ennis Everett Fairbanks Falk Farley Farnsworth Fenwick Ferris Fielding Finch Finley Fisk Fitch Fleming Fletcher Flint Floyd Forbes Ford Forrest Foster Fowler Franklin Fraser Fremont Fuller Fulton Gaines Galloway Garland Garner Garrett Gates Gentry Gibbs Gilbert Gilmore Gladstone Glover Goddard Gordon Grady Graham Granger Grant Graves Grayson Greer Gresham Griffin Grover Hadley Hale Halsey Hamlin Hammond Hancock Hanley Harding Harlan Harmon Harper Harrington Hartley Harvey Haskell Hastings Hatcher Hawkins Hawthorne Hayden Hayes Haywood Heath Hendrix Hensley Herrick Hewitt Hickory Hilliard Hobart Holbrook Holden Holloway Holmes Hooper Hopkins Horton Houston Howell Hubbard Hudson Hughes Humphrey Hunter Huntley Hurley Hyde Ingram Irving Ivey Jarvis Jasper Jennings Jessup Kane Keating Keller Kendall Kensington Kent Kerr Kessler Kimball Kincaid Kingsley Kinsey Kirby Kirkland Knox Lacey Lambert Landon Langley Larkin Lawson Leland Lennox Leonard Lester Lindell Linwood Livingston Lockhart Logan Lombard Lowell Lyman Lyndon Macon Maddox Malone Mallory Manning Marlow Marsh Marston Maxwell Mayfield Meade Mercer Merritt Milford Millard Monroe Montague Moreland Morley Morrow Mosley Munro Murdock Nash Neville Newell Newton Nolan Norris Norwood Oakley Ogden Oliver Orton Osborne Oswald Otis Overton Packard Paige Palmer Parker Parrish Paxton Payne Pearce Pemberton Pendleton Percy Perkins Pickett Pierce Pike Porter Prescott Preston Quentin Quincy Radcliffe Ramsey Randall Ransom Rawlins Raymond Redding Reese Remington Reynolds Rhodes Ridley Riggs Ripley Rockwell Roland Roscoe Rowan Royce Rucker Rudd Rutherford Ryder Sanford Sawyer Saxon Sayer Schuyler Sedgwick Selby Sexton Shaw Shelby Sh
 ```
 
-### `name_picks.json` (2 KB)
+### `name_picks.json` (3 KB)
 Owner's sign-name picks (2026-12-08 survey of named places in the map). Keys are real names used only for placement; values are what the in-game sign says. 'rules' covers whole groups.
 
 Top-level keys: `_doc`, `rules`, `picks`
@@ -1868,7 +1868,7 @@ Top-level keys: `_doc`, `rules`, `picks`
   "parks": "new made-up names",
   "public": "swap in town names",
   "businesses": "new name each, owner picks in batches",
-  "state": "Ohio is Glassilion in the game (owner, 2026-12-08): every in-game 'Ohio' becomes 'Glassilion'"
+  "state": "Ohio is Glassilion (owner, 2026-12-08). Any real name with 'Ohio' in it uses 'Glassilion' in the game, even where an earlier pick had dropped it (Ohio Theatre is The Glassilion Theatre, not The Buckeye)."
  },
  "picks": {
   "ProMedica": "MediPro Health",
@@ -1877,12 +1877,12 @@ Top-level keys: `_doc`, `rules`, `picks`
   "Trinity Episcopal Church": "Christ Church Episcopal",
   "National Museum of the Great Lakes": "Glassmere Maritime Museum",
   "Col. James M. Schoonmaker": "SS Glassmere Giant",
-  "Ohio Theatre": "The Buckeye",
+  "Ohio Theatre": "The Glassilion Theatre",
   "Lucas County (county name)": "Glass County",
   "Lucas County Courthouse": "Glass County Courthouse",
   "Inverness Club": "Invermoor Club",
   "Toledo Yacht Club": "Glass City Yacht Club",
-  "Northwest Ohio Psychiatric Hospital": "Northwest State Psychiatric Hospital",
+  "Northwest Ohio Psychiatric Hospital": "Northwest Glassilion Psychiatric Hospital",
   "Imagination Station": "Wonder Works",
   "YMCA": "GCRC",
   "JCC/YMCA of Greater Toledo": "GCRC",
@@ -1917,7 +1917,16 @@ Top-level keys: `_doc`, `rules`, `picks`
   "Rossford Lanes": "Hot Shot Lanes",
   "Penny's Eastern Freeway Lanes": "Penny Pinch Lanes",
   "King Pin Lanes": "Queen Pin Lanes",
-  "Tugboat Ohio": "Tugboat Glassilion"
+  "Tugboat Ohio": "Tugboat Glassilion",
+  "Ohio State Highway Patrol Toledo Post": "Glassilion State Highway Patrol, Glass City Post",
+  "Ohio Skate": "Glassilion Skate",
+  "Lutheran Social Services of Northwestern Ohio": "Lutheran Social Services of Northwestern Glassilion",
+  "Medical Mutual of Ohio": "Deductible Mutual of Glassilion",
+  "Monroe Autos of Ohio": "Golden Touch Auto of Glassilion",
+  "Ohio BMV": "Glassilion BMV",
+  "Ohio Building": "The Glassilion Building",
+  "Ohio Bell Building": "Glassilion Bell Building",
+  "Ohio Turnpike": "Glassilion Turnpike"
  }
 }
 ```
@@ -3907,6 +3916,7 @@ Changes to the development bible made by the project owner. The latest explicit 
 
 #### 2026-12-08 — Ohio is Glassilion; sign-name picks
 - Owner: every in-game "Ohio" is now **Glassilion**. Applied to the picks (Ohio CAT → Glassilion DOG, Tugboat Ohio → Tugboat Glassilion); no visible Ohio text exists in the game yet.
+- Owner follow-up: names that had "Ohio" before a pick changed them also go Glassilion: The Glassilion Theatre (was The Buckeye), Northwest Glassilion Psychiatric Hospital, Glassilion Skate, Glassilion State Highway Patrol, Deductible Mutual of Glassilion, Golden Touch Auto of Glassilion, Glassilion BMV, The Glassilion Building, Glassilion Bell Building; landmark game names updated (Ohio Theatre, Glassilion Turnpike Stone Ridge River Bridge).
 - New `source_data/name_picks.json`: group rules (churches same faith new name, parks new names, public buildings swap in town names) and ~50 landmark and business picks (MediPro Health, Mercer Health, The Sweetheart, Glass County Courthouse, Wonder Works, Pinkwool, GCRC, Planet Fatness…). About 140 one-off businesses still to pick.
 
 #### Photoreal Blender map pilot (2026-11-28)

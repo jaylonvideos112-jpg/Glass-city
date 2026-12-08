@@ -5,7 +5,7 @@
   "parks": "new made-up names",
   "public": "swap in town names",
   "businesses": "new name each, owner picks in batches",
-  "state": "Ohio is Glassilion in the game (owner, 2026-12-08): every in-game 'Ohio' becomes 'Glassilion'"
+  "state": "Ohio is Glassilion (owner, 2026-12-08). Any real name with 'Ohio' in it uses 'Glassilion' in the game, even where an earlier pick had dropped it (Ohio Theatre is The Glassilion Theatre, not The Buckeye)."
  },
  "picks": {
   "ProMedica": "MediPro Health",
@@ -14,12 +14,12 @@
   "Trinity Episcopal Church": "Christ Church Episcopal",
   "National Museum of the Great Lakes": "Glassmere Maritime Museum",
   "Col. James M. Schoonmaker": "SS Glassmere Giant",
-  "Ohio Theatre": "The Buckeye",
+  "Ohio Theatre": "The Glassilion Theatre",
   "Lucas County (county name)": "Glass County",
   "Lucas County Courthouse": "Glass County Courthouse",
   "Inverness Club": "Invermoor Club",
   "Toledo Yacht Club": "Glass City Yacht Club",
-  "Northwest Ohio Psychiatric Hospital": "Northwest State Psychiatric Hospital",
+  "Northwest Ohio Psychiatric Hospital": "Northwest Glassilion Psychiatric Hospital",
   "Imagination Station": "Wonder Works",
   "YMCA": "GCRC",
   "JCC/YMCA of Greater Toledo": "GCRC",
@@ -54,6 +54,15 @@
   "Rossford Lanes": "Hot Shot Lanes",
   "Penny's Eastern Freeway Lanes": "Penny Pinch Lanes",
   "King Pin Lanes": "Queen Pin Lanes",
-  "Tugboat Ohio": "Tugboat Glassilion"
+  "Tugboat Ohio": "Tugboat Glassilion",
+  "Ohio State Highway Patrol Toledo Post": "Glassilion State Highway Patrol, Glass City Post",
+  "Ohio Skate": "Glassilion Skate",
+  "Lutheran Social Services of Northwestern Ohio": "Lutheran Social Services of Northwestern Glassilion",
+  "Medical Mutual of Ohio": "Deductible Mutual of Glassilion",
+  "Monroe Autos of Ohio": "Golden Touch Auto of Glassilion",
+  "Ohio BMV": "Glassilion BMV",
+  "Ohio Building": "The Glassilion Building",
+  "Ohio Bell Building": "Glassilion Bell Building",
+  "Ohio Turnpike": "Glassilion Turnpike"
  }
 }
