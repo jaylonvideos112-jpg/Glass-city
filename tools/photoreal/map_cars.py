@@ -67,10 +67,22 @@ def map_version(model):
         out.append((o.name, me))
     for o in list(sc.objects): bpy.data.objects.remove(o)
     col = bpy.data.collections.new("src_fleet_" + model); sc.collection.children.link(col)
-    xs, ys = [], []
+    # ONE object per car: a parked car is then one instance (the plant lots hold 8,000+ cars; ~110 parts each was
+    # ~900k object instances and ran out of 8 GB), and its paint and dirt share one Object Info Random
+    bm = bmesh.new(); mats = []
     for name, me in out:
-        ob = bpy.data.objects.new(name, me); col.objects.link(ob)
-        xs += [v.co.x for v in me.vertices]; ys += [v.co.y for v in me.vertices]
+        remap = []
+        for m in me.materials:
+            if m not in mats: mats.append(m)
+            remap.append(mats.index(m))
+        n0 = len(bm.faces); bm.from_mesh(me)
+        bm.faces.ensure_lookup_table()
+        for f in bm.faces[n0:]: f.material_index = remap[f.material_index] if remap else 0
+        bpy.data.meshes.remove(me)
+    car = bpy.data.meshes.new("car_" + model); bm.to_mesh(car); bm.free()
+    for m in mats: car.materials.append(m)
+    ob = bpy.data.objects.new("car_" + model, car); col.objects.link(ob)
+    xs = [v.co.x for v in car.vertices]; ys = [v.co.y for v in car.vertices]
     bpy.data.orphans_purge(do_local_ids=True, do_recursive=True)
     f = os.path.join(LIB, col.name + ".blend")
     bpy.data.libraries.write(f, {col}, path_remap="ABSOLUTE", fake_user=True, compress=True)
