@@ -465,7 +465,7 @@ class MB:
 
 
 def drape(name, geom, mtl, col, dz=0.0, flat=None, cell=16.0):
-    """ground polygons cut on a grid so the surface follows the terrain; flat=z keeps it level (water)"""
+    """ground polygons cut on a grid so the surface follows the terrain; flat=z keeps it level (water); flat=f(x, y) gives each vertex its own height (river reaches)"""
     B = MB()
     for p in polys(geom):
         minx, miny, maxx, maxy = p.bounds
@@ -478,7 +478,7 @@ def drape(name, geom, mtl, col, dz=0.0, flat=None, cell=16.0):
             for t in tris(q):
                 (ax, ay), (bx, by), (cx_, cy_) = t
                 if (bx - ax) * (cy_ - ay) - (by - ay) * (cx_ - ax) < 0: t = [t[0], t[2], t[1]]
-                V = [(x, y, (flat if flat is not None else TZ(x, y)) + dz) for x, y in t]
+                V = [(x, y, (flat(x, y) if callable(flat) else flat if flat is not None else TZ(x, y)) + dz) for x, y in t]
                 B.add(mtl, V, [[0, 1, 2]])
     B.done(name, col)
 
@@ -545,6 +545,7 @@ roads = unary_union(road_g).buffer(1.0).buffer(-1.0).intersection(area)
 water = unary_union([g.buffer(0) for g in pickle.load(open(os.path.join(WORK, "lidar", "water.pkl"), "rb"))
                      if g.intersects(area)] + [Polygon(a_["ring"]).buffer(0) for a_ in D["areas"] if a_["tags"].get("natural") == "water"]
                     or [Polygon()]).intersection(area)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rivers.py")).read())         # rivers / creeks at their own level
 parking = unary_union([Polygon(a["ring"]).buffer(0) for a in D["areas"] if a["tags"].get("amenity") == "parking"] or [Polygon()])
 parks = unary_union([Polygon(a["ring"]).buffer(0) for a in D["areas"] if a["tags"].get("leisure") in ("park", "garden", "pitch")
                      or a["tags"].get("landuse") in ("grass", "recreation_ground")] or [Polygon()])
@@ -979,7 +980,19 @@ lot_g = parking.intersection(area).difference(roads).difference(foot).difference
 plaza_g = plaza.intersection(area).difference(roads).difference(foot)
 park_g = parks.intersection(area).difference(roads).difference(foot).difference(side_u).difference(lot_g)
 rest = area.difference(roads).difference(foot).difference(water).difference(side_u).difference(lot_g).difference(plaza_g)
-drape("water", water_g, MAT_WATER, "ground", flat=WATER_Z)
+# swimming pools (pools.py): OSM / aerial pools and backyard pools; in-ground decks are cut out of the lawns, parks and lots
+import importlib.util as _iu
+_ps = _iu.spec_from_file_location("gc_pools", os.path.join(os.path.dirname(os.path.abspath(__file__)), "pools.py")); PLm = _iu.module_from_spec(_ps); _ps.loader.exec_module(PLm)
+_sp = os.path.join(os.path.dirname(os.path.abspath(AREA)), "study.json")
+POOL_SITES = ([s_ for s_ in PLm.pool_sites(D, json.load(open(_sp)).get("trees", []) if os.path.exists(_sp) else [], (X0, Y0, X1, Y1))
+               if area.contains(s_["poly"].centroid) and not s_["poly"].intersects(water)] if PIECE != "ring" else [])
+_pcut = unary_union([s_["poly"].buffer(1.3, join_style=2) for s_ in POOL_SITES if s_["kind"] == "inground"] or [Polygon()])
+rest = rest.difference(_pcut); park_g = park_g.difference(_pcut); lot_g = lot_g.difference(_pcut)
+# big water (the Maumee, the lake) flat at the lake's level; creek and river reaches at their own level (rivers.py)
+_wbig = [q for q in polys(water_g) if q.area >= 200000.0]; _wsmall = [q for q in polys(water_g) if q.area < 200000.0]
+if _wbig: drape("water", unary_union(_wbig), MAT_WATER, "ground", flat=WATER_Z)
+if _wsmall: drape("water_river", unary_union(_wsmall), MAT_WATER, "ground", flat=RIVER_Z)
+if POOL_SITES: PLm.build_pool_object(bpy, POOL_SITES, TZ, coll("ground")); print("pools", len(POOL_SITES))
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "shore.py")).read())         # riprap on lake / river shores
 if PIECE == "ring":     # a skirt of ring ground tucked 6 m under the city's edge, just below it: no crack at the seam
     from shapely.affinity import translate as _str
@@ -988,7 +1001,7 @@ if PIECE == "ring":     # a skirt of ring ground tucked 6 m under the city's edg
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sea.py")).read())           # Lake Erie to the horizon round the island
 # a soil underlay a little below everything: hairline cracks between the separately draped ground layers showed the
 # sky through them (a thin blue line along the walks, 2026-12-02)
-_UL = area.difference(water); _UN = _UL.intersection(roads.buffer(8.0))   # underlay: whatever shows through gaps
+_UL = area.difference(water).difference(_pcut); _UN = _UL.intersection(roads.buffer(8.0))   # (no underlay inside pool basins)   # underlay: whatever shows through gaps
 drape("underlay", _UL.difference(_UN), patchy(plain_mat("underlay", "gravel_ground_01", (0.42, 0.38, 0.33), 1.0, 0.0, 2.0, bump=1.2), (0.6, 0.55, 0.5), (1.15, 1.08, 0.95), 0.15, 0.8), "ground", dz=-0.15, cell=16.0)   # gravel and dirt in yards and lots
 drape("underlay_road", _UN, patchy(plain_mat("underlay_road", "asphalt_04", (0.62, 0.62, 0.6), 0.92, 0.0, 3.0), (0.8, 0.8, 0.8), (1.1, 1.08, 1.04), 0.12, 0.6), "ground", dz=-0.15, cell=16.0)   # old asphalt beside streets (aprons, wide spots)
 drape("roads", road_g2, MAT_ASPH, "ground", dz=0.0)
