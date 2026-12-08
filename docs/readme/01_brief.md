@@ -614,7 +614,7 @@ The owner moved to a new Claude account. Everything below is the state at handof
 
     Note: skin tone `DEEP` renders white here, because its MakeHuman skin `mindfront_skin_male_african_middleage` isn't in the standard asset pack. `DARK` is used instead. `player.gd` `RIG_VARIANT = "p1"`. Test: `player_model_from_schoolyard_addon`.
 - **Screenshots:** take none routinely ("I don't need shots"). Take one only to check work yourself, or when asked.
-- **Unreal:** a UE5 setup will be done later via the desktop app on the owner's PC.
+- **Unreal:** a UE5 setup will be done later via the desktop app on the owner's PC. Owner (2026-12-08): the finished game moves to Unreal for performance, with **NVIDIA DLSS 5** in mind (official UE5 plugin / Streamline). Keep it an optional setting (NVIDIA-only, heavy); the game must look right without it (TSR for other GPUs). The cars' per-copy paint (Blender Object Info Random) maps to UE's PerInstanceRandom.
 - **Security and etiquette:**
   - never put the owner's email in HTTP headers; use the UA `GlassCityBuilder/0.3 (game reference research)`;
   - don't create accounts or use other apps' tokens;

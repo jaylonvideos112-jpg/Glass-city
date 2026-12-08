@@ -614,7 +614,7 @@ The owner moved to a new Claude account. Everything below is the state at handof
 
     Note: skin tone `DEEP` renders white here, because its MakeHuman skin `mindfront_skin_male_african_middleage` isn't in the standard asset pack. `DARK` is used instead. `player.gd` `RIG_VARIANT = "p1"`. Test: `player_model_from_schoolyard_addon`.
 - **Screenshots:** take none routinely ("I don't need shots"). Take one only to check work yourself, or when asked.
-- **Unreal:** a UE5 setup will be done later via the desktop app on the owner's PC.
+- **Unreal:** a UE5 setup will be done later via the desktop app on the owner's PC. Owner (2026-12-08): the finished game moves to Unreal for performance, with **NVIDIA DLSS 5** in mind (official UE5 plugin / Streamline). Keep it an optional setting (NVIDIA-only, heavy); the game must look right without it (TSR for other GPUs). The cars' per-copy paint (Blender Object Info Random) maps to UE's PerInstanceRandom.
 - **Security and etiquette:**
   - never put the owner's email in HTTP headers; use the UA `GlassCityBuilder/0.3 (game reference research)`;
   - don't create accounts or use other apps' tokens;
@@ -4290,6 +4290,7 @@ LiDAR heights and roofs, landmarks, Anthony Wayne Bridge and Skyway, ballparks, 
 #### v0.1: downtown prototype
 
 #### Polish pass 3
+- 2026-12-08: docs: Unreal plan notes DLSS 5 (owner: the finished game moves to Unreal for performance).
 - 2026-12-08: map cars are ONE object each (parts joined, per-face materials kept): the Jeep plant cell holds 8,329 parked cars and at ~110 parts a car (~900k object instances) it ran out of 8 GB; now the densest cell renders at 5.8 GB peak. 112,239 parked cars swapped across all 505 cells. New `tools/photoreal/lotview.py` renders a raised view over a cell's densest cluster of cars.
 - 2026-12-08: the photocar fleet is in the photoreal map. `tools/photoreal/map_cars.py` makes a map version of every model (modifiers applied, decimated by part, ~58k triangles instead of ~390k; materials kept so each parked copy picks its own paint and dirt) into WORK/photoreal/lib/src_fleet_<model>.blend plus `fleet_map.json` (length, width, Toledo traffic share). `tools/photoreal/swap_cars.py` swaps the old low-poly parked cars in every built cell in place (no rebuild): each becomes a map car no more than 0.35 m longer, picked by traffic share from a stable set of at most 24 models per cell (all 99 at once ran a dense cell out of 8 GB; with 24 a dense cell renders at 5.9 GB peak), turned +90 degrees (old models faced +Y, new face +X); Jeep plant lots stay Overmark; freight cars are untouched. build_downtown.py now parks the same way on new builds (`GC_OLD_FLEET=1` keeps the old glbs). streetcheck.py counts `underlay_road` as road (it found no road after the underlay split and rendered nothing).
 - 2026-12-08: SUV face kits are converted onto each base body (they are in Grand Ridgeback coordinates; on the narrower Halcyon and Ridgeback 05 bodies lamps reached past the corners and smeared), and `reshape(hood_dz=)` moves the face with the hood. New `tools/blender/rearview.py` renders a rear three-quarter studio view. All 99 models rebuilt and checked.
