@@ -1270,7 +1270,21 @@ def paint_mat(rgb):
     return PM[rgb]
 
 
-for f in sorted(os.listdir(os.path.join(REPO, "assets", "models", "fleet"))):
+# the photocar fleet (owner 2026-12-08): map versions from map_cars.py in WORK/photoreal/lib, linked; each parked copy
+# picks its own paint and dirt (Object Info Random), so no paint copies. A stable weighted set of 24 models per build
+# (all 99 at once ran a dense cell out of 8 GB). GC_OLD_FLEET=1 (or no fleet_map.json) keeps the old glbs below.
+_FM = os.path.join(WORK, "photoreal", "lib", "fleet_map.json")
+if os.path.exists(_FM) and not os.environ.get("GC_OLD_FLEET"):
+    import random as _r, zlib as _z
+    _meta = json.load(open(_FM)); _rng = _r.Random(_z.crc32(("set" + os.path.basename(os.path.dirname(AREA))).encode())); _pool = dict(_meta); _set = {}
+    for _m in [q for q in _meta if q.startswith("overmark")][:4]: _set[_m] = _meta[_m]
+    while len(_set) < 24 and _pool:
+        _m = _rng.choices(list(_pool), weights=[max(v["share"], 1e-4) for v in _pool.values()])[0]; _set[_m] = _pool.pop(_m)
+    for _m, _v in _set.items():
+        _n = "src_fleet_" + _m
+        with bpy.data.libraries.load(os.path.join(WORK, "photoreal", "lib", _n + ".blend"), link=True) as (_s, _d): _d.collections = [_n]
+        fleet.append((_d.collections[0], 0.0, _v["L"], max(_v["share"], 1e-4)))
+for f in (sorted(os.listdir(os.path.join(REPO, "assets", "models", "fleet"))) if not fleet else []):
     if not f.endswith(".glb"): continue
     before = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=os.path.join(REPO, "assets", "models", "fleet", f))

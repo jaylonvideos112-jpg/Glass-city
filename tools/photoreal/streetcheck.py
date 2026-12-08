@@ -50,7 +50,7 @@ def ground(x, y):        # the highest road / ground surface under (x, y), skipp
         ok, loc, nor, idx, ob, mx = SC.ray_cast(dg, Vector((x, y, z)), Vector((0, 0, -1)))
         if not ok: return None
         if nor.z > 0.85 and not any(k in ob.name.lower() for k in ("leaves", "needles", "wood", "wire", "pole", "lamp", "car", "sign")):
-            _ON_ROAD = ob.name.lower().startswith(("roads", "road_paint", "road_bits")); return loc.z
+            _ON_ROAD = ob.name.lower().startswith(("roads", "road_paint", "road_bits", "underlay_road")); return loc.z
         z = loc.z - 0.05
     return None
 cd = bpy.data.cameras.new("c"); cd.lens = 24; cd.clip_end = 20000
