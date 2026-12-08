@@ -722,7 +722,7 @@ def cowl_wipers(body, S, front_x, TEX, BLK):
     T = bvh(body)
     hw_ = S.get("ws_half", 0.72) - 0.06
     ys = [-hw_ + 2 * hw_ * k / 30 for k in range(31)]
-    poly = [(sx(ws_bottom(S, y) - 0.13), y) for y in ys] + [(sx(ws_bottom(S, y) - 0.006), y) for y in reversed(ys)]
+    poly = [(sx(ws_bottom(S, y) - S.get("cowl_d", 0.13)), y) for y in ys]     # cowl_d: plan depth (short on a steep van windscreen) + [(sx(ws_bottom(S, y) - 0.006), y) for y in reversed(ys)]
     patch(body, "cowl", poly, "top", TEX, off=0.006, res=0.012)
     gfront = bpy.data.objects.get("glass_front")
     if gfront is not None:
@@ -759,10 +759,22 @@ def front_rear(body, S, front_x):
     nt.links.new(vo.outputs["Distance"], bpn.inputs["Height"]); nt.links.new(bpn.outputs["Normal"], nt.nodes["Principled BSDF"].inputs["Normal"])
     circ = lambda yc, zc, r, n=28: [(yc + r * math.cos(a), zc + r * math.sin(a)) for a in [2 * math.pi * k / n for k in range(n)]]
     # grille
-    patch(body, "grille_frame", rrect(*F["grille"]), "front", F.get("grille_frame_mat") == "chrome" and CHR or BLK, off=0.004)
-    patch(body, "grille_mesh", rrect(*F["grille_mesh"]), "front", HON, off=0.006)
+    shp = lambda q: rrect(*q) if not isinstance(q[0], (tuple, list)) else list(q)
+    gframe = shp(F["grille"])
+    if F["grille_mesh"] is None:        # an outline grille: the mesh is the outline inset by a thin surround
+        us = [q[0] for q in gframe]; vs = [q[1] for q in gframe]; cu, cv = (max(us) + min(us)) / 2, (max(vs) + min(vs)) / 2
+        t = F.get("surround_w", 0.014); ku, kv = 1 - 2 * t / (max(us) - min(us)), 1 - 2 * t / (max(vs) - min(vs))
+        gmesh = [(cu + (u - cu) * ku, cv + (v - cv) * kv) for u, v in gframe]
+    else: gmesh = shp(F["grille_mesh"])
+    def half_at(poly, z):               # how far the grille reaches sideways at height z (so bars stop at its edge)
+        xs = [poly[k - 1][0] + (z - poly[k - 1][1]) * (poly[k][0] - poly[k - 1][0]) / (poly[k][1] - poly[k - 1][1])
+              for k in range(len(poly)) if (poly[k - 1][1] - z) * (poly[k][1] - z) < 0]
+        return max(xs) if xs else 0.0
+    patch(body, "grille_frame", gframe, "front", F.get("grille_frame_mat") == "chrome" and CHR or BLK, off=0.004)
+    patch(body, "grille_mesh", gmesh, "front", HON, off=0.006)
     for zc in F["bars"]:
-        patch(body, "grille_bar", rrect(-F["bar_half"], zc - 0.0075, F["bar_half"], zc + 0.0075, 0.006), "front", CHR, off=0.012, bulge=0.003)
+        bh = F["bar_half"] if F["grille_mesh"] is not None else half_at(gmesh, zc) - 0.012
+        if bh > 0.05: patch(body, "grille_bar", rrect(-bh, zc - 0.0075, bh, zc + 0.0075, 0.006), "front", CHR, off=0.012, bulge=0.003)
     if F.get("slots"):           # vertical slots (an original count: never seven) in a body-colour or chrome panel
         n, sw = F["slots"]; g0, gz0, g1, gz1, _ = F["grille_mesh"]
         patch(body, "slot_panel", rrect(*F["grille_mesh"]), "front", CHR if F.get("slot_panel") == "chrome" else body.data.materials[0], off=0.008)
@@ -829,7 +841,10 @@ def front_rear(body, S, front_x):
     if F.get("hatch"):           # a lift gate: its outline on the back instead of a trunk lid
         hw_, hz0, hz1 = F["hatch"]
         line_patch(body, "hatch_line", [(-hw_, hz0), (-hw_ - 0.01, hz1), (hw_ + 0.01, hz1), (hw_, hz0), (-hw_, hz0)], "rear", GAP)
-        patch(body, "hatch_handle", rrect(-0.12, hz0 + 0.12, 0.12, hz0 + 0.16, 0.012), "rear", CHR, off=0.006, bulge=0.004)
+        if F.get("barn"):        # two swing-out back doors: a centre split and a handle each side of it
+            line_patch(body, "barn_split", [(0.0, hz0), (0.0, hz1)], "rear", GAP)
+            for hy in (-0.09, 0.09): patch(body, "barn_handle", rrect(hy - 0.025, hz0 + 0.45, hy + 0.025, hz0 + 0.60, 0.01), "rear", CHR, off=0.006, bulge=0.003)
+        else: patch(body, "hatch_handle", rrect(-0.12, hz0 + 0.12, 0.12, hz0 + 0.16, 0.012), "rear", CHR, off=0.006, bulge=0.004)
     else:
         line_patch(body, "trunk_line", [(-0.66, tz), (0.0, tz + 0.005), (0.66, tz)], "rear", GAP)
     dm, db = F["door_z"]
@@ -996,12 +1011,14 @@ def _shift(d, dz=0.0, ku=1.0):
 # sedan kits (Halden Fairway coordinates: grille band 0.55-0.75 m, lamp band 0.59-0.80 m, half width ~0.9 m)
 SG = dict(
     wide3=dict(),
-    trap=dict(grille=(-0.44, 0.38, 0.44, 0.70, 0.10), grille_mesh=(-0.41, 0.40, 0.41, 0.68, 0.08), bars=(0.47, 0.54, 0.61), bar_half=0.40, intake=None, badge=(0.0, 0.73, 0.045)),
+    trap=dict(grille=[(-0.30, 0.71), (0.30, 0.71), (0.34, 0.70), (0.45, 0.45), (0.44, 0.41), (0.40, 0.39), (-0.40, 0.39), (-0.44, 0.41), (-0.45, 0.45), (-0.34, 0.70)],
+              grille_mesh=None, grille_frame_mat="chrome", surround_w=0.012, bars=(0.47, 0.54, 0.61), intake=None, badge=(0.0, 0.735, 0.045)),
     slim=dict(grille=(-0.34, 0.66, 0.34, 0.74, 0.03), grille_mesh=(-0.32, 0.67, 0.32, 0.73, 0.02), bars=(0.70,), bar_half=0.34, badge=(0.0, 0.70, 0.045), intake=(-0.46, 0.28, 0.46, 0.55, 0.06)),
     chrome=dict(grille=(-0.38, 0.58, 0.38, 0.75, 0.04), grille_frame_mat="chrome", grille_mesh=(-0.35, 0.60, 0.35, 0.73, 0.03), bars=(0.63, 0.665, 0.70), bar_half=0.35, badge=(0.0, 0.665, 0.05)),
     waterfall=dict(grille=(-0.32, 0.52, 0.32, 0.76, 0.06), grille_frame_mat="chrome", grille_mesh=(-0.29, 0.54, 0.29, 0.74, 0.03), bars=(0.57, 0.61, 0.65, 0.69, 0.73), bar_half=0.29, badge=(0.0, 0.72, 0.05)),
     split=dict(grille=(-0.40, 0.63, 0.40, 0.74, 0.04), grille_mesh=(-0.38, 0.64, 0.38, 0.73, 0.03), split_bar=(-0.46, 0.55, 0.46, 0.62, 0.03), bars=(0.685,), bar_half=0.38, badge=(0.0, 0.585, 0.05)),
-    hexa=dict(grille=(-0.42, 0.42, 0.42, 0.72, 0.12), grille_mesh=(-0.39, 0.44, 0.39, 0.70, 0.10), bars=(0.50, 0.57, 0.64), bar_half=0.38, intake=None, badge=(0.0, 0.70, 0.045)),
+    hexa=dict(grille=[(-0.26, 0.72), (0.26, 0.72), (0.42, 0.61), (0.40, 0.46), (0.31, 0.42), (-0.31, 0.42), (-0.40, 0.46), (-0.42, 0.61)],
+              grille_mesh=None, grille_frame_mat="chrome", surround_w=0.012, bars=(0.50, 0.57, 0.64), intake=None, badge=(0.0, 0.69, 0.045)),
     oval=dict(grille=(-0.30, 0.56, 0.30, 0.72, 0.08), grille_mesh=(-0.28, 0.575, 0.28, 0.705, 0.07), bars=(0.64,), bar_half=0.28, badge=(0.0, 0.64, 0.045), intake=(-0.52, 0.27, 0.52, 0.46, 0.05)),
 )
 SH = dict(
@@ -1022,7 +1039,8 @@ ST = dict(
 UG = dict(
     bar2=dict(slots=None, grille=(-0.42, 0.80, 0.42, 1.02, 0.04), grille_frame_mat="chrome", grille_mesh=(-0.39, 0.82, 0.39, 1.00, 0.03), bars=(0.87, 0.95), bar_half=0.40, badge=(0.0, 0.91, 0.06)),
     split=dict(slots=None, grille=(-0.40, 0.89, 0.40, 1.02, 0.03), grille_mesh=(-0.38, 0.90, 0.38, 1.01, 0.02), split_bar=(-0.46, 0.80, 0.46, 0.875, 0.03), bars=(0.955,), bar_half=0.38, badge=(0.0, 0.8375, 0.06)),
-    trap=dict(slots=None, grille=(-0.46, 0.56, 0.46, 0.96, 0.10), grille_mesh=(-0.43, 0.58, 0.43, 0.94, 0.08), bars=(0.66, 0.76, 0.86), bar_half=0.42, intake=None, badge=(0.0, 0.93, 0.05)),
+    trap=dict(slots=None, grille=[(-0.34, 0.97), (0.34, 0.97), (0.38, 0.96), (0.50, 0.63), (0.49, 0.59), (0.45, 0.57), (-0.45, 0.57), (-0.49, 0.59), (-0.50, 0.63), (-0.38, 0.96)],
+              grille_mesh=None, grille_frame_mat="chrome", surround_w=0.013, bars=(0.66, 0.76, 0.86), intake=None, badge=(0.0, 0.99, 0.05)),
     chrome_big=dict(slots=None, grille=(-0.48, 0.66, 0.48, 1.04, 0.05), grille_frame_mat="chrome", grille_mesh=(-0.45, 0.69, 0.45, 1.01, 0.03), bars=(0.78, 0.90), bar_half=0.46, badge=(0.0, 0.84, 0.07), intake=(-0.55, 0.40, 0.55, 0.58, 0.05)),
     slim=dict(slots=None, grille=(-0.36, 0.92, 0.36, 1.02, 0.03), grille_mesh=(-0.34, 0.93, 0.34, 1.01, 0.02), bars=(0.97,), bar_half=0.36, badge=(0.0, 0.97, 0.05), intake=(-0.52, 0.44, 0.52, 0.82, 0.07)),
     slots=dict(),
@@ -1161,10 +1179,32 @@ F["kreisler_country_club"] = rescale("swerve_grand_convoy", 5.14, 1.95, 1.73, pl
 F["swerve_grand_convoy_01"] = rescale("swerve_grand_convoy", 5.10, 1.99, 1.75, plate=_plate(41), spokes=5,
     face=dict(grille=(-0.30, 0.56, 0.30, 0.76, 0.06), grille_mesh=(-0.28, 0.58, 0.28, 0.74, 0.04), bars=(0.66,), bar_half=0.28,
               hl=[(0.36, 0.64), (0.80, 0.66), (0.90, 0.78), (0.40, 0.78)], tail=[(0.84, 0.98), (0.96, 1.00), (0.965, 1.40), (0.86, 1.40)]))
-F["halden_e_hauler"] = rescale("swerve_grand_convoy", 5.50, 2.01, 2.10, tyre_r=0.37, rim_r=0.203, tyre_w=0.245, plate=_plate(63), spokes=8, twin=False, rim="steel",
-    face=dict(grille=(-0.45, 0.70, 0.45, 0.98, 0.04), grille_frame_mat="chrome", bars=(0.79, 0.89), bar_half=0.43, hl=(0.50, 0.80, 0.90, 1.00, 0.02), slider=None))
-F["corvane_courier"] = rescale("swerve_grand_convoy", 5.69, 2.01, 2.10, tyre_r=0.37, rim_r=0.203, tyre_w=0.245, plate=_plate(89), spokes=8, twin=False, rim="steel",
-    face=dict(grille=(-0.50, 0.66, 0.50, 0.98, 0.05), grille_frame_mat="chrome", bars=(0.82,), bar_half=0.48, badge=(0.0, 0.82, 0.07), hl=(0.54, 0.82, 0.92, 1.00, 0.03), slider=None))
+# full-size work vans: their own body (short sloping hood, tall slab-sided box, flat roof, vertical back with barn doors)
+# Halden E-Hauler: 1992-2014 full-size van style (fleet rank 63), passenger version. 5.50 x 2.01 x 2.09 m, wheelbase 3.51 m.
+F["halden_e_hauler"] = dict(
+    L=5.50, W=2.01, front_oh=0.97, wb=3.51, tyre_r=0.37, rim_r=0.203, tyre_w=0.245, track_in=0.13,
+    top=[(0, 0.70), (0.03, 0.86), (0.12, 1.00), (0.45, 1.12), (0.90, 1.19), (1.00, 1.28), (1.20, 1.66), (1.38, 1.92), (1.60, 2.05), (1.9, 2.09),
+         (5.20, 2.09), (5.40, 2.08), (5.47, 2.03), (5.50, 1.24)],
+    belt=[(0, 0.68), (0.25, 0.98), (0.95, 1.19), (1.4, 1.24), (5.5, 1.26)],
+    bot=[(0, 0.38), (0.15, 0.32), (0.60, 0.40), (5.20, 0.42), (5.5, 0.50)],
+    plan_p=(5.0, 18.0), roof_w=0.93, cowl=1.00, deck=5.51, flare=0.01, crease_dz=0.10, ws_half=0.80, ws_base=0.04, ws_curve=0.04, cowl_d=0.045,
+    dlo=[(1.06, 1.30), (1.30, 1.78), (1.50, 1.96), (5.10, 1.96), (5.25, 1.92), (5.27, 1.30)], b_pillar=2.08, pillars=[2.08, 3.20, 4.30],
+    mirror_s=1.22, mirror_scale=1.5, mirror_tall=1.7, seat_f=1.95, seat_r=3.30, dash_s=1.22, floor=0.62, dash_z=1.20,
+    plate=_plate(63), spokes=8, twin=False, rim="steel", chrome_wheels=False,
+    face=dict(grille=(-0.45, 0.72, 0.45, 1.02, 0.04), grille_frame_mat="chrome", grille_mesh=(-0.42, 0.75, 0.42, 0.99, 0.03), bars=(0.83, 0.92), bar_half=0.42,
+              split_bar=None, badge=(0.0, 0.875, 0.06), hl=(0.50, 0.80, 0.92, 1.02, 0.025), proj=[(0.62, 0.91), (0.80, 0.91)], proj_r=0.035, drl=None,
+              amber=(0.84, 0.82, 0.90, 1.00, 0.01), intake=(-0.55, 0.47, 0.55, 0.62, 0.04), fog=None,
+              tail=[(0.88, 0.62), (0.985, 0.62), (0.985, 1.32), (0.88, 1.32)], tail_white=(0.90, 0.96, 0.975, 1.05, 0.01), tail_side=None, tail_rings=None,
+              rear_line=0.60, rear_line_w=0.95, hood_z=1.10, trunk_z=1.90, doors=((1.04, 2.06), (2.10, 3.30)), door_z=(0.80, 0.45),
+              handles=(1.90, 3.15), handle_z=1.18, rocker=(1.10, 4.80, 0.42, 0.45), fuel=(4.6, 1.00), lid=(5.0, 5.4),
+              valance=(-0.90, 0.42, 0.90, 0.58, 0.03), reflector=(0.80, 0.64), exhaust=(-0.60, 0.42),
+              hatch=(0.86, 0.64, 1.98), barn=True, slider=None))
+# Corvane Courier: 2003-26 full-size van style (fleet rank 89), cargo version: no side glass behind the front doors.
+F["corvane_courier"] = rescale("halden_e_hauler", 5.69, 2.01, 2.10, plate=_plate(89), spokes=8,
+    dlo=[(1.10, 1.31), (1.34, 1.79), (1.55, 1.97), (2.12, 1.97), (2.14, 1.31)], b_pillar=2.135, pillars=[],
+    face=dict(grille=(-0.50, 0.70, 0.50, 1.00, 0.05), grille_mesh=(-0.47, 0.73, 0.47, 0.97, 0.03), bars=(0.85,), bar_half=0.48, badge=(0.0, 0.85, 0.07),
+              hl=(0.55, 0.76, 0.93, 1.03, 0.03), proj=[(0.66, 0.90), (0.83, 0.90)], amber=(0.86, 0.79, 0.92, 0.99, 0.01),
+              doors=((1.08, 2.12), (2.16, 3.40)), handles=(1.96, 3.24)))
 # pickups
 F["corvane_stockman_14"] = pickup(22, "corvane_stockman", 5.84, 2.03, 1.88, TP18, "big", "tall", spokes=6, twin=True)
 F["halden_workhorse_97"] = pickup(30, "corvane_stockman_99", 5.60, 2.00, 1.80, TP16, "mesh", "wide", spokes=5)
@@ -1176,6 +1216,45 @@ F["takumi_taiga"] = pickup(74, "bulward_haul", 5.81, 2.03, 1.94, TP18, "big", "w
 F["halden_workhorse_250"] = pickup(77, "halden_workhorse", 6.21, 2.03, 2.02, (0.41, 0.229, 0.275), "three", "tall", spokes=8, rim="steel")
 F["corvane_s_pack"] = pickup(97, "corvane_stockman_99", 4.97, 1.73, 1.62, (0.35, 0.19, 0.225), "bar", "wide", spokes=5)
 del F
+
+def reshape(base, rake=0.0, roof_drop=0.0, hood_dz=0.0, glass_dz=0.0, kick=0.0):
+    """change a body's silhouette, not just its size (so SUVs built from one body don't look alike):
+    rake: the tailgate / D-pillar leans forward this far at the roof (crossover); roof_drop: the roof falls this much
+    toward the back; hood_dz: a taller (or lower) hood; glass_dz: a taller (or chopped) greenhouse;
+    kick: the beltline rises this much toward the back. The side glass outline follows."""
+    v = dict(base); L = v["L"]; B0 = list(v["belt"]); zr = max(z for _, z in v["top"]); cw = v["cowl"]
+    def move(sv, zv, glass=False):
+        bz = interp(B0, sv); h = max(0.0, min(1.0, (zv - bz) / max(zr - bz, 0.1)))
+        s2 = sv - rake * h * sstep(0.70 * L, L, sv)
+        z2 = zv - roof_drop * h * sstep(0.45 * L, 0.98 * L, sv)
+        z2 += hood_dz * sstep(0.0, 0.25, sv) * (1 - sstep(cw - 0.10, cw + 0.25, sv)) * (0 if glass else 1)
+        if zv > bz + 0.12 and cw + 0.2 < sv: z2 += glass_dz * (1 - sstep(L - 0.15, L, sv))
+        z2 += kick * sstep(0.55 * L, 0.90 * L, sv) * (1 if zv < bz + 0.12 else 0.4)
+        return s2, z2
+    def fix(pts):                           # keep the points in order along the car
+        out = []
+        for a, b in pts:
+            if out and a < out[-1][0] + 0.004: a = out[-1][0] + 0.004
+            out.append((a, b))
+        return out
+    v["top"] = fix([move(a, b) for a, b in v["top"]])
+    v["belt"] = fix([(a, b + kick * sstep(0.55 * L, 0.90 * L, a) + hood_dz * sstep(0.0, 0.25, a) * (1 - sstep(cw - 0.10, cw + 0.25, a))) for a, b in B0])
+    v["dlo"] = [move(a, b, glass=True) for a, b in v["dlo"]]
+    return v
+
+
+SHAPES = {   # name: (rake, roof_drop, hood_dz, glass_dz, kick)
+    "corvane_halcyon": (0.12, 0.05, 0.0, 0.0, 0.03), "halden_wayfarer_11": (0.12, 0.04, 0.04, 0.0, 0.04), "corvane_pathcutter": (0.0, 0.0, 0.06, 0.02, 0.0),
+    "corvane_halcyon_05": (0.15, 0.06, 0.0, 0.0, 0.02), "hanzo_krv": (0.28, 0.10, 0.0, -0.03, 0.06), "corvane_superior": (0.0, 0.0, 0.10, 0.0, 0.0),
+    "halden_getaway": (0.25, 0.10, 0.0, -0.04, 0.05), "halden_getaway_08": (0.0, 0.0, 0.03, 0.03, 0.0), "overmark_grand_ridgeback_99": (0.05, 0.0, 0.02, 0.0, 0.0),
+    "hanzo_krv_07": (0.22, 0.08, 0.0, -0.02, 0.03), "satellite_vista": (0.10, 0.05, -0.02, 0.0, 0.02), "kreisler_pb_cruisette": (0.10, 0.12, -0.05, 0.02, 0.0),
+    "halden_ledge": (0.20, 0.08, 0.0, -0.05, 0.05), "gmt_appalachia": (0.15, 0.05, 0.0, 0.0, 0.03), "takumi_tav4": (0.05, 0.0, 0.0, 0.02, 0.0),
+    "nasso_bandit": (0.30, 0.10, 0.0, -0.04, 0.06), "bewick_gathering": (0.18, 0.06, -0.03, 0.0, 0.02), "takumi_tav4_13": (0.22, 0.08, 0.0, 0.0, 0.04),
+    "swerve_roamer": (0.06, 0.0, 0.0, 0.0, 0.02), "corvane_superior_00": (0.0, 0.0, 0.08, 0.0, 0.0), "corvane_crossway": (0.18, 0.06, 0.0, 0.0, 0.03),
+    "overmark_ridgeback_14": (0.30, 0.12, 0.0, -0.05, 0.05), "corvane_scorcher": (0.0, 0.0, 0.0, 0.02, 0.0), "gmt_emissary": (0.0, 0.0, 0.06, 0.0, 0.0),
+    "nasso_bandit_08": (0.18, 0.10, 0.0, 0.0, 0.03), "corvane_halcyon_18": (0.30, 0.10, 0.0, -0.05, 0.06),
+}
+for _k, _v in SHAPES.items(): SPECS[_k] = reshape(SPECS[_k], *_v)
 
 FLEET100 = ["corvane_stockman", "corvane_dutchess", "halden_workhorse", "halden_workhorse_04", "corvane_stockman_99", "overmark_trailhand",
     "swerve_grand_convoy", "bulward_haul", "halden_fairway", "overmark_freedom", "overmark_grand_ridgeback", "overmark_grand_ridgeback_05",

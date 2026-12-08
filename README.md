@@ -1059,6 +1059,7 @@ Run `build_city.py` with a small lat/lon bbox into `/tmp/x`, then copy just thos
 - `rescale(base, L, W, H, kit=[...], face={...}, **keys)` makes a model from a proven body: lengths scale with L, widths with W, heights with H, for the body lines, glass, doors, pickup bed and cab, off-roader lamps and grille, and every outline of the face. `kit` dicts are in the base car's coordinates (scaled with it); `face=` values are final.
 - Helpers `sedan()`, `suv()`, `pickup()` pick kits by name: grille `SG`/`UG`/`PG`, lamps `SH`/`UH`/`PH`, tails `ST`/`UT`. Sedan kits are in Halden Fairway coordinates and are shifted onto the Dutchess body with `_shift()`.
 - `FLEET100` maps fleet rank (index + 1) to model. Paint is random per parked copy unless `paint=#rrggbb`; `trim=B` gives the second trim.
+- `reshape(spec, rake, roof_drop, hood_dz, glass_dz, kick)` changes a silhouette (see `SHAPES` for the SUVs). Vans: face `barn=True` draws split back doors; `cowl_d` is the cowl strip's plan depth. Grilles: `grille` can be a point outline with `grille_mesh=None` (inset by `surround_w`), and the bars then stop at the outline.
 
 ## 18. File-by-file index (generated from each file's header)
 
@@ -4288,6 +4289,7 @@ LiDAR heights and roofs, landmarks, Anthony Wayne Bridge and Skyway, ballparks, 
 #### v0.1: downtown prototype
 
 #### Polish pass 3
+- 2026-12-08: owner: "Fix all of things you listed". (1) SUVs: new `reshape()` changes a body's silhouette (rear rake, roof drop toward the back, hood height, greenhouse height, beltline kick-up; side glass follows), with a shape per SUV in `SHAPES`, so upright truck-based SUVs and raked crossovers no longer share a few bodies. (2) Full-size vans: their own body (short sloping hood, tall slab sides, flat roof, vertical back with split barn doors via face `barn`, tall corner tail lamps); the Halden E-Hauler is a passenger van, the Corvane Courier a windowless cargo van; `cowl_d` sets a shallower cowl strip for steep windscreens. (3) Trapezoid and hexagon grilles are real outlines (narrower at the top) with a thin chrome surround and bars that stop at the outline (`grille` may be a point list with `grille_mesh=None`, `surround_w`), instead of a big rounded box that sat proud of the nose. 36 affected models rebuilt.
 - 2026-12-08: all 100 fleet ranks built (99 models; rank 86 shares rank 46's car) as `.blend` with per-copy paint and dirt, in the work folder `/home/claude/cars/` (not in the repo: about 4 MB each). New `tools/blender/mixlot.py` renders a parking lot of different cars as collection instances.
 - 2026-12-07: the side cut-off for face outlines is replaced by a wrap-depth limit: a front or rear outline may wrap at most 0.75 m round the corner (keeps wraparound lamps whole, stops long smears along the sides). Cars built under the cut-off are rebuilt.
 - 2026-12-07: lamp and grille outlines seen from the front or rear no longer land on the body side (rays hitting a surface facing sideways are dropped); the Halcyon and Drifter lamps had smeared a dark band along the fender and red streaks on the rear quarter.
