@@ -455,6 +455,7 @@ LiDAR heights and roofs, landmarks, Anthony Wayne Bridge and Skyway, ballparks, 
 ## v0.1: downtown prototype
 
 ## Polish pass 3
+- 2026-12-08: all 100 fleet ranks built (99 models; rank 86 shares rank 46's car) as `.blend` with per-copy paint and dirt, in the work folder `/home/claude/cars/` (not in the repo: about 4 MB each). New `tools/blender/mixlot.py` renders a parking lot of different cars as collection instances.
 - 2026-12-07: the side cut-off for face outlines is replaced by a wrap-depth limit: a front or rear outline may wrap at most 0.75 m round the corner (keeps wraparound lamps whole, stops long smears along the sides). Cars built under the cut-off are rebuilt.
 - 2026-12-07: lamp and grille outlines seen from the front or rear no longer land on the body side (rays hitting a surface facing sideways are dropped); the Halcyon and Drifter lamps had smeared a dark band along the fender and red streaks on the rear quarter.
 - 2026-12-07: `tools/blender/variety_check.py` renders eight parked copies of a car as collection instances to check per-copy paint. Note: a single object's random value comes from its name, so studio previews of `body` always show the same colour; instances in the map each get their own.
