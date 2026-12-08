@@ -173,6 +173,8 @@ It is the owner's passion project for his own city.
 - **Businesses, brands, banks, cars, sports teams, media:** always made-up parody names. **Every real business gets a non-copyrighted variant.** Real names are used only internally, for placement.
   - The owner wants to be **asked** to pick names, given a few options with one marked as recommended.
   - Examples: the Eastwood Theater is **EASTGATE**; the baseball team is the Glass City Swamp Rats; the payment app is "GlassPay" (placeholder).
+  - **The state of Ohio is Glassilion** (owner, 2026-12-08): anything in the game that names the state (licence plates, route shields, "Ohio ___" businesses, state agencies, the Tugboat Ohio) says Glassilion instead. Real "Ohio" stays only in internal reference notes.
+  - Sign-name picks from the 2026-12-08 survey are in `source_data/name_picks.json` (rules for churches/parks/public buildings plus each landmark and business the owner picked).
   - Bar brands: Shot Clock, The Salty Hull, Cardboard Club, Easy Pour, Velvet Mile, Erie Tiki, Neon Coyote, Alligator Club, plus cheap dives.
 
 ### Map accuracy campaign (owner's order, 2026-11-20)
