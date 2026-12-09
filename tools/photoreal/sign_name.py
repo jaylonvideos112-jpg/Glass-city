@@ -25,7 +25,7 @@ def swap_places(name):
     return out if out != name else None
 
 
-def sign_name(real, category=None):
+def sign_name(real, category=None, cuisine=None, chain=False):
     k = real.strip().lower().replace("’", "'")
     if GENERIC.match(real.strip()): return real            # a room name, not a business sign
     if k in PICKS: return PICKS[k]
@@ -37,14 +37,16 @@ def sign_name(real, category=None):
             return re.sub(r"\b%s\b" % re.escape(bk), bv, real, flags=re.I)
     s = swap_places(real)
     if s: return s
-    pool = POOL["pools"].get(category or "")
+    if chain: return None                         # a chain: the owner picks it
+    pool = POOL["cuisine"].get((cuisine or "").split(";")[0]) if category in ("amenity:restaurant", "amenity:fast_food", "amenity:cafe") else None
+    pool = pool or POOL["pools"].get(category or "")
     if pool: return pool[zlib.crc32(k.encode()) % len(pool)]
     return None
 
 
 if __name__ == "__main__":
     S = json.load(open(sys.argv[1]))
-    miss = [v for v in S if not sign_name(v["name"], v.get("cat"))]
+    miss = [v for v in S if not sign_name(v["name"], v.get("cat"), v.get("cuisine"), v.get("count", 1) >= 3 or v.get("brand", False))]
     print("businesses", len(S), "named", len(S) - len(miss), "still to pick", len(miss))
     json.dump(miss, open("/tmp/sign_unpicked.json", "w"), indent=0)
     for v in miss[:400]: print("  %-40s %s" % (v["name"], v.get("cat")))

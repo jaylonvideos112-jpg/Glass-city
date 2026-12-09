@@ -1,5 +1,5 @@
 {
- "_doc": "Owner, 2026-12-09: \"Keep all the names for the signs\" -> the 239 parody names he picked in November (source_data/sign_names.csv, one row per real place; the real-name column was lost) are used on signs. 'chains': real chain -> its November name where the parody is clear. 'pools': OSM category -> November names of that kind; a one-off business with no pick of its own gets one from its pool, chosen by a stable hash of its real name (tools/photoreal/sign_name.py). name_picks.json picks always win over this file.",
+ "_doc": "Owner, 2026-12-09: \"Keep all the names for the signs\" -> the 239 parody names he picked in November (source_data/sign_names.csv, one row per real place; the real-name column was lost) are used on signs. 'chains': real chain -> its November name where the parody is clear. 'pools': OSM category -> November names of that kind; a one-off business with no pick of its own gets one from its pool, chosen by a stable hash of its real name (tools/photoreal/sign_name.py). name_picks.json picks always win over this file. 'cuisine': restaurants with an OSM cuisine tag draw from these instead. Chains (3+ places in the survey, or an OSM brand tag) never get a pool name: the owner picks them.",
  "chains": {
   "Speedway": "Fastway",
   "Sunoco": "Moonoco",
@@ -126,12 +126,7 @@
    "Coupon Burger Co.",
    "Ordinary Hot Dog",
    "Chunky Charlie's",
-   "Rotisserie Row",
-   "Big John's",
-   "Gyno's Pizza",
-   "Jalapeño Joe's",
-   "Freaky Tim's Subs",
-   "Squinty's Chicken"
+   "Big John's"
   ],
   "amenity:restaurant": [
    "Rotisserie Row",
@@ -555,6 +550,111 @@
   "shop:landscaping": [
    "Dirt Den",
    "Mulch Ado"
+  ]
+ },
+ "cuisine": {
+  "pizza": [
+   "Gyno's Pizza",
+   "Tumbletile Pizza",
+   "Saucy Slice",
+   "Polo's Pizza"
+  ],
+  "burger": [
+   "Coupon Burger Co.",
+   "Four Bros Burgers",
+   "Freckles Burgers",
+   "Patty Palace"
+  ],
+  "mexican": [
+   "El Fiesta Grande",
+   "Jalapeño Joe's"
+  ],
+  "tex-mex": [
+   "Jalapeño Joe's"
+  ],
+  "sandwich": [
+   "Freaky Tim's Subs",
+   "Grand Central Subs",
+   "Delaware Dave's Subs",
+   "Hoagie Hole"
+  ],
+  "coffee_shop": [
+   "Bean Moon Coffee",
+   "Maple Leaf Coffee",
+   "Kava Cove"
+  ],
+  "coffee": [
+   "Bean Moon Coffee",
+   "Kava Cove"
+  ],
+  "chinese": [
+   "Wok This Way",
+   "Panda Local"
+  ],
+  "asian": [
+   "Wok This Way",
+   "Panda Local"
+  ],
+  "japanese": [
+   "Wok This Way"
+  ],
+  "italian": [
+   "Pasta Patio"
+  ],
+  "chicken": [
+   "Cluck-E-Barn",
+   "Squinty's Chicken",
+   "Rotisserie Row"
+  ],
+  "steak_house": [
+   "Big Bull Steakhouse",
+   "Meat Your Maker"
+  ],
+  "seafood": [
+   "Pirate Pete's Fish",
+   "Shell Shock Seafood",
+   "The Salty Hull"
+  ],
+  "breakfast": [
+   "Flapjack Junction"
+  ],
+  "donut": [
+   "Harry's Holes",
+   "Sprinkle Stop"
+  ],
+  "bagel": [
+   "Crumb & Co.",
+   "Butter Up Bakery"
+  ],
+  "ice_cream": [
+   "Custard King",
+   "Scoop Quarry"
+  ],
+  "hot_dog": [
+   "Ordinary Hot Dog"
+  ],
+  "juice": [
+   "Island Blend Cafe",
+   "Kale Yeah"
+  ],
+  "american": [
+   "Orchard's Neighborhood Grill",
+   "Ned's Bar & Grill",
+   "Rotisserie Row",
+   "Chunky Charlie's",
+   "Big John's",
+   "Down Under Grill"
+  ],
+  "mediterranean": [
+   "Lulu's",
+   "Raymond's"
+  ],
+  "lebanese": [
+   "Lulu's",
+   "Raymond's"
+  ],
+  "greek": [
+   "Lulu's"
   ]
  }
 }
