@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-09 — University of Glass City photo-match
+- UT main campus photo-matched to the aerial and LiDAR (utcore, utr08, utr09 campus specs; arena, library, union, 30+ halls traced level by level). Parks Tower given 2.9 m floors, narrow windows and brown brick to remove the striped look; cells r08_c-07 and r09_c-07 rebuilt. Parks Tower, Law Center and Health Education Center moved into the r09 spec (they sat past the tile edge).
+
 ## 2026-12-08 — Ohio is Glassilion; sign-name picks
 - Owner: every in-game "Ohio" is now **Glassilion**. Applied to the picks (Ohio CAT → Glassilion DOG, Tugboat Ohio → Tugboat Glassilion); no visible Ohio text exists in the game yet.
 - Owner follow-up: names that had "Ohio" before a pick changed them also go Glassilion: The Glassilion Theatre (was The Buckeye), Northwest Glassilion Psychiatric Hospital, Glassilion Skate, Glassilion State Highway Patrol, Deductible Mutual of Glassilion, Golden Touch Auto of Glassilion, Glassilion BMV, The Glassilion Building, Glassilion Bell Building; landmark game names updated (Ohio Theatre, Glassilion Turnpike Stone Ridge River Bridge).
