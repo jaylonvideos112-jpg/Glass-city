@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-09 — Business signs keep the November names
+- Owner: "Keep all the names for the signs". sign_pool.json (chain map + category pools of his 239 November names) and sign_name.py; business_survey.json (869 named businesses in the condensed map): 767 signed, ~100 one-offs left to pick. New picks: Hunting Town Bank (Huntington) plus the November names for Speedway, Sunoco, Kroger, Lock-It-Up, Marco's, Dollar General.
+
 ## 2026-12-09 — University of Glass City photo-match
 - UT main campus photo-matched to the aerial and LiDAR (utcore, utr08, utr09 campus specs; arena, library, union, 30+ halls traced level by level). Parks Tower given 2.9 m floors, narrow windows and brown brick to remove the striped look; cells r08_c-07 and r09_c-07 rebuilt. Parks Tower, Law Center and Health Education Center moved into the r09 spec (they sat past the tile edge).
 

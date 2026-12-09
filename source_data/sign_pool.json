@@ -1,0 +1,560 @@
+{
+ "_doc": "Owner, 2026-12-09: \"Keep all the names for the signs\" -> the 239 parody names he picked in November (source_data/sign_names.csv, one row per real place; the real-name column was lost) are used on signs. 'chains': real chain -> its November name where the parody is clear. 'pools': OSM category -> November names of that kind; a one-off business with no pick of its own gets one from its pool, chosen by a stable hash of its real name (tools/photoreal/sign_name.py). name_picks.json picks always win over this file.",
+ "chains": {
+  "Speedway": "Fastway",
+  "Sunoco": "Moonoco",
+  "Kroger": "Keegan's",
+  "Kroger Pharmacy": "Keegan's Pharmacy",
+  "Kroger Fuel": "Keegan's Fuel",
+  "Marco's Pizza": "Polo's Pizza",
+  "Lock-It-Up Self Storage": "Keep-It-Safe Storage",
+  "Lock It Up Self Storage": "Keep-It-Safe Storage",
+  "Fifth Third Bank": "Half & Half Bank",
+  "Subway": "Hoagie Hole",
+  "Taco Bell": "Taco Tina's",
+  "Dollar General": "Buck Sergeant",
+  "Huntington Bank": "Hunting Town Bank",
+  "Shell": "Clam Oil",
+  "Wendy's": "Freckles Burgers",
+  "Arby's": "Handy's",
+  "Circle K": "Loop Mart",
+  "Family Dollar": "Family Nickel",
+  "PNC Bank": "BBC Bank",
+  "KeyBank": "Lockbox Bank",
+  "7-Eleven": "9-11 Mart",
+  "Little Caesars": "Little Seizures",
+  "Little Caesars Pizza": "Little Seizures",
+  "O'Reilly Auto Parts": "O'Really Auto Parts",
+  "Rite Aid": "Wrong Aid",
+  "T-Mobile": "Pink Phone",
+  "Verizon": "Can-U-Hear-Me",
+  "Verizon Wireless": "Can-U-Hear-Me",
+  "Tim Hortons": "Maple Leaf Coffee",
+  "Walmart": "ValuMart",
+  "Walmart Supercenter": "ValuMart",
+  "Boost Mobile": "Turbo Talk",
+  "CVS Pharmacy": "CVX Pharmacy",
+  "CVS": "CVX Pharmacy",
+  "Burger King": "Patty Palace",
+  "Aldi": "Cartquarter Foods",
+  "ALDI": "Cartquarter Foods",
+  "Sherwin-Williams": "Cover-All Paints",
+  "Applebee's": "Orchard's Neighborhood Grill",
+  "Big Lots": "Lotsa Stuff",
+  "Domino's": "Tumbletile Pizza",
+  "Domino's Pizza": "Tumbletile Pizza",
+  "FedEx": "FedUp Shipping",
+  "FedEx Office": "FedUp Shipping",
+  "UPS": "Overnight Express",
+  "The UPS Store": "Overnight Express",
+  "Penn Station": "Grand Central Subs",
+  "Penn Station East Coast Subs": "Grand Central Subs",
+  "Save-A-Lot": "Save-A-Little",
+  "Target": "Aim",
+  "Home Depot": "Hammer Barn",
+  "The Home Depot": "Hammer Barn",
+  "Lowe's": "Hammer Barn",
+  "The Salvation Army": "Charity Corps",
+  "Tropical Smoothie Cafe": "Island Blend Cafe",
+  "U-Haul": "U-Lug",
+  "Enterprise": "Lease-It-Easy",
+  "Mattress Firm": "Pillow Palace",
+  "Best Buy": "Gadget Galaxy",
+  "Buffalo Wild Wings": "Wing Stadium",
+  "Chuck E. Cheese": "Rodney Rat's Pizza Party",
+  "Cold Stone Creamery": "Scoop Quarry",
+  "Sally Beauty": "Glam Supply",
+  "Dick's Sporting Goods": "Shaft's Sporting Goods",
+  "Extended Stay America": "Overstay America",
+  "Fairfield Inn": "Fair-Enough Inn",
+  "Fairfield Inn & Suites": "Fair-Enough Inn",
+  "Five Guys": "Four Bros Burgers",
+  "Michaels": "Craft Castle",
+  "Hobby Lobby": "Craft Castle",
+  "IHOP": "Flapjack Junction",
+  "H&R Block": "Refund Rush",
+  "Jackson Hewitt": "Refund Rush",
+  "Liberty Tax": "Uncle Sam's Returns",
+  "Jersey Mike's": "Delaware Dave's Subs",
+  "Jersey Mike's Subs": "Delaware Dave's Subs",
+  "Long John Silver's": "Pirate Pete's Fish",
+  "Texas Roadhouse": "Big Bull Steakhouse",
+  "Olive Garden": "Pasta Patio",
+  "Outback Steakhouse": "Down Under Grill",
+  "Panda Express": "Panda Local",
+  "PetSmart": "Pet Genius",
+  "Petco": "Pet Genius",
+  "Popeyes": "Squinty's Chicken",
+  "Midas": "Golden Touch Auto",
+  "Advance Auto Parts": "Parts Pit",
+  "Starbucks": "Bean Moon Coffee",
+  "Jimmy John's": "Freaky Tim's Subs",
+  "Great Clips": "Slip Cuts",
+  "Supercuts": "Slip Cuts",
+  "Courtyard": "Courtside Suites",
+  "Courtyard by Marriott": "Courtside Suites",
+  "Days Inn": "Durty's Inn",
+  "Super 8": "Nights Inn",
+  "Dairy Queen": "Custard King",
+  "Culver's": "Custard King",
+  "Chili's": "Chili Pepper Grill",
+  "Marathon": "Relay Fuel",
+  "BP": "B&J Gas",
+  "BP Shop": "B&J Gas",
+  "Meijer": "Mayford's",
+  "Dollar Tree": "Buck Barn",
+  "Sam's Club": "Cardboard Club",
+  "Costco": "Cardboard Club",
+  "Costco Gas": "Cardboard Club Gas",
+  "Dunkin'": "Harry's Holes",
+  "Dunkin": "Harry's Holes",
+  "Kay Jewelers": "Sparkle & Co.",
+  "Jared": "Sparkle & Co.",
+  "Barnes & Noble": "Pages & Co.",
+  "Goodwill": "Second Chance Thrift",
+  "Chick-fil-A": "Cluck-E-Barn",
+  "KFC": "Cluck-E-Barn",
+  "Sheetz": "Pump & Munch",
+  "Menards": "Nail & Board",
+  "84 Lumber": "Lumber Lodge",
+  "Edward Jones": "Penny Wise Planning",
+  "Pizza Hut": "Saucy Slice",
+  "Citizens Bank": "Signpost Credit Union"
+ },
+ "pools": {
+  "amenity:fast_food": [
+   "Coupon Burger Co.",
+   "Ordinary Hot Dog",
+   "Chunky Charlie's",
+   "Rotisserie Row",
+   "Big John's",
+   "Gyno's Pizza",
+   "Jalapeño Joe's",
+   "Freaky Tim's Subs",
+   "Squinty's Chicken"
+  ],
+  "amenity:restaurant": [
+   "Rotisserie Row",
+   "Chili Pepper Grill",
+   "Big Bull Steakhouse",
+   "Pasta Patio",
+   "Down Under Grill",
+   "Jalapeño Joe's",
+   "El Fiesta Grande",
+   "Wok This Way",
+   "Orchard's Neighborhood Grill",
+   "Ned's Bar & Grill",
+   "Meat Your Maker",
+   "Kale Yeah",
+   "Shell Shock Seafood",
+   "Erie Tiki",
+   "The Salty Hull",
+   "Flapjack Junction",
+   "Gyno's Pizza",
+   "Tumbletile Pizza",
+   "Wing Stadium",
+   "Chunky Charlie's",
+   "Lulu's",
+   "Raymond's"
+  ],
+  "amenity:bar": [
+   "Easy Pour",
+   "Two Buck Tavern",
+   "Corner Tap",
+   "Last Call",
+   "Happy Hour Hut",
+   "Tipsy Tom's",
+   "Neon Coyote",
+   "Shot Clock",
+   "Dollar Draft",
+   "BAR",
+   "Durty's Inn",
+   "Nicker's"
+  ],
+  "amenity:pub": [
+   "Corner Tap",
+   "Easy Pour",
+   "Two Buck Tavern",
+   "Ned's Bar & Grill",
+   "Tipsy Tom's"
+  ],
+  "amenity:cafe": [
+   "Bean Moon Coffee",
+   "Maple Leaf Coffee",
+   "Kava Cove",
+   "Island Blend Cafe",
+   "Crumb & Co."
+  ],
+  "amenity:ice_cream": [
+   "Custard King",
+   "Scoop Quarry",
+   "Sprinkle Stop"
+  ],
+  "shop:bakery": [
+   "Butter Up Bakery",
+   "Crumb & Co.",
+   "Sprinkle Stop",
+   "La Palomita Panadería",
+   "Sweet Heaven Sweets"
+  ],
+  "shop:convenience": [
+   "9-11 Mart",
+   "Quick Stop",
+   "Loop Mart",
+   "Pump & Munch",
+   "Joe's Booze & Brews"
+  ],
+  "amenity:fuel": [
+   "B&J Gas",
+   "Stars & Pumps",
+   "Sunflower Fuel",
+   "Relay Fuel"
+  ],
+  "shop:car_repair": [
+   "Wrench Works",
+   "Busted Axle Auto",
+   "Golden Touch Auto",
+   "Throttle Jockeys",
+   "Round & Round Tire"
+  ],
+  "shop:tyres": [
+   "Round & Round Tire"
+  ],
+  "shop:car": [
+   "Flunk Motors",
+   "Honk Motors",
+   "Big Dave's Autos"
+  ],
+  "shop:car_parts": [
+   "O'Really Auto Parts",
+   "Parts Pit"
+  ],
+  "amenity:car_wash": [
+   "Soap & Go"
+  ],
+  "shop:laundry": [
+   "Soap & Go",
+   "Starch Madness"
+  ],
+  "shop:dry_cleaning": [
+   "Starch Madness"
+  ],
+  "amenity:bank": [
+   "Greenleaf Savings",
+   "Steady Savings",
+   "Taxpayers Trust",
+   "Swamp City Credit Union",
+   "Signpost Credit Union"
+  ],
+  "tourism:hotel": [
+   "Sleep Depot",
+   "Courtside Suites",
+   "Harbor Inn",
+   "So-So Suites",
+   "Fair-Enough Inn",
+   "Budget Bed Inn"
+  ],
+  "tourism:motel": [
+   "Nights Inn",
+   "Budget Bed Inn",
+   "Durty's Inn"
+  ],
+  "shop:hairdresser": [
+   "Slip Cuts",
+   "Bare Planet Hair"
+  ],
+  "shop:beauty": [
+   "Glam Supply",
+   "Blush Rush",
+   "Knot Anymore Massage"
+  ],
+  "amenity:clinic": [
+   "Say Ahh Physicians",
+   "Chill Pill Wellness",
+   "Glass City Health Systems"
+  ],
+  "amenity:doctors": [
+   "Say Ahh Physicians"
+  ],
+  "amenity:dentist": [
+   "Say Ahh Physicians"
+  ],
+  "shop:supermarket": [
+   "Cartquarter Foods",
+   "Save-A-Little",
+   "Meat Your Maker"
+  ],
+  "shop:clothes": [
+   "Jensen's Jeans",
+   "Petals & Penguin Suits",
+   "Good As New-ish",
+   "Bling Bling Barn"
+  ],
+  "shop:gift": [
+   "Sappy Sentiments",
+   "Knickknack Land",
+   "Odds & Ends Emporium",
+   "Confetti Kingdom"
+  ],
+  "shop:jewelry": [
+   "Sparkle & Co.",
+   "Bling Bling Barn"
+  ],
+  "office:lawyer": [
+   "Sue-Em Legal",
+   "Deed Done Title"
+  ],
+  "office:insurance": [
+   "Fender Bender Insurance",
+   "McLiar Insurance",
+   "Deductible Mutual"
+  ],
+  "office:tax_advisor": [
+   "Refund Rush",
+   "Uncle Sam's Returns"
+  ],
+  "office:financial": [
+   "Penny Wise Planning",
+   "Dough Holdings LLC",
+   "Cash Now Regret Later"
+  ],
+  "office:company": [
+   "Synergy Solutions Inc.",
+   "KPI Kings",
+   "Close Enough Engineering",
+   "Blueprint Bros",
+   "Pitch Perfect Ads",
+   "Hire Me Maybe",
+   "Hold Please Dispatch"
+  ],
+  "office:yes": [
+   "Synergy Solutions Inc.",
+   "KPI Kings",
+   "Close Enough Engineering"
+  ],
+  "shop:department_store": [
+   "ValuMart",
+   "Lotsa Stuff",
+   "Bargain Basement"
+  ],
+  "shop:variety_store": [
+   "Lotsa Stuff",
+   "Buck Barn",
+   "Family Nickel"
+  ],
+  "shop:mall": [
+   "Glass City Galleria",
+   "Exit 4 Shoppes",
+   "Parking Lot Plaza",
+   "Driveway Plaza",
+   "Bargain Harbor Plaza",
+   "Woodville Commons"
+  ],
+  "amenity:theatre": [
+   "Amateur Arts Building",
+   "Glass City Arts Council"
+  ],
+  "amenity:cinema": [
+   "Cinemuck",
+   "Sticky Floor Cinema",
+   "Family Flicks"
+  ],
+  "amenity:pharmacy": [
+   "Corner Drug Co.",
+   "CVX Pharmacy",
+   "Wrong Aid"
+  ],
+  "shop:doityourself": [
+   "Hammer Barn",
+   "Nail & Board",
+   "Handy Hank's Hardware",
+   "Cheap Tools Ahoy"
+  ],
+  "shop:hardware": [
+   "Handy Hank's Hardware",
+   "Cheap Tools Ahoy",
+   "Staple Gun Supply"
+  ],
+  "shop:furniture": [
+   "Pillow Palace",
+   "Tub & Tile Gallery",
+   "Plug-N-Pray Appliances"
+  ],
+  "shop:mobile_phone": [
+   "Pink Phone",
+   "Can-U-Hear-Me",
+   "Turbo Talk",
+   "Fix My Phone Bro"
+  ],
+  "shop:electronics": [
+   "Gadget Galaxy",
+   "Byte Bargains",
+   "Bandwidth Bros",
+   "Have You Tried Rebooting IT",
+   "Pixel Pushers"
+  ],
+  "shop:video_games": [
+   "Pixel Pushers",
+   "Byte Bargains"
+  ],
+  "shop:books": [
+   "Pages & Co.",
+   "Take-A-Book Box"
+  ],
+  "shop:florist": [
+   "Petals & Penguin Suits",
+   "Mulch Ado"
+  ],
+  "shop:garden_centre": [
+   "Mulch Ado",
+   "Garden Science Center"
+  ],
+  "shop:beverages": [
+   "Bottle Barn",
+   "Joe's Booze & Brews"
+  ],
+  "shop:alcohol": [
+   "Bottle Barn",
+   "Joe's Booze & Brews"
+  ],
+  "shop:e-cigarette": [
+   "Puff Palace",
+   "Ash Hole"
+  ],
+  "shop:tobacco": [
+   "The Humidor Hut",
+   "Puff Palace",
+   "Ash Hole"
+  ],
+  "shop:tattoo": [
+   "Needle & Regret",
+   "Hole Lotta Piercings"
+  ],
+  "shop:pet": [
+   "Pet Genius"
+  ],
+  "shop:sports": [
+   "Shaft's Sporting Goods",
+   "Pedal Pushers"
+  ],
+  "shop:bicycle": [
+   "Pedal Pushers"
+  ],
+  "shop:boat": [
+   "Spin Fixers Marine",
+   "The Salty Hull"
+  ],
+  "leisure:marina": [
+   "The Salty Hull",
+   "Spin Fixers Marine"
+  ],
+  "shop:storage_rental": [
+   "Keep-It-Safe Storage"
+  ],
+  "shop:craft": [
+   "Craft Castle",
+   "Canvas Kingdom",
+   "Fine Lines Framing"
+  ],
+  "shop:frame": [
+   "Fine Lines Framing"
+  ],
+  "shop:second_hand": [
+   "Second Chance Thrift",
+   "Good As New-ish",
+   "United Record Swap"
+  ],
+  "shop:music": [
+   "United Record Swap"
+  ],
+  "shop:pawnbroker": [
+   "Cash Now Regret Later",
+   "United Record Swap"
+  ],
+  "shop:locksmith": [
+   "Locked Out Larry's"
+  ],
+  "shop:copyshop": [
+   "Ink Spot Print Shop"
+  ],
+  "shop:travel_agency": [
+   "Anywhere But Here Travel"
+  ],
+  "shop:funeral_directors": [
+   "Final Chapter Funeral Home"
+  ],
+  "amenity:funeral_hall": [
+   "Final Chapter Funeral Home"
+  ],
+  "amenity:nursing_home": [
+   "Golden Years Care"
+  ],
+  "amenity:car_rental": [
+   "Lease-It-Easy",
+   "Hitch & Haul",
+   "Haul-Ya Later"
+  ],
+  "shop:trade": [
+   "Okay Overhead Door",
+   "Shock Value Electric",
+   "Sparky's Electric",
+   "Lumber Lodge"
+  ],
+  "craft:electrician": [
+   "Shock Value Electric",
+   "Sparky's Electric"
+  ],
+  "office:estate_agent": [
+   "Rent Due Residences"
+  ],
+  "office:employment_agency": [
+   "Hire Me Maybe"
+  ],
+  "amenity:childcare": [
+   "Nap Time Academy"
+  ],
+  "shop:candy": [
+   "Retro Rot Candy",
+   "Sweet Heaven Sweets"
+  ],
+  "shop:cheese": [
+   "Curd Nerds"
+  ],
+  "shop:butcher": [
+   "Meat Your Maker"
+  ],
+  "shop:yes": [
+   "Odds & Ends Emporium",
+   "Hometown Hub",
+   "Knickknack Land"
+  ],
+  "shop:swimming_pool": [
+   "Chlorine Kingdom"
+  ],
+  "shop:kitchen": [
+   "Kitchen Supply Co."
+  ],
+  "amenity:stripclub": [
+   "Velvet Mile"
+  ],
+  "amenity:nightclub": [
+   "Velvet Mile",
+   "Neon Coyote"
+  ],
+  "amenity:studio": [
+   "Off Camera Productions"
+  ],
+  "amenity:social_centre": [
+   "Freedom Lodge 110",
+   "Saint Jude Veterans Post",
+   "Hard Hat Hall 18"
+  ],
+  "club": [
+   "Freedom Lodge 110"
+  ],
+  "shop:landscaping": [
+   "Dirt Den",
+   "Mulch Ado"
+  ]
+ }
+}

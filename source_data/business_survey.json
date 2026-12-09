@@ -1,0 +1,6085 @@
+[
+{
+"name": "Speedway",
+"cat": "shop:convenience",
+"x": -7362,
+"y": -10530,
+"count": 19
+},
+{
+"name": "McDonald's",
+"cat": "amenity:fast_food",
+"x": -7008,
+"y": 2870,
+"count": 16
+},
+{
+"name": "Sunoco",
+"cat": "shop:convenience",
+"x": 3973,
+"y": -1773,
+"count": 16
+},
+{
+"name": "Kroger",
+"cat": "shop:supermarket",
+"x": -2123,
+"y": 7433,
+"count": 15
+},
+{
+"name": "Huntington Bank",
+"cat": "amenity:bank",
+"x": 93,
+"y": -71,
+"count": 12
+},
+{
+"name": "Lock-It-Up Self Storage",
+"cat": "shop:storage_rental",
+"x": 5771,
+"y": -2055,
+"count": 12
+},
+{
+"name": "Marco's Pizza",
+"cat": "amenity:fast_food",
+"x": -7378,
+"y": 37,
+"count": 12
+},
+{
+"name": "Dollar General",
+"cat": "shop:variety_store",
+"x": -2050,
+"y": -5369,
+"count": 10
+},
+{
+"name": "KeyBank",
+"cat": "amenity:bank",
+"x": 349,
+"y": -158,
+"count": 9
+},
+{
+"name": "Subway",
+"cat": "amenity:fast_food",
+"x": 5244,
+"y": -1732,
+"count": 9
+},
+{
+"name": "Taco Bell",
+"cat": "amenity:fast_food",
+"x": -7083,
+"y": 2765,
+"count": 9
+},
+{
+"name": "Family Dollar",
+"cat": "shop:variety_store",
+"x": -7415,
+"y": -68,
+"count": 8
+},
+{
+"name": "PNC Bank",
+"cat": "amenity:bank",
+"x": 225,
+"y": -160,
+"count": 8
+},
+{
+"name": "Fifth Third Bank",
+"cat": "amenity:bank",
+"x": 194,
+"y": -108,
+"count": 7
+},
+{
+"name": "Lock It Up Self Storage",
+"cat": "shop:storage_rental",
+"x": -3996,
+"y": 5462,
+"count": 7
+},
+{
+"name": "Rite Aid",
+"cat": "amenity:pharmacy",
+"x": -7245,
+"y": 7518,
+"count": 7
+},
+{
+"name": "Shell",
+"cat": "amenity:fuel",
+"x": -270,
+"y": -200,
+"count": 7
+},
+{
+"name": "Arby's",
+"cat": "amenity:fast_food",
+"x": -7030,
+"y": 185,
+"count": 6
+},
+{
+"name": "AutoZone",
+"cat": "shop:car_parts",
+"x": -988,
+"y": 2719,
+"count": 6
+},
+{
+"name": "BP",
+"cat": "amenity:fuel",
+"x": -7019,
+"y": 2765,
+"count": 6
+},
+{
+"name": "Burger King",
+"cat": "amenity:fast_food",
+"x": -7050,
+"y": 143,
+"count": 6
+},
+{
+"name": "Telephone Exchange Central Office",
+"cat": "office:telecommunication",
+"x": -7027,
+"y": 60,
+"count": 6
+},
+{
+"name": "Wendy's",
+"cat": "amenity:fast_food",
+"x": 1193,
+"y": -502,
+"count": 6
+},
+{
+"name": "CVS Pharmacy",
+"cat": "shop:chemist",
+"x": 5756,
+"y": -1867,
+"count": 5
+},
+{
+"name": "Little Caesars",
+"cat": "amenity:fast_food",
+"x": -13264,
+"y": 6947,
+"count": 5
+},
+{
+"name": "Marathon",
+"cat": "amenity:fuel",
+"x": -8916,
+"y": 4329,
+"count": 5
+},
+{
+"name": "O'Reilly Auto Parts",
+"cat": "shop:car_parts",
+"x": 5389,
+"y": -1715,
+"count": 5
+},
+{
+"name": "7-Eleven",
+"cat": "shop:convenience",
+"x": -5628,
+"y": 1120,
+"count": 4
+},
+{
+"name": "Chick-fil-A",
+"cat": "amenity:fast_food",
+"x": -7006,
+"y": 3127,
+"count": 4
+},
+{
+"name": "Circle K",
+"cat": "shop:convenience",
+"x": 3990,
+"y": -1866,
+"count": 4
+},
+{
+"name": "Dollar Tree",
+"cat": "shop:variety_store",
+"x": -4461,
+"y": 5939,
+"count": 4
+},
+{
+"name": "Express Motel",
+"cat": "tourism:motel",
+"x": 4927,
+"y": -4339,
+"count": 4
+},
+{
+"name": "Great Clips",
+"cat": "shop:hairdresser",
+"x": -7020,
+"y": 3475,
+"count": 4
+},
+{
+"name": "Jimmy John's",
+"cat": "amenity:fast_food",
+"x": 302,
+"y": -8,
+"count": 4
+},
+{
+"name": "Rally's",
+"cat": "amenity:fast_food",
+"x": 2949,
+"y": -2838,
+"count": 4
+},
+{
+"name": "Starbucks",
+"cat": "amenity:cafe",
+"x": 330,
+"y": -193,
+"count": 4
+},
+{
+"name": "Walgreens",
+"cat": "amenity:pharmacy",
+"x": 4221,
+"y": -1859,
+"count": 4
+},
+{
+"name": "Bob Evans",
+"cat": "amenity:restaurant",
+"x": 5394,
+"y": -4872,
+"count": 3
+},
+{
+"name": "Boost Mobile",
+"cat": "shop:mobile_phone",
+"x": 3761,
+"y": -3673,
+"count": 3
+},
+{
+"name": "Chipotle",
+"cat": "amenity:fast_food",
+"x": -7105,
+"y": 2647,
+"count": 3
+},
+{
+"name": "Citizens Bank",
+"cat": "amenity:bank",
+"x": 5179,
+"y": -1815,
+"count": 3
+},
+{
+"name": "Domino's",
+"cat": "amenity:fast_food",
+"x": -6957,
+"y": 117,
+"count": 3
+},
+{
+"name": "Edward Jones",
+"cat": "office:financial;financial_advisor",
+"x": -7544,
+"y": -10446,
+"count": 3
+},
+{
+"name": "Goodwill",
+"cat": "shop:charity",
+"x": -7206,
+"y": 3214,
+"count": 3
+},
+{
+"name": "Great Eastern Shopping Center",
+"cat": "shop:mall",
+"x": 4215,
+"y": -4252,
+"count": 3
+},
+{
+"name": "KFC",
+"cat": "amenity:fast_food",
+"x": -2567,
+"y": 1262,
+"count": 3
+},
+{
+"name": "Kroger Pharmacy",
+"cat": "amenity:pharmacy",
+"x": -3988,
+"y": 5777,
+"count": 3
+},
+{
+"name": "Meijer",
+"cat": "shop:supermarket",
+"x": 4624,
+"y": -3758,
+"count": 3
+},
+{
+"name": "Pizza Hut",
+"cat": "amenity:restaurant",
+"x": -7096,
+"y": 3347,
+"count": 3
+},
+{
+"name": "Popeyes",
+"cat": "amenity:fast_food",
+"x": -7015,
+"y": 2953,
+"count": 3
+},
+{
+"name": "S&G",
+"cat": "shop:convenience",
+"x": -3982,
+"y": 6048,
+"count": 3
+},
+{
+"name": "Save-A-Lot",
+"cat": "shop:supermarket",
+"x": -2774,
+"y": 1523,
+"count": 3
+},
+{
+"name": "Sheetz",
+"cat": "shop:convenience",
+"x": -11095,
+"y": -10250,
+"count": 3
+},
+{
+"name": "The Salvation Army",
+"cat": "shop:charity",
+"x": 5696,
+"y": -5232,
+"count": 3
+},
+{
+"name": "U-Haul",
+"cat": "shop:storage_rental",
+"x": -2428,
+"y": 1178,
+"count": 3
+},
+{
+"name": "6-12 Mini Mart",
+"cat": "shop:convenience",
+"x": 90,
+"y": 3699,
+"count": 2
+},
+{
+"name": "A & M Cheese",
+"cat": "shop:cheese",
+"x": -1032,
+"y": 5307,
+"count": 2
+},
+{
+"name": "A-1 Automotive And Salvage",
+"cat": "shop:car_parts",
+"x": -1180,
+"y": 4681,
+"count": 2
+},
+{
+"name": "AmeriStop",
+"cat": "amenity:fuel",
+"x": 844,
+"y": -4173,
+"count": 2
+},
+{
+"name": "BP Shop",
+"cat": "shop:convenience",
+"x": -7023,
+"y": 2794,
+"count": 2
+},
+{
+"name": "Band Room",
+"cat": "amenity:music_school",
+"x": -14282,
+"y": 6761,
+"count": 2
+},
+{
+"name": "Barnes & Noble",
+"cat": "shop:books",
+"x": -6953,
+"y": 65,
+"count": 2
+},
+{
+"name": "Barry's Bagels",
+"cat": "amenity:fast_food",
+"x": 470,
+"y": -70,
+"count": 2
+},
+{
+"name": "Baumann Ford Oregon",
+"cat": "shop:car_repair",
+"x": 4688,
+"y": -1740,
+"count": 2
+},
+{
+"name": "Bay View Yacht Club",
+"cat": "leisure:marina",
+"x": 5173,
+"y": 4779,
+"count": 2
+},
+{
+"name": "Big Lots",
+"cat": "shop:department_store",
+"x": -4337,
+"y": 5819,
+"count": 2
+},
+{
+"name": "Brenner 75 Marine",
+"cat": "leisure:marina",
+"x": 4577,
+"y": 3788,
+"count": 2
+},
+{
+"name": "Bubba's 33",
+"cat": "amenity:restaurant",
+"x": -6992,
+"y": 3530,
+"count": 2
+},
+{
+"name": "Cafeteria",
+"cat": "amenity:food_court",
+"x": -14378,
+"y": 6695,
+"count": 2
+},
+{
+"name": "China House",
+"cat": "amenity:restaurant",
+"x": -7284,
+"y": -146,
+"count": 2
+},
+{
+"name": "Coleman Village Mobile Home Park",
+"cat": "amenity:trailer_park",
+"x": -2528,
+"y": 6762,
+"count": 2
+},
+{
+"name": "Costco Gas",
+"cat": "amenity:fuel",
+"x": -7374,
+"y": 2673,
+"count": 2
+},
+{
+"name": "Culver's",
+"cat": "amenity:fast_food",
+"x": -7184,
+"y": 3384,
+"count": 2
+},
+{
+"name": "DaVita Dialysis",
+"cat": "amenity:clinic",
+"x": 5661,
+"y": -2013,
+"count": 2
+},
+{
+"name": "Directions Credit Union",
+"cat": "amenity:bank",
+"x": -7417,
+"y": 2775,
+"count": 2
+},
+{
+"name": "ENT Physicians Inc",
+"cat": "office:physician",
+"x": 4575,
+"y": -2120,
+"count": 2
+},
+{
+"name": "First Choice Auto Finance",
+"cat": "shop:car",
+"x": 1908,
+"y": -2116,
+"count": 2
+},
+{
+"name": "Franklin Park Mall",
+"cat": "shop:mall",
+"x": -8579,
+"y": 4627,
+"count": 2
+},
+{
+"name": "Fricker's",
+"cat": "amenity:restaurant",
+"x": -13167,
+"y": 6932,
+"count": 2
+},
+{
+"name": "Gateway Express",
+"cat": "amenity:fuel",
+"x": -270,
+"y": -1215,
+"count": 2
+},
+{
+"name": "Gino's",
+"cat": "amenity:fast_food",
+"x": 4216,
+"y": -4020,
+"count": 2
+},
+{
+"name": "H&R Block",
+"cat": "office:tax_advisor",
+"x": -7105,
+"y": 3135,
+"count": 2
+},
+{
+"name": "Hampton Inn Toledo/Oregon",
+"cat": "tourism:hotel",
+"x": 4992,
+"y": -1620,
+"count": 2
+},
+{
+"name": "Impact Employment Solutions Inc.",
+"cat": "office:employment_agency",
+"x": 4230,
+"y": 3697,
+"count": 2
+},
+{
+"name": "Jackson Hewitt",
+"cat": "office:tax_advisor",
+"x": -7212,
+"y": 3264,
+"count": 2
+},
+{
+"name": "Jeep Country Federal Credit Union",
+"cat": "amenity:bank",
+"x": 736,
+"y": 3823,
+"count": 2
+},
+{
+"name": "Kazmaier's Market",
+"cat": "shop:supermarket",
+"x": -7511,
+"y": -10314,
+"count": 2
+},
+{
+"name": "Lane Drug Company",
+"cat": "amenity:pharmacy",
+"x": -13608,
+"y": 7066,
+"count": 2
+},
+{
+"name": "Leo Marks Jewelers",
+"cat": "shop:jewelry",
+"x": -7128,
+"y": 3429,
+"count": 2
+},
+{
+"name": "Liberty Tax",
+"cat": "office:tax_advisor",
+"x": -2677,
+"y": 1455,
+"count": 2
+},
+{
+"name": "Magic Wok",
+"cat": "amenity:fast_food",
+"x": -4639,
+"y": 6061,
+"count": 2
+},
+{
+"name": "Manhattan Auto Sales and Salvage",
+"cat": "shop:car",
+"x": 2001,
+"y": 3818,
+"count": 2
+},
+{
+"name": "Mercy Health - Saint Charles Hospital",
+"cat": "amenity:hospital",
+"x": 4397,
+"y": -1980,
+"count": 2
+},
+{
+"name": "Mercy Saint Vincent Medical Center",
+"cat": "amenity:hospital",
+"x": -398,
+"y": 1785,
+"count": 2
+},
+{
+"name": "Midas",
+"cat": "shop:car_repair",
+"x": -2591,
+"y": 7603,
+"count": 2
+},
+{
+"name": "Penn Station",
+"cat": "amenity:fast_food",
+"x": -2011,
+"y": 7447,
+"count": 2
+},
+{
+"name": "Phoenix Salon",
+"cat": "shop:hairdresser",
+"x": -7767,
+"y": -3294,
+"count": 2
+},
+{
+"name": "ProMedica Bay Park Hospital",
+"cat": "amenity:hospital",
+"x": 4771,
+"y": -3548,
+"count": 2
+},
+{
+"name": "Quality Inn",
+"cat": "tourism:hotel",
+"x": -7010,
+"y": 3622,
+"count": 2
+},
+{
+"name": "Sonic",
+"cat": "amenity:fast_food",
+"x": -7114,
+"y": 2952,
+"count": 2
+},
+{
+"name": "State Farm",
+"cat": "office:insurance",
+"x": -7542,
+"y": -10475,
+"count": 2
+},
+{
+"name": "Stop & Go",
+"cat": "amenity:fuel",
+"x": 32,
+"y": -4858,
+"count": 2
+},
+{
+"name": "Sun Federal Credit Union",
+"cat": "amenity:bank",
+"x": 2907,
+"y": -2763,
+"count": 2
+},
+{
+"name": "T-Mobile",
+"cat": "shop:mobile_phone",
+"x": -7106,
+"y": 3127,
+"count": 2
+},
+{
+"name": "Table Forty 4",
+"cat": "amenity:restaurant",
+"x": -114,
+"y": -304,
+"count": 2
+},
+{
+"name": "Texas Roadhouse",
+"cat": "amenity:restaurant",
+"x": -6991,
+"y": 3556,
+"count": 2
+},
+{
+"name": "The Home Depot",
+"cat": "shop:doityourself",
+"x": -2479,
+"y": 7371,
+"count": 2
+},
+{
+"name": "The University of Toledo Health Science Campus",
+"cat": "amenity:hospital",
+"x": -6565,
+"y": -3870,
+"count": 2
+},
+{
+"name": "Tim Hortons",
+"cat": "amenity:cafe",
+"x": -4170,
+"y": 5976,
+"count": 2
+},
+{
+"name": "Value City Furniture",
+"cat": "shop:furniture",
+"x": -6726,
+"y": 3717,
+"count": 2
+},
+{
+"name": "Valvoline",
+"cat": "shop:car_repair",
+"x": -7031,
+"y": 3677,
+"count": 2
+},
+{
+"name": "Verizon",
+"cat": "shop:mobile_phone",
+"x": -7013,
+"y": 3475,
+"count": 2
+},
+{
+"name": "Vito's Pizza and Subs",
+"cat": "amenity:fast_food",
+"x": -6803,
+"y": 2777,
+"count": 2
+},
+{
+"name": "Weight Room",
+"cat": "leisure:fitness_centre",
+"x": -14361,
+"y": 6569,
+"count": 2
+},
+{
+"name": "Woodville Surplus",
+"cat": "shop:military_surplus",
+"x": 3395,
+"y": -3329,
+"count": 2
+},
+{
+"name": "Yark Chevrolet",
+"cat": "shop:car",
+"x": -8202,
+"y": -11973,
+"count": 2
+},
+{
+"name": "Yark Chevrolet Service Center",
+"cat": "shop:car_repair",
+"x": -8195,
+"y": -11992,
+"count": 2
+},
+{
+"name": "Zingo's Mediterranean",
+"cat": "amenity:restaurant",
+"x": -7677,
+"y": -10329,
+"count": 2
+},
+{
+"name": "#BoxLyfe Bar",
+"cat": "amenity:bar",
+"x": -1665,
+"y": -2028,
+"count": 1
+},
+{
+"name": "10 Min Oil Change",
+"cat": "shop:car_repair",
+"x": -7028,
+"y": 3033,
+"count": 1
+},
+{
+"name": "2nd Street Barber Shop",
+"cat": "shop:hairdresser",
+"x": -7550,
+"y": -10400,
+"count": 1
+},
+{
+"name": "5th Street Pub",
+"cat": "amenity:pub",
+"x": -7487,
+"y": -10765,
+"count": 1
+},
+{
+"name": "911 Communications Center",
+"cat": "office:telecommunication",
+"x": -1205,
+"y": 469,
+"count": 1
+},
+{
+"name": "ABC Warehouse",
+"cat": "shop:electronics",
+"x": 5193,
+"y": -1958,
+"count": 1
+},
+{
+"name": "AR'S and yours satellite & wireless",
+"cat": "shop:electronics",
+"x": -5619,
+"y": 3203,
+"count": 1
+},
+{
+"name": "Aaron's",
+"cat": "shop:furniture",
+"x": 5762,
+"y": -1596,
+"count": 1
+},
+{
+"name": "Ace Appliance",
+"cat": "shop:appliance",
+"x": -7767,
+"y": -3282,
+"count": 1
+},
+{
+"name": "Adams Laundry & Cleaners",
+"cat": "shop:laundry",
+"x": -566,
+"y": 542,
+"count": 1
+},
+{
+"name": "Admiral's American Grill",
+"cat": "amenity:restaurant",
+"x": 678,
+"y": -591,
+"count": 1
+},
+{
+"name": "Adult Bookstore",
+"cat": "shop:books",
+"x": -808,
+"y": 5069,
+"count": 1
+},
+{
+"name": "Advance Auto Parts",
+"cat": "shop:car_parts",
+"x": 4364,
+"y": -4035,
+"count": 1
+},
+{
+"name": "Advanced Healthcare Center",
+"cat": "amenity:nursing_home",
+"x": -4813,
+"y": -3574,
+"count": 1
+},
+{
+"name": "Advantage Auto Stores",
+"cat": "shop:car_parts",
+"x": -1143,
+"y": 4517,
+"count": 1
+},
+{
+"name": "Affordable Bridal",
+"cat": "shop:clothes",
+"x": -7213,
+"y": 3234,
+"count": 1
+},
+{
+"name": "Ahave Spa and Salon",
+"cat": "shop:hairdresser",
+"x": -94,
+"y": -683,
+"count": 1
+},
+{
+"name": "Al Smith's Place",
+"cat": "amenity:restaurant",
+"x": -7213,
+"y": 3294,
+"count": 1
+},
+{
+"name": "Alice Louise Press",
+"cat": "shop:stationery",
+"x": -7625,
+"y": -10311,
+"count": 1
+},
+{
+"name": "All Haul Property Maintenance & Preservation",
+"cat": "office:company",
+"x": 1223,
+"y": 3235,
+"count": 1
+},
+{
+"name": "All-Phase Electric Supply",
+"cat": "shop:electrical",
+"x": -2447,
+"y": 3447,
+"count": 1
+},
+{
+"name": "Allied Record Exchange",
+"cat": "shop:music",
+"x": 5503,
+"y": -1648,
+"count": 1
+},
+{
+"name": "Allstate",
+"cat": "office:insurance",
+"x": -7554,
+"y": -10566,
+"count": 1
+},
+{
+"name": "Allstate J. Fox Agency LLC",
+"cat": "office:insurance",
+"x": -13714,
+"y": 7347,
+"count": 1
+},
+{
+"name": "Alo Legal, LLC",
+"cat": "office:lawyer",
+"x": -8971,
+"y": 4765,
+"count": 1
+},
+{
+"name": "Alverno Studio",
+"cat": "amenity:studio",
+"x": -13909,
+"y": 6462,
+"count": 1
+},
+{
+"name": "American Crypto ATM",
+"cat": "amenity:bank",
+"x": 926,
+"y": 5730,
+"count": 1
+},
+{
+"name": "Americas Best Value Inn Northwood",
+"cat": "tourism:motel",
+"x": -89,
+"y": -4746,
+"count": 1
+},
+{
+"name": "Anchor Inn",
+"cat": "amenity:bar",
+"x": 3239,
+"y": 6268,
+"count": 1
+},
+{
+"name": "Anderson Roofing & Home Improvement",
+"cat": "craft:roofer",
+"x": 3799,
+"y": -3523,
+"count": 1
+},
+{
+"name": "Angel 101",
+"cat": "shop:florist",
+"x": -7626,
+"y": -10285,
+"count": 1
+},
+{
+"name": "Angela's Angels",
+"cat": "shop:gift",
+"x": -13724,
+"y": 7398,
+"count": 1
+},
+{
+"name": "Applebee's",
+"cat": "amenity:restaurant",
+"x": 4651,
+"y": -3987,
+"count": 1
+},
+{
+"name": "Arctic Point",
+"cat": "shop:gift",
+"x": -3832,
+"y": -3634,
+"count": 1
+},
+{
+"name": "Arnie's",
+"cat": "amenity:bar",
+"x": -5728,
+"y": 1130,
+"count": 1
+},
+{
+"name": "Artisan Cosmetic Surgery Center",
+"cat": "shop:beauty",
+"x": 4638,
+"y": -2238,
+"count": 1
+},
+{
+"name": "Arts Comission of Greater Toledo",
+"cat": "office:yes",
+"x": -1568,
+"y": 638,
+"count": 1
+},
+{
+"name": "Assurance Health Toledo",
+"cat": "amenity:hospital",
+"x": -15317,
+"y": 4113,
+"count": 1
+},
+{
+"name": "Attic On Adams",
+"cat": "amenity:bar",
+"x": -645,
+"y": 579,
+"count": 1
+},
+{
+"name": "Attorney Kenneth W. Winninger",
+"cat": "office:lawyer",
+"x": -13703,
+"y": 7092,
+"count": 1
+},
+{
+"name": "Auto Sales",
+"cat": "shop:car",
+"x": -1122,
+"y": 346,
+"count": 1
+},
+{
+"name": "AutoTech Collision Service",
+"cat": "shop:car_repair",
+"x": -628,
+"y": 4354,
+"count": 1
+},
+{
+"name": "Avis;Toledo Phone Repair",
+"cat": "amenity:car_rental",
+"x": -8604,
+"y": 1067,
+"count": 1
+},
+{
+"name": "Axis Engineering Group, LLC",
+"cat": "office:yes",
+"x": -8276,
+"y": -11566,
+"count": 1
+},
+{
+"name": "BJ's Restaurant & Brewhouse",
+"cat": "amenity:restaurant",
+"x": -8322,
+"y": 4814,
+"count": 1
+},
+{
+"name": "BK Car Wash",
+"cat": "amenity:car_wash",
+"x": -498,
+"y": 3856,
+"count": 1
+},
+{
+"name": "Baileys Beverage Center",
+"cat": "shop:beverages",
+"x": -5126,
+"y": 2882,
+"count": 1
+},
+{
+"name": "Balance Pan-Asian Grille",
+"cat": "amenity:restaurant",
+"x": 241,
+"y": -315,
+"count": 1
+},
+{
+"name": "Bambino's Pizza and Subs",
+"cat": "amenity:fast_food",
+"x": 4863,
+"y": 6979,
+"count": 1
+},
+{
+"name": "Bandit's Main Street Eats",
+"cat": "amenity:cafe",
+"x": -13699,
+"y": 7347,
+"count": 1
+},
+{
+"name": "Banner Furniture Bank",
+"cat": "shop:furniture",
+"x": -3312,
+"y": 1742,
+"count": 1
+},
+{
+"name": "Banner Mattress & Furniture",
+"cat": "shop:furniture",
+"x": -5665,
+"y": 7538,
+"count": 1
+},
+{
+"name": "Barriger Electric Company",
+"cat": "office:yes",
+"x": 848,
+"y": 5323,
+"count": 1
+},
+{
+"name": "Barry Bagels",
+"cat": "amenity:restaurant",
+"x": 422,
+"y": -145,
+"count": 1
+},
+{
+"name": "Bassett's Health Foods",
+"cat": "shop:health_food",
+"x": -6945,
+"y": 3245,
+"count": 1
+},
+{
+"name": "Batteries Plus Bulbs",
+"cat": "shop:electronics",
+"x": -7024,
+"y": 2807,
+"count": 1
+},
+{
+"name": "Bear Essentials",
+"cat": "shop:gift",
+"x": -3735,
+"y": -3541,
+"count": 1
+},
+{
+"name": "Beastro Bar",
+"cat": "amenity:bar",
+"x": -3593,
+"y": -3789,
+"count": 1
+},
+{
+"name": "Beaute Junkie",
+"cat": "shop:beauty",
+"x": 900,
+"y": 3732,
+"count": 1
+},
+{
+"name": "Beautiful Blooms By Jen",
+"cat": "shop:florist",
+"x": -13757,
+"y": 7115,
+"count": 1
+},
+{
+"name": "Bel-Aire Cleaners",
+"cat": "shop:dry_cleaning",
+"x": -7415,
+"y": -10594,
+"count": 1
+},
+{
+"name": "Beltone Hearing",
+"cat": "health:audiologist",
+"x": -7530,
+"y": -10615,
+"count": 1
+},
+{
+"name": "Bentley Chiropractic",
+"cat": "health:alternative",
+"x": -9610,
+"y": -9738,
+"count": 1
+},
+{
+"name": "Berdan Express",
+"cat": "shop:convenience",
+"x": -2317,
+"y": 4008,
+"count": 1
+},
+{
+"name": "Best Buy",
+"cat": "shop:electronics",
+"x": -6869,
+"y": 3810,
+"count": 1
+},
+{
+"name": "Betty Rumpf Interiors Fine Furniture",
+"cat": "shop:furniture",
+"x": -8931,
+"y": 2746,
+"count": 1
+},
+{
+"name": "Bibibop Asian Grill",
+"cat": "amenity:restaurant",
+"x": -8807,
+"y": 4354,
+"count": 1
+},
+{
+"name": "Big Apple Deli",
+"cat": "amenity:fast_food",
+"x": 3268,
+"y": -3206,
+"count": 1
+},
+{
+"name": "Big Boy",
+"cat": "amenity:restaurant",
+"x": 4235,
+"y": -3929,
+"count": 1
+},
+{
+"name": "Biggby Coffee",
+"cat": "amenity:cafe",
+"x": -13821,
+"y": 4267,
+"count": 1
+},
+{
+"name": "Bird Feeder",
+"cat": "amenity:restaurant",
+"x": -3659,
+"y": -3755,
+"count": 1
+},
+{
+"name": "Black Box Theatre",
+"cat": "amenity:theatre",
+"x": -14293,
+"y": 6724,
+"count": 1
+},
+{
+"name": "Black Castle Glass & Vape",
+"cat": "shop:e-cigarette",
+"x": -9782,
+"y": -9724,
+"count": 1
+},
+{
+"name": "Black Kite Coffee & Pies",
+"cat": "amenity:cafe",
+"x": -1456,
+"y": 2020,
+"count": 1
+},
+{
+"name": "Black Sheep Barber Co.",
+"cat": "shop:hairdresser",
+"x": 1864,
+"y": -1825,
+"count": 1
+},
+{
+"name": "Blue Layne",
+"cat": "shop:clothes",
+"x": -13754,
+"y": 7038,
+"count": 1
+},
+{
+"name": "Body & Sole Therapy and Reflexology",
+"cat": "shop:massage",
+"x": -7608,
+"y": -10474,
+"count": 1
+},
+{
+"name": "Bohl Companies",
+"cat": "shop:hardware",
+"x": -1623,
+"y": 6079,
+"count": 1
+},
+{
+"name": "Boil Shack",
+"cat": "shop:seafood",
+"x": -8808,
+"y": 4360,
+"count": 1
+},
+{
+"name": "Boochy Mama's Kombucha",
+"cat": "amenity:fast_food",
+"x": -303,
+"y": -71,
+"count": 1
+},
+{
+"name": "Boston Market",
+"cat": "amenity:fast_food",
+"x": -7049,
+"y": 3942,
+"count": 1
+},
+{
+"name": "Boyd's Retro Candy Store",
+"cat": "shop:confectionery",
+"x": -2244,
+"y": 4422,
+"count": 1
+},
+{
+"name": "Brew Coffee Bar",
+"cat": "amenity:cafe",
+"x": -6198,
+"y": -23,
+"count": 1
+},
+{
+"name": "BridgePointe Inn & Suites",
+"cat": "tourism:hotel",
+"x": 40,
+"y": -5043,
+"count": 1
+},
+{
+"name": "Broadway Food Center",
+"cat": "shop:supermarket",
+"x": -1455,
+"y": -2404,
+"count": 1
+},
+{
+"name": "Brodara Salon",
+"cat": "shop:beauty",
+"x": -8264,
+"y": -11593,
+"count": 1
+},
+{
+"name": "Brodie Optometry",
+"cat": "health:optometrist",
+"x": -8195,
+"y": -11779,
+"count": 1
+},
+{
+"name": "Broer-Freeman Jewelers",
+"cat": "shop:jewelry",
+"x": -8911,
+"y": 2745,
+"count": 1
+},
+{
+"name": "Bruce Roberts Interiors & Accessories",
+"cat": "shop:interior_decoration",
+"x": -7578,
+"y": -10499,
+"count": 1
+},
+{
+"name": "Bubble Tea",
+"cat": "amenity:cafe",
+"x": -6960,
+"y": 152,
+"count": 1
+},
+{
+"name": "Buckeye Braniacs",
+"cat": "shop:telecommunication",
+"x": -8953,
+"y": 4523,
+"count": 1
+},
+{
+"name": "Budget Blinds of Perrysburg",
+"cat": "shop:window_blind",
+"x": -9112,
+"y": -15172,
+"count": 1
+},
+{
+"name": "Burlington",
+"cat": "shop:department_store",
+"x": -8755,
+"y": 4946,
+"count": 1
+},
+{
+"name": "Burts Theater (historical)",
+"cat": "amenity:theatre",
+"x": -123,
+"y": -121,
+"count": 1
+},
+{
+"name": "Busia's Narozny",
+"cat": "amenity:restaurant",
+"x": -1275,
+"y": 6105,
+"count": 1
+},
+{
+"name": "Butz Welding & Manufacturing LTD",
+"cat": "craft:metal_construction",
+"x": 1438,
+"y": 1578,
+"count": 1
+},
+{
+"name": "CJ's Auto Sales",
+"cat": "shop:car",
+"x": 1690,
+"y": 3819,
+"count": 1
+},
+{
+"name": "Café at the Museum",
+"cat": "amenity:cafe",
+"x": -3480,
+"y": -3757,
+"count": 1
+},
+{
+"name": "Calvino's Restaurant",
+"cat": "amenity:restaurant",
+"x": -6864,
+"y": 2700,
+"count": 1
+},
+{
+"name": "Calypso Reef",
+"cat": "amenity:fast_food",
+"x": -3629,
+"y": -3860,
+"count": 1
+},
+{
+"name": "Caress Car Wash",
+"cat": "amenity:car_wash",
+"x": -15445,
+"y": 3687,
+"count": 1
+},
+{
+"name": "Carlos Poco Loco",
+"cat": "amenity:restaurant",
+"x": -717,
+"y": 642,
+"count": 1
+},
+{
+"name": "Carpe Diem Speech Therapy",
+"cat": "health:speech_therapist",
+"x": -13335,
+"y": 7077,
+"count": 1
+},
+{
+"name": "Cash Loans",
+"cat": "shop:money_lender",
+"x": 4255,
+"y": -4058,
+"count": 1
+},
+{
+"name": "Casual Pint",
+"cat": "amenity:bar",
+"x": -7213,
+"y": 3288,
+"count": 1
+},
+{
+"name": "Center for Performing Arts",
+"cat": "amenity:arts_centre",
+"x": -6681,
+"y": 669,
+"count": 1
+},
+{
+"name": "Center for the Performing Arts",
+"cat": "amenity:theatre",
+"x": -14916,
+"y": 3819,
+"count": 1
+},
+{
+"name": "Central Car Wash",
+"cat": "amenity:car_wash",
+"x": 975,
+"y": 2880,
+"count": 1
+},
+{
+"name": "Central Hot Dog",
+"cat": "amenity:restaurant",
+"x": 1278,
+"y": -434,
+"count": 1
+},
+{
+"name": "Champion Credit Union",
+"cat": "amenity:bank",
+"x": -15464,
+"y": 3918,
+"count": 1
+},
+{
+"name": "Chandler Cafe",
+"cat": "amenity:cafe",
+"x": -13727,
+"y": 7075,
+"count": 1
+},
+{
+"name": "Charlies Ice Cream",
+"cat": "amenity:restaurant",
+"x": -13575,
+"y": 4213,
+"count": 1
+},
+{
+"name": "Charlies Pizza",
+"cat": "amenity:restaurant",
+"x": -13585,
+"y": 4212,
+"count": 1
+},
+{
+"name": "Chase",
+"cat": "amenity:bank",
+"x": 4287,
+"y": -1752,
+"count": 1
+},
+{
+"name": "Chasers",
+"cat": "amenity:nightclub",
+"x": -7446,
+"y": -33,
+"count": 1
+},
+{
+"name": "Chevys Place",
+"cat": "amenity:bar",
+"x": -185,
+"y": -269,
+"count": 1
+},
+{
+"name": "Children's Discovery Center",
+"cat": "office:company",
+"x": 294,
+"y": -32,
+"count": 1
+},
+{
+"name": "Chili's",
+"cat": "amenity:restaurant",
+"x": -8982,
+"y": 5570,
+"count": 1
+},
+{
+"name": "China King",
+"cat": "amenity:restaurant",
+"x": 3152,
+"y": 5996,
+"count": 1
+},
+{
+"name": "China Palace Restaurant",
+"cat": "amenity:restaurant",
+"x": -7036,
+"y": -4157,
+"count": 1
+},
+{
+"name": "Choir Room",
+"cat": "amenity:music_school",
+"x": -14304,
+"y": 6741,
+"count": 1
+},
+{
+"name": "Chords With Cory",
+"cat": "amenity:music_school",
+"x": -13726,
+"y": 7090,
+"count": 1
+},
+{
+"name": "Chris & Kristy's Boutique",
+"cat": "shop:jewelry",
+"x": -13721,
+"y": 7092,
+"count": 1
+},
+{
+"name": "Christian Care Connection",
+"cat": "health:counselling",
+"x": -1315,
+"y": 454,
+"count": 1
+},
+{
+"name": "Chuancai Fang Sichuan Restaurant 川菜坊",
+"cat": "amenity:restaurant",
+"x": -7421,
+"y": -35,
+"count": 1
+},
+{
+"name": "Cinco De Mayo Mexican Bar & Grill",
+"cat": "amenity:restaurant",
+"x": -2599,
+"y": -6155,
+"count": 1
+},
+{
+"name": "Cincy Crab",
+"cat": "amenity:restaurant",
+"x": -7123,
+"y": 3512,
+"count": 1
+},
+{
+"name": "Cinemark Franklin Park 16 and XD",
+"cat": "amenity:cinema",
+"x": -8548,
+"y": 4562,
+"count": 1
+},
+{
+"name": "Citgo",
+"cat": "amenity:fuel",
+"x": -2346,
+"y": 5270,
+"count": 1
+},
+{
+"name": "Citi Trends",
+"cat": "shop:clothes",
+"x": 581,
+"y": 3954,
+"count": 1
+},
+{
+"name": "Citizen Advisory Group",
+"cat": "office:financial",
+"x": -8478,
+"y": -12126,
+"count": 1
+},
+{
+"name": "Citizen's National Bank",
+"cat": "amenity:bank",
+"x": -7528,
+"y": 2798,
+"count": 1
+},
+{
+"name": "City Egg",
+"cat": "amenity:restaurant",
+"x": 293,
+"y": -329,
+"count": 1
+},
+{
+"name": "City of Toledo Fire & Rescue Department Maintenance Facility",
+"cat": "shop:repair",
+"x": -1185,
+"y": 4359,
+"count": 1
+},
+{
+"name": "Clean Express Car Wash",
+"cat": "amenity:car_wash",
+"x": -13123,
+"y": 6922,
+"count": 1
+},
+{
+"name": "Clean Gene's Auto Sales",
+"cat": "shop:car",
+"x": 925,
+"y": 2420,
+"count": 1
+},
+{
+"name": "Clothes Mentor",
+"cat": "shop:clothes",
+"x": -6670,
+"y": -12053,
+"count": 1
+},
+{
+"name": "Coast Guard Exchange",
+"cat": "shop:department_store",
+"x": 5365,
+"y": 4584,
+"count": 1
+},
+{
+"name": "Cold Stone Creamery",
+"cat": "amenity:ice_cream",
+"x": -8810,
+"y": 4417,
+"count": 1
+},
+{
+"name": "Collingwood Arts Center",
+"cat": "amenity:arts_centre",
+"x": -1530,
+"y": 1774,
+"count": 1
+},
+{
+"name": "Colony Hardware",
+"cat": "shop:hardware",
+"x": -5407,
+"y": 3069,
+"count": 1
+},
+{
+"name": "Comfort Inn East",
+"cat": "tourism:hotel",
+"x": 4929,
+"y": -1948,
+"count": 1
+},
+{
+"name": "Commercial Flooring of Toledo, LLC",
+"cat": "craft:floorer",
+"x": -161,
+"y": -571,
+"count": 1
+},
+{
+"name": "Commodore Club of Toledo",
+"cat": "amenity:nightclub",
+"x": -480,
+"y": 3608,
+"count": 1
+},
+{
+"name": "Computer Discount",
+"cat": "shop:computer",
+"x": 4386,
+"y": -4090,
+"count": 1
+},
+{
+"name": "Coney Island Hot Dog",
+"cat": "amenity:restaurant",
+"x": 321,
+"y": 104,
+"count": 1
+},
+{
+"name": "Cooper's Hawk",
+"cat": "craft:winery",
+"x": -8986,
+"y": 5383,
+"count": 1
+},
+{
+"name": "Cooper's Hawk Winery and Restaurant",
+"cat": "amenity:restaurant",
+"x": -8987,
+"y": 5381,
+"count": 1
+},
+{
+"name": "Cooper-Smith Advertising",
+"cat": "office:advertising_agency",
+"x": -1462,
+"y": 5246,
+"count": 1
+},
+{
+"name": "Coops",
+"cat": "amenity:fast_food",
+"x": -88,
+"y": -679,
+"count": 1
+},
+{
+"name": "Copperhead Jacks",
+"cat": "amenity:restaurant",
+"x": -6425,
+"y": 903,
+"count": 1
+},
+{
+"name": "Coral Reef",
+"cat": "shop:yes",
+"x": -8258,
+"y": -11605,
+"count": 1
+},
+{
+"name": "Corner Dental",
+"cat": "amenity:dentist",
+"x": -8963,
+"y": 4839,
+"count": 1
+},
+{
+"name": "Cost Cutters",
+"cat": "shop:hairdresser",
+"x": -9519,
+"y": -9581,
+"count": 1
+},
+{
+"name": "Costco",
+"cat": "shop:wholesale",
+"x": -7310,
+"y": 2570,
+"count": 1
+},
+{
+"name": "Courtyard Toledo West",
+"cat": "tourism:hotel",
+"x": -6864,
+"y": 3537,
+"count": 1
+},
+{
+"name": "Cousino's Steakhouse",
+"cat": "amenity:restaurant",
+"x": 2797,
+"y": -2787,
+"count": 1
+},
+{
+"name": "Crave",
+"cat": "shop:pastry",
+"x": -9640,
+"y": -10107,
+"count": 1
+},
+{
+"name": "Create",
+"cat": "shop:craft",
+"x": -7653,
+"y": -10370,
+"count": 1
+},
+{
+"name": "Create: Art Studio + Workshop",
+"cat": "shop:art",
+"x": -13774,
+"y": 7242,
+"count": 1
+},
+{
+"name": "Creative",
+"cat": "shop:yes",
+"x": -6983,
+"y": 3220,
+"count": 1
+},
+{
+"name": "Curio Shop",
+"cat": "shop:gift",
+"x": -3482,
+"y": -3726,
+"count": 1
+},
+{
+"name": "Cypress Family Care Home",
+"cat": "amenity:nursing_home",
+"x": -8717,
+"y": 5650,
+"count": 1
+},
+{
+"name": "D & S Auto Sales",
+"cat": "shop:car",
+"x": 1273,
+"y": 3195,
+"count": 1
+},
+{
+"name": "D&M Towing and Auto Recovery",
+"cat": "shop:car_repair",
+"x": -144,
+"y": 3409,
+"count": 1
+},
+{
+"name": "Dairy Mart",
+"cat": "shop:convenience",
+"x": -389,
+"y": 3518,
+"count": 1
+},
+{
+"name": "Dale’s Bar & Grill",
+"cat": "amenity:restaurant",
+"x": -9628,
+"y": -10021,
+"count": 1
+},
+{
+"name": "Dallas Taproom",
+"cat": "amenity:bar",
+"x": -13726,
+"y": 7149,
+"count": 1
+},
+{
+"name": "Dana Mathewson - State Farm Insurance",
+"cat": "office:insurance",
+"x": -5502,
+"y": 4350,
+"count": 1
+},
+{
+"name": "Dancer's Pointe",
+"cat": "leisure:dance",
+"x": -7434,
+"y": -10340,
+"count": 1
+},
+{
+"name": "Dane Law",
+"cat": "office:lawyer",
+"x": -7547,
+"y": -10577,
+"count": 1
+},
+{
+"name": "Darrow's Automotive Services",
+"cat": "shop:car_repair",
+"x": -473,
+"y": 3780,
+"count": 1
+},
+{
+"name": "Dave & Buster's",
+"cat": "amenity:restaurant",
+"x": -8292,
+"y": 4463,
+"count": 1
+},
+{
+"name": "David R. Jasin-Hoening Funeral Home, Inc.",
+"cat": "shop:funeral_directors",
+"x": 4906,
+"y": 7258,
+"count": 1
+},
+{
+"name": "David S. Doane, Ph.D.",
+"cat": "health:psychologist",
+"x": -7541,
+"y": -10593,
+"count": 1
+},
+{
+"name": "Days Inn Toledo",
+"cat": "tourism:hotel",
+"x": -136,
+"y": -3725,
+"count": 1
+},
+{
+"name": "DeSalle Real Estate",
+"cat": "office:estate_agent",
+"x": -7571,
+"y": -10411,
+"count": 1
+},
+{
+"name": "DeVaul's Fine Framing",
+"cat": "shop:frame",
+"x": -8956,
+"y": 4599,
+"count": 1
+},
+{
+"name": "Delicious Without",
+"cat": "amenity:restaurant",
+"x": -6434,
+"y": 907,
+"count": 1
+},
+{
+"name": "DentalWorks",
+"cat": "amenity:dentist",
+"x": -7002,
+"y": 3475,
+"count": 1
+},
+{
+"name": "Dentist in Perrysburg",
+"cat": "amenity:dentist",
+"x": -6787,
+"y": -11953,
+"count": 1
+},
+{
+"name": "Deseo Modern Mexican",
+"cat": "amenity:restaurant",
+"x": -6845,
+"y": 2700,
+"count": 1
+},
+{
+"name": "Detroit Stop",
+"cat": "shop:convenience",
+"x": -2302,
+"y": 2057,
+"count": 1
+},
+{
+"name": "Dick's Sporting Goods",
+"cat": "shop:sports",
+"x": -8616,
+"y": 4482,
+"count": 1
+},
+{
+"name": "Dillard's",
+"cat": "shop:department_store",
+"x": -8611,
+"y": 4804,
+"count": 1
+},
+{
+"name": "Direct Auto Sales",
+"cat": "shop:car",
+"x": -792,
+"y": 5597,
+"count": 1
+},
+{
+"name": "Dog Track Collision and Custom",
+"cat": "shop:car_repair",
+"x": -621,
+"y": 4308,
+"count": 1
+},
+{
+"name": "Dollop Shop",
+"cat": "shop:bakery",
+"x": -6857,
+"y": 2676,
+"count": 1
+},
+{
+"name": "Dunkin'",
+"cat": "amenity:fast_food",
+"x": 4036,
+"y": -1830,
+"count": 1
+},
+{
+"name": "Dunn Chevrolet Buick",
+"cat": "shop:car",
+"x": 5078,
+"y": -2134,
+"count": 1
+},
+{
+"name": "Dustin Medical Plaza",
+"cat": "health:laboratory",
+"x": 5438,
+"y": -2042,
+"count": 1
+},
+{
+"name": "Earnest Brew Works",
+"cat": "amenity:pub",
+"x": -59,
+"y": -686,
+"count": 1
+},
+{
+"name": "East Lab",
+"cat": "amenity:research_institute",
+"x": -14777,
+"y": 3936,
+"count": 1
+},
+{
+"name": "East Side Party Mart",
+"cat": "shop:convenience",
+"x": 1065,
+"y": -1500,
+"count": 1
+},
+{
+"name": "Eastside Cantina",
+"cat": "amenity:bar",
+"x": 1054,
+"y": -679,
+"count": 1
+},
+{
+"name": "Eastwood Theater 8",
+"cat": "amenity:cinema",
+"x": 1873,
+"y": -1891,
+"count": 1
+},
+{
+"name": "Edie's",
+"cat": "amenity:fast_food",
+"x": 3847,
+"y": -3619,
+"count": 1
+},
+{
+"name": "El Arena Taco Shop",
+"cat": "amenity:restaurant",
+"x": -5539,
+"y": 5463,
+"count": 1
+},
+{
+"name": "El Camino Real",
+"cat": "amenity:restaurant",
+"x": -5514,
+"y": 4412,
+"count": 1
+},
+{
+"name": "El Sol Azteca",
+"cat": "amenity:restaurant",
+"x": 5270,
+"y": -1734,
+"count": 1
+},
+{
+"name": "El Tipico Restaurant",
+"cat": "amenity:restaurant",
+"x": -3190,
+"y": -2435,
+"count": 1
+},
+{
+"name": "Eleanore Awadalla, DDS General Dentist",
+"cat": "amenity:dentist",
+"x": -8983,
+"y": 4786,
+"count": 1
+},
+{
+"name": "Elegant Rags",
+"cat": "shop:clothes",
+"x": -7623,
+"y": -10316,
+"count": 1
+},
+{
+"name": "Empire Barber & Beauty Salon",
+"cat": "shop:beauty",
+"x": -3410,
+"y": 1704,
+"count": 1
+},
+{
+"name": "Enixus Center",
+"cat": "amenity:doctors",
+"x": -13326,
+"y": 7077,
+"count": 1
+},
+{
+"name": "Erie Drug",
+"cat": "amenity:pharmacy",
+"x": -2314,
+"y": 5251,
+"count": 1
+},
+{
+"name": "Erie Foods",
+"cat": "shop:supermarket",
+"x": 2277,
+"y": 2031,
+"count": 1
+},
+{
+"name": "Erie Propeller Service",
+"cat": "shop:repair",
+"x": 4923,
+"y": 7306,
+"count": 1
+},
+{
+"name": "Erin Ann's",
+"cat": "amenity:ice_cream",
+"x": -13756,
+"y": 7093,
+"count": 1
+},
+{
+"name": "Exclusive Bar & Grill",
+"cat": "amenity:pub",
+"x": 204,
+"y": -33,
+"count": 1
+},
+{
+"name": "Express Lube",
+"cat": "shop:car_repair",
+"x": -7503,
+"y": -3271,
+"count": 1
+},
+{
+"name": "Express Lube Service Center",
+"cat": "shop:car_repair",
+"x": -7263,
+"y": -1592,
+"count": 1
+},
+{
+"name": "Expresso Car Wash",
+"cat": "amenity:car_wash",
+"x": 4737,
+"y": -4383,
+"count": 1
+},
+{
+"name": "Expressway Mechanic on Duty",
+"cat": "shop:repair",
+"x": -680,
+"y": 4535,
+"count": 1
+},
+{
+"name": "Fairfield Inn & Suites Toledo North",
+"cat": "tourism:hotel",
+"x": 1888,
+"y": 7460,
+"count": 1
+},
+{
+"name": "Family Dentistry",
+"cat": "amenity:dentist",
+"x": -6056,
+"y": -5767,
+"count": 1
+},
+{
+"name": "Family Food Center",
+"cat": "shop:supermarket",
+"x": -3308,
+"y": -36,
+"count": 1
+},
+{
+"name": "Fassett Tavern",
+"cat": "amenity:bar",
+"x": 748,
+"y": -2677,
+"count": 1
+},
+{
+"name": "FedEx Office",
+"cat": "shop:copyshop",
+"x": -6729,
+"y": 1107,
+"count": 1
+},
+{
+"name": "Fiddle Stix Boutique",
+"cat": "shop:gift",
+"x": -13757,
+"y": 7144,
+"count": 1
+},
+{
+"name": "Finch & Fern Book Co.",
+"cat": "shop:books",
+"x": -13755,
+"y": 7064,
+"count": 1
+},
+{
+"name": "FireFly",
+"cat": "amenity:bar",
+"x": 30,
+"y": -546,
+"count": 1
+},
+{
+"name": "First Watch",
+"cat": "amenity:restaurant",
+"x": -7020,
+"y": 3326,
+"count": 1
+},
+{
+"name": "Fisherman's Seafood & Chicken",
+"cat": "amenity:restaurant",
+"x": -7367,
+"y": -33,
+"count": 1
+},
+{
+"name": "Five Guys",
+"cat": "amenity:fast_food",
+"x": -7106,
+"y": 2668,
+"count": 1
+},
+{
+"name": "Flavorflow Smoke Shop",
+"cat": "shop:e-cigarette",
+"x": -13629,
+"y": 6968,
+"count": 1
+},
+{
+"name": "Fleetwood's Tap Room",
+"cat": "amenity:bar",
+"x": 55,
+"y": -523,
+"count": 1
+},
+{
+"name": "Flotsam Games and collectibles",
+"cat": "shop:video_games",
+"x": -7405,
+"y": -10499,
+"count": 1
+},
+{
+"name": "Flower Drum Restaurant",
+"cat": "amenity:restaurant",
+"x": -7293,
+"y": -1807,
+"count": 1
+},
+{
+"name": "Focaccia's Delicatessen",
+"cat": "amenity:restaurant",
+"x": 374,
+"y": -120,
+"count": 1
+},
+{
+"name": "Food Town",
+"cat": "shop:supermarket",
+"x": -5901,
+"y": 2654,
+"count": 1
+},
+{
+"name": "Fowl & Fodder",
+"cat": "amenity:pub",
+"x": 139,
+"y": 127,
+"count": 1
+},
+{
+"name": "Framers Workshop & Gallery",
+"cat": "shop:frame",
+"x": -7598,
+"y": -10348,
+"count": 1
+},
+{
+"name": "Frank Abbati, MD Cardiology",
+"cat": "amenity:doctors",
+"x": -8990,
+"y": 4785,
+"count": 1
+},
+{
+"name": "Fred's Auto Service",
+"cat": "shop:car_repair",
+"x": -1540,
+"y": 4823,
+"count": 1
+},
+{
+"name": "Fred's Pro Hardware",
+"cat": "shop:doityourself",
+"x": 892,
+"y": 3482,
+"count": 1
+},
+{
+"name": "Freeway Plaza",
+"cat": "shop:mall",
+"x": 4446,
+"y": -1659,
+"count": 1
+},
+{
+"name": "Freight House Coffee",
+"cat": "amenity:cafe",
+"x": 10626,
+"y": -48,
+"count": 1
+},
+{
+"name": "Freshens",
+"cat": "amenity:restaurant",
+"x": -5768,
+"y": 414,
+"count": 1
+},
+{
+"name": "Friendly Center",
+"cat": "amenity:public_building",
+"x": 1432,
+"y": 861,
+"count": 1
+},
+{
+"name": "Fritzie Freeze",
+"cat": "amenity:fast_food",
+"x": 4868,
+"y": 6962,
+"count": 1
+},
+{
+"name": "Frogtown Cafe",
+"cat": "amenity:cafe",
+"x": -6391,
+"y": 847,
+"count": 1
+},
+{
+"name": "Frogtown Woodcraft",
+"cat": "craft:carpenter",
+"x": -13672,
+"y": 7397,
+"count": 1
+},
+{
+"name": "Fusian",
+"cat": "amenity:restaurant",
+"x": -7040,
+"y": 3475,
+"count": 1
+},
+{
+"name": "Fusion Bistro and Bar",
+"cat": "amenity:bar",
+"x": -6846,
+"y": 2677,
+"count": 1
+},
+{
+"name": "Fuzzy's Taco Shop",
+"cat": "amenity:fast_food",
+"x": -7212,
+"y": 2846,
+"count": 1
+},
+{
+"name": "GMC of Perrysburg",
+"cat": "shop:car",
+"x": -8131,
+"y": -12336,
+"count": 1
+},
+{
+"name": "Gary's Automotive",
+"cat": "shop:car_repair",
+"x": -1547,
+"y": 5102,
+"count": 1
+},
+{
+"name": "Gas & Express Marts",
+"cat": "shop:convenience",
+"x": -5461,
+"y": 3135,
+"count": 1
+},
+{
+"name": "Genoa Bank",
+"cat": "amenity:bank",
+"x": 277,
+"y": -359,
+"count": 1
+},
+{
+"name": "GenoaBank",
+"cat": "amenity:bank",
+"x": 5446,
+"y": -1715,
+"count": 1
+},
+{
+"name": "Georgette's Grounds & Gifts",
+"cat": "shop:coffee",
+"x": -9644,
+"y": -10061,
+"count": 1
+},
+{
+"name": "Georgio's Cafe International",
+"cat": "amenity:restaurant",
+"x": 315,
+"y": 97,
+"count": 1
+},
+{
+"name": "Georgjz419",
+"cat": "amenity:bar",
+"x": -307,
+"y": 374,
+"count": 1
+},
+{
+"name": "Glass City Car Wash",
+"cat": "amenity:car_wash",
+"x": -5662,
+"y": -366,
+"count": 1
+},
+{
+"name": "Glass House Lounge",
+"cat": "amenity:bar",
+"x": -727,
+"y": 6478,
+"count": 1
+},
+{
+"name": "Golden Corral",
+"cat": "amenity:restaurant",
+"x": -2626,
+"y": 7517,
+"count": 1
+},
+{
+"name": "Golden Koi",
+"cat": "amenity:restaurant",
+"x": -7213,
+"y": 3243,
+"count": 1
+},
+{
+"name": "Graber's Animal Hospital",
+"cat": "amenity:veterinary",
+"x": -7221,
+"y": 5918,
+"count": 1
+},
+{
+"name": "Grace's Kitchen",
+"cat": "amenity:restaurant",
+"x": 4842,
+"y": 7217,
+"count": 1
+},
+{
+"name": "Gray's Auto Service",
+"cat": "shop:car_repair",
+"x": 884,
+"y": 3387,
+"count": 1
+},
+{
+"name": "Great Black Swamp Brewing Co",
+"cat": "amenity:pub",
+"x": -3279,
+"y": 1654,
+"count": 1
+},
+{
+"name": "Green Lantern",
+"cat": "amenity:restaurant",
+"x": -519,
+"y": -1508,
+"count": 1
+},
+{
+"name": "Grindhrs Coffee & Community",
+"cat": "amenity:cafe",
+"x": 99,
+"y": 119,
+"count": 1
+},
+{
+"name": "Grumpy's",
+"cat": "amenity:restaurant",
+"x": -266,
+"y": -583,
+"count": 1
+},
+{
+"name": "HCR Manor Care",
+"cat": "office:company",
+"x": 378,
+"y": -97,
+"count": 1
+},
+{
+"name": "Haas Bakery",
+"cat": "shop:bakery",
+"x": 3672,
+"y": -1036,
+"count": 1
+},
+{
+"name": "Habegger Funeral Services",
+"cat": "shop:funeral_directors",
+"x": 3074,
+"y": 765,
+"count": 1
+},
+{
+"name": "Hallmark",
+"cat": "shop:gift",
+"x": -7106,
+"y": 3156,
+"count": 1
+},
+{
+"name": "Hampton",
+"cat": "tourism:hotel",
+"x": -6847,
+"y": 3362,
+"count": 1
+},
+{
+"name": "Hannon's Block Restaurant",
+"cat": "amenity:restaurant",
+"x": -172,
+"y": -313,
+"count": 1
+},
+{
+"name": "Harbor Behavoral Health",
+"cat": "amenity:clinic",
+"x": -8220,
+"y": 4164,
+"count": 1
+},
+{
+"name": "Harbor Freight Tools",
+"cat": "shop:hardware",
+"x": -4402,
+"y": 5952,
+"count": 1
+},
+{
+"name": "Harmony in Life Center",
+"cat": "shop:gift",
+"x": -13782,
+"y": 7309,
+"count": 1
+},
+{
+"name": "Harold Jaffe Jewelers",
+"cat": "shop:jewelry",
+"x": -8945,
+"y": 4739,
+"count": 1
+},
+{
+"name": "Haven",
+"cat": "shop:hairdresser",
+"x": -7598,
+"y": -10354,
+"count": 1
+},
+{
+"name": "Heart and Vascular Center",
+"cat": "amenity:clinic",
+"x": -6542,
+"y": -3616,
+"count": 1
+},
+{
+"name": "Helping Hands of Saint Louis",
+"cat": "amenity:public_building",
+"x": 1375,
+"y": -988,
+"count": 1
+},
+{
+"name": "Hilton Garden Inn",
+"cat": "tourism:hotel",
+"x": 147,
+"y": -453,
+"count": 1
+},
+{
+"name": "Hip To The Groove",
+"cat": "shop:clothes",
+"x": -13756,
+"y": 7104,
+"count": 1
+},
+{
+"name": "Holiday Inn Express Toledo-Oregon",
+"cat": "tourism:hotel",
+"x": 5367,
+"y": -1927,
+"count": 1
+},
+{
+"name": "Home Slice Pizza",
+"cat": "amenity:restaurant",
+"x": -87,
+"y": -670,
+"count": 1
+},
+{
+"name": "Honda East",
+"cat": "shop:motorcycle",
+"x": -9973,
+"y": -9099,
+"count": 1
+},
+{
+"name": "Hooters",
+"cat": "amenity:restaurant",
+"x": -7817,
+"y": 4600,
+"count": 1
+},
+{
+"name": "House of Meats",
+"cat": "shop:butcher",
+"x": -10569,
+"y": -9498,
+"count": 1
+},
+{
+"name": "Howard Hanna",
+"cat": "office:estate_agent",
+"x": -7640,
+"y": -10379,
+"count": 1
+},
+{
+"name": "Hylant Group",
+"cat": "office:company",
+"x": -140,
+"y": 45,
+"count": 1
+},
+{
+"name": "I Do Brakes",
+"cat": "shop:car_repair",
+"x": -6649,
+"y": -239,
+"count": 1
+},
+{
+"name": "IHOP",
+"cat": "amenity:restaurant",
+"x": -8923,
+"y": 4423,
+"count": 1
+},
+{
+"name": "Ideal Hot Dog",
+"cat": "amenity:restaurant",
+"x": -2670,
+"y": 7599,
+"count": 1
+},
+{
+"name": "In-N-Out Mart",
+"cat": "shop:convenience",
+"x": -1562,
+"y": 5237,
+"count": 1
+},
+{
+"name": "Inked by Chris",
+"cat": "shop:tattoo",
+"x": -5152,
+"y": -2507,
+"count": 1
+},
+{
+"name": "Inky's Italian Foods",
+"cat": "amenity:restaurant",
+"x": -1232,
+"y": 4440,
+"count": 1
+},
+{
+"name": "Inside The Five Brewing Co.",
+"cat": "amenity:pub",
+"x": -13774,
+"y": 7171,
+"count": 1
+},
+{
+"name": "Inside the Five Brewing Company",
+"cat": "amenity:restaurant",
+"x": -7670,
+"y": -10525,
+"count": 1
+},
+{
+"name": "Interrupt",
+"cat": "office:advertising_agency",
+"x": -13809,
+"y": 7171,
+"count": 1
+},
+{
+"name": "J & G Pizza Palace",
+"cat": "amenity:restaurant",
+"x": -13726,
+"y": 7141,
+"count": 1
+},
+{
+"name": "J-CUPS Pizza",
+"cat": "amenity:restaurant",
+"x": 5411,
+"y": -1902,
+"count": 1
+},
+{
+"name": "J. Alexander's",
+"cat": "amenity:restaurant",
+"x": -8966,
+"y": 4805,
+"count": 1
+},
+{
+"name": "JCPenney",
+"cat": "shop:department_store",
+"x": -8410,
+"y": 4683,
+"count": 1
+},
+{
+"name": "JDRM Engineering Inc.",
+"cat": "office:architect",
+"x": -13724,
+"y": 7018,
+"count": 1
+},
+{
+"name": "JEM Photography",
+"cat": "craft:photographer",
+"x": -13680,
+"y": 7324,
+"count": 1
+},
+{
+"name": "Jackman Laskey Car Wash",
+"cat": "amenity:car_wash",
+"x": -3907,
+"y": 5849,
+"count": 1
+},
+{
+"name": "Jacky's Depot",
+"cat": "amenity:ice_cream",
+"x": -9766,
+"y": -10096,
+"count": 1
+},
+{
+"name": "Jake Sadilek, Attorney at Law",
+"cat": "office:lawyer",
+"x": -55,
+"y": 286,
+"count": 1
+},
+{
+"name": "Jake's Saloon",
+"cat": "amenity:bar",
+"x": -5497,
+"y": 32,
+"count": 1
+},
+{
+"name": "Jamaican Spice",
+"cat": "amenity:restaurant",
+"x": -7358,
+"y": -32,
+"count": 1
+},
+{
+"name": "Jared",
+"cat": "shop:jewelry",
+"x": -8647,
+"y": 4994,
+"count": 1
+},
+{
+"name": "Jasin, Sallah and McHugh Attorneys at Law",
+"cat": "office:lawyer",
+"x": -8969,
+"y": 4786,
+"count": 1
+},
+{
+"name": "Java City",
+"cat": "amenity:cafe",
+"x": -6829,
+"y": 243,
+"count": 1
+},
+{
+"name": "Jed's",
+"cat": "amenity:restaurant",
+"x": 196,
+"y": -42,
+"count": 1
+},
+{
+"name": "Jed's On Campus",
+"cat": "amenity:restaurant",
+"x": -7439,
+"y": 36,
+"count": 1
+},
+{
+"name": "Jeds on Campus",
+"cat": "amenity:bar",
+"x": -7444,
+"y": 35,
+"count": 1
+},
+{
+"name": "Jefferson Express",
+"cat": "amenity:restaurant",
+"x": -473,
+"y": 150,
+"count": 1
+},
+{
+"name": "Jennifer Snack",
+"cat": "shop:convenience",
+"x": 149,
+"y": 88,
+"count": 1
+},
+{
+"name": "Jera's Heavenly Sweet",
+"cat": "shop:bakery",
+"x": -6659,
+"y": 1109,
+"count": 1
+},
+{
+"name": "Jersey Mike's Subs",
+"cat": "amenity:fast_food",
+"x": -6961,
+"y": 3436,
+"count": 1
+},
+{
+"name": "Jet's Pizza",
+"cat": "amenity:restaurant",
+"x": -6242,
+"y": -23,
+"count": 1
+},
+{
+"name": "Jo-Jo's Pizza",
+"cat": "amenity:restaurant",
+"x": -5738,
+"y": 1129,
+"count": 1
+},
+{
+"name": "John & Spore",
+"cat": "office:lawyer",
+"x": -7641,
+"y": -10451,
+"count": 1
+},
+{
+"name": "Johnny's Mini-Mart",
+"cat": "shop:convenience",
+"x": -716,
+"y": 4468,
+"count": 1
+},
+{
+"name": "Johnson's Pizza",
+"cat": "amenity:restaurant",
+"x": -7013,
+"y": 3220,
+"count": 1
+},
+{
+"name": "Joivo",
+"cat": "office:company",
+"x": 276,
+"y": 7,
+"count": 1
+},
+{
+"name": "Jomaa Brothers Pizza",
+"cat": "amenity:restaurant",
+"x": 1088,
+"y": 950,
+"count": 1
+},
+{
+"name": "Jon Frankel DDS",
+"cat": "amenity:dentist",
+"x": -8885,
+"y": 5911,
+"count": 1
+},
+{
+"name": "Joseph's Beverage Center",
+"cat": "shop:beverages",
+"x": -8955,
+"y": 4576,
+"count": 1
+},
+{
+"name": "Josephine's Soul Food",
+"cat": "amenity:restaurant",
+"x": 687,
+"y": 1023,
+"count": 1
+},
+{
+"name": "Katina's Collection",
+"cat": "shop:yes",
+"x": -7587,
+"y": -10486,
+"count": 1
+},
+{
+"name": "Keith's Hair Design",
+"cat": "shop:hairdresser",
+"x": -13723,
+"y": 7379,
+"count": 1
+},
+{
+"name": "Kengo Sushi & Yakitori",
+"cat": "amenity:restaurant",
+"x": -106,
+"y": -694,
+"count": 1
+},
+{
+"name": "KeyBank Discovery Theatre",
+"cat": "amenity:cinema",
+"x": 485,
+"y": -64,
+"count": 1
+},
+{
+"name": "Keyes Cycle Parts & Service",
+"cat": "shop:motorcycle_repair",
+"x": -1112,
+"y": 4564,
+"count": 1
+},
+{
+"name": "Kibanda",
+"cat": "amenity:restaurant",
+"x": -3902,
+"y": -3664,
+"count": 1
+},
+{
+"name": "Kids Klothesline",
+"cat": "shop:clothes",
+"x": -7611,
+"y": -10316,
+"count": 1
+},
+{
+"name": "Kim's Auto & Truck Service",
+"cat": "shop:car_repair",
+"x": 875,
+"y": 4202,
+"count": 1
+},
+{
+"name": "Kime Design Architects",
+"cat": "office:architect",
+"x": -8991,
+"y": 4773,
+"count": 1
+},
+{
+"name": "Kind Hearts Hospice",
+"cat": "health:hospice",
+"x": -8977,
+"y": 4774,
+"count": 1
+},
+{
+"name": "King Garden Restaurant",
+"cat": "amenity:restaurant",
+"x": -2537,
+"y": 1167,
+"count": 1
+},
+{
+"name": "Kirin Asian Mart",
+"cat": "shop:supermarket",
+"x": -6885,
+"y": 3109,
+"count": 1
+},
+{
+"name": "Klosterman Bakery",
+"cat": "shop:bakery",
+"x": -1838,
+"y": -1448,
+"count": 1
+},
+{
+"name": "Kohl's",
+"cat": "shop:department_store",
+"x": -8140,
+"y": 4598,
+"count": 1
+},
+{
+"name": "Krazy phillys",
+"cat": "amenity:restaurant",
+"x": -7281,
+"y": -129,
+"count": 1
+},
+{
+"name": "Krispy Kreme",
+"cat": "amenity:fast_food",
+"x": -7116,
+"y": 2865,
+"count": 1
+},
+{
+"name": "Kroger Fuel",
+"cat": "amenity:fuel",
+"x": 5639,
+"y": -1725,
+"count": 1
+},
+{
+"name": "Kung Fo Tea",
+"cat": "amenity:restaurant",
+"x": -8810,
+"y": 4401,
+"count": 1
+},
+{
+"name": "Kyoto Ka",
+"cat": "amenity:pub",
+"x": 307,
+"y": -130,
+"count": 1
+},
+{
+"name": "LBs Circuit Training",
+"cat": "leisure:fitness_centre",
+"x": -5881,
+"y": 2660,
+"count": 1
+},
+{
+"name": "La Paloma Pastries",
+"cat": "shop:bakery",
+"x": -1233,
+"y": -2093,
+"count": 1
+},
+{
+"name": "Lamplight Cafe & Bakery",
+"cat": "amenity:restaurant",
+"x": -7568,
+"y": -10667,
+"count": 1
+},
+{
+"name": "Lasalle Laundry & Cleaners",
+"cat": "shop:laundry",
+"x": -276,
+"y": 7,
+"count": 1
+},
+{
+"name": "Laskey Dental",
+"cat": "amenity:dentist",
+"x": -7400,
+"y": 6004,
+"count": 1
+},
+{
+"name": "Laskey Family Care Home",
+"cat": "amenity:nursing_home",
+"x": -7692,
+"y": 5955,
+"count": 1
+},
+{
+"name": "Laundromat",
+"cat": "shop:laundry",
+"x": -5095,
+"y": 2809,
+"count": 1
+},
+{
+"name": "Laundry Express",
+"cat": "shop:laundry",
+"x": -7288,
+"y": -94,
+"count": 1
+},
+{
+"name": "Law Offices of Weiss & Field",
+"cat": "office:lawyer",
+"x": -7620,
+"y": -10302,
+"count": 1
+},
+{
+"name": "Law offices of Timothy Horne, Inc.",
+"cat": "office:lawyer",
+"x": -8976,
+"y": 4786,
+"count": 1
+},
+{
+"name": "Lazeez Mediterranean Cusine",
+"cat": "amenity:restaurant",
+"x": 321,
+"y": -35,
+"count": 1
+},
+{
+"name": "Leasing office",
+"cat": "amenity:parcel_locker",
+"x": -5687,
+"y": -123,
+"count": 1
+},
+{
+"name": "Lee Williams' House of Meats",
+"cat": "shop:butcher",
+"x": 5309,
+"y": 7465,
+"count": 1
+},
+{
+"name": "Libbey",
+"cat": "office:company",
+"x": 314,
+"y": -44,
+"count": 1
+},
+{
+"name": "Liberty Wholesale Auto Parts",
+"cat": "shop:car_repair",
+"x": 1298,
+"y": 1436,
+"count": 1
+},
+{
+"name": "Lickity Split",
+"cat": "amenity:restaurant",
+"x": -4552,
+"y": -4530,
+"count": 1
+},
+{
+"name": "Lifecare Pharmacy",
+"cat": "shop:chemist",
+"x": 4937,
+"y": 6215,
+"count": 1
+},
+{
+"name": "Local Roots",
+"cat": "amenity:restaurant",
+"x": -7373,
+"y": -10461,
+"count": 1
+},
+{
+"name": "Loden Floral Design",
+"cat": "shop:florist",
+"x": -7557,
+"y": -10402,
+"count": 1
+},
+{
+"name": "Lola's",
+"cat": "shop:yes",
+"x": -7212,
+"y": 3260,
+"count": 1
+},
+{
+"name": "Long John Silver's",
+"cat": "amenity:fast_food",
+"x": 3854,
+"y": -3725,
+"count": 1
+},
+{
+"name": "LongHorn Steakhouse",
+"cat": "amenity:restaurant",
+"x": -8947,
+"y": 4646,
+"count": 1
+},
+{
+"name": "Longhorn Saloon",
+"cat": "amenity:bar",
+"x": -2227,
+"y": 4421,
+"count": 1
+},
+{
+"name": "Los Amigos Family Restaurant",
+"cat": "amenity:restaurant",
+"x": 960,
+"y": 3265,
+"count": 1
+},
+{
+"name": "Los Cabos Bar & Grill",
+"cat": "amenity:restaurant",
+"x": 5923,
+"y": -5431,
+"count": 1
+},
+{
+"name": "Louie's Cafe",
+"cat": "amenity:bar",
+"x": -672,
+"y": 4482,
+"count": 1
+},
+{
+"name": "Lowrider Cafe",
+"cat": "amenity:restaurant",
+"x": -101,
+"y": 131,
+"count": 1
+},
+{
+"name": "Lublin Law Offices",
+"cat": "office:lawyer",
+"x": -7672,
+"y": -10342,
+"count": 1
+},
+{
+"name": "Luckie's Barn & Grill",
+"cat": "amenity:restaurant",
+"x": 5656,
+"y": -1867,
+"count": 1
+},
+{
+"name": "Lululemon",
+"cat": "shop:clothes",
+"x": -7002,
+"y": 3327,
+"count": 1
+},
+{
+"name": "Lupita's Cantina",
+"cat": "amenity:restaurant",
+"x": -7552,
+"y": -10426,
+"count": 1
+},
+{
+"name": "M & C Auto Sales",
+"cat": "shop:car",
+"x": -1511,
+"y": 5351,
+"count": 1
+},
+{
+"name": "M'Osteria & Bar",
+"cat": "amenity:restaurant",
+"x": -144,
+"y": -339,
+"count": 1
+},
+{
+"name": "MBA Architects & Planners",
+"cat": "office:architect",
+"x": -7665,
+"y": -10346,
+"count": 1
+},
+{
+"name": "Maddie & Bella Coffee Roasters",
+"cat": "shop:coffee",
+"x": -7595,
+"y": -10332,
+"count": 1
+},
+{
+"name": "Mail It Corporation",
+"cat": "office:company",
+"x": -711,
+"y": -1031,
+"count": 1
+},
+{
+"name": "Main Campus Medical Center",
+"cat": "amenity:clinic",
+"x": -6842,
+"y": 445,
+"count": 1
+},
+{
+"name": "Main Campus Pharmacy",
+"cat": "amenity:pharmacy",
+"x": -6842,
+"y": 459,
+"count": 1
+},
+{
+"name": "Main Street Sweets",
+"cat": "shop:bakery",
+"x": -13755,
+"y": 7059,
+"count": 1
+},
+{
+"name": "Mamma C's",
+"cat": "amenity:cafe",
+"x": -9848,
+"y": -9439,
+"count": 1
+},
+{
+"name": "Mancino's",
+"cat": "amenity:restaurant",
+"x": 3804,
+"y": -3584,
+"count": 1
+},
+{
+"name": "Mancy's",
+"cat": "amenity:restaurant",
+"x": -2255,
+"y": 4378,
+"count": 1
+},
+{
+"name": "Manhattan Tire & Auto",
+"cat": "shop:car_repair",
+"x": 1975,
+"y": 3924,
+"count": 1
+},
+{
+"name": "Manhattan's",
+"cat": "amenity:pub",
+"x": -503,
+"y": 540,
+"count": 1
+},
+{
+"name": "Manos Greek Restaurant",
+"cat": "amenity:restaurant",
+"x": -640,
+"y": 589,
+"count": 1
+},
+{
+"name": "Marathon Car Wash",
+"cat": "amenity:car_wash",
+"x": 3254,
+"y": 6095,
+"count": 1
+},
+{
+"name": "Marina Market",
+"cat": "shop:convenience",
+"x": 4368,
+"y": 3822,
+"count": 1
+},
+{
+"name": "Mariner Finance",
+"cat": "office:financial",
+"x": -8808,
+"y": 4376,
+"count": 1
+},
+{
+"name": "Mark Becker DDS",
+"cat": "amenity:dentist",
+"x": -7660,
+"y": -10458,
+"count": 1
+},
+{
+"name": "Marrik Dish Co",
+"cat": "office:company",
+"x": -5396,
+"y": 3061,
+"count": 1
+},
+{
+"name": "Maumee Bay Brewpub",
+"cat": "amenity:pub",
+"x": -9,
+"y": -1056,
+"count": 1
+},
+{
+"name": "Maumee Bay Kitchen & Bath Center",
+"cat": "shop:kitchen",
+"x": -13728,
+"y": 7346,
+"count": 1
+},
+{
+"name": "Maumee Tackle Fishing Outfitters",
+"cat": "shop:fishing",
+"x": -9628,
+"y": -10139,
+"count": 1
+},
+{
+"name": "McGivern Diamonds",
+"cat": "shop:jewelry",
+"x": -7648,
+"y": -10459,
+"count": 1
+},
+{
+"name": "McGuire Group Insurance Agency",
+"cat": "office:insurance",
+"x": -13341,
+"y": 7024,
+"count": 1
+},
+{
+"name": "Meig Shop",
+"cat": "shop:clothes",
+"x": -7596,
+"y": -10339,
+"count": 1
+},
+{
+"name": "Meijer Express",
+"cat": "shop:convenience",
+"x": 4415,
+"y": -3882,
+"count": 1
+},
+{
+"name": "Menards",
+"cat": "shop:doityourself",
+"x": 5264,
+"y": -3631,
+"count": 1
+},
+{
+"name": "Mercy Health — St. Anne Hospital",
+"cat": "amenity:hospital",
+"x": -7241,
+"y": 4475,
+"count": 1
+},
+{
+"name": "Michael's Bar & Grill",
+"cat": "amenity:restaurant",
+"x": -364,
+"y": -199,
+"count": 1
+},
+{
+"name": "Midland Title and Escrow LTD.",
+"cat": "office:financial",
+"x": 324,
+"y": -25,
+"count": 1
+},
+{
+"name": "Midwest Shooting Center",
+"cat": "shop:outdoor",
+"x": -15626,
+"y": 4082,
+"count": 1
+},
+{
+"name": "Millers Restoration Of Toledo",
+"cat": "office:construction_company",
+"x": -8179,
+"y": 7579,
+"count": 1
+},
+{
+"name": "Milo's Meat Market",
+"cat": "shop:butcher",
+"x": -2315,
+"y": 5265,
+"count": 1
+},
+{
+"name": "Ming Moon",
+"cat": "amenity:restaurant",
+"x": 5510,
+"y": -1642,
+"count": 1
+},
+{
+"name": "Miracle Lanes",
+"cat": "leisure:bowling_alley",
+"x": -3897,
+"y": 6100,
+"count": 1
+},
+{
+"name": "Mobil",
+"cat": "amenity:fuel",
+"x": -55,
+"y": -4836,
+"count": 1
+},
+{
+"name": "Modern Adult",
+"cat": "shop:books",
+"x": -475,
+"y": 6352,
+"count": 1
+},
+{
+"name": "Modern Builders Supply",
+"cat": "shop:doityourself",
+"x": -911,
+"y": 3757,
+"count": 1
+},
+{
+"name": "Modern Floor",
+"cat": "shop:yes",
+"x": -7143,
+"y": 7607,
+"count": 1
+},
+{
+"name": "Monarch Marketplace",
+"cat": "amenity:cafe",
+"x": -3526,
+"y": -3710,
+"count": 1
+},
+{
+"name": "Monro Brakes Tires Auto Service Center",
+"cat": "shop:car_repair",
+"x": -366,
+"y": -22,
+"count": 1
+},
+{
+"name": "Monroe Carry Out",
+"cat": "shop:convenience",
+"x": -2521,
+"y": 1152,
+"count": 1
+},
+{
+"name": "Monroe Pharmacy",
+"cat": "amenity:pharmacy",
+"x": -5445,
+"y": 3109,
+"count": 1
+},
+{
+"name": "Moody's Coney Island",
+"cat": "amenity:restaurant",
+"x": 36,
+"y": -4954,
+"count": 1
+},
+{
+"name": "Morgan Linen & Uniform Service",
+"cat": "shop:yes",
+"x": -433,
+"y": -219,
+"count": 1
+},
+{
+"name": "Mpingo",
+"cat": "shop:gift",
+"x": -3892,
+"y": -3673,
+"count": 1
+},
+{
+"name": "Mr. Hero",
+"cat": "amenity:fast_food",
+"x": 382,
+"y": 3830,
+"count": 1
+},
+{
+"name": "Mr. J's Beauty Salon",
+"cat": "shop:hairdresser",
+"x": -5299,
+"y": 765,
+"count": 1
+},
+{
+"name": "Mr. Lightbulb",
+"cat": "craft:electrician",
+"x": -473,
+"y": -64,
+"count": 1
+},
+{
+"name": "Mud Room",
+"cat": "shop:yes",
+"x": 110,
+"y": -292,
+"count": 1
+},
+{
+"name": "Museum Cafe",
+"cat": "amenity:cafe",
+"x": -1780,
+"y": 579,
+"count": 1
+},
+{
+"name": "Music Go Round",
+"cat": "shop:musical_instrument",
+"x": -8954,
+"y": 4552,
+"count": 1
+},
+{
+"name": "NAPA Auto Parts",
+"cat": "shop:car_parts",
+"x": 3607,
+"y": -1047,
+"count": 1
+},
+{
+"name": "Naked Earth Babe",
+"cat": "shop:hairdresser",
+"x": -302,
+"y": -108,
+"count": 1
+},
+{
+"name": "Nationwide Auto Finance",
+"cat": "shop:car",
+"x": 3327,
+"y": -3057,
+"count": 1
+},
+{
+"name": "Navarre Carryout - Beer, Wine and Spirits",
+"cat": "shop:alcohol",
+"x": 5403,
+"y": -1903,
+"count": 1
+},
+{
+"name": "Nemsys",
+"cat": "office:it",
+"x": 876,
+"y": 485,
+"count": 1
+},
+{
+"name": "Netty's",
+"cat": "amenity:fast_food",
+"x": -5870,
+"y": -21,
+"count": 1
+},
+{
+"name": "Netty's Hot Dogs",
+"cat": "amenity:fast_food",
+"x": -7361,
+"y": 4307,
+"count": 1
+},
+{
+"name": "New Glass Bowl Lanes",
+"cat": "leisure:bowling_alley",
+"x": -693,
+"y": 6366,
+"count": 1
+},
+{
+"name": "New Star Beauty Supply",
+"cat": "shop:beauty",
+"x": -1918,
+"y": 7477,
+"count": 1
+},
+{
+"name": "Nexus Health Care",
+"cat": "amenity:clinic",
+"x": -635,
+"y": 158,
+"count": 1
+},
+{
+"name": "Nifty Car Wash",
+"cat": "amenity:car_wash",
+"x": -8239,
+"y": -11695,
+"count": 1
+},
+{
+"name": "Nilannas Studio Nails & Spa",
+"cat": "shop:beauty",
+"x": -6999,
+"y": 3220,
+"count": 1
+},
+{
+"name": "Nitschke Auditorium",
+"cat": "amenity:theatre",
+"x": -5684,
+"y": 260,
+"count": 1
+},
+{
+"name": "Noneman Real Estate",
+"cat": "office:estate_agent",
+"x": -7196,
+"y": 3457,
+"count": 1
+},
+{
+"name": "North Star Trading Post",
+"cat": "shop:gift",
+"x": -3716,
+"y": -3473,
+"count": 1
+},
+{
+"name": "Northern Ice",
+"cat": "amenity:restaurant",
+"x": -3739,
+"y": -3597,
+"count": 1
+},
+{
+"name": "Northgate Apartments",
+"cat": "amenity:public_building",
+"x": 1768,
+"y": 1302,
+"count": 1
+},
+{
+"name": "Notes and Rhythm with Josey and Cliff",
+"cat": "amenity:music_school",
+"x": -13726,
+"y": 7089,
+"count": 1
+},
+{
+"name": "OZA Day Spa",
+"cat": "shop:massage",
+"x": -7595,
+"y": -10575,
+"count": 1
+},
+{
+"name": "Oakridge Family Care Home",
+"cat": "amenity:nursing_home",
+"x": -7382,
+"y": 5495,
+"count": 1
+},
+{
+"name": "Ocean Garden Buffet",
+"cat": "amenity:restaurant",
+"x": -1943,
+"y": 7466,
+"count": 1
+},
+{
+"name": "Old Navy",
+"cat": "shop:clothes",
+"x": -8375,
+"y": 4477,
+"count": 1
+},
+{
+"name": "Olde Cock n' Bull Tavern",
+"cat": "amenity:bar",
+"x": -192,
+"y": -464,
+"count": 1
+},
+{
+"name": "Olive Garden",
+"cat": "amenity:restaurant",
+"x": -8997,
+"y": 5245,
+"count": 1
+},
+{
+"name": "Olive's on Main",
+"cat": "amenity:restaurant",
+"x": -13755,
+"y": 7043,
+"count": 1
+},
+{
+"name": "Orchestra Room",
+"cat": "amenity:music_school",
+"x": -14298,
+"y": 6754,
+"count": 1
+},
+{
+"name": "Oregon Pediatric Dentistry",
+"cat": "amenity:dentist",
+"x": 5375,
+"y": -2052,
+"count": 1
+},
+{
+"name": "Original Sub Shop & Deli",
+"cat": "amenity:restaurant",
+"x": -428,
+"y": -1366,
+"count": 1
+},
+{
+"name": "Ottawa East Fresh Food Company",
+"cat": "amenity:restaurant",
+"x": -6548,
+"y": 231,
+"count": 1
+},
+{
+"name": "Ottawa Hills Travel",
+"cat": "shop:travel_agency",
+"x": -7402,
+"y": 2778,
+"count": 1
+},
+{
+"name": "Ottawa Park Amphitheater",
+"cat": "amenity:theatre",
+"x": -4697,
+"y": 1878,
+"count": 1
+},
+{
+"name": "Ottawa Park Disc Golf Course",
+"cat": "leisure:disc_golf_course",
+"x": -4585,
+"y": 1396,
+"count": 1
+},
+{
+"name": "P&W Painting Contractors, Inc.",
+"cat": "craft:painter",
+"x": 4872,
+"y": 2781,
+"count": 1
+},
+{
+"name": "PERFORM INC",
+"cat": "office:yes",
+"x": -1170,
+"y": 368,
+"count": 1
+},
+{
+"name": "PS",
+"cat": "shop:convenience",
+"x": 2920,
+"y": 743,
+"count": 1
+},
+{
+"name": "PT Link",
+"cat": "health:physiotherapist",
+"x": 4903,
+"y": 7017,
+"count": 1
+},
+{
+"name": "Pacific PrideNet",
+"cat": "amenity:fuel",
+"x": 906,
+"y": 6272,
+"count": 1
+},
+{
+"name": "Packo's Eastern European Kitchen",
+"cat": "amenity:fast_food",
+"x": -7018,
+"y": 3277,
+"count": 1
+},
+{
+"name": "Packo's at the Park",
+"cat": "amenity:restaurant",
+"x": -109,
+"y": -587,
+"count": 1
+},
+{
+"name": "Painters Supply & Equipment Co.",
+"cat": "shop:paint",
+"x": -5184,
+"y": 2938,
+"count": 1
+},
+{
+"name": "Panera Bread",
+"cat": "amenity:fast_food",
+"x": -8826,
+"y": 4444,
+"count": 1
+},
+{
+"name": "Papa Papalis Pizza Taverna",
+"cat": "amenity:restaurant",
+"x": -88,
+"y": -370,
+"count": 1
+},
+{
+"name": "Paper Lantern",
+"cat": "amenity:restaurant",
+"x": -6432,
+"y": 903,
+"count": 1
+},
+{
+"name": "Parish Credit Union",
+"cat": "amenity:bank",
+"x": 4915,
+"y": 6982,
+"count": 1
+},
+{
+"name": "Park Inn Toledo",
+"cat": "tourism:hotel",
+"x": 146,
+"y": -451,
+"count": 1
+},
+{
+"name": "Parkridge Family Care Home",
+"cat": "amenity:nursing_home",
+"x": -8852,
+"y": -4607,
+"count": 1
+},
+{
+"name": "Passport Health Toledo Travel Clinic",
+"cat": "amenity:clinic",
+"x": -7535,
+"y": 3478,
+"count": 1
+},
+{
+"name": "Peacock Cafe",
+"cat": "amenity:bar",
+"x": -1126,
+"y": 290,
+"count": 1
+},
+{
+"name": "Percision Orthodontics",
+"cat": "amenity:dentist",
+"x": -8968,
+"y": 4850,
+"count": 1
+},
+{
+"name": "Performing Arts Center",
+"cat": "amenity:theatre",
+"x": -14264,
+"y": 6722,
+"count": 1
+},
+{
+"name": "Peristyle Theatre",
+"cat": "amenity:theatre",
+"x": -1712,
+"y": 586,
+"count": 1
+},
+{
+"name": "PerrysBurgers",
+"cat": "amenity:restaurant",
+"x": -7598,
+"y": -10497,
+"count": 1
+},
+{
+"name": "Perrysburg Messenger Journal",
+"cat": "office:newspaper",
+"x": -7631,
+"y": -10399,
+"count": 1
+},
+{
+"name": "Pet Supplies Plus",
+"cat": "shop:pet",
+"x": -8953,
+"y": 4540,
+"count": 1
+},
+{
+"name": "PetPeople",
+"cat": "shop:pet",
+"x": -6989,
+"y": 3476,
+"count": 1
+},
+{
+"name": "Petco",
+"cat": "shop:pet",
+"x": -8809,
+"y": 4941,
+"count": 1
+},
+{
+"name": "Pete's Market",
+"cat": "shop:convenience",
+"x": 902,
+"y": 3716,
+"count": 1
+},
+{
+"name": "Physical Therapy",
+"cat": "health:physiotherapist",
+"x": 3152,
+"y": 6008,
+"count": 1
+},
+{
+"name": "Piada Italian Street Food",
+"cat": "amenity:restaurant",
+"x": -7188,
+"y": 2785,
+"count": 1
+},
+{
+"name": "Pic-Rose",
+"cat": "amenity:bar",
+"x": -698,
+"y": 3254,
+"count": 1
+},
+{
+"name": "Pier 75 Marina",
+"cat": "leisure:marina",
+"x": -602,
+"y": -2908,
+"count": 1
+},
+{
+"name": "Piercings N More",
+"cat": "shop:piercing",
+"x": -8542,
+"y": 4612,
+"count": 1
+},
+{
+"name": "Ping On Restaurant",
+"cat": "amenity:fast_food",
+"x": 382,
+"y": 3844,
+"count": 1
+},
+{
+"name": "Pita Pit",
+"cat": "amenity:fast_food",
+"x": -6193,
+"y": -23,
+"count": 1
+},
+{
+"name": "Pizza Cat",
+"cat": "amenity:restaurant",
+"x": -5087,
+"y": 2872,
+"count": 1
+},
+{
+"name": "Pizza Line",
+"cat": "amenity:restaurant",
+"x": -14838,
+"y": 3873,
+"count": 1
+},
+{
+"name": "Plat8 Cocktails & Dining",
+"cat": "amenity:restaurant",
+"x": -8923,
+"y": 2745,
+"count": 1
+},
+{
+"name": "Plate One",
+"cat": "amenity:pub",
+"x": 205,
+"y": -86,
+"count": 1
+},
+{
+"name": "Plato's Closet",
+"cat": "shop:clothes",
+"x": -6999,
+"y": -12106,
+"count": 1
+},
+{
+"name": "Poco Piatti",
+"cat": "amenity:restaurant",
+"x": -33,
+"y": -566,
+"count": 1
+},
+{
+"name": "Point Place Hometown Hardware",
+"cat": "shop:doityourself",
+"x": 4898,
+"y": 5595,
+"count": 1
+},
+{
+"name": "Point Stop",
+"cat": "shop:convenience",
+"x": 4844,
+"y": 7378,
+"count": 1
+},
+{
+"name": "Polar Chill",
+"cat": "amenity:restaurant",
+"x": -3565,
+"y": -3704,
+"count": 1
+},
+{
+"name": "Poole's Printing",
+"cat": "shop:copyshop",
+"x": -5116,
+"y": 2876,
+"count": 1
+},
+{
+"name": "Potbelly",
+"cat": "amenity:fast_food",
+"x": 198,
+"y": -153,
+"count": 1
+},
+{
+"name": "PowerPriced",
+"cat": "office:company",
+"x": 289,
+"y": 2,
+"count": 1
+},
+{
+"name": "Preferred Insurance Network",
+"cat": "office:insurance",
+"x": -7488,
+"y": -10377,
+"count": 1
+},
+{
+"name": "Premier Bank",
+"cat": "amenity:bank",
+"x": -6827,
+"y": -11881,
+"count": 1
+},
+{
+"name": "Pro Toledo Locksmith",
+"cat": "shop:locksmith",
+"x": -5389,
+"y": 5802,
+"count": 1
+},
+{
+"name": "ProMedica Finnegan Family Autism Center",
+"cat": "amenity:doctors",
+"x": -2252,
+"y": 1061,
+"count": 1
+},
+{
+"name": "ProMedica Headquarters",
+"cat": "office:company",
+"x": 469,
+"y": -226,
+"count": 1
+},
+{
+"name": "ProMedica Toledo Hospital",
+"cat": "amenity:hospital",
+"x": -4709,
+"y": 2313,
+"count": 1
+},
+{
+"name": "ProMedica Urgent Care",
+"cat": "amenity:clinic",
+"x": 5767,
+"y": -1867,
+"count": 1
+},
+{
+"name": "ProMedica Urgent Care - Toledo",
+"cat": "amenity:clinic",
+"x": -6963,
+"y": 3394,
+"count": 1
+},
+{
+"name": "Professional Arts Building",
+"cat": "office:yes",
+"x": -1569,
+"y": 630,
+"count": 1
+},
+{
+"name": "Profile",
+"cat": "amenity:clinic",
+"x": -6964,
+"y": 3403,
+"count": 1
+},
+{
+"name": "Progressive Wellness Medical Office Building",
+"cat": "amenity:doctors",
+"x": -15772,
+"y": 4078,
+"count": 1
+},
+{
+"name": "Promedica Stellantis",
+"cat": "amenity:clinic",
+"x": -7395,
+"y": 3271,
+"count": 1
+},
+{
+"name": "Public Media FM 91 WGTE-Toledo",
+"cat": "amenity:studio",
+"x": -5375,
+"y": -4111,
+"count": 1
+},
+{
+"name": "Public Radio FM 91 WGTE-Toledo",
+"cat": "amenity:studio",
+"x": -5359,
+"y": -4125,
+"count": 1
+},
+{
+"name": "Quality Bar",
+"cat": "amenity:bar",
+"x": 65,
+"y": 1180,
+"count": 1
+},
+{
+"name": "QuikFix Tech Repair",
+"cat": "craft:electronics_repair",
+"x": -290,
+"y": -1145,
+"count": 1
+},
+{
+"name": "R&B Bubble Tea",
+"cat": "shop:beverages",
+"x": -7175,
+"y": 41,
+"count": 1
+},
+{
+"name": "RAM Auto Sales, Inc",
+"cat": "shop:car",
+"x": -5735,
+"y": 3282,
+"count": 1
+},
+{
+"name": "Radisson Hotel at The University of Toledo",
+"cat": "tourism:hotel",
+"x": -6773,
+"y": -4020,
+"count": 1
+},
+{
+"name": "Ralphie's Sports Eatery",
+"cat": "amenity:restaurant",
+"x": 5083,
+"y": -1729,
+"count": 1
+},
+{
+"name": "Randy Shirk's Northpointe Auto Sales",
+"cat": "shop:car",
+"x": 4847,
+"y": 7511,
+"count": 1
+},
+{
+"name": "Ray's Service Center & Towing",
+"cat": "shop:car_repair",
+"x": -7593,
+"y": -10517,
+"count": 1
+},
+{
+"name": "Real Seafood Company",
+"cat": "amenity:restaurant",
+"x": 709,
+"y": -539,
+"count": 1
+},
+{
+"name": "Red Lobster",
+"cat": "amenity:restaurant",
+"x": -8566,
+"y": 5080,
+"count": 1
+},
+{
+"name": "Red Robin",
+"cat": "amenity:restaurant",
+"x": -8088,
+"y": 4773,
+"count": 1
+},
+{
+"name": "Red Roof Inn Toledo - University",
+"cat": "tourism:hotel",
+"x": -7280,
+"y": 3248,
+"count": 1
+},
+{
+"name": "Reeb Funeral Home",
+"cat": "shop:funeral_directors",
+"x": -13705,
+"y": 7202,
+"count": 1
+},
+{
+"name": "Registry Bistro",
+"cat": "amenity:restaurant",
+"x": 87,
+"y": -277,
+"count": 1
+},
+{
+"name": "Relax Inn",
+"cat": "tourism:motel",
+"x": -734,
+"y": 7244,
+"count": 1
+},
+{
+"name": "Renaissance Toledo Downtown Hotel",
+"cat": "tourism:hotel",
+"x": 534,
+"y": -39,
+"count": 1
+},
+{
+"name": "Replay",
+"cat": "shop:video_games",
+"x": -8195,
+"y": 7574,
+"count": 1
+},
+{
+"name": "Residence Inn",
+"cat": "tourism:hotel",
+"x": -6869,
+"y": 3598,
+"count": 1
+},
+{
+"name": "Reve",
+"cat": "shop:beauty",
+"x": -13755,
+"y": 7051,
+"count": 1
+},
+{
+"name": "Rice Blvd",
+"cat": "amenity:restaurant",
+"x": -6960,
+"y": 148,
+"count": 1
+},
+{
+"name": "Rick's Affordable Heating & Cooling",
+"cat": "craft:hvac",
+"x": -8850,
+"y": -12298,
+"count": 1
+},
+{
+"name": "Ridis",
+"cat": "shop:convenience",
+"x": -9780,
+"y": -9566,
+"count": 1
+},
+{
+"name": "Ritter Planetarium Observatory",
+"cat": "amenity:planetarium",
+"x": -6184,
+"y": 1067,
+"count": 1
+},
+{
+"name": "RiverFront Candle Co.",
+"cat": "shop:candles",
+"x": -7628,
+"y": -10303,
+"count": 1
+},
+{
+"name": "Roasria's",
+"cat": "amenity:restaurant",
+"x": -7681,
+"y": -10567,
+"count": 1
+},
+{
+"name": "Rob's Auto Services",
+"cat": "shop:car_repair",
+"x": 305,
+"y": 2350,
+"count": 1
+},
+{
+"name": "Rocket Market",
+"cat": "shop:deli",
+"x": -6532,
+"y": 206,
+"count": 1
+},
+{
+"name": "Rockwell's",
+"cat": "amenity:restaurant",
+"x": -2,
+"y": -1058,
+"count": 1
+},
+{
+"name": "Rodgers Automotive and Body Shop",
+"cat": "shop:towing",
+"x": -3853,
+"y": -3262,
+"count": 1
+},
+{
+"name": "Roman's Deli",
+"cat": "amenity:restaurant",
+"x": 285,
+"y": 232,
+"count": 1
+},
+{
+"name": "Romanoff Industries, Inc.",
+"cat": "shop:car_parts",
+"x": 2225,
+"y": -2554,
+"count": 1
+},
+{
+"name": "Ronald McDonald House",
+"cat": "amenity:clinic",
+"x": -4764,
+"y": 2579,
+"count": 1
+},
+{
+"name": "Rowe Plumbing & Heating",
+"cat": "craft:plumber",
+"x": -1275,
+"y": 4350,
+"count": 1
+},
+{
+"name": "Rubin & Zyndorf Associates Personal Injury & Traffic Accidents",
+"cat": "office:lawyer",
+"x": -1257,
+"y": 353,
+"count": 1
+},
+{
+"name": "Russ' Auto Car Wash Inc.",
+"cat": "amenity:car_wash",
+"x": -7127,
+"y": 2820,
+"count": 1
+},
+{
+"name": "SIP COFFEE",
+"cat": "amenity:cafe",
+"x": -6902,
+"y": 2674,
+"count": 1
+},
+{
+"name": "Salgau Roofing",
+"cat": "craft:roofer",
+"x": 3143,
+"y": -991,
+"count": 1
+},
+{
+"name": "Salon Hazelton",
+"cat": "shop:hairdresser",
+"x": -7620,
+"y": -10678,
+"count": 1
+},
+{
+"name": "Salt Cave of Perrysburg",
+"cat": "shop:gift",
+"x": -7534,
+"y": -10605,
+"count": 1
+},
+{
+"name": "Sam & Charlie's Wafflehouse",
+"cat": "amenity:restaurant",
+"x": -5121,
+"y": 2802,
+"count": 1
+},
+{
+"name": "Samitary Cleaners",
+"cat": "craft:cleaning",
+"x": -9562,
+"y": -9595,
+"count": 1
+},
+{
+"name": "San Marcos Taqueria",
+"cat": "amenity:restaurant",
+"x": -4687,
+"y": 6056,
+"count": 1
+},
+{
+"name": "Sandlot Barbershop",
+"cat": "shop:hairdresser",
+"x": -13757,
+"y": 7136,
+"count": 1
+},
+{
+"name": "Sarah Modene Photography",
+"cat": "craft:photographer",
+"x": -13789,
+"y": 7142,
+"count": 1
+},
+{
+"name": "Sautter's Market",
+"cat": "shop:supermarket",
+"x": -13839,
+"y": 6907,
+"count": 1
+},
+{
+"name": "Scott Sharpening Service",
+"cat": "craft:yes",
+"x": -10283,
+"y": -9945,
+"count": 1
+},
+{
+"name": "Seaway Marketplace",
+"cat": "shop:supermarket",
+"x": -276,
+"y": 1319,
+"count": 1
+},
+{
+"name": "Second Street Dental",
+"cat": "amenity:dentist",
+"x": -7518,
+"y": -10388,
+"count": 1
+},
+{
+"name": "Secret Level",
+"cat": "shop:video_games",
+"x": -6812,
+"y": 4328,
+"count": 1
+},
+{
+"name": "Shawarma & More",
+"cat": "amenity:restaurant",
+"x": -7105,
+"y": 2660,
+"count": 1
+},
+{
+"name": "Shawarma Holic",
+"cat": "amenity:restaurant",
+"x": -7021,
+"y": 3221,
+"count": 1
+},
+{
+"name": "Shay's Carpet",
+"cat": "shop:carpet",
+"x": -7642,
+"y": -10375,
+"count": 1
+},
+{
+"name": "Shear Madness Salon",
+"cat": "shop:hairdresser",
+"x": -13720,
+"y": 7345,
+"count": 1
+},
+{
+"name": "Sheri May Meyers Pet Styling Salon",
+"cat": "shop:pet_grooming",
+"x": -13615,
+"y": 7145,
+"count": 1
+},
+{
+"name": "Sherwin-Williams",
+"cat": "shop:paint",
+"x": -3910,
+"y": 5811,
+"count": 1
+},
+{
+"name": "Sherwin-Williams Professional & Industrial Sales",
+"cat": "shop:mall;paint",
+"x": -2861,
+"y": 1484,
+"count": 1
+},
+{
+"name": "Shopper's World",
+"cat": "shop:department_store",
+"x": 662,
+"y": 3960,
+"count": 1
+},
+{
+"name": "Shoreland Animal Hospital",
+"cat": "amenity:veterinary",
+"x": 3232,
+"y": 6254,
+"count": 1
+},
+{
+"name": "Sidelines Sports Eatery",
+"cat": "amenity:restaurant",
+"x": -4721,
+"y": 5969,
+"count": 1
+},
+{
+"name": "Simply Stacked",
+"cat": "shop:jewelry",
+"x": -13754,
+"y": 7034,
+"count": 1
+},
+{
+"name": "Sleep Inn",
+"cat": "tourism:hotel",
+"x": 4974,
+"y": -3765,
+"count": 1
+},
+{
+"name": "Smokey's BBQ Roadhouse",
+"cat": "amenity:restaurant",
+"x": 3193,
+"y": -3151,
+"count": 1
+},
+{
+"name": "Smoothie Lab",
+"cat": "amenity:restaurant",
+"x": -6420,
+"y": 900,
+"count": 1
+},
+{
+"name": "So Sweet Lebanese & French Pastries",
+"cat": "shop:bakery",
+"x": -8809,
+"y": 4392,
+"count": 1
+},
+{
+"name": "Solstice A Salon",
+"cat": "shop:hairdresser",
+"x": -13756,
+"y": 7100,
+"count": 1
+},
+{
+"name": "Sophia Lustig Shop",
+"cat": "shop:yes",
+"x": -337,
+"y": -62,
+"count": 1
+},
+{
+"name": "Sophie's Spot",
+"cat": "amenity:bar",
+"x": -5244,
+"y": 726,
+"count": 1
+},
+{
+"name": "Souk Mediterranean Kitchen & Bar",
+"cat": "amenity:restaurant",
+"x": -339,
+"y": -766,
+"count": 1
+},
+{
+"name": "Spacebar",
+"cat": "craft:electronics_repair",
+"x": -13757,
+"y": 7134,
+"count": 1
+},
+{
+"name": "Spaghetti Warehouse",
+"cat": "amenity:restaurant",
+"x": -199,
+"y": -649,
+"count": 1
+},
+{
+"name": "Speed Clips Haircuts",
+"cat": "shop:hairdresser",
+"x": -7221,
+"y": 2845,
+"count": 1
+},
+{
+"name": "Spoke Life Cycles",
+"cat": "shop:bicycle",
+"x": -13256,
+"y": 6939,
+"count": 1
+},
+{
+"name": "Standard Loan",
+"cat": "shop:pawnbroker",
+"x": -207,
+"y": -257,
+"count": 1
+},
+{
+"name": "Stanley's Market",
+"cat": "shop:supermarket",
+"x": 951,
+"y": 3380,
+"count": 1
+},
+{
+"name": "Stanton Optical",
+"cat": "shop:optician",
+"x": -8957,
+"y": 5140,
+"count": 1
+},
+{
+"name": "Star Beauty",
+"cat": "shop:beauty",
+"x": -2751,
+"y": 1481,
+"count": 1
+},
+{
+"name": "Steel Addictions",
+"cat": "shop:tattoo",
+"x": -7607,
+"y": 4385,
+"count": 1
+},
+{
+"name": "Stella's",
+"cat": "amenity:restaurant",
+"x": -7672,
+"y": -10317,
+"count": 1
+},
+{
+"name": "Stewart Sandwiches",
+"cat": "amenity:fast_food",
+"x": -7717,
+"y": -10329,
+"count": 1
+},
+{
+"name": "Stop & Save",
+"cat": "shop:convenience",
+"x": 1807,
+"y": -1169,
+"count": 1
+},
+{
+"name": "Stop & Shop Food Stores",
+"cat": "shop:convenience",
+"x": -5539,
+"y": 3170,
+"count": 1
+},
+{
+"name": "Stop N' Go",
+"cat": "amenity:fuel",
+"x": -446,
+"y": 3716,
+"count": 1
+},
+{
+"name": "Stubborn Brother",
+"cat": "amenity:restaurant",
+"x": -6744,
+"y": 1088,
+"count": 1
+},
+{
+"name": "Suder Square Shopping Center",
+"cat": "shop:mall",
+"x": 3086,
+"y": 6783,
+"count": 1
+},
+{
+"name": "Sukit",
+"cat": "amenity:bar",
+"x": -985,
+"y": 202,
+"count": 1
+},
+{
+"name": "Summit Diner",
+"cat": "amenity:restaurant",
+"x": 1105,
+"y": 566,
+"count": 1
+},
+{
+"name": "Sunny Cleaners",
+"cat": "shop:dry_cleaning",
+"x": -6791,
+"y": -11961,
+"count": 1
+},
+{
+"name": "Sunrise Skillet",
+"cat": "amenity:restaurant",
+"x": -5716,
+"y": 1130,
+"count": 1
+},
+{
+"name": "Sunset Carry Out",
+"cat": "shop:convenience",
+"x": -893,
+"y": 5426,
+"count": 1
+},
+{
+"name": "Sunset Motel",
+"cat": "tourism:motel",
+"x": -741,
+"y": 7070,
+"count": 1
+},
+{
+"name": "Sunshine Studios",
+"cat": "shop:art",
+"x": -9628,
+"y": -10098,
+"count": 1
+},
+{
+"name": "Super Wash",
+"cat": "amenity:car_wash",
+"x": 3235,
+"y": 6323,
+"count": 1
+},
+{
+"name": "Supercuts",
+"cat": "shop:hairdresser",
+"x": -7212,
+"y": 3251,
+"count": 1
+},
+{
+"name": "Sweeping Center",
+"cat": "shop:vacuum_cleaner",
+"x": -9525,
+"y": -9584,
+"count": 1
+},
+{
+"name": "Swig",
+"cat": "amenity:restaurant",
+"x": -7539,
+"y": -10460,
+"count": 1
+},
+{
+"name": "Sylvan Studio",
+"cat": "shop:trophy",
+"x": -13756,
+"y": 7082,
+"count": 1
+},
+{
+"name": "Sylvania Area Federal Credit Union",
+"cat": "amenity:bank",
+"x": -13694,
+"y": 7145,
+"count": 1
+},
+{
+"name": "Sylvania Hometown Hardware",
+"cat": "shop:doityourself",
+"x": -13757,
+"y": 7021,
+"count": 1
+},
+{
+"name": "Syntech",
+"cat": "office:company",
+"x": -75,
+"y": 840,
+"count": 1
+},
+{
+"name": "T & C Telephone & Computer",
+"cat": "craft:electronics_repair",
+"x": -784,
+"y": 4475,
+"count": 1
+},
+{
+"name": "T&A Used Tires",
+"cat": "shop:tyres",
+"x": -1149,
+"y": 4493,
+"count": 1
+},
+{
+"name": "TJMaxx",
+"cat": "shop:department_store",
+"x": -7091,
+"y": 2528,
+"count": 1
+},
+{
+"name": "Tad",
+"cat": "office:yes",
+"x": -335,
+"y": -68,
+"count": 1
+},
+{
+"name": "Talbot Health Services",
+"cat": "health:rehabilitation",
+"x": 1603,
+"y": -1146,
+"count": 1
+},
+{
+"name": "Tan Pro",
+"cat": "shop:beauty",
+"x": -4732,
+"y": 6060,
+"count": 1
+},
+{
+"name": "Tango's Mexican Cantina",
+"cat": "amenity:restaurant",
+"x": 701,
+"y": -554,
+"count": 1
+},
+{
+"name": "Target",
+"cat": "shop:department_store",
+"x": -1870,
+"y": 7569,
+"count": 1
+},
+{
+"name": "Tax Shield Service",
+"cat": "office:tax_advisor",
+"x": -2525,
+"y": 1164,
+"count": 1
+},
+{
+"name": "Taylor Body Shop",
+"cat": "shop:car_repair",
+"x": -684,
+"y": 79,
+"count": 1
+},
+{
+"name": "Teamsters",
+"cat": "amenity:social_centre",
+"x": -2414,
+"y": -2372,
+"count": 1
+},
+{
+"name": "The Art Supply Depo",
+"cat": "shop:craft",
+"x": -13767,
+"y": 7297,
+"count": 1
+},
+{
+"name": "The Bard's Coffee",
+"cat": "shop:coffee",
+"x": -7644,
+"y": -10371,
+"count": 1
+},
+{
+"name": "The Beirut",
+"cat": "amenity:restaurant",
+"x": -5275,
+"y": 2997,
+"count": 1
+},
+{
+"name": "The Blarney Irish Pub",
+"cat": "amenity:bar",
+"x": -121,
+"y": -348,
+"count": 1
+},
+{
+"name": "The Bronze Boar",
+"cat": "amenity:bar",
+"x": -241,
+"y": -545,
+"count": 1
+},
+{
+"name": "The Chop House",
+"cat": "amenity:restaurant",
+"x": 383,
+"y": -211,
+"count": 1
+},
+{
+"name": "The Clubhouse Lounge and Grille",
+"cat": "amenity:restaurant",
+"x": 146,
+"y": -465,
+"count": 1
+},
+{
+"name": "The Cocked Die",
+"cat": "shop:games",
+"x": -7204,
+"y": -4604,
+"count": 1
+},
+{
+"name": "The Creative Block",
+"cat": "office:graphic_design",
+"x": -13757,
+"y": 7120,
+"count": 1
+},
+{
+"name": "The Denture Center",
+"cat": "amenity:dentist",
+"x": -3790,
+"y": 2051,
+"count": 1
+},
+{
+"name": "The Eatery",
+"cat": "amenity:food_court",
+"x": -6421,
+"y": 853,
+"count": 1
+},
+{
+"name": "The Fresh Market",
+"cat": "shop:supermarket",
+"x": -7139,
+"y": 2544,
+"count": 1
+},
+{
+"name": "The Gown Shop Bridal",
+"cat": "shop:clothes",
+"x": -7618,
+"y": -10446,
+"count": 1
+},
+{
+"name": "The Hamlin Inn",
+"cat": "tourism:hotel",
+"x": 150,
+"y": 159,
+"count": 1
+},
+{
+"name": "The Head Shed",
+"cat": "shop:gift",
+"x": -4536,
+"y": -4477,
+"count": 1
+},
+{
+"name": "The Healthy Spot Nutrition",
+"cat": "shop:health_food",
+"x": -7187,
+"y": -4178,
+"count": 1
+},
+{
+"name": "The Heights",
+"cat": "amenity:restaurant",
+"x": 542,
+"y": -55,
+"count": 1
+},
+{
+"name": "The Joint Chiropractic",
+"cat": "health:alternative",
+"x": -7007,
+"y": 3475,
+"count": 1
+},
+{
+"name": "The Laundry Room",
+"cat": "shop:laundry",
+"x": -6886,
+"y": -12077,
+"count": 1
+},
+{
+"name": "The Lofts at Gateway",
+"cat": "tourism:apartment",
+"x": -6951,
+"y": 161,
+"count": 1
+},
+{
+"name": "The Museum Store",
+"cat": "shop:gift",
+"x": -1753,
+"y": 626,
+"count": 1
+},
+{
+"name": "The Nail Bar",
+"cat": "shop:beauty",
+"x": -6205,
+"y": -23,
+"count": 1
+},
+{
+"name": "The Old Bag of Nails Pub - Toledo",
+"cat": "amenity:restaurant",
+"x": 1040,
+"y": -160,
+"count": 1
+},
+{
+"name": "The Olive",
+"cat": "amenity:restaurant",
+"x": -1455,
+"y": 1997,
+"count": 1
+},
+{
+"name": "The Original Pancake House",
+"cat": "amenity:restaurant",
+"x": -7117,
+"y": 2773,
+"count": 1
+},
+{
+"name": "The Pet Spa",
+"cat": "shop:pet_grooming",
+"x": -7614,
+"y": -10328,
+"count": 1
+},
+{
+"name": "The Ribbonry",
+"cat": "shop:yes",
+"x": -7606,
+"y": -10341,
+"count": 1
+},
+{
+"name": "The Rose & Thistle",
+"cat": "amenity:restaurant",
+"x": -7564,
+"y": -10413,
+"count": 1
+},
+{
+"name": "The Sodbuster Bar",
+"cat": "amenity:bar",
+"x": -13690,
+"y": 7345,
+"count": 1
+},
+{
+"name": "The Summit",
+"cat": "amenity:restaurant",
+"x": 92,
+"y": -543,
+"count": 1
+},
+{
+"name": "The Thirsty Turtle",
+"cat": "amenity:bar",
+"x": 1058,
+"y": -1362,
+"count": 1
+},
+{
+"name": "The Wing Spot",
+"cat": "amenity:restaurant",
+"x": -3910,
+"y": 5784,
+"count": 1
+},
+{
+"name": "Tight Lines Jewelry",
+"cat": "shop:jewelry",
+"x": -5739,
+"y": 3553,
+"count": 1
+},
+{
+"name": "Timberline Bakery",
+"cat": "amenity:restaurant",
+"x": -3714,
+"y": -3477,
+"count": 1
+},
+{
+"name": "Tin Can Toledo",
+"cat": "amenity:bar",
+"x": -221,
+"y": -498,
+"count": 1
+},
+{
+"name": "Tin-Man HVAC",
+"cat": "craft:hvac",
+"x": 4856,
+"y": 7311,
+"count": 1
+},
+{
+"name": "Tireman",
+"cat": "shop:tyres",
+"x": -851,
+"y": 160,
+"count": 1
+},
+{
+"name": "TitleMax Title Loans",
+"cat": "shop:money_lender",
+"x": -3877,
+"y": 5979,
+"count": 1
+},
+{
+"name": "Toledo Auto and Tire",
+"cat": "shop:tyres",
+"x": -464,
+"y": 3535,
+"count": 1
+},
+{
+"name": "Toledo Bikes!",
+"cat": "shop:bicycle",
+"x": -590,
+"y": -198,
+"count": 1
+},
+{
+"name": "Toledo Blade Building",
+"cat": "office:newspaper",
+"x": 376,
+"y": 280,
+"count": 1
+},
+{
+"name": "Toledo Club",
+"cat": "amenity:restaurant",
+"x": -533,
+"y": 299,
+"count": 1
+},
+{
+"name": "Toledo Concrete",
+"cat": "office:yes",
+"x": -1245,
+"y": -2103,
+"count": 1
+},
+{
+"name": "Toledo Farmer's Market",
+"cat": "shop:greengrocer",
+"x": -329,
+"y": -844,
+"count": 1
+},
+{
+"name": "Toledo Healthcare Nursing & Rehabilitation Center",
+"cat": "health:rehabilitation",
+"x": -1475,
+"y": 1001,
+"count": 1
+},
+{
+"name": "Toledo Metro Federal Credit Union",
+"cat": "amenity:bank",
+"x": -283,
+"y": 409,
+"count": 1
+},
+{
+"name": "Toledo New-Bath and Kitchen",
+"cat": "shop:doityourself",
+"x": -1551,
+"y": 5301,
+"count": 1
+},
+{
+"name": "Toledo Pickle",
+"cat": "amenity:restaurant",
+"x": 1132,
+"y": 424,
+"count": 1
+},
+{
+"name": "Toledo Public Schools Credit Union",
+"cat": "amenity:bank",
+"x": 139,
+"y": 3575,
+"count": 1
+},
+{
+"name": "Toledo Refining Company Office",
+"cat": "office:yes",
+"x": 2739,
+"y": -2641,
+"count": 1
+},
+{
+"name": "Toledo Repertoire Theatre",
+"cat": "amenity:theatre",
+"x": -453,
+"y": -263,
+"count": 1
+},
+{
+"name": "Toledo Spring, Brake & Alignment Service",
+"cat": "shop:car_repair",
+"x": 1555,
+"y": 6199,
+"count": 1
+},
+{
+"name": "Toledo Symphony Office",
+"cat": "office:yes",
+"x": -1568,
+"y": 628,
+"count": 1
+},
+{
+"name": "Toledo Water Conditioning",
+"cat": "shop:yes",
+"x": -6033,
+"y": -791,
+"count": 1
+},
+{
+"name": "Toledo Zoo Amphitheater",
+"cat": "amenity:theatre",
+"x": -3504,
+"y": -3826,
+"count": 1
+},
+{
+"name": "Toledo Zoo Aquarium",
+"cat": "tourism:aquarium",
+"x": -3524,
+"y": -3884,
+"count": 1
+},
+{
+"name": "Toledo yoga",
+"cat": "leisure:fitness_centre",
+"x": -8899,
+"y": 2743,
+"count": 1
+},
+{
+"name": "Toledo's Main Street Bar & Grill",
+"cat": "amenity:restaurant",
+"x": 1296,
+"y": -559,
+"count": 1
+},
+{
+"name": "Tom Wood Agency, Inc.",
+"cat": "office:insurance",
+"x": -7663,
+"y": -10336,
+"count": 1
+},
+{
+"name": "Tommy Tire Sales",
+"cat": "shop:tyres",
+"x": -266,
+"y": 5176,
+"count": 1
+},
+{
+"name": "Tony Packo's Cafe",
+"cat": "amenity:restaurant",
+"x": 2974,
+"y": 804,
+"count": 1
+},
+{
+"name": "Top Threadz",
+"cat": "shop:clothes",
+"x": -6226,
+"y": -23,
+"count": 1
+},
+{
+"name": "Tower Dental Care",
+"cat": "amenity:dentist",
+"x": -6790,
+"y": 1112,
+"count": 1
+},
+{
+"name": "Towers Armory",
+"cat": "shop:weapons",
+"x": 3417,
+"y": -3208,
+"count": 1
+},
+{
+"name": "TownePlace Suites Toledo Oregon",
+"cat": "tourism:hotel",
+"x": 4871,
+"y": -1622,
+"count": 1
+},
+{
+"name": "Treasure Cove",
+"cat": "shop:gift",
+"x": -3543,
+"y": -3858,
+"count": 1
+},
+{
+"name": "Tribes Tavern",
+"cat": "amenity:bar",
+"x": -8488,
+"y": 7553,
+"count": 1
+},
+{
+"name": "True Burger",
+"cat": "amenity:fast_food",
+"x": -6336,
+"y": 851,
+"count": 1
+},
+{
+"name": "True North",
+"cat": "shop:convenience",
+"x": -8876,
+"y": 2738,
+"count": 1
+},
+{
+"name": "TrueNorth",
+"cat": "shop:convenience",
+"x": -285,
+"y": -178,
+"count": 1
+},
+{
+"name": "Twisty Treat",
+"cat": "amenity:ice_cream",
+"x": -8249,
+"y": -11622,
+"count": 1
+},
+{
+"name": "Ulta Beauty",
+"cat": "shop:cosmetics",
+"x": -8341,
+"y": 4456,
+"count": 1
+},
+{
+"name": "Unison Behavioral Health",
+"cat": "amenity:doctors",
+"x": 209,
+"y": 1057,
+"count": 1
+},
+{
+"name": "Unison Behavioral Health Group",
+"cat": "amenity:clinic",
+"x": -22,
+"y": 811,
+"count": 1
+},
+{
+"name": "University of Toledo Center for the Visual Arts",
+"cat": "amenity:arts_centre",
+"x": -1659,
+"y": 553,
+"count": 1
+},
+{
+"name": "Upside Brewing",
+"cat": "craft:brewery",
+"x": -13722,
+"y": 7141,
+"count": 1
+},
+{
+"name": "Valero",
+"cat": "amenity:fuel",
+"x": -5530,
+"y": 3151,
+"count": 1
+},
+{
+"name": "Valpak",
+"cat": "office:company",
+"x": -8990,
+"y": 4766,
+"count": 1
+},
+{
+"name": "Vault Health & Fitness",
+"cat": "leisure:fitness_centre",
+"x": -7551,
+"y": -10344,
+"count": 1
+},
+{
+"name": "Video Game Underground",
+"cat": "shop:video_games",
+"x": -4630,
+"y": 5992,
+"count": 1
+},
+{
+"name": "Vintage Groves",
+"cat": "shop:antiques",
+"x": -7674,
+"y": -10376,
+"count": 1
+},
+{
+"name": "Vito's Pizza",
+"cat": "amenity:restaurant",
+"x": 1510,
+"y": -895,
+"count": 1
+},
+{
+"name": "Vivian Kate",
+"cat": "shop:clothes",
+"x": -7675,
+"y": -10310,
+"count": 1
+},
+{
+"name": "Volkswagen of Perrysburg",
+"cat": "shop:car",
+"x": -8170,
+"y": -12183,
+"count": 1
+},
+{
+"name": "Volvo of Perrysburg",
+"cat": "shop:car",
+"x": -8167,
+"y": -12212,
+"count": 1
+},
+{
+"name": "W Bar and Grill",
+"cat": "amenity:restaurant",
+"x": -3569,
+"y": 5982,
+"count": 1
+},
+{
+"name": "W. Drescher & Associates Co. LPA",
+"cat": "office:lawyer",
+"x": -13682,
+"y": 7143,
+"count": 1
+},
+{
+"name": "WTOL-TV Studios",
+"cat": "amenity:studio",
+"x": 721,
+"y": 247,
+"count": 1
+},
+{
+"name": "WTVG-TV Studios",
+"cat": "amenity:studio",
+"x": -8650,
+"y": -72,
+"count": 1
+},
+{
+"name": "Walmart Supercenter",
+"cat": "shop:supermarket",
+"x": -6230,
+"y": -4786,
+"count": 1
+},
+{
+"name": "Walnut Carry Out",
+"cat": "amenity:restaurant",
+"x": 456,
+"y": 837,
+"count": 1
+},
+{
+"name": "Walz Automotive",
+"cat": "shop:car_repair",
+"x": -1499,
+"y": 5285,
+"count": 1
+},
+{
+"name": "Warehouse Craft Supplies",
+"cat": "shop:craft",
+"x": -2509,
+"y": 2857,
+"count": 1
+},
+{
+"name": "Waterford Bank",
+"cat": "amenity:bank",
+"x": -7526,
+"y": -10490,
+"count": 1
+},
+{
+"name": "Waterhouse Bath and Kitchen Studio",
+"cat": "shop:kitchen",
+"x": -7390,
+"y": -10565,
+"count": 1
+},
+{
+"name": "Wersell’s Bike and Ski Shop",
+"cat": "shop:bicycle",
+"x": -6373,
+"y": 2786,
+"count": 1
+},
+{
+"name": "Wesley's Bar & Grill",
+"cat": "amenity:bar",
+"x": -295,
+"y": 369,
+"count": 1
+},
+{
+"name": "West Lab",
+"cat": "amenity:research_institute",
+"x": -14795,
+"y": 3936,
+"count": 1
+},
+{
+"name": "Westgate Family Pharmacy",
+"cat": "amenity:pharmacy",
+"x": -6886,
+"y": 2698,
+"count": 1
+},
+{
+"name": "Westgate Meadows Shopping Center",
+"cat": "shop:mall",
+"x": -7265,
+"y": 2987,
+"count": 1
+},
+{
+"name": "Whale's Tale",
+"cat": "amenity:bar",
+"x": 4856,
+"y": 7262,
+"count": 1
+},
+{
+"name": "Whiskey & The Wolf",
+"cat": "amenity:restaurant",
+"x": -7652,
+"y": 7516,
+"count": 1
+},
+{
+"name": "Wild Dog Cafe",
+"cat": "amenity:restaurant",
+"x": -3602,
+"y": -3768,
+"count": 1
+},
+{
+"name": "Wild Wings-N-Things",
+"cat": "amenity:fast_food",
+"x": -7143,
+"y": 7544,
+"count": 1
+},
+{
+"name": "Wingate by Wyndham Sylvania/Toledo",
+"cat": "tourism:hotel",
+"x": -13690,
+"y": 6876,
+"count": 1
+},
+{
+"name": "Wingstop",
+"cat": "amenity:fast_food",
+"x": -7182,
+"y": 2785,
+"count": 1
+},
+{
+"name": "Wireless Repair Center",
+"cat": "shop:mobile_phone",
+"x": -3482,
+"y": 1842,
+"count": 1
+},
+{
+"name": "With Love Photography",
+"cat": "craft:photographer",
+"x": -286,
+"y": -82,
+"count": 1
+},
+{
+"name": "Wixey Bakery",
+"cat": "shop:bakery",
+"x": -4542,
+"y": -4518,
+"count": 1
+},
+{
+"name": "Woodley Medical",
+"cat": "amenity:clinic",
+"x": -8088,
+"y": 4103,
+"count": 1
+},
+{
+"name": "Woodley Medical Arts",
+"cat": "amenity:clinic",
+"x": -8076,
+"y": 4066,
+"count": 1
+},
+{
+"name": "Woodville Diner",
+"cat": "amenity:restaurant",
+"x": 2984,
+"y": -2877,
+"count": 1
+},
+{
+"name": "Woodville Road Health Center",
+"cat": "amenity:clinic",
+"x": 1067,
+"y": -1384,
+"count": 1
+},
+{
+"name": "Wound Care and Hyperbaric Center",
+"cat": "amenity:clinic",
+"x": -6542,
+"y": -3588,
+"count": 1
+},
+{
+"name": "Yama Japan Sushi & Hibachi",
+"cat": "amenity:restaurant",
+"x": -7177,
+"y": 2784,
+"count": 1
+},
+{
+"name": "Ye Olde Cock n Bull",
+"cat": "amenity:restaurant",
+"x": -193,
+"y": -463,
+"count": 1
+},
+{
+"name": "Ye Olde Durty Bird",
+"cat": "amenity:restaurant",
+"x": -45,
+"y": -606,
+"count": 1
+},
+{
+"name": "Young Supply Co.",
+"cat": "office:company",
+"x": -951,
+"y": 165,
+"count": 1
+},
+{
+"name": "ZaZa Wood-Fired Pizza",
+"cat": "amenity:restaurant",
+"x": -7212,
+"y": 3281,
+"count": 1
+},
+{
+"name": "Zaza Vape",
+"cat": "shop:e-cigarette",
+"x": -8808,
+"y": 4369,
+"count": 1
+},
+{
+"name": "Zelma's Place",
+"cat": "amenity:bar",
+"x": 901,
+"y": 3440,
+"count": 1
+},
+{
+"name": "Zia's",
+"cat": "amenity:restaurant",
+"x": 724,
+"y": -513,
+"count": 1
+}
+]
