@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-10 — Business signs on buildings
+- add_signs.py: signs into already-built cells in place (no rebuild).
 - bizsigns.py: wall signs and road pylons with the owner's sign names; dealers, brand words and hotels use names he already gave.
 
 ## 2026-12-10 — Every business has a sign name
