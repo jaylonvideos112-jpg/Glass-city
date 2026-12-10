@@ -904,6 +904,7 @@ def _stadium_outline0(S):            # footprint of a hand-built stadium (genera
 _STAD_U = unary_union([_stadium_outline0(json.load(open(_f))) for _f in _g0.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "landmarks", "*_stadium.json"))])
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tanks.py")).read())         # silos / storage tanks
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "weiler.py")).read())        # Weiler Homes rows
+SIGN_BLD = []
 for b in D["buildings"]:
     if b["id"] in rep_keys or b["id"] in EXACT or b["id"] in STADIUM_BLD: continue
     _c0 = Polygon(b["ring"]).buffer(0).centroid
@@ -922,6 +923,7 @@ for b in D["buildings"]:
     elif k_ == "garage": garage(b["id"], pg, L_, ground); nhouse += 1
     else:
         if b.get("blook"): BLOOK[b["id"]] = b["blook"]
+        SIGN_BLD.append((b, pg, ground, float(L_.get("eave", h))))      # business signs (bizsigns.py)
         try: st_ = float(b["tags"].get("c:stories") or 0)
         except ValueError: st_ = 0
         if st_ and h > st_ * 4.6 + 4: h = st_ * 4.2 + 1.2          # county storeys over a canopy-inflated LiDAR top
@@ -1463,6 +1465,7 @@ def on_walk(x, y):
 
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "trains.py")).read())        # parked freight cars on the tracks
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "bizsigns.py")).read())      # business signs (owner's sign names)
 # campus path furniture queued by campus.py ("props"): low park lamps, benches, bins along paved walks
 if globals().get("CAMPUS_PROPS"):
     park_lamp = src_coll("park_lamp")

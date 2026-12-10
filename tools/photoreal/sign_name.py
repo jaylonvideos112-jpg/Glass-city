@@ -14,7 +14,18 @@ POOL = json.load(open(os.path.join(SRC, "sign_pool.json")))
 CHAINS = {k.lower(): v for k, v in POOL["chains"].items()}
 TOWNS = {k: v for k, v in json.load(open(os.path.join(SRC, "place_names.json"))).items() if not k.startswith("_")}
 TOWNS["Ohio"] = "Glassilion"
-BRANDS = [("Mercy Health", "Mercer Health"), ("ProMedica", "MediPro"), ("Mercy", "Mercer")]   # from the owner's picks
+BRANDS = [("Mercy Health", "Mercer Health"), ("ProMedica", "MediPro"), ("Promedica", "MediPro"), ("Mercy", "Mercer"),
+          ("Tony Packo's", "Tommy Paprika's"), ("Packo's", "Tommy Paprika's"), ("Park Inn", "Bark Inn"),
+          ("Toledo Blade", "Glass City Razor"), ("Avis", "Lease-It-Easy"), ("Toledo Zoo", "Glass City Zoo")]   # from the owner's picks
+try:                                              # car makes: the fleet's parody makes (toledo_fleet.json, owner-named)
+    BRANDS += sorted({(v["make"], v["parody_make"]) for v in json.load(open(os.path.join(SRC, "toledo_fleet.json")))["vehicles"]
+                      if v.get("make") and v.get("parody_make")}, key=lambda t: -len(t[0]))
+except Exception:
+    pass
+MAKES = [b for b, _ in BRANDS[10:]]
+# hotel and other national brands that only show up with a town after them: the owner picks these
+CHAIN_WORDS = ("Holiday Inn", "Radisson", "Renaissance", "Red Roof", "Americas Best Value", "TownePlace", "Wingate", "Wyndham",
+               "Hilton", "Marriott", "Comfort Suites", "La Quinta", "Motel 6", "Super 8", "Baymont")
 GENERIC = re.compile(r"^(band room|choir room|weight room|cafeteria|leasing office|east lab|west lab|.* room)$", re.I)
 
 
@@ -31,7 +42,7 @@ SURNAMES, CRAFTY = _BANK[0].split(), _BANK[2].split()
 # swapped from the street-name bank ("Brodie Optometry" -> "Ashby Optometry"); purely descriptive names stay
 PERSON = set("""Alice Anderson Bard Bassett Bella Bentley Boyd Brodie Bruce Butz Cliff Coleman Collingwood Cooper Cory David
 Doane Dustin Georgette Graber Josey Keyes Kime Louise Maddie May Meyers Modene Rick Ritter Rodgers Rowe Salgau Sarah Scott Shay
-Sheri Talbot Smith Roberts Sylvan Shoreland Northgate Frogtown Ace""".split())
+Sheri Talbot Smith Roberts Sylvan Shoreland Northgate Frogtown Ace Yark Baumann Dunn Grogan Brondes Ruff Taylor Kistler Mathews Thayer""".split())
 BRANDWORD = set("""All-Phase Beltone Braniacs Buckeye Crave Interrupt Lifecare Nemsys QuikFix RiverFront Rocket Samitary Spacebar
 Tin-Man TitleMax Upside Vault Towers Miracle Sunshine Carpe Diem Oza OZA""".split())
 ACRO = re.compile(r"^(?:[A-Z]{2,4}|[A-Z]&[A-Z]|LBs)$")
@@ -60,11 +71,15 @@ def sign_name(real, category=None, cuisine=None, chain=False):
     if k in CHAINS: return CHAINS[k]
     for ck, cv in CHAINS.items():                 # "Speedway #1234", "KeyBank - Westgate"
         if k.startswith(ck + " ") or k.startswith(ck + " -") or k.startswith(ck + " #"): return cv
+    for cw in CHAIN_WORDS:
+        if cw.lower() in k: return None
+    if (category in ("shop:car", "shop:motorcycle") or any(re.search(r"\b%s\b" % re.escape(m_), real) for m_ in MAKES)) and not chain:     # dealers: the owner's own dealer names (2026-12-10:
+        return POOL["pools"]["shop:car"][zlib.crc32(k.encode()) % len(POOL["pools"]["shop:car"])]  # "Use names I already gave you")
+    out = real
     for bk, bv in BRANDS:                         # brand inside a longer name: "ProMedica Bay Park Hospital"
-        if re.search(r"\b%s\b" % re.escape(bk), real, re.I):
-            return re.sub(r"\b%s\b" % re.escape(bk), bv, real, flags=re.I)
-    s = swap_places(real)
-    if s: return s
+        out = re.sub(r"\b%s\b" % re.escape(bk), bv, out)
+    out = swap_places(out) or out
+    if out != real: return local_swap(out)
     if chain: return None                         # a chain: the owner picks it
     pool = POOL["cuisine"].get((cuisine or "").split(";")[0]) if category in ("amenity:restaurant", "amenity:fast_food", "amenity:cafe") else None
     pool = pool or POOL["pools"].get(category or "")

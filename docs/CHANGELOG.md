@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-10 — Business signs on buildings
+- bizsigns.py: wall signs and road pylons with the owner's sign names; dealers, brand words and hotels use names he already gave.
+
 ## 2026-12-10 — Every business has a sign name
 - Remaining chains picked in batches (mostly November names); local-shop rule for one-offs; business_signs.json lists all 869 real -> sign names.
 
