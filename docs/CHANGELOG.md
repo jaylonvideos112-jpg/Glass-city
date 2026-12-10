@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-10 — Every business has a sign name
+- Remaining chains picked in batches (mostly November names); local-shop rule for one-offs; business_signs.json lists all 869 real -> sign names.
+
 ## 2026-12-09 — Business signs keep the November names
 - Owner: "Keep all the names for the signs". sign_pool.json (chain map + category pools of his 239 November names) and sign_name.py; business_survey.json (869 named businesses in the condensed map): 767 signed, ~100 one-offs left to pick. New picks: Hunting Town Bank (Huntington) plus the November names for Speedway, Sunoco, Kroger, Lock-It-Up, Marco's, Dollar General.
 
