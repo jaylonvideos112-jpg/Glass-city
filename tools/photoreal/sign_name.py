@@ -25,6 +25,34 @@ def swap_places(name):
     return out if out != name else None
 
 
+_BANK = open(os.path.join(SRC, "name_bank.txt")).read().split("\n")
+SURNAMES, CRAFTY = _BANK[0].split(), _BANK[2].split()
+# owner, 2026-12-10: a local shop with no pool name keeps its trade words, and the person's or brand's own name in it is
+# swapped from the street-name bank ("Brodie Optometry" -> "Ashby Optometry"); purely descriptive names stay
+PERSON = set("""Alice Anderson Bard Bassett Bella Bentley Boyd Brodie Bruce Butz Cliff Coleman Collingwood Cooper Cory David
+Doane Dustin Georgette Graber Josey Keyes Kime Louise Maddie May Meyers Modene Rick Ritter Rodgers Rowe Salgau Sarah Scott Shay
+Sheri Talbot Smith Roberts Sylvan Shoreland Northgate Frogtown Ace""".split())
+BRANDWORD = set("""All-Phase Beltone Braniacs Buckeye Crave Interrupt Lifecare Nemsys QuikFix RiverFront Rocket Samitary Spacebar
+Tin-Man TitleMax Upside Vault Towers Miracle Sunshine Carpe Diem Oza OZA""".split())
+ACRO = re.compile(r"^(?:[A-Z]{2,4}|[A-Z]&[A-Z]|LBs)$")
+
+
+def local_swap(real):
+    h = zlib.crc32(real.lower().encode()); n = [0]
+    def rep(m):
+        n[0] += 1
+        w = m.group(0); base, poss = (w[:-2], "'s") if w.endswith("'s") or w.endswith("\u2019s") else (w, "")
+        parts = base.split("-")
+        if parts[0] in PERSON:
+            sn = SURNAMES[(h + 97 * n[0]) % len(SURNAMES)]
+            return sn + ("'" if poss and sn.endswith("s") else poss)
+        if base in BRANDWORD: return CRAFTY[(h + 97 * n[0]) % len(CRAFTY)] + poss
+        if ACRO.match(base) and base not in ("ENT", "MBA", "HVAC", "PT", "LTD", "Inc"): return "".join(chr(65 + (h >> (5 * i)) % 26) for i in range(len(base))) + poss
+        return w
+    out = re.sub(r"[A-Za-z][A-Za-z&-]*(?:['\u2019]s)?", rep, real)
+    return out
+
+
 def sign_name(real, category=None, cuisine=None, chain=False):
     k = real.strip().lower().replace("’", "'")
     if GENERIC.match(real.strip()): return real            # a room name, not a business sign
@@ -41,7 +69,7 @@ def sign_name(real, category=None, cuisine=None, chain=False):
     pool = POOL["cuisine"].get((cuisine or "").split(";")[0]) if category in ("amenity:restaurant", "amenity:fast_food", "amenity:cafe") else None
     pool = pool or POOL["pools"].get(category or "")
     if pool: return pool[zlib.crc32(k.encode()) % len(pool)]
-    return None
+    return local_swap(real)
 
 
 if __name__ == "__main__":
