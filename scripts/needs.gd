@@ -28,10 +28,10 @@ func _ready() -> void:
 	stamina = minf(float(st["stamina"]), max_stamina())
 
 func max_stamina() -> float:
-	return 70.0 + 0.3 * fitness
+	return (70.0 + 0.3 * fitness) * (main.rpg.mod("stamina") if main and main.get("rpg") else 1.0)
 
 func sprint_mult() -> float:
-	return 1.0 + 0.002 * (fitness - 30.0)
+	return (1.0 + 0.002 * (fitness - 30.0)) * (main.rpg.mod("sprint") if main and main.get("rpg") else 1.0)
 
 func game_hours(dt: float) -> float:
 	return dt * main.tod.time_scale * 24.0 / float(main.tod.sec_per_day)

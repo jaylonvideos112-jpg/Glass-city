@@ -283,6 +283,11 @@ func _resolve_hit() -> void:
 		dmg *= 0.25
 		if rng.randf() < 0.5: ai["counter"] = true                    # they'll punish you for that
 	hits_landed += 1
+	var rp = main.get("rpg")
+	if rp:
+		dmg *= rp.mod("melee_damage")
+		rp.use("melee" if (wp and wp.kind() == "melee" and kind == "punch") else "fists", 1.0)
+		rp.use("strength", 0.3)
 	var heavy: bool = kind == "kick" or kind == "tackle" or int(act["combo"]) == 2
 	hit_ped(t, dmg, to.normalized(), heavy and not blocked, kind == "tackle")
 

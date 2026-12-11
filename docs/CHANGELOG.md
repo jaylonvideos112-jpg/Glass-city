@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-11 — RPG layer, phase 2 starts
+- scripts/rpg.gd: name, class, side, 16 skills that rise by use, character XP and levels with skill points, three perks per side, side_at() / enemy territory; saved as "rpg".
+- scripts/creator.gd: New Game opens the character creator (name, class, side with perk text); you wake up in your side's hospital.
+- scripts/charsheet.gd: character sheet on L; spend level-up points.
+- Perks and skills wired into damage taken, punches, guns (damage, spread, reload), sprint and stamina, police witnesses and escape; skill XP from punches, gun hits, driving and sprinting.
+- V toggles first person on foot (cars keep V for camera views); help text updated.
+- 7 new headless tests (all pass).
+
 ## 2026-12-11 — RPG: turf, money, death, housing
 - Territory flips block by block; money from legit jobs, crime, businesses and looting; death sends you to the hospital minus some cash and items; housing has a starting home, renting, and buying/upgrading.
 - Police: wanted stars plus a lasting bounty; all vehicle kinds (cars, bikes, boats, buses, trains); dungeons in factories, sewers, gang and cult hideouts; mature rating.

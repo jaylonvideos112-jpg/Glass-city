@@ -27,8 +27,11 @@ func _physics_process(dt: float) -> void:
 		if d < 60.0:                       # skip teleports / respawns
 			if main.current_car:
 				driven_m += d
+				if main.get("rpg"): main.rpg.use("driving", d / 100.0)
 				top_speed_mps = maxf(top_speed_mps, main.current_car.speed_mps())
-			else: walked_m += d
+			else:
+				walked_m += d
+				if main.get("rpg") and main.player.sprint: main.rpg.use("stamina", d / 150.0)
 	_last = p
 	if main.tod: days_played += dt * main.tod.time_scale / float(main.tod.sec_per_day)
 

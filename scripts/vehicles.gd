@@ -271,7 +271,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	if not (e is InputEventKey and e.pressed and not e.echo): return
 	var k: int = e.physical_keycode
 	var lp: Vector3 = main.current_car.global_position if main.current_car else main.player.global_position
-	if k == KEY_V:
+	if k == KEY_V and main.current_car:          # on foot V is first / third person (main.gd)
 		cam_view = (cam_view + 1) % VIEWS.size()
 		main.hud.flash("Camera: " + VIEWS[cam_view]); get_viewport().set_input_as_handled(); return
 	if k == KEY_K:

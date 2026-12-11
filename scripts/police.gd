@@ -59,7 +59,7 @@ func witnessed(at: Vector3) -> String:
 		if c["type"] == "police" and (c["pos"] - at).length() < wr: return "police"
 	if main.peds:
 		for p in main.peds.peds:
-			if (p["pos"] - at).length() < float(P["witness_ped_m"]) and rng.randf() < float(P["witness_ped_chance"]): return "witness"
+			if (p["pos"] - at).length() < float(P["witness_ped_m"]) and rng.randf() < float(P["witness_ped_chance"]) * (main.rpg.mod("witness") if main.get("rpg") else 1.0): return "witness"
 	return ""
 
 ## report a crime at a world position. Returns the new star count.
@@ -142,7 +142,7 @@ func _physics_process(dt: float) -> void:
 	else:
 		_unseen_t += dt
 		searching = _unseen_t > 2.0
-		if _unseen_t > float(P["search_s"]) + float(P["search_s_per_star"]) * stars:
+		if _unseen_t > (float(P["search_s"]) + float(P["search_s_per_star"]) * stars) / (main.rpg.mod("heat_decay") if main.get("rpg") else 1.0):
 			lose_them()
 			return
 	# busted: a unit right by you and you're stopped
@@ -289,7 +289,7 @@ func _release_units() -> void:
 ## it takes to lose them; while they can still see you, a little credit for distance from the nearest one
 func escape_progress() -> float:
 	if stars == 0: return 0.0
-	var need: float = float(P["search_s"]) + float(P["search_s_per_star"]) * stars
+	var need: float = (float(P["search_s"]) + float(P["search_s_per_star"]) * stars) / (main.rpg.mod("heat_decay") if main.get("rpg") else 1.0)
 	var unseen: float = clampf(_unseen_t / maxf(need, 0.1), 0.0, 1.0)
 	var near := 1e9
 	var pw := player_world()

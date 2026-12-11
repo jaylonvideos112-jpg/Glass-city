@@ -51,6 +51,10 @@ var inventory: Node = null
 var activities: Node = null
 var phone: Node = null
 var peds: Node = null
+var rpg: Node = null          # RPG layer: class, side, skills, levels, perks (scripts/rpg.gd)
+var charsheet: Node = null    # character sheet, K (scripts/charsheet.gd)
+var creator_open := false     # the character creator is on screen
+var first_person := false     # V toggles first-person on foot (owner, 2026-12-10)
 var input_enabled := true
 var env: Environment
 var cam_override := false
@@ -155,6 +159,9 @@ func _ready() -> void:
 	world_state.register("activities", activities)
 	phone = load("res://scripts/phone.gd").new(); phone.name = "Phone"; phone.main = self; add_child(phone)
 	world_state.register("phone", phone)
+	rpg = load("res://scripts/rpg.gd").new(); rpg.name = "RPG"; rpg.main = self; add_child(rpg)
+	world_state.register("rpg", rpg)
+	charsheet = load("res://scripts/charsheet.gd").new(); charsheet.name = "CharSheet"; charsheet.main = self; add_child(charsheet)
 	if OS.get_cmdline_user_args().has("--load-world"):
 		world_state.load_file()          # otherwise the title screen's Continue loads the save
 	player.collision_mask |= 2      # bump into traffic
@@ -248,6 +255,7 @@ func _setup_input() -> void:
 	_add_key("vehicle", [KEY_F])        # get in / out of cars (GTA-style), never steals the E key
 	_add_key("reset_car", [KEY_R])
 	_add_key("toggle_help", [KEY_H])
+	_add_key("view", [KEY_V])           # first / third person on foot
 
 func _unhandled_input(e: InputEvent) -> void:
 	if not input_enabled:
@@ -274,6 +282,8 @@ func _unhandled_input(e: InputEvent) -> void:
 		current_car.reset_upright()
 	elif e.is_action_pressed("reset_car") and money:
 		money.try_deposit(player.global_position)
+	if e.is_action_pressed("view") and current_car == null:
+		first_person = not first_person
 	if e.is_action_pressed("toggle_help"):
 		hud.toggle_help()
 
@@ -304,6 +314,7 @@ var hospitals: Array = []
 var times_wasted := 0
 func hurt(amount: float, cause: String) -> void:
 	if dying or needs == null or amount <= 0.0: return
+	if rpg: amount *= rpg.mod("damage_taken")
 	needs.health = maxf(0.0, needs.health - amount)
 	if hud: hud.hit_flash = minf(1.0, hud.hit_flash + amount / 40.0)
 	if needs.health <= 0.0: wasted(cause)
@@ -315,6 +326,16 @@ func wasted(cause: String) -> void:
 	if hud: hud.flash("WASTED")
 	if current_car: current_car.throttle = 0.0
 	get_tree().create_timer(3.0).timeout.connect(_wake_in_hospital.bind(cause))
+
+## put the player on the ground at a world position (streams the city in first). Used by the character creator.
+func spawn_at(wp: Vector3) -> void:
+	if current_car: toggle_vehicle()
+	streamer.load_now(wp)
+	var y: float = services._ground_y(wp) if services else 0.0
+	player.global_position = Vector3(wp.x, y + 1.0, wp.z) - world_offset
+	player.velocity = Vector3.ZERO
+	last_safe = player.global_position + world_offset
+	_cam_t = Vector3.ZERO
 
 ## nearest hospital: medical bill, half a day gone, wanted level cleared, health back
 func _wake_in_hospital(cause: String) -> void:
@@ -622,7 +643,18 @@ func _update_camera(dt: float) -> void:
 		camera.global_position = desired if blocked else camera.global_position.lerp(desired, 1.0 - exp(-10.0 * dt))
 		camera.look_at(target, Vector3.UP)
 		camera.fov = lerp(camera.fov, base_fov + clamp(spd * 0.35, 0.0, 14.0), 0.05)
+	elif first_person:
+		# first person: eyes at head height, the body hidden so it doesn't block the view
+		player.model.visible = false
+		var eye := player.global_position + Vector3(0, 1.62 - (0.45 if weapons != null and weapons.crouch else 0.0), 0)
+		var look := Vector3(-sin(cam_yaw) * cos(cam_pitch), sin(cam_pitch), -cos(cam_yaw) * cos(cam_pitch))
+		camera.global_position = eye
+		camera.look_at(eye + look, Vector3.UP)
+		player.model.rotation.y = cam_yaw
+		var aim_fp: bool = weapons != null and weapons.aiming
+		camera.fov = lerp(camera.fov, base_fov * (0.75 if aim_fp else 1.0), 0.15)
 	else:
+		if not player.model.visible and not dying: player.model.visible = true
 		# pivot follows the player with a little lag (smooth over steps and kerbs, no jitter)
 		var raw := player.global_position + Vector3(0, 1.55, 0)
 		if _cam_t == Vector3.ZERO or _cam_t.distance_to(raw) > 6.0: _cam_t = raw

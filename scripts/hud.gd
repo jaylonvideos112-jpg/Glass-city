@@ -135,7 +135,7 @@ func _ready() -> void:
 		"Left click  punch (tap: combo)   Right click  kick   Z / middle click  tackle   Q  guard (tap just before a hit = parry)   Ctrl  dodge   Space  struggle / get up\n" + \
 		"Up arrow  phone        Tab (hold)  weapon wheel        J  job board        I  inventory        K  dealership catalogue\n" + \
 		"R  flip car / rent / deposit        B  buy / collect        G  garage        N  auto-deposit\n" + \
-		"P / C / U  repair / respray / upgrade at an auto shop        V  camera view        H  this help\n" + \
+		"P / C / U  repair / respray / upgrade at an auto shop        V  camera view (first / third person on foot)        L  character sheet        H  this help\n" + \
 		"Esc  pause\n\nMap data © OpenStreetMap contributors (ODbL)"
 	help_box.visible = false
 	# ---- minimap + bars

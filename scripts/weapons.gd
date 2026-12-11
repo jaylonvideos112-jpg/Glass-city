@@ -108,7 +108,7 @@ func reload() -> void:
 	if kind() != "gun" or _reload_t > 0.0: return
 	var d := def(current)
 	if int(mag[current]) >= mag_size(current) or int(ammo.get(d["ammo"], 0)) <= 0: return
-	_reload_t = float(d["reload_s"])
+	_reload_t = float(d["reload_s"]) * (main.rpg.mod("reload_time") if main.get("rpg") else 1.0)
 
 func ammo_line() -> String:
 	var d := def(current)
@@ -193,6 +193,8 @@ func trigger() -> bool:
 	var spread: float = float(d["spread"] if aiming else d["hip_spread"]) * (1.6 if main.player.velocity.length() > 3.0 else 1.0) * (0.7 if crouch else 1.0)
 	if not cover.is_empty() and not aiming: spread *= 2.5                      # blind fire over the top
 	spread *= float(_mods().get("spread", 1.0))
+	var rp = main.get("rpg")
+	if rp: spread *= rp.mod("gun_sway") / rp.mod("gun_accuracy") * (1.0 - 0.35 * (rp.skill(_gun_skill()) - 1) / 99.0)
 	var origin: Vector3 = main.camera.global_position
 	var fwd: Vector3 = -main.camera.global_transform.basis.z
 	if lock != null and main.peds.peds.has(lock):
@@ -208,7 +210,7 @@ func trigger() -> bool:
 	_shake = minf(1.0, _shake + kick * 6.0)
 	for pellet in int(d.get("pellets", 1)):
 		var dir := _spread_dir(fwd, spread)
-		_shoot_ray(origin, dir, float(d["range"]), float(d["dmg"]) * float(_mods().get("dmg", 1.0)))
+		_shoot_ray(origin, dir, float(d["range"]), float(d["dmg"]) * float(_mods().get("dmg", 1.0)) * (rp.mod("gun_damage") if rp else 1.0))
 	_muzzle()
 	_sound(_shot_sound, _gun_tip(), -10.0 if _mods().get("quiet", false) else 0.0)
 	# gunfire: everyone nearby panics; police care
@@ -288,7 +290,12 @@ func _ray_seg(o: Vector3, d: Vector3, a: Vector3, b: Vector3) -> Array:
 	var gap := ((o + d * sc) - (a + u * tc)).length()
 	return [sc, gap, tc]
 
+## RPG skill trained by the gun in hand (pistols vs long guns: shotguns and rifles).
+func _gun_skill() -> String:
+	return "pistols" if current == "pistol" else "long_guns"
+
 func _hit_person(p: Dictionary, dmg: float, dir: Vector3) -> void:
+	if main.get("rpg") and kind() == "gun": main.rpg.use(_gun_skill(), 1.0)
 	var cb = main.combat
 	if cb: cb.ped_hp(p)
 	p["hp"] = float(p.get("hp", 100.0)) - dmg

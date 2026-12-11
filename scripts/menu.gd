@@ -105,6 +105,9 @@ func _build() -> void:
 func _input(e: InputEvent) -> void:
 	if not (e is InputEventKey and e.pressed and not e.echo): return
 	if screen == "":
+		if main.get("creator_open"): return
+		if e.physical_keycode == KEY_ESCAPE and main.get("charsheet") and main.charsheet.open:
+			main.charsheet.toggle(); get_viewport().set_input_as_handled(); return
 		if e.physical_keycode == KEY_ESCAPE and not (main.get("phone") and main.phone and (main.phone.open or main.phone.photo_mode)):
 			show_screen("pause"); get_viewport().set_input_as_handled()
 		return
@@ -119,6 +122,15 @@ func _input(e: InputEvent) -> void:
 			if screen == "pause": show_screen("")
 			elif screen in ["settings", "controls"]: show_screen(_prev)
 	get_viewport().set_input_as_handled()
+
+## New Game: the character creator (scripts/creator.gd) - name, class and hometown side.
+func open_creator() -> void:
+	var c = load("res://scripts/creator.gd").new(); c.main = main; c.name = "Creator"
+	main.creator_open = true
+	c.done.connect(func():
+		main.creator_open = false
+		if main.hud: main.hud.flash("L: character sheet  ·  V: first / third person  ·  H: controls"))
+	main.add_child(c)
 
 func _adjust(d: int) -> void:
 	if screen != "settings": return
@@ -139,7 +151,7 @@ func _choose() -> void:
 			show_screen("")
 		"new":
 			show_screen("")
-			if main.hud: main.hud.flash("Welcome to Glass City. Press H for controls, Tab for your phone.")
+			open_creator()
 		"resume": show_screen("")
 		"save":
 			if main.world_state: main.world_state.save()

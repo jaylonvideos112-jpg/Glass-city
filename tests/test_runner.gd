@@ -91,6 +91,13 @@ func _run() -> void:
 		["utility_poles_and_wires", t_utility],
 		["traffic_driver_styles", t_driver_styles],
 		["house_windows_lived_in", t_windows],
+		["rpg_create_class_side_perks", t_rpg_create],
+		["rpg_skills_rise_by_use_and_level_up", t_rpg_skills],
+		["rpg_perks_change_the_game", t_rpg_perks],
+		["rpg_sides_and_enemy_territory", t_rpg_sides],
+		["creator_starts_in_side_hospital", t_creator],
+		["first_person_toggle", t_first_person],
+		["rpg_save_load", t_rpg_save],
 	]
 	for a in OS.get_cmdline_user_args():    # --only=substring runs a subset (debugging)
 		if a.begins_with("--only="): tests = tests.filter(func(t): return a.substr(7) in t[0])
@@ -1844,3 +1851,109 @@ func t_wanted_lights() -> Array:
 	if text != "": return [false, "stars still shown: '%s'" % text]
 	if not off: return [false, "lights stayed on after losing the police"]
 	return [true, "light bar on while wanted (no stars), %.0f px tall in the chase, %.0f px near escape, fades out after" % [h_chase, h_tame]]
+
+# ------------------------------------------------------------------ RPG layer (scripts/rpg.gd, creator.gd, charsheet.gd)
+func t_rpg_create() -> Array:
+	var r = main.rpg
+	if r.create("Tester", "wizard", "north"): return [false, "accepted an unknown class"]
+	if not r.create("Tester", "bruiser", "east"): return [false, "create failed"]
+	if r.perks != ["dealer", "tough_as_iron", "grease_monkey"]: return [false, "east perks %s" % str(r.perks)]
+	if r.skill("fists") != 16 or r.skill("pistols") != 1: return [false, "bruiser start skills fists %d pistols %d" % [r.skill("fists"), r.skill("pistols")]]
+	var n := 0
+	for g in r.GROUPS: n += r.GROUPS[g].size()
+	for s in r.SIDES:
+		if r.SIDES[s]["perks"].size() != 3: return [false, "%s has %d perks" % [s, r.SIDES[s]["perks"].size()]]
+	return [n == 16, "%d skills, 3 perks per side, %s" % [n, r.summary()]]
+
+func t_rpg_skills() -> Array:
+	var r = main.rpg
+	r.create("Tester", "hustler", "south")
+	var lv0: int = r.skill("driving")
+	for i in 40: r.use("driving", 2.0)
+	if r.skill("driving") <= lv0: return [false, "driving did not rise (%d)" % r.skill("driving")]
+	if r.xp <= 0.0 and r.level == 1: return [false, "no character xp from skill gains"]
+	var l0: int = r.level
+	r.gain_xp(r.level_cost(r.level) + 1.0)
+	if r.level != l0 + 1 or r.skill_points < r.SKILL_POINTS_PER_LEVEL: return [false, "level %d points %d" % [r.level, r.skill_points]]
+	var h0: int = r.skill("hacking")
+	if not r.spend_point("hacking") or r.skill("hacking") != h0 + 1: return [false, "spend_point failed"]
+	return [true, "driving %d -> %d by use; level %d with %d points left" % [lv0, r.skill("driving"), r.level, r.skill_points]]
+
+func t_rpg_perks() -> Array:
+	var r = main.rpg
+	r.create("Tester", "bruiser", "east")
+	var keep: float = main.needs.health
+	main.needs.health = 100.0; main.hurt(10.0, "fight")
+	var took: float = 100.0 - main.needs.health
+	main.needs.health = keep
+	if absf(took - 10.0 * r.mod("damage_taken")) > 0.01 or took >= 10.0: return [false, "Tough as Iron: took %.2f of 10" % took]
+	r.create("Tester", "hustler", "south")
+	var sprint_s: float = main.needs.sprint_mult()
+	r.create("Tester", "hustler", "north")
+	var sprint_n: float = main.needs.sprint_mult()
+	if sprint_s <= sprint_n: return [false, "Fast Feet sprint %.3f vs %.3f" % [sprint_s, sprint_n]]
+	r.create("Tester", "hustler", "west")
+	if r.start_cash() <= r.START_CASH or r.mod("heat_decay") <= 1.0: return [false, "Nest Egg / Clean Record not applied"]
+	r.create("Tester", "shooter", "north")
+	if r.mod("gun_damage") <= 1.0 or r.mod("gun_sway") >= 1.0: return [false, "Best Guns / Steady Hand not applied"]
+	return [true, "damage taken x%.2f (East), sprint %.3f South vs %.3f North, West cash $%d" % [took / 10.0, sprint_s, sprint_n, r.start_cash()]]
+
+func t_rpg_sides() -> Array:
+	var r = main.rpg
+	r.create("Tester", "hustler", "north")
+	var res := []
+	for s in r.SIDES:
+		var c: Vector2 = r.SIDES[s]["centre"]
+		var got: String = r.side_at(Vector3(c.x, 0, c.y))
+		if got != s: return [false, "%s centre reads as %s" % [s, got]]
+		var h: Vector2 = r.SIDES[s]["hospital"]
+		res.append("%s hospital -> %s" % [s, r.side_at(Vector3(h.x, 0, h.y))])
+	if r.side_at(Vector3(100, 0, 100)) != "": return [false, "downtown is not neutral"]
+	var e: Vector2 = r.SIDES["east"]["centre"]
+	if not r.in_enemy_territory(Vector3(e.x, 0, e.y)): return [false, "east is not enemy ground for a North player"]
+	var n: Vector2 = r.SIDES["north"]["centre"]
+	if r.in_enemy_territory(Vector3(n.x, 0, n.y)): return [false, "home side counted as enemy ground"]
+	return [true, ", ".join(res)]
+
+func t_creator() -> Array:
+	var keep: Vector3 = main.player.global_position + main.world_offset
+	var c = load("res://scripts/creator.gd").new(); c.main = main
+	main.add_child(c)
+	await _frames(2)
+	c.name_text = "Jay"; c.cls_i = 2; c.side_i = 3        # Shooter from West Toledo
+	var detail: String = c.detail_text()
+	c.start()
+	await _frames(5)
+	var r = main.rpg
+	var p: Vector3 = main.player.global_position + main.world_offset
+	var h: Vector2 = r.SIDES["west"]["hospital"]
+	var d := Vector2(p.x - h.x, p.z - h.y).length()
+	var ok: bool = r.created and r.char_name == "Jay" and r.cls == "shooter" and r.side == "west" and d < 5.0 \
+		and main.money.cash == r.NEST_EGG_CASH and "Nest Egg" in detail
+	main.input_enabled = false
+	main.spawn_at(keep)
+	await _frames(3)
+	return [ok, "%s, woke up %.1f m from the West hospital with $%d" % [r.summary(), d, main.money.cash]]
+
+func t_first_person() -> Array:
+	main.first_person = true
+	main._update_camera(0.016)
+	var eye: Vector3 = main.player.global_position + Vector3(0, 1.62, 0)
+	var fp_d: float = main.camera.global_position.distance_to(eye)
+	var hidden: bool = not main.player.model.visible
+	main.first_person = false
+	for i in 30: main._update_camera(0.016)
+	var tp_d: float = main.camera.global_position.distance_to(eye)
+	var shown: bool = main.player.model.visible
+	return [fp_d < 0.05 and hidden and tp_d > 1.5 and shown, "first person %.2f m from the eyes (body hidden %s), third person %.1f m back" % [fp_d, hidden, tp_d]]
+
+func t_rpg_save() -> Array:
+	var r = main.rpg
+	r.create("Saver", "bruiser", "south")
+	r.use("fists", 60.0); r.gain_xp(500.0)
+	var d: Dictionary = r.get_save_data()
+	var lv: int = r.level; var f: int = r.skill("fists"); var sp: int = r.skill_points
+	r.create("Other", "hustler", "north")
+	r.apply_save_data(JSON.parse_string(JSON.stringify(d)))
+	var ok: bool = r.char_name == "Saver" and r.side == "south" and r.level == lv and r.skill("fists") == f and r.skill_points == sp and r.has_perk("fast_feet")
+	return [ok, "level %d, fists %d, %d points restored" % [r.level, r.skill("fists"), r.skill_points]]
