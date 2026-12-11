@@ -657,6 +657,7 @@ The owner moved to a new Claude account. Everything below is the state at handof
 | 2026-11-20 | Area-by-area accuracy campaign (section 2). |
 | 2026-11-21 | Every business has a parody name (Eastwood Theater = EASTGATE). Art direction: **Bully style (4K upscaled look) on modern geometry**; a screen filter was rejected. Character creator on MPFB2. This README must be kept current. |
 | 2026-12-10 | Genre: **open-world action RPG** (Zelda / EarthBound / GTA): real-time combat, levels/XP/stats, NPC side quests, gear and inventory, dungeons, gritty-with-weird-humour tone, third-person camera. |
+| 2026-12-10 | Refined: **Skyrim / Fallout mixed with GTA, in an accurate Toledo** (skills and perks, dialogue choices, factions, looting, lockpicking, crafting, quests at real Toledo places). |
 
 ## 12. Deeper docs
 `docs/ARCHITECTURE.md` (chunk format, modules), `docs/BUILD.md`, `docs/DATA_SOURCES.md` (every source and licence),

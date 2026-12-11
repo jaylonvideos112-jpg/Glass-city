@@ -2,7 +2,9 @@
 
 ## 2026-12-10 — Genre: open-world action RPG
 - Owner: Zelda / EarthBound / GTA open-world RPG. Real-time action combat, levels/XP/stats, NPC side quests, gear and inventory, dungeons, gritty-with-weird-humour tone, third-person camera (brief section 1).
+- Refined the same night: "like a Skyrim/fallout mixed with GTA in Toledo with accurate Toledo stuff": Bethesda-style skills and perks, dialogue choices, factions, looting, lockpicking, crafting, quests at real Toledo places; GTA driving, police and crime.
 - Big-building hand-match: all 877 in-map big buildings now have hand notes from aerial, LiDAR and county photos (wall colour/material, windows, roofs, demolished ones removed, newer-than-LiDAR ones filled); tiles rebuild as their notes finish. bigspec: prefixed base colours resolve like walls; dropped trees no longer block the rest-fill.
+
 ## 2026-12-10 — GC Character Builder (from scratch)
 - tools/blender/gcchar/: our own character builder (no add-ons): SDF head (~55 sliders) and body (~25), shared template mesh, landmark + skeletal warp, projection, painted skin, own Unreal-named rig with bone-heat weights, glb export. First test man renders.
 - hair.py (painted scalp + hair mesh: crop, fade, afro, cornrows, waves, buzz), npc.py random townspeople, symmetric template, face landmark warp, rig fallback weights.
