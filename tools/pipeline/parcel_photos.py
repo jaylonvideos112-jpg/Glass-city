@@ -5,6 +5,7 @@ Fetches houses nearest to (CX, CY) first. Saves OUT_DIR/<assr>.jpg downscaled to
 plus OUT_DIR/index.json {assr: {"taxyr", "title"}}. Resumable.
 """
 import sys, os, re, json, time, base64, subprocess, urllib.parse, html, glob
+from PIL import Image
 
 LINK, OUT, CX, CY = sys.argv[1], sys.argv[2], float(sys.argv[3]), float(sys.argv[4])
 MAX = int(sys.argv[5]) if len(sys.argv) > 5 else 1000
@@ -88,9 +89,10 @@ def main():
         tmp = os.path.join(OUT, ".tmp%s.jpg" % os.environ.get("SHARD", "").replace("/", "_"))
         code, _ = get(BASE + "api/document/" + urllib.parse.quote(d["Id"], safe="") + "/standard?token=" + tok, out=tmp)
         if code == 200:
-            subprocess.run(["python3", "-c", "import cv2,sys;i=cv2.imread(sys.argv[1]);"
-                            "h,w=i.shape[:2];cv2.imwrite(sys.argv[2],cv2.resize(i,(512,int(512*h/w)),interpolation=cv2.INTER_AREA),[1,88])",
-                            tmp, os.path.join(OUT, assr + ".jpg")])
+            try:                                                   # in-process (a python per photo tripled the time)
+                im_ = Image.open(tmp).convert("RGB"); im_ = im_.resize((512, max(1, int(512 * im_.height / im_.width))), Image.LANCZOS)
+                im_.save(os.path.join(OUT, assr + ".jpg"), quality=88)
+            except Exception: pass
             idx[assr] = {"taxyr": d["Fields"].get("Taxyr"), "title": d["Fields"].get("Title")}
         n += 1
         if n % 25 == 0:
@@ -99,9 +101,10 @@ def main():
 
 
 import csv
-RES = set(r["AssrNo"] for r in csv.DictReader(open(os.environ.get("RESCSV", "county/res.csv"))) if r["YearBlt"] not in ("", "0"))
 if os.environ.get("ASSR_ONLY"):        # an explicit parcel list (e.g. every non-residential parcel of one area)
     RES = set(json.load(open(os.environ["ASSR_ONLY"])))
+else:
+    RES = set(r["AssrNo"] for r in csv.DictReader(open(os.environ.get("RESCSV", "county/res.csv"))) if r["YearBlt"] not in ("", "0"))
 link = {k: v for k, v in json.load(open(LINK)).items() if v[0] in RES}
 byassr = {}
 for k, v in link.items(): byassr.setdefault(v[0], v)

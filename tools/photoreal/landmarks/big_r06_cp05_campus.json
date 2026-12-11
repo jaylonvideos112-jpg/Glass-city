@@ -1,0 +1,13 @@
+{
+"key": "big_r06_c+05",
+"name": "Big buildings, r06_c+05",
+"centre": [
+5500.0,
+3081.2
+],
+"per_block_ground": true,
+"replaces_buildings": [
+"w722311356"
+],
+"blocks": []
+}
