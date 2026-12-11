@@ -8,7 +8,8 @@
 "per_block_ground": true,
 "replaces_buildings": [
 "w635020949",
-"w320126081"
+"w320126081",
+"w754434711"
 ],
 "blocks": [
 {
@@ -52,7 +53,15 @@
 "floor": 4.2,
 "base": {
 "h": 1.0,
-"wall": "brick:#3e3a3a"
+"wall": {
+"tex": "brick_wall_005_n",
+"tint": [
+0.06,
+0.052,
+0.052
+],
+"size": 2.0
+}
 },
 "parapet": 0.8,
 "roof": {
@@ -106,7 +115,15 @@
 "floor": 4.2,
 "base": {
 "h": 1.0,
-"wall": "brick:#3e3a3a"
+"wall": {
+"tex": "brick_wall_005_n",
+"tint": [
+0.06,
+0.052,
+0.052
+],
+"size": 2.0
+}
 },
 "parapet": 0.8,
 "roof": {
@@ -284,7 +301,15 @@
 "floor": 4.2,
 "base": {
 "h": 1.0,
-"wall": "brick:#3e3a3a"
+"wall": {
+"tex": "brick_wall_005_n",
+"tint": [
+0.06,
+0.052,
+0.052
+],
+"size": 2.0
+}
 },
 "parapet": 0.8,
 "roof": {
@@ -366,7 +391,15 @@
 "floor": 4.2,
 "base": {
 "h": 1.0,
-"wall": "brick:#3e3a3a"
+"wall": {
+"tex": "brick_wall_005_n",
+"tint": [
+0.06,
+0.052,
+0.052
+],
+"size": 2.0
+}
 },
 "parapet": 0.8,
 "roof": {
@@ -468,7 +501,15 @@
 "floor": 4.2,
 "base": {
 "h": 1.0,
-"wall": "brick:#3e3a3a"
+"wall": {
+"tex": "brick_wall_005_n",
+"tint": [
+0.06,
+0.052,
+0.052
+],
+"size": 2.0
+}
 },
 "parapet": 0.8,
 "roof": {

@@ -60,3 +60,4 @@ Changes to the development bible made by the project owner. The latest explicit 
 
 - 2026-12-02: trees are grown procedurally (broadleaf.py), not Poly Haven models: Poly Haven has no Midwest shade trees, island_tree_02 reads tropical, and its conifers are 7-17 million triangles each (out of memory in the build).
 | 2026-12-10 | Character models | Schoolyard add-on (owner, 2026-11-27) | **Our own GC Character Builder, from scratch** (`tools/blender/gcchar/`): "make one from scratch, no one else's add ons or plug ins"; GTA IV / V look ("realistic, but don't look realistic"). Existing Schoolyard cast stays until replaced. |
+| 2026-12-10 | Genre: open-world action RPG (Zelda / EarthBound / GTA): real-time combat, levels/XP/stats, NPC side quests, gear and inventory, dungeons, gritty-with-weird-humour tone, third-person camera. Owner's words: "I want to make this an open world RPG game similar to Zelda or earthbound and gta". |

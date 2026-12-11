@@ -131,7 +131,8 @@ def build(hand_f, list_f, ref, outdir):
             for k in mg["parts"]: parts[str(k)] = {"drop": True}
             parts[str(len(blocks))] = {k: v for k, v in mg.items() if k != "parts"}
             blocks.append({"poly": [list(c) for c in u.exterior.coords][:-1], "h": mg.get("h", max(blocks[k]["h"] for k in mg["parts"])), "area": u.area})
-        cover = unary_union([Polygon(x["poly"]).buffer(0.5) for x in blocks if x.get("area", 999) >= 40] or [Polygon()])
+        cover = unary_union([Polygon(x["poly"]).buffer(0.5) for k, x in enumerate(blocks)
+                             if x.get("area", 999) >= 40 and not parts.get(str(k), {}).get("drop")] or [Polygon()])   # dropped parts (trees) do not cover
         rest = Polygon(b["ring"]).buffer(0).difference(cover).buffer(-1.0).buffer(1.0)    # footprint the LiDAR parts missed
         if not hn.get("no_rest"):
             import numpy as _np, shapely as _sh
@@ -163,7 +164,7 @@ def build(hand_f, list_f, ref, outdir):
             blk["windows"] = w
             blk["floor"] = o.get("floor", 4.0)
             if o.get("base"):
-                bs = o["base"]; blk["base"] = {"h": 1.0, "wall": wall_of("tilt:" + bs) if bs.startswith("#") else bs}
+                bs = o["base"]; blk["base"] = {"h": 1.0, "wall": wall_of("tilt:" + bs) if bs.startswith("#") else wall_of(bs)}
             blk["parapet"] = o.get("parapet", 0.8)
             rt = o.get("roof", "flat"); rf = {"type": rt, "color": roof_colour(im, meta, bl["poly"]), "rtu": int(min(12, Polygon(bl["poly"]).area / 600))}
             if o.get("wall") == "greenhouse":                  # glass houses: milky glazed walls and a glazed ridged roof, no rooftop units

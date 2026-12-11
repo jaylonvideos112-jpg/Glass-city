@@ -15,6 +15,7 @@ It is the owner's passion project for his own city.
 - **Engine:** **Godot 4.3** (GDScript) now. A full visual rebuild in **Unreal Engine 5** is planned later, so the data pipeline is engine-neutral.
 - **Owner's PC:** GTX 1080 Ti (11 GB), the reference machine for performance budgets.
 - **Tone and genre:** GTA IV/V-style life sim and crime sandbox: driving, on-foot, fighting, guns, police, jobs, businesses, homes, needs. **No missions yet**; the owner said to build the world and systems first.
+- **Open-world action RPG (owner, 2026-12-10: "I want to make this an open world RPG game similar to Zelda or earthbound and gta")**: GTA's open city and crime sandbox plus RPG layers. Chosen: **real-time action combat** (Zelda/GTA style: dodge, melee and guns in the open world, no battle screen); **levels, XP and stats**; **side quests from NPCs** around the city; **gear and inventory** (weapons, clothes, items with stats); **Zelda-style dungeons** (old factories, sewers, abandoned buildings); tone **gritty with weird humour** (photoreal and dirty look kept, EarthBound-style odd characters and jokes); camera **third-person behind the player**.
 
 ### Art direction: photoreal and dirty (owner decision, 2026-11-28) — replaces the Bully look
 - Owner, on the Weiler Homes renders: **"This is the style I want the whole game"**. That means photoreal (real-scale geometry, CC0 photo-scanned materials, real sky lighting, Cycles renders), dirty and lived-in: grime, stains, worn lawns, oil, litter, boarded windows. Reference: `tools/photoreal/build_area.py` and its renders.
@@ -655,6 +656,7 @@ The owner moved to a new Claude account. Everything below is the state at handof
 | 2026-11-15 | Island map with invented countryside; parody names for towns, rivers, streets and schools; made-up car makes; "GlassPay" placeholder; no missions yet. |
 | 2026-11-20 | Area-by-area accuracy campaign (section 2). |
 | 2026-11-21 | Every business has a parody name (Eastwood Theater = EASTGATE). Art direction: **Bully style (4K upscaled look) on modern geometry**; a screen filter was rejected. Character creator on MPFB2. This README must be kept current. |
+| 2026-12-10 | Genre: **open-world action RPG** (Zelda / EarthBound / GTA): real-time combat, levels/XP/stats, NPC side quests, gear and inventory, dungeons, gritty-with-weird-humour tone, third-person camera. |
 
 ## 12. Deeper docs
 `docs/ARCHITECTURE.md` (chunk format, modules), `docs/BUILD.md`, `docs/DATA_SOURCES.md` (every source and licence),
@@ -3874,11 +3876,15 @@ Changes to the development bible made by the project owner. The latest explicit 
 
 - 2026-12-02: trees are grown procedurally (broadleaf.py), not Poly Haven models: Poly Haven has no Midwest shade trees, island_tree_02 reads tropical, and its conifers are 7-17 million triangles each (out of memory in the build).
 | 2026-12-10 | Character models | Schoolyard add-on (owner, 2026-11-27) | **Our own GC Character Builder, from scratch** (`tools/blender/gcchar/`): "make one from scratch, no one else's add ons or plug ins"; GTA IV / V look ("realistic, but don't look realistic"). Existing Schoolyard cast stays until replaced. |
+| 2026-12-10 | Genre: open-world action RPG (Zelda / EarthBound / GTA): real-time combat, levels/XP/stats, NPC side quests, gear and inventory, dungeons, gritty-with-weird-humour tone, third-person camera. Owner's words: "I want to make this an open world RPG game similar to Zelda or earthbound and gta". |
 
 ## 28. Changelog (full feature history) (`docs/CHANGELOG.md`, inlined)
 
 ### Changelog
 
+#### 2026-12-10 — Genre: open-world action RPG
+- Owner: Zelda / EarthBound / GTA open-world RPG. Real-time action combat, levels/XP/stats, NPC side quests, gear and inventory, dungeons, gritty-with-weird-humour tone, third-person camera (brief section 1).
+- Big-building hand-match: all 877 in-map big buildings now have hand notes from aerial, LiDAR and county photos (wall colour/material, windows, roofs, demolished ones removed, newer-than-LiDAR ones filled); tiles rebuild as their notes finish. bigspec: prefixed base colours resolve like walls; dropped trees no longer block the rest-fill.
 #### 2026-12-10 — GC Character Builder (from scratch)
 - tools/blender/gcchar/: our own character builder (no add-ons): SDF head (~55 sliders) and body (~25), shared template mesh, landmark + skeletal warp, projection, painted skin, own Unreal-named rig with bone-heat weights, glb export. First test man renders.
 - hair.py (painted scalp + hair mesh: crop, fade, afro, cornrows, waves, buzz), npc.py random townspeople, symmetric template, face landmark warp, rig fallback weights.
