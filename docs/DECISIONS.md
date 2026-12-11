@@ -68,3 +68,4 @@ Changes to the development bible made by the project owner. The latest explicit 
 | 2026-12-10 | Correction: four hometowns only, North, East, South and West Toledo (owner: "There are 4 home towns"). Replaces the 13-place list above. |
 | 2026-12-10 | Hometown perks: East = better drug deals, drug resistance, Tough as Iron, Grease Monkey, Rail Rat; North = best gun ability, Old Neighbourhood; South = Street Network, Block Loyalty; West = Nest Egg, Clean Record. |
 | 2026-12-10 | Rivalries: all four sides are enemies (owner: "None get along, it's like an enemy territory type of thing"). |
+| 2026-12-11 | Turf flips block by block (enemies can retake); money: legit jobs, crime, businesses, looting/selling; death: hospital, lose some cash and items; housing: starting home, renting, buying and upgrading (owner: "All"). |
