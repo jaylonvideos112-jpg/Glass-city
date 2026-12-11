@@ -658,6 +658,7 @@ The owner moved to a new Claude account. Everything below is the state at handof
 | 2026-11-21 | Every business has a parody name (Eastwood Theater = EASTGATE). Art direction: **Bully style (4K upscaled look) on modern geometry**; a screen filter was rejected. Character creator on MPFB2. This README must be kept current. |
 | 2026-12-10 | Genre: **open-world action RPG** (Zelda / EarthBound / GTA): real-time combat, levels/XP/stats, NPC side quests, gear and inventory, dungeons, gritty-with-weird-humour tone, third-person camera. |
 | 2026-12-10 | Refined: **Skyrim / Fallout mixed with GTA, in an accurate Toledo** (skills and perks, dialogue choices, factions, looting, lockpicking, crafting, quests at real Toledo places). |
+| 2026-12-10 | Camera: third-person by default with a first-person toggle (Skyrim/Fallout style). |
 
 ## 12. Deeper docs
 `docs/ARCHITECTURE.md` (chunk format, modules), `docs/BUILD.md`, `docs/DATA_SOURCES.md` (every source and licence),
@@ -3879,6 +3880,7 @@ Changes to the development bible made by the project owner. The latest explicit 
 | 2026-12-10 | Character models | Schoolyard add-on (owner, 2026-11-27) | **Our own GC Character Builder, from scratch** (`tools/blender/gcchar/`): "make one from scratch, no one else's add ons or plug ins"; GTA IV / V look ("realistic, but don't look realistic"). Existing Schoolyard cast stays until replaced. |
 | 2026-12-10 | Genre: open-world action RPG (Zelda / EarthBound / GTA): real-time combat, levels/XP/stats, NPC side quests, gear and inventory, dungeons, gritty-with-weird-humour tone, third-person camera. Owner's words: "I want to make this an open world RPG game similar to Zelda or earthbound and gta". |
 | 2026-12-10 | Refined: Skyrim / Fallout mixed with GTA, in an accurate Toledo (skills and perks, dialogue choices, factions, looting, lockpicking, crafting, quests at real Toledo places). Owner: "I want it pretty much like a Skyrim/fallout mixed with GTA in Toledo with accurate Toledo stuff". |
+| 2026-12-10 | Camera: third-person by default with a first-person toggle (Skyrim/Fallout style). Owner: "Yes". |
 
 ## 28. Changelog (full feature history) (`docs/CHANGELOG.md`, inlined)
 
@@ -3887,6 +3889,7 @@ Changes to the development bible made by the project owner. The latest explicit 
 #### 2026-12-10 — Genre: open-world action RPG
 - Owner: Zelda / EarthBound / GTA open-world RPG. Real-time action combat, levels/XP/stats, NPC side quests, gear and inventory, dungeons, gritty-with-weird-humour tone, third-person camera (brief section 1).
 - Refined the same night: "like a Skyrim/fallout mixed with GTA in Toledo with accurate Toledo stuff": Bethesda-style skills and perks, dialogue choices, factions, looting, lockpicking, crafting, quests at real Toledo places; GTA driving, police and crime.
+- Camera: third-person by default with a first-person toggle (owner said yes).
 - Big-building hand-match: all 877 in-map big buildings now have hand notes from aerial, LiDAR and county photos (wall colour/material, windows, roofs, demolished ones removed, newer-than-LiDAR ones filled); tiles rebuild as their notes finish. bigspec: prefixed base colours resolve like walls; dropped trees no longer block the rest-fill.
 
 #### 2026-12-10 — GC Character Builder (from scratch)
