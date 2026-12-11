@@ -87,3 +87,4 @@ Changes to the development bible made by the project owner. The latest explicit 
 | 2026-12-11 | All 16 crews: North Dorsey 40, Ashton 1200, Bobbin Ave Boyz, Montague Mob; East Stark Ave Blocc, Caldwell 300, Eastport Mob, Periwinkle Boyz; South Los Bradys, Stockyard Boyz, Howell 500, Barnes Hill Gangsters; West Lockhart Woodz, Munro Mob, Gentry 2000, Grover Blocc. |
 | 2026-12-11 | Cult leader: street preacher; plan: take the city from underneath; base: sewers under downtown; cult camps on all four sides. |
 | 2026-12-11 | Cult scope: a mini side story, not something major (owner); not tied to the main thread, doesn't change turf. |
+| 2026-12-11 | Main thread: your own rise; opening: wake up in the hospital after a drive-by (owner's own); several endings by choices; antagonist not picked. |

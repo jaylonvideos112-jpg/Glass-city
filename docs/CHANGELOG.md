@@ -17,6 +17,7 @@
 - Crew names, 16 (four per side), modelled on how real Toledo sets name themselves, using the game's parody streets.
 - Cult leader: a street preacher taking the city from underneath, based in the sewers under downtown, with camps on every side.
 - The cult is a mini side story, not major and not tied to the main thread.
+- Main thread: your own rise, opening in the hospital after a drive-by, several endings.
 
 ## 2026-12-10 — Character builder: new head from real measurements
 - Owner: the first builder "looks like shit". Researched MetaHuman / GTA V / Sims workflows and facial anthropometry. New head2.py (landmark-fitted head, male + female sets, sliders as landmark moves), bake.py (high-res detail + pores baked to a normal map), ears.py, softer short hair edges, working long hair, female face differences.
