@@ -659,6 +659,7 @@ The owner moved to a new Claude account. Everything below is the state at handof
 | 2026-12-10 | Genre: **open-world action RPG** (Zelda / EarthBound / GTA): real-time combat, levels/XP/stats, NPC side quests, gear and inventory, dungeons, gritty-with-weird-humour tone, third-person camera. |
 | 2026-12-10 | Refined: **Skyrim / Fallout mixed with GTA, in an accurate Toledo** (skills and perks, dialogue choices, factions, looting, lockpicking, crafting, quests at real Toledo places). |
 | 2026-12-10 | Camera: third-person by default with a first-person toggle (Skyrim/Fallout style). |
+| 2026-12-10 | Present-day Toledo; build-your-own character with Hustler / Bruiser / Shooter classes; grounded with strange edges; class + skills by use + points per level; gang, police/city hall, mob/business and cult factions; companions optional in three kinds; optional survival mode. Main story still open. |
 
 ## 12. Deeper docs
 `docs/ARCHITECTURE.md` (chunk format, modules), `docs/BUILD.md`, `docs/DATA_SOURCES.md` (every source and licence),
