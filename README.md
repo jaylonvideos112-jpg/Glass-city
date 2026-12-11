@@ -29,7 +29,7 @@ It is the owner's passion project for his own city.
 - **Quests, choices, difficulty, scaling (owner, 2026-12-11):** quests use **all three**: a quest log with map markers, an option to turn markers off and play from directions only, and jobs that come in as phone texts and calls. **Most missions can be finished several ways** (talk, sneak or shoot; skills open routes and endings). **Difficulty levels** from easy to hard, with survival mode on top. **Enemy levels scale with you from a floor set by area** (owner picked "2-3": scaling plus the mix), so some blocks and dungeons always stay harder.
 - **Toledo flavour (owner, 2026-12-11):** game features from real Toledo: **a parody minor-league ballgame** at the downtown ballpark (the **Glass City Swamp Rats** at **Half and Half Field**, names the owner already picked) with games you can attend; **famous food spots** under the owner's existing parody names (Tony Packo's is **Tommy Paprika's**, the casino is the **Silver Screen Casino**, and so on) that give buffs; **the zoo**, visitable, with a zoo-escape side story; **Jeep-plant-style jobs** (work shifts or steal from the plant). History and legends: **local legends and ghost stories** as side quests, and **glass-making history** (old glass factories and their secrets). **No Michigan references** (owner chose to leave it out; no Toledo War jokes).
 - **Story shape and endgame (owner, 2026-12-11):** a **loose main thread**, Skyrim style: a light story you can follow or ignore, with an ending (story itself still to write with the owner). **The game keeps going** after any ending. **You can take over the whole map** for your side if you're strong enough. **Perks are even: three per side** (owner, 2026-12-11: "Even", then "3 perks each side"), and this replaces the perk lists in the hometowns paragraph above: **East Toledo**: Dealer (better drug deals, more drug resistance), Tough as Iron (more health, harder punches), Grease Monkey (cheaper car repairs, better at fixing and modding cars). **North Toledo**: Best Guns (best gun ability of the four), Old Neighbourhood (shop owners and churches look out for you: cheaper food, tips about trouble), Steady Hand (less weapon sway, faster reloads). **South Toledo**: Street Network (rumours, quests, better neighbourhood prices), Block Loyalty (your crew jumps in on your side), Fast Feet (faster running, more stamina). **West Toledo**: Nest Egg (more starting money, nicer apartment), Clean Record (police slower to suspect you, wanted level drops faster), More Athletic (better body stats). Dropped: Rail Rat, Plant Discount.
-- **Main thread (owner, 2026-12-11):** **your own rise**: from nobody on your side to the most powerful person in the city. **Opening: you wake up in the hospital after a drive-by.** **Several endings, decided by your choices** (Fallout style). Main antagonist: not picked yet (owner skipped).
+- **Main thread (owner, 2026-12-11):** **your own rise**: from nobody on your side to the most powerful person in the city. **Opening: you wake up in the hospital after a drive-by.** **Several endings, decided by your choices** (Fallout style). **The drive-by: who did it is unknown at first** (finding out is the first big thread). **A detective is waiting when you wake up.** **The main antagonist depends on your side** (each hometown faces a different enemy; who they are is still to decide). **The rise goes block, then side, then city**: own your block, then your side, then the whole city.
 
 ### Art direction: photoreal and dirty (owner decision, 2026-11-28) — replaces the Bully look
 - Owner, on the Weiler Homes renders: **"This is the style I want the whole game"**. That means photoreal (real-scale geometry, CC0 photo-scanned materials, real sky lighting, Cycles renders), dirty and lived-in: grime, stains, worn lawns, oil, litter, boarded windows. Reference: `tools/photoreal/build_area.py` and its renders.
@@ -694,7 +694,7 @@ The owner moved to a new Claude account. Everything below is the state at handof
 | 2026-12-11 | Crews (16, four per side): North Dorsey 40, Ashton 1200, Bobbin Ave Boyz, Montague Mob; East Stark Ave Blocc, Caldwell 300, Eastport Mob, Periwinkle Boyz; South Los Bradys, Stockyard Boyz, Howell 500, Barnes Hill Gangsters; West Lockhart Woodz, Munro Mob, Gentry 2000, Grover Blocc. |
 | 2026-12-11 | Cult leader: a street preacher; plan: take the city from underneath; base: sewers under downtown; camps on all four sides. |
 | 2026-12-11 | The cult is a mini side story, not something major; not tied to the main thread. |
-| 2026-12-11 | Main thread: your own rise; opens with you waking in the hospital after a drive-by; several endings by choices. Antagonist open. |
+| 2026-12-11 | Main thread: your own rise; you wake in the hospital after a drive-by with a detective waiting; the shooter is unknown at first; antagonist depends on your side; rise goes block, side, city; several endings by choices. |
 
 ## 12. Deeper docs
 `docs/ARCHITECTURE.md` (chunk format, modules), `docs/BUILD.md`, `docs/DATA_SOURCES.md` (every source and licence),
@@ -3942,6 +3942,7 @@ Changes to the development bible made by the project owner. The latest explicit 
 | 2026-12-11 | Cult leader: street preacher; plan: take the city from underneath; base: sewers under downtown; cult camps on all four sides. |
 | 2026-12-11 | Cult scope: a mini side story, not something major (owner); not tied to the main thread, doesn't change turf. |
 | 2026-12-11 | Main thread: your own rise; opening: wake up in the hospital after a drive-by (owner's own); several endings by choices; antagonist not picked. |
+| 2026-12-11 | Drive-by shooter unknown at first; a detective waits at the hospital; antagonist depends on your side; rise steps: block, side, city. |
 
 ## 28. Changelog (full feature history) (`docs/CHANGELOG.md`, inlined)
 
@@ -3964,7 +3965,7 @@ Changes to the development bible made by the project owner. The latest explicit 
 - Crew names, 16 (four per side), modelled on how real Toledo sets name themselves, using the game's parody streets.
 - Cult leader: a street preacher taking the city from underneath, based in the sewers under downtown, with camps on every side.
 - The cult is a mini side story, not major and not tied to the main thread.
-- Main thread: your own rise, opening in the hospital after a drive-by, several endings.
+- Main thread: your own rise, opening in the hospital after a drive-by, several endings; detective at your bedside, shooter unknown, antagonist per side, rise block -> side -> city.
 
 #### 2026-12-10 — Character builder: new head from real measurements
 - Owner: the first builder "looks like shit". Researched MetaHuman / GTA V / Sims workflows and facial anthropometry. New head2.py (landmark-fitted head, male + female sets, sliders as landmark moves), bake.py (high-res detail + pores baked to a normal map), ears.py, softer short hair edges, working long hair, female face differences.

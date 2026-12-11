@@ -88,3 +88,4 @@ Changes to the development bible made by the project owner. The latest explicit 
 | 2026-12-11 | Cult leader: street preacher; plan: take the city from underneath; base: sewers under downtown; cult camps on all four sides. |
 | 2026-12-11 | Cult scope: a mini side story, not something major (owner); not tied to the main thread, doesn't change turf. |
 | 2026-12-11 | Main thread: your own rise; opening: wake up in the hospital after a drive-by (owner's own); several endings by choices; antagonist not picked. |
+| 2026-12-11 | Drive-by shooter unknown at first; a detective waits at the hospital; antagonist depends on your side; rise steps: block, side, city. |
