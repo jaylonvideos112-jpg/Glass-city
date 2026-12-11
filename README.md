@@ -26,6 +26,7 @@ It is the owner's passion project for his own city.
 - **Weapons, creator, weather, clothes (owner, 2026-12-11):** weapons are **real-world guns with parody names** (pistols, rifles, shotguns, SMGs), **melee** (bats, crowbars, pipes, knives, fists) and **throwables** (molotovs, grenades, bricks, bottles); **no junk-built weapons**. **Character creator: deep, like 2K or Skyrim** (face sliders, body, hair, tattoos; the GC character builder). **Full Toledo seasons**: snow and ice in winter, rain, summer heat, fall leaves. **Big wardrobe with stats**: parody brands, clothes give armour or perks, and crews notice your colours.
 - **Skills, online, platforms, mods (owner, 2026-12-11):** **skills in all four groups**: combat (pistols, long guns, melee, fists), street (speech, bartering, intimidation, dealing), stealth (sneaking, lockpicking, pickpocketing, hacking), body and driving (stamina, strength, driving, swimming). **Online: all three** (owner: "All"): taken in order: the single-player game first, then co-op with friends, then a GTA Online-style shared world. **Platforms: PC, PlayStation, Xbox and Switch** (note: the photoreal look targets PC and current consoles; Switch would need a scaled-down build). **Mod support** like Skyrim on PC.
 - **Quests, choices, difficulty, scaling (owner, 2026-12-11):** quests use **all three**: a quest log with map markers, an option to turn markers off and play from directions only, and jobs that come in as phone texts and calls. **Most missions can be finished several ways** (talk, sneak or shoot; skills open routes and endings). **Difficulty levels** from easy to hard, with survival mode on top. **Enemy levels scale with you from a floor set by area** (owner picked "2-3": scaling plus the mix), so some blocks and dungeons always stay harder.
+- **Toledo flavour (owner, 2026-12-11):** game features from real Toledo: **a parody minor-league ballgame** at the downtown ballpark (Mud Hens style; team name still to pick, ask the owner) with games you can attend; **famous food spots** in parody form (Packo's-style hot dogs, coney islands and the like) that give buffs; **the zoo**, visitable, with a zoo-escape side story; **Jeep-plant-style jobs** (work shifts or steal from the plant). History and legends: **local legends and ghost stories** as side quests, and **glass-making history** (old glass factories and their secrets). **No Michigan references** (owner chose to leave it out; no Toledo War jokes).
 
 ### Art direction: photoreal and dirty (owner decision, 2026-11-28) — replaces the Bully look
 - Owner, on the Weiler Homes renders: **"This is the style I want the whole game"**. That means photoreal (real-scale geometry, CC0 photo-scanned materials, real sky lighting, Cycles renders), dirty and lived-in: grime, stains, worn lawns, oil, litter, boarded windows. Reference: `tools/photoreal/build_area.py` and its renders.
@@ -682,6 +683,7 @@ The owner moved to a new Claude account. Everything below is the state at handof
 | 2026-12-11 | Weapons: guns, melee, throwables (no junk-built); deep character creator; full Toledo seasons; wardrobe with stats and crew colours. |
 | 2026-12-11 | Skills: combat, street, stealth, body and driving; online: single-player first, then co-op, then shared online; platforms: PC, PlayStation, Xbox, Switch; mod support. |
 | 2026-12-11 | Quests: log + markers, markers optional, phone jobs; most missions have several solutions; difficulty levels; enemies scale with you above an area floor. |
+| 2026-12-11 | Toledo features: parody ballclub, famous food spots with buffs, the zoo, Jeep-plant jobs; local legends and glass-making history as quests; no Michigan references. |
 
 ## 12. Deeper docs
 `docs/ARCHITECTURE.md` (chunk format, modules), `docs/BUILD.md`, `docs/DATA_SOURCES.md` (every source and licence),
@@ -3918,6 +3920,7 @@ Changes to the development bible made by the project owner. The latest explicit 
 | 2026-12-11 | Weapons: real-world guns (parody names), melee, throwables, no junk-built; creator: deep like 2K/Skyrim; weather: full Toledo seasons; clothes: big wardrobe with stats, crew colours. |
 | 2026-12-11 | Skills: combat, street, stealth, body/driving; online: all (single-player first, then co-op, then shared world); platforms: PC, PlayStation, Xbox, Switch; mods: supported. |
 | 2026-12-11 | Quest UI: all (log + markers, markers optional, phone jobs); missions: most have several solutions; difficulty levels; enemy scaling: scale with player above an area floor (owner: "2-3"). |
+| 2026-12-11 | Toledo features: Mud Hens-style ballgame, famous food spots, the zoo, Jeep plant jobs; local legends and glass-making history; Michigan left out entirely. |
 
 ## 28. Changelog (full feature history) (`docs/CHANGELOG.md`, inlined)
 
@@ -3932,6 +3935,7 @@ Changes to the development bible made by the project owner. The latest explicit 
 - Weapons: guns, melee, throwables; deep character creator; full seasons; clothes with stats and crew colours.
 - Skills in four groups; single-player first, then co-op and shared online; PC, PlayStation, Xbox, Switch; mod support.
 - Quests: log, optional markers, phone jobs; several ways through most missions; difficulty levels; enemies scale above an area floor.
+- Toledo flavour: ballgames, famous food spots, the zoo, Jeep-plant jobs, local legends, glass history; Michigan left out.
 
 #### 2026-12-10 — Character builder: new head from real measurements
 - Owner: the first builder "looks like shit". Researched MetaHuman / GTA V / Sims workflows and facial anthropometry. New head2.py (landmark-fitted head, male + female sets, sliders as landmark moves), bake.py (high-res detail + pores baked to a normal map), ears.py, softer short hair edges, working long hair, female face differences.

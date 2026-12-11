@@ -77,3 +77,4 @@ Changes to the development bible made by the project owner. The latest explicit 
 | 2026-12-11 | Weapons: real-world guns (parody names), melee, throwables, no junk-built; creator: deep like 2K/Skyrim; weather: full Toledo seasons; clothes: big wardrobe with stats, crew colours. |
 | 2026-12-11 | Skills: combat, street, stealth, body/driving; online: all (single-player first, then co-op, then shared world); platforms: PC, PlayStation, Xbox, Switch; mods: supported. |
 | 2026-12-11 | Quest UI: all (log + markers, markers optional, phone jobs); missions: most have several solutions; difficulty levels; enemy scaling: scale with player above an area floor (owner: "2-3"). |
+| 2026-12-11 | Toledo features: Mud Hens-style ballgame, famous food spots, the zoo, Jeep plant jobs; local legends and glass-making history; Michigan left out entirely. |

@@ -9,6 +9,7 @@
 - Weapons: guns, melee, throwables; deep character creator; full seasons; clothes with stats and crew colours.
 - Skills in four groups; single-player first, then co-op and shared online; PC, PlayStation, Xbox, Switch; mod support.
 - Quests: log, optional markers, phone jobs; several ways through most missions; difficulty levels; enemies scale above an area floor.
+- Toledo flavour: ballgames, famous food spots, the zoo, Jeep-plant jobs, local legends, glass history; Michigan left out.
 
 ## 2026-12-10 — Character builder: new head from real measurements
 - Owner: the first builder "looks like shit". Researched MetaHuman / GTA V / Sims workflows and facial anthropometry. New head2.py (landmark-fitted head, male + female sets, sliders as landmark moves), bake.py (high-res detail + pores baked to a normal map), ears.py, softer short hair edges, working long hair, female face differences.
