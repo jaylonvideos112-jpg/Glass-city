@@ -3,7 +3,7 @@
 ## 2026-12-11 — RPG: turf, money, death, housing
 - Territory flips block by block; money from legit jobs, crime, businesses and looting; death sends you to the hospital minus some cash and items; housing has a starting home, renting, and buying/upgrading.
 - Police: wanted stars plus a lasting bounty; all vehicle kinds (cars, bikes, boats, buses, trains); dungeons in factories, sewers, gang and cult hideouts; mature rating.
-- The cult is crackheads, its weirdness left unclear; several crews per side (names still to pick).
+- The cult is a bunch of homeless crackheads, its weirdness left unclear; several crews per side (names still to pick).
 - Cult is comedy, enemies and a leader's plan; 4+ crews per side; you can join your side's crew, any crew, or start your own.
 
 ## 2026-12-10 — Character builder: new head from real measurements
