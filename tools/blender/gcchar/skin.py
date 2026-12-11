@@ -113,17 +113,25 @@ def paint(o, eyes, spec, J, hp):
     # cooler, darker under the eyes and in the eye sockets (painted shadow)
     mul(fall(Hm, (0.03, -0.08, 0.104), (0.02, 0.02, 0.01)), (0.82, 0.8, 0.86), 0.55)
     mul(fall(Hm, (0.03, -0.075, 0.125), (0.02, 0.02, 0.012)), (0.8, 0.76, 0.76), 0.35)
-    # lips: vermilion
-    mz = 0.0445 + 0.004 * g("mouth_h"); mw = 0.024 + 0.004 * (g("mouth_w") - 0.5); yl = -0.0975
-    lipm = np.clip(1 - np.abs(Hq[..., 0]) / mw, 0, 1) ** 0.6 * fall(Hq, (0, yl - 0.004, mz - 0.0005), (mw * 1.05, 0.012, 0.0115), 1.0) * (Hq[..., 1] < yl + 0.006)
+    # lips: vermilion, between the lip borders of the head2 landmarks (same curves the head's shape uses)
+    import head2 as _H2
+    _hp = dict(hp); _hp.setdefault("gender", float(spec.get("body", {}).get("gender", 0.5)))
+    LH, _eye = _H2.landmarks(_hp)
+    chx = LH["ch"][0]; ax_ = np.abs(Hq[..., 0]); q = np.clip(ax_ / chx, 0, 1.2)
+    mz = 0.5 * (LH["sto_l"][2] + LH["sto_u"][2]); mw = chx; yl = LH["ls"][1]
+    taper = np.clip(1 - q ** 2, 0, 1) ** 0.55
+    ub = mz + (LH["ls"][2] + 0.0012 - mz) * taper + 0.0010 * np.exp(-((ax_ - 0.0053) / 0.0028) ** 2) * taper
+    lb = mz - (mz - LH["li"][2] + 0.0042) * taper
+    lipm = (np.clip((ub - Hq[..., 2]) / 0.0008, 0, 1) * np.clip((Hq[..., 2] - lb) / 0.0008, 0, 1)
+            * np.clip((chx + 0.0005 - ax_) / 0.002, 0, 1) * (Hq[..., 1] < -0.075))
     lt = sk.get("lip_tint")
     lipc = srgb2lin(hexrgb(lt)) if lt else base * np.array([0.95, 0.62, 0.62], np.float32) * (1.0 if lum > 0.2 else 0.85)
-    tint(np.clip(lipm * 2.2, 0, 1), lipc, 0.85)
+    tint(np.clip(lipm, 0, 1), lipc, 0.75)
     # stubble / beard shadow
     st = float(sk.get("stubble", 0.0))
     if st > 0:
         beard = fall(Hm, (0.0, -0.06, 0.03), (0.06, 0.06, 0.045), 1.0)
-        beard = np.maximum(beard, fall(Hm, (0.0, -0.1, 0.0585), (0.022, 0.02, 0.0065), 1.0))            # moustache
+        beard = np.maximum(beard, fall(Hm, (0.0, -0.1, 0.0585), (0.024, 0.02, 0.0075), 1.0))            # moustache
         beard = np.maximum(beard, fall(Hm, (0.055, -0.03, 0.06), (0.02, 0.05, 0.045), 1.0))           # sideburns down the jaw
         beard *= np.clip(1 - lipm * 3, 0, 1) * (Hq[..., 2] < 0.075 + 0.02 * (Hm[..., 0] > 0.05))
         dots = vnoise(pos, 0.0012, 5) > 0.45
@@ -131,9 +139,9 @@ def paint(o, eyes, spec, J, hp):
         tint(np.clip(beard * 1.6, 0, 1) * (0.35 + 0.65 * dots), bc, 0.55 * st)
     # brows: painted strokes along an arch above each eye
     bt = float(sk.get("brow_thick", 0.5)); ba = float(sk.get("brow_arch", 0.5))
-    bx = Hm[..., 0]; t = np.clip((bx - 0.008) / 0.05, 0, 1)
-    bz = 0.1375 + 0.005 * g("brow_h") + 0.006 * ba * np.sin(t * math.pi * 0.9) - 0.004 * t
-    thick = (0.0042 + 0.003 * bt) * (1 - 0.65 * t)
+    bx = Hm[..., 0]; t = np.clip((bx - 0.011) / 0.043, 0, 1)
+    bz = 0.1315 + 0.005 * g("brow_h") + 0.005 * ba * np.sin(t * math.pi * 0.9) - 0.003 * t
+    thick = (0.0042 + 0.003 * bt) * (1 - 0.55 * t)
     browm = np.clip(1 - np.abs(Hq[..., 2] - bz) / thick, 0, 1) * (t > 0) * (t < 1) * (Hq[..., 1] < -0.06)
     strokes = 0.55 + 0.45 * vnoise(pos * np.array([1, 1, 0.3], np.float32), 0.0009, 7)
     hc = srgb2lin(hexrgb(sk.get("hair_colour", "#1a1410")))
@@ -157,7 +165,7 @@ def paint(o, eyes, spec, J, hp):
         hrgb = srgb2lin(hexrgb(hspec.get("colour", sk.get("hair_colour", "#1c140e"))))
         ha, _ = HR.scalp_paint(Hq, hspec, hrgb)
         tint(ha * (Hq[..., 2] > 0.03), hrgb * 0.8, 1.0)
-    rough = np.full(pos.shape[:2], 0.52, np.float32)
+    rough = np.full(pos.shape[:2], 0.62, np.float32)
     rough -= 0.12 * fall(Hm, (0.0, -0.11, 0.1), (0.02, 0.03, 0.06), 1.0)      # oilier T-zone
     rough -= 0.15 * np.clip(lipm * 2, 0, 1)
     # write images (dilate the colour past island edges so mip-maps don't bleed seams)

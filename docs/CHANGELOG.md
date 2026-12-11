@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-10 — Character builder: new head from real measurements
+- Owner: the first builder "looks like shit". Researched MetaHuman / GTA V / Sims workflows and facial anthropometry. New head2.py (landmark-fitted head, male + female sets, sliders as landmark moves), bake.py (high-res detail + pores baked to a normal map), ears.py, softer short hair edges, working long hair, female face differences.
+
 ## 2026-12-10 — Genre: open-world action RPG
 - Owner: Zelda / EarthBound / GTA open-world RPG. Real-time action combat, levels/XP/stats, NPC side quests, gear and inventory, dungeons, gritty-with-weird-humour tone, third-person camera (brief section 1).
 - Refined the same night: "like a Skyrim/fallout mixed with GTA in Toledo with accurate Toledo stuff": Bethesda-style skills and perks, dialogue choices, factions, looting, lockpicking, crafting, quests at real Toledo places; GTA driving, police and crime.

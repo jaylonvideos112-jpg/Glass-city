@@ -47,12 +47,12 @@ def thickness(Ph, h):
     st = h.get("style", "crop"); L = float(h.get("length", 0.5))
     top = sstep(0.12, 0.2, Ph[..., 2])
     if st == "crop":
-        return (0.004 + 0.008 * L) * (0.55 + 0.45 * top)
+        return (0.002 + 0.004 * L) * (0.55 + 0.45 * top)
     if st == "long":
-        return (0.008 + 0.004 * L) * (0.6 + 0.4 * top)
+        return (0.007 + 0.004 * L) * (0.6 + 0.4 * top)
     if st == "fade":
         fh = 0.155 + 0.03 * float(h.get("fade_h", 0.5))
-        return (0.004 + 0.012 * L) * sstep(fh - 0.012, fh + 0.008, Ph[..., 2])
+        return (0.0025 + 0.008 * L) * sstep(fh - 0.02, fh + 0.02, Ph[..., 2])
     if st == "afro":
         T = 0.022 + 0.035 * L
         # a rounded dome: fuller on top and at the temples, tucked in at the nape and over the ears
@@ -108,21 +108,23 @@ def hair_sdf_fn(fn_h, h):
     def f(Ph):
         d = fn_h(Ph)
         t = thickness(Ph, h)
-        m = scalp_mask(Ph, hl, 0.004) * sstep(0.0, 0.03, Ph[..., 2] - hairline_z(Ph, hl))   # thins out toward the hairline
+        m = scalp_mask(Ph, hl, 0.004) * sstep(-0.004, 0.03, Ph[..., 2] - hairline_z(Ph, hl))   # thins out toward the hairline
         if st == "afro":
             from skin import vnoise
             t = t * (0.93 + 0.14 * vnoise(Ph, 0.012, 7)) + 0.003 * vnoise(Ph, 0.004, 3)
         out = d - t * m
-        # cut the shell off below the hairline, so its edge sits on the skin
-        out = np.maximum(out, (hairline_z(Ph, hl) - 0.004 - Ph[..., 2]))
+        # no cut at the hairline: the layer thins to nothing on the skin and its texture fades out there
         if st == "long":
-            # the fall of the hair: a rounded curtain behind and beside the head down toward the shoulders,
-            # kept off the face (nothing in front of the cheeks) and cut level at the ends
+            # the fall of the hair: the head's own cross-section at ear level hangs straight down as a curtain
+            # (so it follows the head's shape), kept behind the face and the jaw, cut level at the ends
             L = float(h.get("length", 0.5))
-            from sdf import ellipsoid
-            dr = ellipsoid(Ph, (0, 0.03, 0.11), (0.094 + 0.008 * L, 0.104, 0.16 + 0.06 * L))
-            dr = np.maximum(dr, -0.035 - Ph[..., 1] + 0.25 * np.maximum(0.13 - Ph[..., 2], 0))
-            dr = np.maximum(dr, (-0.035 - 0.09 * L) - Ph[..., 2])
+            zr = 0.115
+            Pz = Ph.copy(); Pz[..., 2] = np.maximum(Pz[..., 2], zr)
+            td = 0.011 + 0.006 * L
+            dr = fn_h(Pz) - td
+            yf = np.interp(Ph[..., 2], [0.0, 0.06, 0.11, 0.2], [0.012, 0.0, -0.03, -0.03])
+            dr = np.maximum(dr, (yf - Ph[..., 1]) * 1.0)
+            dr = np.maximum(dr, (-0.03 - 0.1 * L) - Ph[..., 2])
             dr = np.maximum(dr, Ph[..., 2] - 0.2)
             out = np.minimum(out, dr)
         return out
@@ -216,11 +218,29 @@ def build(fn, J, h, name="hair", res=1024):
     col = col * ao[..., None]
     from scipy import ndimage
     idx = ndimage.distance_transform_edt(~cov, return_distances=False, return_indices=True); col = col[tuple(idx)]
-    img = bpy.data.images.new(name + "_albedo", res, res, alpha=False)
-    img.pixels.foreach_set(np.concatenate([np.clip(col, 0, 1) ** (1 / 2.2), np.ones(col.shape[:2] + (1,), np.float32)], -1).astype(np.float32).ravel())
+    # alpha: the hair thins out to nothing at its edges (hairline, the bottom of a fade), broken up by strands
+    hl = float(h.get("hairline", 0.3))
+    edge = sstep(0.0, 0.014, Hq[..., 2] - hairline_z(Hq, hl))
+    if h.get("style") == "fade":
+        fh = 0.155 + 0.03 * float(h.get("fade_h", 0.5))
+        edge = edge * sstep(fh - 0.018, fh + 0.012, Hq[..., 2])
+    if h.get("style") == "long":                       # the hanging part is solid down to its (feathered) ends
+        Lh = float(h.get("length", 0.5)); zb = -0.03 - 0.1 * Lh
+        hang = sstep(0.004, 0.008, fn_h(Hq))
+        edge = np.maximum(edge, hang * sstep(zb, zb + 0.03, Hq[..., 2]))
+    else:
+        edge = edge * (Hq[..., 2] > 0.0) + (Hq[..., 2] <= 0.0)
+    from skin import vnoise as _vn
+    alpha = np.clip((edge - 0.55 * _vn(Hq, 0.0012, 21) - 0.15) * 5.0, 0, 1)
+    alpha = alpha[tuple(idx)]
+    img = bpy.data.images.new(name + "_albedo", res, res, alpha=True)
+    img.pixels.foreach_set(np.concatenate([np.clip(col, 0, 1) ** (1 / 2.2), alpha[..., None]], -1).astype(np.float32).ravel())
     img.pack()
     m = bpy.data.materials.new(name); m.use_nodes = True; N = m.node_tree.nodes; b = N["Principled BSDF"]
     t = N.new("ShaderNodeTexImage"); t.image = img; m.node_tree.links.new(t.outputs[0], b.inputs["Base Color"])
+    m.node_tree.links.new(t.outputs["Alpha"], b.inputs["Alpha"])
+    try: m.surface_render_method = "DITHERED"
+    except Exception: pass
     b.inputs["Roughness"].default_value = 0.8 if h.get("style") == "afro" else 0.68
     b.inputs["Specular IOR Level"].default_value = 0.35
     me.materials.append(m)

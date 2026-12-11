@@ -167,7 +167,8 @@ def body_sdf(P, prm=None, head_prm=None, with_head=True):
     _sh, _el = J["shoulder_l"], J["elbow_l"]
     d = smin(d, bone_ell(Pm, _sh + (_el - _sh) * 0.1 + V(0, 0.004, 0.012), _sh, _el, (0.044 + 0.01 * mus * (0.5 + m), 0.048 + 0.01 * mus, 0.07)), 0.04)  # deltoid
     nk = (0.048 + 0.008 * m + 0.01 * (g("neck_th") - 0.5) + 0.012 * fat + 0.006 * mus * m) * s_
-    d = smin(d, round_cone(P, J["neck_base"] - V(0, 0, 0.04), J["chin"] + V(0, 0.04, -0.06 * J["hh"] / 0.23), nk * 1.08, nk * 0.88), 0.03)   # stops under the jaw: the head brings its own throat
+    ntop = J["chin"] + (V(0, 0.04, -0.06 * J["hh"] / 0.23) if with_head else V(0, 0.035, -0.005))
+    d = smin(d, round_cone(P, J["neck_base"] - V(0, 0, 0.04), ntop, nk * 1.08, nk * 0.88), 0.03)   # with a head: stops under the jaw (the head brings its own throat)
 
     # ---------------- arms
     for s in ("l",):

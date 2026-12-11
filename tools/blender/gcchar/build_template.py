@@ -23,16 +23,16 @@ OUT = a[0]; kv = dict(x.split("=", 1) for x in a[1:] if "=" in x)
 TRIS = int(kv.get("tris", 36000))
 NEUTRAL = dict(gender=0.5, weight=0.35, muscle=0.35, breasts=0.0)
 J = joints(NEUTRAL); H = J["H"]; chin = J["chin"]; hs = J["hh"] / 0.23
-fn = lambda P: body_sdf(P, NEUTRAL)
-zc = chin[2] - 0.045 * hs                                   # cut plane across the neck
+O = np.array([0, chin[1] + 0.005, chin[2]], np.float32)       # head space origin in the world (head2: menton level)
+fn = lambda P: body_sdf(P, NEUTRAL, with_head=False)
+zc = chin[2] - 0.035 * hs                                   # cut plane across the neck, below the jaw
+GRID = dict(nth=176, nph=120, ph_min=-72.0, dens=0.5)       # the head grid (head2.build); same for every character
 
 print("body mesh..."); vb, fb = sdf_to_mesh(fn, (-0.82 * H / 1.78, -0.3, -0.01), (0.82 * H / 1.78, 0.25, zc + 0.02), 0.003)
 print("head mesh...")
-def hb(P):
-    Ph = (P - np.array([0, chin[1] + 0.005, chin[2]], np.float32)) / hs
-    return blur_weight(Ph) * np.clip((P[..., 2] - zc - 0.01) / 0.05, 0, 1)      # no melting near the neck cut
-vh, fh = sdf_to_mesh(fn, (-0.11 * hs, chin[1] - 0.17 * hs, zc - 0.02), (0.11 * hs, chin[1] + 0.15 * hs, H + 0.01), 0.0012, smooth=hb)
-
+import head2
+vh, fh, caps, _L, _eye = head2.build(dict(gender=0.5), **GRID)
+vh = O + vh * hs
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 
@@ -51,7 +51,12 @@ def make(name, v, f):
     o = bpy.data.objects.new(name, me); sc.collection.objects.link(o); return o
 
 
-ob = make("body", vb, fb); oh = make("head", vh, fh)
+ob = make("body", vb, fb)
+_ga = ob.data.attributes.new("gc_grid", "INT", "POINT"); _ga.data.foreach_set("value", np.full(len(ob.data.vertices), -1, np.int32))
+me_h = bpy.data.meshes.new("head")
+me_h.from_pydata(vh.tolist(), [], [tuple(f) for f in fh] + [tuple(c[:3]) for c in caps]); me_h.update()
+oh = bpy.data.objects.new("head", me_h); sc.collection.objects.link(oh)
+ga = me_h.attributes.new("gc_grid", "INT", "POINT"); ga.data.foreach_set("value", np.arange(len(vh), dtype=np.int32))
 
 
 def cut_and_decimate(o, keep_below, tris):
@@ -82,7 +87,13 @@ def cut_and_decimate(o, keep_below, tris):
     return o
 
 
-cut_and_decimate(ob, True, int(TRIS * 0.55)); cut_and_decimate(oh, False, int(TRIS * 0.45))
+cut_and_decimate(ob, True, int(TRIS * 0.55))
+# the head grid: cut below the plane (no decimation: its rows and rings are the face's edge loops)
+_bm = bmesh.new(); _bm.from_mesh(oh.data)
+bmesh.ops.delete(_bm, geom=[f for f in _bm.faces if any(v.co.z < zc for v in f.verts)], context="FACES")
+bmesh.ops.delete(_bm, geom=[v for v in _bm.verts if not v.link_faces], context="VERTS")
+bmesh.ops.recalc_face_normals(_bm, faces=_bm.faces)
+_bm.to_mesh(oh.data); _bm.free()
 
 
 def rim(o):
@@ -182,7 +193,7 @@ group("feet", lambda c: c.z < J["ankle_l"][2] + 0.02)
 layout_uvs(o, zc, chin)
 # head island gets ~40% of the texture: scale head UVs up after packing is done by the painter's layout pass
 for p in o.data.polygons: p.use_smooth = True
-o["gc_template"] = json.dumps(dict(neutral=NEUTRAL, zc=zc, chin=[float(x) for x in chin], hs=hs))
+o["gc_template"] = json.dumps(dict(neutral=NEUTRAL, zc=zc, chin=[float(x) for x in chin], hs=hs, head="head2", grid=GRID))
 bpy.context.preferences.filepaths.save_version = 0
 bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
 print("saved", OUT)
