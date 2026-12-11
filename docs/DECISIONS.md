@@ -78,3 +78,4 @@ Changes to the development bible made by the project owner. The latest explicit 
 | 2026-12-11 | Skills: combat, street, stealth, body/driving; online: all (single-player first, then co-op, then shared world); platforms: PC, PlayStation, Xbox, Switch; mods: supported. |
 | 2026-12-11 | Quest UI: all (log + markers, markers optional, phone jobs); missions: most have several solutions; difficulty levels; enemy scaling: scale with player above an area floor (owner: "2-3"). |
 | 2026-12-11 | Toledo features: Mud Hens-style ballgame, famous food spots, the zoo, Jeep plant jobs; local legends and glass-making history; Michigan left out entirely. |
+| 2026-12-11 | Open-ended story game: Yelly main story dropped as the main story (owner: "that main story is getting botched because I want this to kind of be like an open ended story game"); some of its missions become side missions; all city names and references stay the same. |
