@@ -16,7 +16,7 @@ git ls-files data | while read f; do [ -e "$f" ] || echo "$f"; done | git update
 find data -path data/aerial -prune -o -type f -print | sort > /tmp/citydata_files.txt
 N=$(wc -l < /tmp/citydata_files.txt); i=0
 MSG_TAIL="Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_011Bwej3HJhEZdbminfnQFYa"
+Claude-Session: https://claude.ai/code/session_011Bwej5Eybrx3SdiVnbdQxw"
 while [ $i -lt $N ]; do
   sed -n "$((i + 1)),$((i + B))p" /tmp/citydata_files.txt | git update-index --add --stdin
   TREE=$(git write-tree)
