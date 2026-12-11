@@ -90,3 +90,4 @@ Changes to the development bible made by the project owner. The latest explicit 
 | 2026-12-11 | Main thread: your own rise; opening: wake up in the hospital after a drive-by (owner's own); several endings by choices; antagonist not picked. |
 | 2026-12-11 | Drive-by shooter unknown at first; a detective waits at the hospital; antagonist depends on your side; rise steps: block, side, city. |
 | 2026-12-11 | Rise steps changed to all three: territory (block, side, city), crew ranks (prospect, soldier, lieutenant, boss), and money milestones. |
+| 2026-12-11 | Each side (North, East, South, West) has a different main storyline. |
