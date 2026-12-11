@@ -102,6 +102,7 @@ func _run() -> void:
 		["turf_take_and_lose_blocks", t_turf_take],
 		["turf_enemy_crew_comes", t_turf_crew],
 		["hud_compass_objective_turf", t_hud_rpg],
+		["photoreal_map_cells_stream", t_photoreal],
 	]
 	for a in OS.get_cmdline_user_args():    # --only=substring runs a subset (debugging)
 		if a.begins_with("--only="): tests = tests.filter(func(t): return a.substr(7) in t[0])
@@ -2101,3 +2102,32 @@ func t_hud_rpg() -> Array:
 		await _frames(40)
 		get_viewport().get_texture().get_image().save_png(OS.get_environment("GC_SHOTS") + "/hud_rpg.png")
 	return [true, "%s; objective %.1f km" % [lbl, d / 1000.0]]
+
+## Photoreal map: the converted cell around Weiler Homes (East Toledo) streams in, draws its placed models and hides
+## the old generated city under it while keeping its collision.
+func t_photoreal() -> Array:
+	var P = main.photoreal
+	if P == null or not P.enabled: return [true, "no converted cells in data/photoreal (skipped)"]
+	var at := Vector3(1150, 0, 530)                 # Weiler Homes, 601 Fassett St
+	main.spawn_at(at)
+	P.load_now(at)
+	for i in 600:
+		if P.is_idle(): break
+		await get_tree().process_frame
+	await _frames(10)
+	if P.loaded.is_empty(): return [false, "no photoreal cell loaded near Weiler Homes"]
+	var nm: String = P.loaded.keys()[0]
+	var meshes := 0; var mm := 0
+	for n in P.loaded[nm].find_children("*", "MeshInstance3D", true, false): meshes += 1
+	for n in P.loaded[nm].find_children("*", "MultiMeshInstance3D", true, false): mm += (n as MultiMeshInstance3D).multimesh.instance_count
+	if meshes == 0: return [false, "cell %s has no meshes" % nm]
+	if P._hidden_chunks.is_empty(): return [false, "old city not hidden under the cell"]
+	var y: float = main.player.global_position.y
+	await _frames(20)
+	if main.player.global_position.y < y - 5.0: return [false, "player fell through (collision kept?)"]
+	if OS.get_environment("GC_SHOTS") != "":
+		for yaw in [0.0, 2.2]:
+			main.cam_yaw = yaw
+			await _frames(12)
+			get_viewport().get_texture().get_image().save_png(OS.get_environment("GC_SHOTS") + "/photoreal_%d.png" % int(yaw * 10))
+	return [true, "%d cells loaded (%s: %d meshes, %d placed models), %d old chunks hidden" % [P.loaded.size(), nm, meshes, mm, P._hidden_chunks.size()]]

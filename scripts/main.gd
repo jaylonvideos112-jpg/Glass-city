@@ -54,6 +54,7 @@ var peds: Node = null
 var rpg: Node = null          # RPG layer: class, side, skills, levels, perks (scripts/rpg.gd)
 var charsheet: Node = null    # character sheet, L (scripts/charsheet.gd)
 var turf: Node = null         # turf and crews (scripts/turf.gd)
+var photoreal: Node3D = null  # the photoreal map cells streamed in (scripts/photoreal_map.gd)
 var objective: Node = null    # current objective line + marker (scripts/objective.gd)
 var creator_open := false     # the character creator is on screen
 var first_person := false     # V toggles first-person on foot (owner, 2026-12-10)
@@ -81,6 +82,10 @@ func _ready() -> void:
 			var xz := a.substr(5).split(",")
 			spawn = Vector3(float(xz[0]), 0, float(xz[1]))
 	streamer.load_now(spawn)
+	if photoreal == null:
+		photoreal = load("res://scripts/photoreal_map.gd").new(); photoreal.name = "PhotorealMap"; photoreal.main = self
+		world.add_child(photoreal)
+	photoreal.load_now(spawn)
 	var snap: Dictionary = streamer.street_at(spawn, 250.0)
 	if snap["name"] != "":
 		spawn = snap["point"]
@@ -337,6 +342,7 @@ func wasted(cause: String) -> void:
 func spawn_at(wp: Vector3) -> void:
 	if current_car: toggle_vehicle()
 	streamer.load_now(wp)
+	if photoreal: photoreal.load_now(wp)
 	var y: float = services._ground_y(wp) if services else 0.0
 	player.global_position = Vector3(wp.x, y + 1.0, wp.z) - world_offset
 	player.velocity = Vector3.ZERO

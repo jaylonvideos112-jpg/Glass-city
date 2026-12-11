@@ -1,0 +1,284 @@
+extends Node3D
+## The photoreal map in the game (owner, 2026-12-11: "Import map into godot project").
+## Streams the cells converted from the Blender photoreal build (tools/photoreal/cell_to_godot.py ->
+## res://data/photoreal/: cells/<cell>.glb + .json, lib/<model>.glb, index.json) around the player:
+##   * cells within LOAD_R of the focus are read on a worker thread with GLTFDocument (runtime import: no copies in
+##     .godot/imported, the map is far too big for the editor importer) and added; cells past UNLOAD_R are freed
+##   * placed models (trees, poles, bins, shrubs, house parts ...) are drawn with one MultiMesh per model part per
+##     cell, from lib/<model>.glb loaded once; trees fade out at TREE_FAR, small props at PROP_FAR
+##   * where a photoreal cell is loaded, the old generated city's meshes under it are hidden; its collision, street data
+##     and everything the game systems read from it stay, so walking, driving, peds and traffic still work
+##   * satellite cells (the moved town cores) are placed with their layout offset
+## Off with --no-photoreal. This node sits in main.world and is shifted by origin rebasing like the other world nodes.
+
+const DIR := "res://data/photoreal/"
+var LOAD_R := 900.0      # GC_PHOTOREAL_R env overrides (small machines, screenshots)
+var UNLOAD_R := 1300.0
+const TREE_FAR := 380.0
+const PROP_FAR := 260.0
+
+var main: Node
+var cells := {}          # name -> info (bounds_game, offset, ...)
+var loaded := {}         # name -> Node3D
+var pending := {}        # name -> task id
+var ready_nodes := {}    # name -> [Node3D, info] built off-thread
+var _mutex := Mutex.new()
+var _lib := {}           # model -> Array of [Mesh, Transform3D]
+var _t := 0.0
+var _hidden_chunks := {} # chunk key -> the chunk node we hid
+var enabled := false
+
+func _ready() -> void:
+	if "--no-photoreal" in OS.get_cmdline_user_args() or not FileAccess.file_exists(DIR + "index.json"): return
+	var idx = JSON.parse_string(FileAccess.get_file_as_string(DIR + "index.json"))
+	if not (idx is Dictionary): return
+	var only := OS.get_environment("GC_PHOTOREAL_ONLY").split(",", false)     # e.g. screenshots on a small machine
+	for c in idx.get("cells", []):
+		if only.is_empty() or c["cell"] in only: cells[c["cell"]] = c
+	enabled = not cells.is_empty()
+	if OS.get_environment("GC_PHOTOREAL_R") != "":
+		LOAD_R = float(OS.get_environment("GC_PHOTOREAL_R")); UNLOAD_R = LOAD_R + 400.0
+	position = -main.world_offset if main else Vector3.ZERO
+
+## Cell rectangle in game metres (x0, z0, x1, z1) with its layout offset applied.
+func _rect(c: Dictionary) -> Rect2:
+	var b: Array = c["bounds_game"]; var o: Array = c.get("offset", [0, 0])
+	return Rect2(b[0] + o[0], b[1] - o[1], b[2] - b[0], b[3] - b[1])
+
+func _process(dt: float) -> void:
+	if not enabled or main == null: return
+	_mutex.lock()
+	var done := ready_nodes.duplicate(); ready_nodes.clear()
+	_mutex.unlock()
+	for nm in done:
+		WorkerThreadPool.wait_for_task_completion(pending[nm]); pending.erase(nm)
+		var n: Node3D = done[nm][0]
+		if n == null: continue
+		add_child(n); loaded[nm] = n
+		_hide_old()
+	_t += dt
+	if _t < 0.5: return
+	_t = 0.0
+	update_focus(main.focus_world())
+	_hide_old()
+
+func update_focus(fw: Vector3) -> void:
+	var p := Vector2(fw.x, fw.z)
+	for nm in cells:
+		var r := _rect(cells[nm])
+		var d := _rect_dist(r, p)
+		if d < LOAD_R and not loaded.has(nm) and not pending.has(nm):
+			pending[nm] = WorkerThreadPool.add_task(_load_cell.bind(nm))
+		elif d > UNLOAD_R and loaded.has(nm):
+			loaded[nm].queue_free(); loaded.erase(nm)
+			_unhide_old()
+
+static func _rect_dist(r: Rect2, p: Vector2) -> float:
+	var dx := maxf(maxf(r.position.x - p.x, 0.0), p.x - r.end.x)
+	var dz := maxf(maxf(r.position.y - p.y, 0.0), p.y - r.end.y)
+	return Vector2(dx, dz).length()
+
+## Start loading every cell near a point now (spawn, teleports). Doesn't block: building a scene on a worker can need
+## the main thread (the GL renderer creates resources there), so waiting here would deadlock; is_idle() says when done.
+func load_now(fw: Vector3) -> void:
+	if not enabled: return
+	update_focus(fw)
+
+func is_idle() -> bool:
+	return pending.is_empty()
+
+# ------------------------------------------------------------------ loading (worker thread)
+func _gltf_scene(path: String) -> Node:
+	var doc := GLTFDocument.new(); var st := GLTFState.new()
+	if doc.append_from_file(ProjectSettings.globalize_path(path), st) != OK: return null
+	return doc.generate_scene(st)
+
+## A cell .glbz: the cell's .glb packed with Godot's zstd (tools/pack_glbz.gd): u32 size, then the bytes.
+func _gltf_packed(path: String) -> Node:
+	var f := FileAccess.open_compressed(path, FileAccess.READ, FileAccess.COMPRESSION_ZSTD)
+	if f == null: return null
+	var n := f.get_32()
+	var b := f.get_buffer(n)
+	var doc := GLTFDocument.new(); var st := GLTFState.new()
+	if doc.append_from_buffer(b, "", st) != OK: return null
+	return doc.generate_scene(st)
+
+func _lib_parts(model: String) -> Array:
+	_mutex.lock()
+	var have = _lib.get(model)
+	_mutex.unlock()
+	if have != null: return have
+	var parts := []
+	var sc := _gltf_scene(DIR + "lib/" + _safe(model) + ".glb")
+	if sc:
+		_fix_materials(sc)
+		_collect(sc, Transform3D.IDENTITY, parts)
+		sc.free()
+	_mutex.lock(); _lib[model] = parts; _mutex.unlock()
+	return parts
+
+func _collect(n: Node, xf: Transform3D, out: Array) -> void:
+	var here := xf
+	if n is Node3D: here = xf * (n as Node3D).transform
+	if n is MeshInstance3D and (n as MeshInstance3D).mesh: out.append([(n as MeshInstance3D).mesh, here])
+	for ch in n.get_children(): _collect(ch, here, out)
+
+static func _safe(s: String) -> String:
+	var r := RegEx.create_from_string("[^A-Za-z0-9_\\-]+")
+	return r.sub(s, "_", true)
+
+func _load_cell(nm: String) -> void:
+	var info: Dictionary = cells[nm]
+	var root := Node3D.new(); root.name = "pr_" + nm
+	var o: Array = info.get("offset", [0, 0])
+	root.position = Vector3(o[0], 0, -o[1])
+	if info.get("glb", true):
+		var sc := _gltf_packed(DIR + "cells/" + nm + ".glbz")
+		if sc: _fix_materials(sc); root.add_child(sc)
+	var J = JSON.parse_string(FileAccess.get_file_as_string(DIR + "cells/" + nm + ".json"))
+	if J is Dictionary:
+		for model: String in J.get("instances", {}):
+			var parts := _lib_parts(model)
+			if parts.is_empty(): continue
+			var xs: Array = J["instances"][model]
+			var tree: bool = model.begins_with("src_bl_") or model.begins_with("src_cf_") or model.begins_with("src_tree") or model.begins_with("shrub")
+			for part in parts:
+				var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D
+				mm.mesh = part[0]; mm.instance_count = xs.size()
+				for i in xs.size():
+					var a: Array = xs[i]
+					var t := Transform3D(Basis(Vector3(a[0], a[1], a[2]), Vector3(a[3], a[4], a[5]), Vector3(a[6], a[7], a[8])), Vector3(a[9], a[10], a[11]))
+					mm.set_instance_transform(i, t * part[1])
+				var mmi := MultiMeshInstance3D.new(); mmi.multimesh = mm; mmi.name = _safe(model)
+				mmi.visibility_range_end = TREE_FAR if tree else PROP_FAR
+				mmi.visibility_range_end_margin = 40.0
+				mmi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+				if not tree: mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if model.begins_with("src_grate") else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+				root.add_child(mmi)
+	_mutex.lock(); ready_nodes[nm] = [root, info]; _mutex.unlock()
+
+# ------------------------------------------------------------------ materials
+## Blender material name -> the game's own Poly Haven set (textures/pbr, the same scans the Blender build used), laid
+## on in world space (triplanar) so it tiles at real size with mipmaps; "vc" multiplies by the vertex colour the converter
+## wrote from the build's per-face colours (house siding and roof colours sampled from the aerial / photos).
+const MAT_RULES := [
+	["^(asphalt|underlay_road|road|parking|st_road)", "asphalt_04", 3.0, false],
+	["^(lot|drive|front_walk|walk_fill|pool_deck)", "concrete_pavement", 2.5, false],
+	["^(sidewalk|curb|foundation|parapet|pier|bridge_concrete|arch_concrete|concrete)", "brushed_concrete", 2.5, false],
+	["^(grass|turf|yard|lawn|underlay$|field)", "grass_ground", 2.2, false],
+	["^(house_roof|shingles|cp_roof|roof_shingle)", "grey_roof_01", 1.2, true],
+	["^(fac_brick_red|red_brick|brick_red)", "red_brick_03", 2.0, false],
+	["^(fac_brick_br|brick_brown)", "brick_wall_005", 2.0, false],
+	["^(fac_brick_bu|fac_brick_ta|brick_tan|brick_buff)", "brick_wall_001", 2.0, false],
+	["brick", "brick_wall_003", 2.0, false],
+	["^(hw_vinyl|siding|hw_wood|clapboard)", "exterior_wall_cladding", 2.5, true],
+	["^house_brick", "brick_wall_003", 2.0, false],
+	["^house_(?!roof|trim|part)", "exterior_wall_cladding", 2.5, true],
+	["^shingles_", "grey_roof_01", 1.2, true],
+	["stucco", "white_stucco", 2.0, true],
+	["^(metal_roof|roof_metal|corrugated|box_metal)", "box_profile_metal_sheet", 2.0, true],
+	["^(sand|beach)", "coast_sand_01", 3.0, false],
+]
+var _rules: Array = []
+var _mat_cache := {}
+var _mip_done := {}
+
+func _rule_for(name: String) -> Array:
+	if _rules.is_empty():
+		for r in MAT_RULES: _rules.append([RegEx.create_from_string(r[0]), r[1], r[2], r[3]])
+	var base := name.get_slice(".", 0)
+	for r in _rules:
+		if r[0].search(base): return r
+	return []
+
+## Colour words in the build's material names (house_beige, shingles_brown ...) tint the game texture.
+const TINTS := {"grey": Color(0.62, 0.62, 0.62), "gray": Color(0.62, 0.62, 0.62), "beige": Color(0.86, 0.79, 0.65),
+	"white": Color(0.93, 0.93, 0.9), "blue": Color(0.55, 0.65, 0.78), "brown": Color(0.5, 0.38, 0.28),
+	"yellow": Color(0.92, 0.84, 0.56), "green": Color(0.56, 0.66, 0.5), "taupe": Color(0.62, 0.57, 0.5),
+	"red": Color(0.62, 0.3, 0.26), "tan": Color(0.8, 0.7, 0.55), "black": Color(0.2, 0.2, 0.2), "cream": Color(0.92, 0.88, 0.76)}
+
+func _tint_of(name: String) -> Color:
+	for w in TINTS:
+		if name.contains(w): return TINTS[w]
+	return Color.WHITE
+
+func _has_tint(name: String) -> bool:
+	return _tint_of(name) != Color.WHITE
+
+func _game_mat(rule: Array, vc: bool, tint := Color.WHITE) -> Material:
+	var key := "%s|%s|%s" % [rule[1], vc, tint.to_html()]
+	_mutex.lock()
+	var have = _mat_cache.get(key)
+	_mutex.unlock()
+	if have: return have
+	var b := "res://textures/pbr/%s_" % rule[1]
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = load(b + "diff.jpg")
+	m.normal_enabled = true; m.normal_texture = load(b + "nor.jpg")
+	m.roughness_texture = load(b + "rough.jpg"); m.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED
+	m.uv1_triplanar = true; m.uv1_world_triplanar = true; m.uv1_scale = Vector3.ONE / float(rule[2])
+	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	m.albedo_color = Color(0.78, 0.9, 0.62) if rule[1] == "grass_ground" else tint
+	m.vertex_color_use_as_albedo = vc
+	_mutex.lock(); _mat_cache[key] = m; _mutex.unlock()
+	return m
+
+## Swap known materials for the game's sets; give every other texture mipmaps (runtime glTF images come without, which
+## shimmers badly on brick and roofs at a distance).
+func _fix_materials(root: Node) -> void:
+	for mi in root.find_children("*", "MeshInstance3D", true, false):
+		var mesh: Mesh = (mi as MeshInstance3D).mesh
+		if mesh == null: continue
+		for i in mesh.get_surface_count():
+			var mat := mesh.surface_get_material(i)
+			if mat == null: continue
+			var mname: String = mat.resource_name
+			var from_vc := mname.ends_with("__vc")          # converter: colour travels as vertex colours
+			if from_vc: mname = mname.trim_suffix("__vc")
+			var rule := _rule_for(mname)
+			if not rule.is_empty():
+				var has_vc: bool = mesh is ArrayMesh and (mesh.surface_get_format(i) & Mesh.ARRAY_FORMAT_COLOR) != 0
+				var vc: bool = has_vc and (from_vc or (rule[3] and not _has_tint(mname)))
+				mesh.surface_set_material(i, _game_mat(rule, vc, Color.WHITE if vc else _tint_of(mname)))
+			elif mat is BaseMaterial3D:
+				var bm := mat as BaseMaterial3D
+				if from_vc: bm.vertex_color_use_as_albedo = true
+				bm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+				for prop in ["albedo_texture", "normal_texture", "roughness_texture", "metallic_texture", "ao_texture", "emission_texture"]:
+					var tx = bm.get(prop)
+					if tx is ImageTexture and not _mip_done.has(tx):
+						_mip_done[tx] = true
+						var img: Image = tx.get_image()
+						if img and not img.has_mipmaps():
+							if img.is_compressed(): img.decompress()
+							img.generate_mipmaps(); (tx as ImageTexture).set_image(img)
+
+# ------------------------------------------------------------------ the old generated city under photoreal cells
+func covers(world: Vector3) -> bool:
+	var p := Vector2(world.x, world.z)
+	for nm in loaded:
+		if _rect(cells[nm]).has_point(p): return true
+	return false
+
+func _hide_old() -> void:
+	var s = main.streamer
+	if s == null: return
+	for k in s.loaded:
+		if _hidden_chunks.get(k) == s.loaded[k]: continue        # (a chunk rebuilt after unloading is a new node)
+		var c: Vector3 = s.chunk_world_origin(k) + Vector3(s.chunk_size * 0.5, 0, -s.chunk_size * 0.5)
+		if covers(c):
+			_set_visuals(s.loaded[k], false); _hidden_chunks[k] = s.loaded[k]
+
+func _unhide_old() -> void:
+	var s = main.streamer
+	for k in _hidden_chunks.keys():
+		if not s.loaded.has(k) or s.loaded[k] != _hidden_chunks[k]: _hidden_chunks.erase(k); continue
+		var c: Vector3 = s.chunk_world_origin(k) + Vector3(s.chunk_size * 0.5, 0, -s.chunk_size * 0.5)
+		if not covers(c):
+			_set_visuals(s.loaded[k], true); _hidden_chunks.erase(k)
+
+static func _set_visuals(n: Node, on: bool) -> void:
+	for ch in n.get_children():
+		if ch is GeometryInstance3D: (ch as GeometryInstance3D).visible = on
+		elif ch is Label3D: (ch as Label3D).visible = on
+		if not (ch is StaticBody3D): _set_visuals(ch, on)
