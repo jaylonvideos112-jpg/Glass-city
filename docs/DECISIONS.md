@@ -80,3 +80,4 @@ Changes to the development bible made by the project owner. The latest explicit 
 | 2026-12-11 | Toledo features: Mud Hens-style ballgame, famous food spots, the zoo, Jeep plant jobs; local legends and glass-making history; Michigan left out entirely. |
 | 2026-12-11 | Open-ended story game: Yelly main story dropped as the main story (owner: "that main story is getting botched because I want this to kind of be like an open ended story game"); some of its missions become side missions; all city names and references stay the same. |
 | 2026-12-11 | Old cast: no, all new people; old missions: all can become side missions depending on later decisions; Albanian crew: dropped. |
+| 2026-12-11 | Main line: loose thread with an ending; game keeps going after; you can take over the whole map; every side gets 5 perks. |
