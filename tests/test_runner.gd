@@ -103,6 +103,7 @@ func _run() -> void:
 		["turf_enemy_crew_comes", t_turf_crew],
 		["hud_compass_objective_turf", t_hud_rpg],
 		["photoreal_map_cells_stream", t_photoreal],
+		["photoreal_every_kind_of_cell_loads", t_photoreal_pieces],
 	]
 	for a in OS.get_cmdline_user_args():    # --only=substring runs a subset (debugging)
 		if a.begins_with("--only="): tests = tests.filter(func(t): return a.substr(7) in t[0])
@@ -2131,3 +2132,24 @@ func t_photoreal() -> Array:
 			await _frames(12)
 			get_viewport().get_texture().get_image().save_png(OS.get_environment("GC_SHOTS") + "/photoreal_%d.png" % int(yaw * 10))
 	return [true, "%d cells loaded (%s: %d meshes, %d placed models), %d old chunks hidden" % [P.loaded.size(), nm, meshes, mm, P._hidden_chunks.size()]]
+
+## One converted cell of every kind (main map, each moved town core, countryside ring) loads and has geometry.
+func t_photoreal_pieces() -> Array:
+	var P = main.photoreal
+	if P == null or not P.enabled: return [true, "no converted cells (skipped)"]
+	var seen := {}
+	var res := []
+	for nm in P.cells:
+		var piece: String = P.cells[nm].get("piece", "main")
+		if seen.has(piece) or not P.cells[nm].get("glb", true): continue
+		seen[piece] = true
+		P._load_cell(nm)
+		var got: Array = P.ready_nodes.get(nm, [null])
+		P.ready_nodes.erase(nm)
+		var n: Node3D = got[0]
+		if n == null: return [false, "%s (%s) didn't load" % [nm, piece]]
+		var meshes := n.find_children("*", "MeshInstance3D", true, false).size()
+		n.free()
+		if meshes == 0: return [false, "%s (%s) has no meshes" % [nm, piece]]
+		res.append("%s %s" % [piece, nm])
+	return [true, "%d cells in index; loaded %s" % [P.cells.size(), ", ".join(res)]]

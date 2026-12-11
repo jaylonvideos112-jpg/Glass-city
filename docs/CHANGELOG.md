@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11 — Whole photoreal map converted for the game
+- All 503 built cells converted (main map, Sylvania, Maumee/Perrysburg, Clay High, Perrysburg High, countryside ring): 3.1 GB in data/photoreal, pushed to city-data. cells_to_godot.py: --budget and --min-free-gb.
+- photoreal_map.gd: material fix-up moved to the main thread (fixed a startup deadlock); tests load only cells within 250 m. New test photoreal_every_kind_of_cell_loads.
+
 ## 2026-12-11 — Photoreal map in the game (first import)
 - tools/photoreal/cell_to_godot.py converts a built Blender cell for the game: cell geometry merged into 250 m tiles (lawn blades off, riprap / big props reduced, box UVs, unused UV maps dropped, per-face house colours as vertex colours, procedural colours baked to cached 512 px tiles), placed models (trees, poles, bins, shrubs, house parts, rail cars) as instance lists + one light game model each in data/photoreal/lib (trees keep 16% of their leaf cards, enlarged; bark cut to ~1.2k triangles). Parked photoreal cars are left out (the game parks its own).
 - tools/photoreal/cells_to_godot.py runs it over many cells (resumable, East Side first), packs each cell to .glbz with Godot's zstd (tools/pack_glbz.gd: 47 MB -> 16 MB) and writes data/photoreal/index.json.

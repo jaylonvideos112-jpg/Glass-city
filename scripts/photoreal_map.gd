@@ -36,6 +36,8 @@ func _ready() -> void:
 	for c in idx.get("cells", []):
 		if only.is_empty() or c["cell"] in only: cells[c["cell"]] = c
 	enabled = not cells.is_empty()
+	for a in OS.get_cmdline_user_args():          # headless tests on the 7 GB sandbox: only the nearest cells
+		if a.begins_with("--test="): LOAD_R = 250.0; UNLOAD_R = 650.0
 	if OS.get_environment("GC_PHOTOREAL_R") != "":
 		LOAD_R = float(OS.get_environment("GC_PHOTOREAL_R")); UNLOAD_R = LOAD_R + 400.0
 	position = -main.world_offset if main else Vector3.ZERO
@@ -54,6 +56,7 @@ func _process(dt: float) -> void:
 		WorkerThreadPool.wait_for_task_completion(pending[nm]); pending.erase(nm)
 		var n: Node3D = done[nm][0]
 		if n == null: continue
+		_fix_materials(n)          # main thread: texture loads and uploads from a worker can deadlock (GL, blocked main)
 		add_child(n); loaded[nm] = n
 		_hide_old()
 	_t += dt
@@ -111,7 +114,6 @@ func _lib_parts(model: String) -> Array:
 	var parts := []
 	var sc := _gltf_scene(DIR + "lib/" + _safe(model) + ".glb")
 	if sc:
-		_fix_materials(sc)
 		_collect(sc, Transform3D.IDENTITY, parts)
 		sc.free()
 	_mutex.lock(); _lib[model] = parts; _mutex.unlock()
@@ -134,7 +136,7 @@ func _load_cell(nm: String) -> void:
 	root.position = Vector3(o[0], 0, -o[1])
 	if info.get("glb", true):
 		var sc := _gltf_packed(DIR + "cells/" + nm + ".glbz")
-		if sc: _fix_materials(sc); root.add_child(sc)
+		if sc: root.add_child(sc)
 	var J = JSON.parse_string(FileAccess.get_file_as_string(DIR + "cells/" + nm + ".json"))
 	if J is Dictionary:
 		for model: String in J.get("instances", {}):
@@ -225,10 +227,14 @@ func _game_mat(rule: Array, vc: bool, tint := Color.WHITE) -> Material:
 
 ## Swap known materials for the game's sets; give every other texture mipmaps (runtime glTF images come without, which
 ## shimmers badly on brick and roofs at a distance).
+var _mesh_done := {}
 func _fix_materials(root: Node) -> void:
-	for mi in root.find_children("*", "MeshInstance3D", true, false):
-		var mesh: Mesh = (mi as MeshInstance3D).mesh
-		if mesh == null: continue
+	var meshes := []
+	for mi in root.find_children("*", "MeshInstance3D", true, false): meshes.append((mi as MeshInstance3D).mesh)
+	for mmi in root.find_children("*", "MultiMeshInstance3D", true, false): meshes.append((mmi as MultiMeshInstance3D).multimesh.mesh)
+	for mesh: Mesh in meshes:
+		if mesh == null or _mesh_done.has(mesh): continue
+		_mesh_done[mesh] = true
 		for i in mesh.get_surface_count():
 			var mat := mesh.surface_get_material(i)
 			if mat == null: continue

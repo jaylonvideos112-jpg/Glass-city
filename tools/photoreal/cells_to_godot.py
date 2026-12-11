@@ -2,7 +2,8 @@
 For each cell: cell_to_godot.py (Blender) writes the .glb, the placed-model .json and any new lib models; the .glb is then
 packed to .glbz with Godot's zstd (tools/pack_glbz.gd, about 1/3 the size) and the .glb deleted. Cells already converted
 are skipped, so the run can be stopped and restarted. Order: the given --only list, else the East Side first (as the build).
-usage: python3 tools/photoreal/cells_to_godot.py [--only rRR_cCCC,...] [--rows A-B] [--cols A-B] [--limit N] [--index-only]"""
+usage: python3 tools/photoreal/cells_to_godot.py [--only rRR_cCCC,...] [--rows A-B] [--cols A-B] [--limit N] [--budget SECONDS] [--min-free-gb G] [--index-only]
+--budget stops before starting a cell once that many seconds have passed; --min-free-gb (default 1.5) stops when the disk gets that full."""
 import json, os, re, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 WORK = "/home/claude/gcwork"; OUT = os.path.join(REPO, "data", "photoreal")
@@ -39,9 +40,13 @@ if opt("--rows"):
 if opt("--cols"):
     a, b = map(int, opt("--cols").split("-")); names = [n for n in names if status[n]["col"] is not None and a <= status[n]["col"] <= b]
 limit = int(opt("--limit", 100000)); done = 0
+budget = float(opt("--budget", 1e9)); start = time.time()
+min_free = float(opt("--min-free-gb", 1.5))
+import shutil
 os.makedirs(os.path.join(OUT, "cells"), exist_ok=True)
 for nm in names:
-    if done >= limit: break
+    if done >= limit or time.time() - start > budget: break
+    if shutil.disk_usage(OUT).free / 1e9 < min_free: print("disk nearly full, stopping"); break
     if os.path.exists(os.path.join(OUT, "cells", nm + ".glbz")): continue
     blend = os.path.join(WORK, "cells", nm + ".blend")
     if not os.path.exists(blend): print("missing", blend); continue
