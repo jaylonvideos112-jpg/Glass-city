@@ -84,3 +84,4 @@ Changes to the development bible made by the project owner. The latest explicit 
 | 2026-12-11 | Perks added: North Steady Hand, Plant Discount; South Fast Feet; West More Athletic (owner's own). |
 | 2026-12-11 | Perks even, 3 per side (owner: "3 perks each side"): East Dealer, Tough as Iron, Grease Monkey; North Best Guns, Old Neighbourhood, Steady Hand; South Street Network, Block Loyalty, Fast Feet; West Nest Egg, Clean Record, More Athletic. Rail Rat and Plant Discount dropped. |
 | 2026-12-11 | Crew names (first per side): North Dorsey 40, East Stark Ave Blocc, South Los Bradys, West Lockhart Woodz. |
+| 2026-12-11 | All 16 crews: North Dorsey 40, Ashton 1200, Bobbin Ave Boyz, Montague Mob; East Stark Ave Blocc, Caldwell 300, Eastport Mob, Periwinkle Boyz; South Los Bradys, Stockyard Boyz, Howell 500, Barnes Hill Gangsters; West Lockhart Woodz, Munro Mob, Gentry 2000, Grover Blocc. |

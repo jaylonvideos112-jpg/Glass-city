@@ -14,7 +14,7 @@
 - Old story cast dropped (all new people); old chapters can become side missions later; Albanian crew dropped.
 - Loose main thread with an ending, play continues after; whole map can be taken; five perks per side.
 - Perks evened to three per side (East Dealer, Tough as Iron, Grease Monkey; North Best Guns, Old Neighbourhood, Steady Hand; South Street Network, Block Loyalty, Fast Feet; West Nest Egg, Clean Record, More Athletic).
-- First crew names: Dorsey 40, Stark Ave Blocc, Los Bradys, Lockhart Woodz.
+- Crew names, 16 (four per side), modelled on how real Toledo sets name themselves, using the game's parody streets.
 
 ## 2026-12-10 — Character builder: new head from real measurements
 - Owner: the first builder "looks like shit". Researched MetaHuman / GTA V / Sims workflows and facial anthropometry. New head2.py (landmark-fitted head, male + female sets, sliders as landmark moves), bake.py (high-res detail + pores baked to a normal map), ears.py, softer short hair edges, working long hair, female face differences.
