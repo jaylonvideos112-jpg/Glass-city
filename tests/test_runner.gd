@@ -98,6 +98,10 @@ func _run() -> void:
 		["opening_scene_builds_character", t_opening],
 		["first_person_toggle", t_first_person],
 		["rpg_save_load", t_rpg_save],
+		["turf_map_crews_and_sides", t_turf_map],
+		["turf_take_and_lose_blocks", t_turf_take],
+		["turf_enemy_crew_comes", t_turf_crew],
+		["hud_compass_objective_turf", t_hud_rpg],
 	]
 	for a in OS.get_cmdline_user_args():    # --only=substring runs a subset (debugging)
 		if a.begins_with("--only="): tests = tests.filter(func(t): return a.substr(7) in t[0])
@@ -1997,3 +2001,103 @@ func t_rpg_save() -> Array:
 	r.apply_save_data(JSON.parse_string(JSON.stringify(d)))
 	var ok: bool = r.char_name == "Saver" and r.side == "south" and r.level == lv and r.skill("fists") == f and r.skill_points == sp and r.has_perk("fast_feet")
 	return [ok, "level %d, fists %d, %d points restored" % [r.level, r.skill("fists"), r.skill_points]]
+
+## Turf map: every crew holds blocks on its own side, around its anchor street; downtown and the suburbs are nobody's.
+func t_turf_map() -> Array:
+	var T = main.turf
+	var r = main.rpg
+	r.create("Tester", "bruiser", "east")
+	var counts := {}
+	for j in int(T.G["h"]):
+		for i in int(T.G["w"]):
+			var k := Vector2i(int(T.G["bx0"]) + i, int(T.G["bz0"]) + j)
+			var c: String = T.home_crew(k)
+			if c != "": counts[c] = int(counts.get(c, 0)) + 1
+	if counts.size() != 16: return [false, "only %d crews hold turf" % counts.size()]
+	for id in T.crews:
+		var a: Vector2 = T.crews[id]["xz"]
+		var got: String = T.crew_at(Vector3(a.x, 0, a.y))
+		if got != id and got != "" and Vector2(a.x, a.y).length() > 1400.0: return [false, "%s anchor sits in %s turf" % [id, got]]
+		if counts[id] < 15: return [false, "%s holds only %d blocks" % [id, counts[id]]]
+	if T.crew_at(Vector3(100, 0, 100)) != "": return [false, "downtown has an owner"]
+	if T.crew_at(Vector3(-15000, 0, 9000)) != "": return [false, "a suburb far outside the city has an owner"]
+	for s in r.SIDES:   # each side's hospital: you wake up on your own side
+		var h: Vector2 = r.SIDES[s]["hospital"]
+		var hs: String = T.side_at(Vector3(h.x, 0, h.y))
+		if hs != s and hs != "": return [false, "%s hospital is in %s turf" % [s, hs]]   # (East's is out in the suburbs)
+	var lbl: String = T.label_at(Vector3(T.crews["stark"]["xz"].x, 0, T.crews["stark"]["xz"].y))
+	if not ("EAST" in lbl and "Stark" in lbl): return [false, "label reads " + lbl]
+	return [true, "16 crews, %d blocks; Stark label '%s'" % [counts.values().reduce(func(a, b): return a + b), lbl]]
+
+## Knocking down enough of a crew on its block takes it; crews take blocks back while you're away; saved.
+func t_turf_take() -> Array:
+	var T = main.turf
+	main.rpg.create("Tester", "bruiser", "east")
+	T.owners.clear(); T.pressure.clear(); T.hostiles.clear()
+	var a: Vector2 = T.crews["dorsey40"]["xz"]
+	var k: Vector2i = T.block_of(Vector3(a.x, 0, a.y))
+	var xp0: float = main.rpg.xp + main.rpg.level * 10000.0
+	for i in T.TAKE_KOS:
+		var fake := {"state": "down", "pos": T.block_centre(k), "hp": 0.0}
+		T.hostiles.append(fake)
+		T._count_knockdowns()
+	if T.owner_of(k) != "player": return [false, "block not taken after %d KOs (pressure %s)" % [T.TAKE_KOS, str(T.pressure.get(k))]]
+	if T.side_at(T.block_centre(k)) != "east": return [false, "taken block doesn't count as your side"]
+	if main.rpg.xp + main.rpg.level * 10000.0 <= xp0: return [false, "no XP for taking a block"]
+	var saved: Dictionary = T.get_save_data()
+	T.owners.clear()
+	T.apply_save_data(JSON.parse_string(JSON.stringify(saved)))
+	if T.owner_of(k) != "player": return [false, "taken block lost in save/load"]
+	main.player.global_position = Vector3(a.x + 5000, 2, a.y) - main.world_offset    # far away
+	T.retake(k)
+	if T.owner_of(k) != "dorsey40": return [false, "far-away block not retaken (owner %s)" % T.owner_of(k)]
+	T.owners.clear(); T.pressure.clear()
+	return [true, "took Dorsey 40's block in %d KOs, saved, lost it while away" % T.TAKE_KOS]
+
+## Hanging around on foot in enemy turf fills the alert, then locals turn out to be the crew and come for you.
+func t_turf_crew() -> Array:
+	var T = main.turf
+	main.rpg.create("Tester", "bruiser", "north")
+	T.alert = 0.0; T.hostiles.clear()
+	var a: Vector2 = T.crews["stark"]["xz"]
+	main.spawn_at(Vector3(a.x, 0, a.y))
+	await _frames(30)
+	if T.status_at(main.player.global_position + main.world_offset) != "enemy": return [false, "Stark turf isn't enemy ground for North"]
+	for i in 240: await get_tree().physics_frame
+	if T.alert <= 0.01: return [false, "alert didn't rise"]
+	T.alert = 0.999
+	# make sure there are locals around
+	var placed := 0
+	for p in main.peds.peds:
+		if p["state"] in ["walk", "wait", "cross", "flee"] and placed < 4:
+			p["state"] = "walk"; p["pos"] = main.player.global_position + main.world_offset + Vector3(6 + placed, 0, 4); placed += 1
+	T._physics_process(0.1)
+	var n: int = T.hostiles.size()
+	var crew_ok: bool = n > 0 and T.hostiles.all(func(h): return h.get("crew", "") == "stark")
+	main.combat.target = null
+	for h in T.hostiles: main.peds._flee(h, h["pos"])
+	T.hostiles.clear(); T.alert = 0.0
+	if placed == 0: return [true, "alert rises in enemy turf (no peds spawned here to test the crew)"]
+	if not crew_ok: return [false, "no crew turned up (%d hostiles, %d locals placed, alert %.2f, peds %d)" % [n, placed, T.alert, main.peds.peds.size()]]
+	return [true, "alert filled, %d Stark Ave Blocc came at you" % n]
+
+## HUD: compass, objective line and turf line draw without errors and show the right text.
+func t_hud_rpg() -> Array:
+	main.rpg.create("Tester", "shooter", "west")
+	var h: Vector2 = main.rpg.SIDES["west"]["hospital"]
+	main.spawn_at(Vector3(h.x, 0, h.y))
+	main.objective.set_objective("Find out who shot you", "Det. Kowalczyk, downtown police station", Vector3(186.3, 0, -353.5))
+	await _frames(20)
+	if not main.hud.compass.visible or not main.hud.turf_ctl.visible: return [false, "compass / turf line hidden"]
+	var lbl: String = main.turf.label_at(main.player.global_position + main.world_offset)
+	if not lbl.begins_with("WEST"): return [false, "turf label reads " + lbl]
+	var d: float = main.objective.distance()
+	if d < 1000.0: return [false, "objective distance %.0f" % d]
+	var saved: Dictionary = main.objective.get_save_data()
+	main.objective.clear(); main.objective.apply_save_data(saved)
+	if main.objective.text != "Find out who shot you": return [false, "objective lost in save/load"]
+	if OS.get_environment("GC_SHOTS") != "":
+		main.cam_yaw = atan2(-(186.3 - h.x), -(-353.5 - h.y))      # face the marker
+		await _frames(40)
+		get_viewport().get_texture().get_image().save_png(OS.get_environment("GC_SHOTS") + "/hud_rpg.png")
+	return [true, "%s; objective %.1f km" % [lbl, d / 1000.0]]

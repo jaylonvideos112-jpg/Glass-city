@@ -11,6 +11,11 @@ extends CanvasLayer
 ##   smaller, dimmer and slower it gets: it shrinks toward the top corners and stops strobing.
 ##   top-left: notification toasts (every notice also goes to the phone's Messages)
 ##   centre: big banners for BUSTED / WANTED changes; bottom-centre: the context prompt with key caps
+##   RPG layer ("Mix" HUD, owner 2026-12-11: GTA minimap + Fallout compass):
+##   top-centre: compass bar (cardinal ticks, the objective's gold diamond with its distance, red pips for crew
+##               members coming for you) and under it the current objective (scripts/objective.gd)
+##   above the minimap: whose turf you're on (side · crew, crew colour; red tint in enemy turf) with the crew's
+##               alert meter, and the level badge + XP bar. Crossing into new turf shows a short banner.
 ## Overlay panels (job board, catalogue, inventory, minigames) use overlay_label().
 
 var main: Node
@@ -62,6 +67,15 @@ const C_ACCENT := Color(0.91, 0.75, 0.42)          # muted gold: GPS, waypoint, 
 var _money_idle := 0.0
 var _lights: ColorRect          # the police light bar across the top of the screen
 var _lights_a := 0.0            # eased visibility, so the lights fade in and out instead of popping
+var compass: Control           # top-centre compass + objective line
+var turf_ctl: Control          # turf line + level/XP above the minimap
+var _turf_banner := ""         # "ENTERING ... TURF" text and its timer
+var _turf_banner_t := 0.0
+var _last_turf := "?"
+var _obj_banner := ""
+var _obj_banner_t := 0.0
+const C_ENEMY := Color(0.93, 0.36, 0.3)
+const C_HOME := Color(0.55, 0.85, 0.55)
 var _tame := 0.0                # eased escape progress: the closer you are to beating the cops, the smaller and calmer
 
 const DISTRICTS := [
@@ -150,6 +164,16 @@ func _ready() -> void:
 	bars.offset_left = 32; bars.offset_top = -68; bars.offset_right = 560; bars.offset_bottom = -28
 	bars.draw.connect(_draw_bars)
 	add_child(bars)
+	turf_ctl = Control.new()
+	turf_ctl.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	turf_ctl.offset_left = 32; turf_ctl.offset_top = -318; turf_ctl.offset_right = 420; turf_ctl.offset_bottom = -260
+	turf_ctl.draw.connect(_draw_turf); turf_ctl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(turf_ctl)
+	compass = Control.new()
+	compass.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	compass.offset_left = -300; compass.offset_right = 300; compass.offset_top = 18; compass.offset_bottom = 130
+	compass.draw.connect(_draw_compass); compass.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(compass)
 	meter_ctl = Control.new()
 	meter_ctl.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	meter_ctl.offset_left = -220; meter_ctl.offset_right = 220; meter_ctl.offset_top = -150; meter_ctl.offset_bottom = -110
@@ -272,6 +296,7 @@ func _process(dt: float) -> void:
 	if main == null or main.streamer == null:
 		return
 	var fw: Vector3 = main.focus_world()
+	_rpg_hud(dt, fw)
 	var st: Dictionary = main.streamer.street_at(fw, 28.0)
 	if st["name"] != "":
 		cur_street = st["name"]
@@ -497,6 +522,121 @@ func _update_minimap_cam(dt: float) -> void:
 	_mm_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 ## three thin rings (health, stamina, hunger) with a small glyph each, then the street and area name
+# ------------------------------------------------------------------ RPG HUD (compass, objective, turf, level)
+func objective_banner(t: String) -> void:
+	_obj_banner = t; _obj_banner_t = 4.0
+
+func _rpg_hud(dt: float, fw: Vector3) -> void:
+	var on: bool = main.get("rpg") != null and main.rpg != null and main.rpg.created and not main.cam_override
+	compass.visible = on; turf_ctl.visible = on
+	if not on: return
+	_turf_banner_t = maxf(0.0, _turf_banner_t - dt); _obj_banner_t = maxf(0.0, _obj_banner_t - dt)
+	if main.get("turf") and main.turf:
+		var who: String = main.turf.crew_at(fw)
+		if who != _last_turf:
+			if _last_turf != "?":
+				_turf_banner = "LEAVING TURF" if who == "" else ("YOUR BLOCK" if who == "player" else "%s TURF" % main.turf.crew_name(who).to_upper())
+				_turf_banner_t = 3.0
+			_last_turf = who
+	compass.queue_redraw(); turf_ctl.queue_redraw()
+
+func _shadow_text(c: Control, f: Font, pos: Vector2, t: String, size: int, col: Color, align := HORIZONTAL_ALIGNMENT_LEFT, w := -1.0) -> void:
+	c.draw_string(f, pos + Vector2(1, 1), t, align, w, size, Color(0, 0, 0, 0.65 * col.a))
+	c.draw_string(f, pos, t, align, w, size, col)
+
+## Fallout-style strip: 120 degrees of view across the bar, N/E/S/W letters, ticks every 15 degrees.
+func _draw_compass() -> void:
+	var W: float = compass.size.x; var cx := W * 0.5; var y := 18.0
+	var span := deg_to_rad(120.0)
+	var heading: float = wrapf(-main.cam_yaw, 0.0, TAU)          # 0 = north, clockwise
+	var bg := StyleBoxFlat.new(); bg.bg_color = Color(0, 0, 0, 0.45)
+	bg.corner_radius_top_left = 8; bg.corner_radius_top_right = 8; bg.corner_radius_bottom_left = 8; bg.corner_radius_bottom_right = 8
+	compass.draw_style_box(bg, Rect2(0, 0, W, 36))
+	var to_x := func(b: float) -> float: return cx + wrapf(b - heading, -PI, PI) / span * W
+	for i in 24:
+		var b := deg_to_rad(i * 15.0)
+		var d := wrapf(b - heading, -PI, PI)
+		if absf(d) > span * 0.5: continue
+		var x: float = to_x.call(b)
+		var fade := 1.0 - absf(d) / (span * 0.5)
+		var a := clampf(fade * 1.6, 0.0, 1.0)
+		if i % 6 == 0:
+			var letter: String = ["N", "E", "S", "W"][i / 6]
+			_shadow_text(compass, font_bold, Vector2(x - 20, y + 6), letter, 16, Color(C_TEXT, a), HORIZONTAL_ALIGNMENT_CENTER, 40)
+		elif i % 3 == 0:
+			_shadow_text(compass, font_med, Vector2(x - 20, y + 4), ["NE", "SE", "SW", "NW"][i / 6], 11, Color(C_DIM, a * 0.8), HORIZONTAL_ALIGNMENT_CENTER, 40)
+		else:
+			compass.draw_line(Vector2(x, 10), Vector2(x, 20), Color(C_TEXT, a * 0.6), 1.5)
+	compass.draw_line(Vector2(cx, 30), Vector2(cx, 36), C_TEXT, 2.0)   # where you're facing
+	var fw: Vector3 = main.focus_world()
+	# crew members coming for you: red pips
+	if main.get("turf") and main.turf:
+		for h in main.turf.hostiles:
+			if h.get("state", "") != "fight": continue
+			var hb := atan2(h["pos"].x - fw.x, -(h["pos"].z - fw.z))
+			var dd := wrapf(hb - heading, -PI, PI)
+			if absf(dd) <= span * 0.5: compass.draw_circle(Vector2(to_x.call(hb), 31), 3.5, C_ENEMY)
+	# objective marker + text
+	var ob = main.get("objective")
+	if ob and ob.text != "":
+		if ob.has_target:
+			var tb := atan2(ob.target.x - fw.x, -(ob.target.z - fw.z))
+			var td := wrapf(tb - heading, -PI, PI)
+			var mx: float = clampf(to_x.call(tb), 8.0, W - 8.0)
+			var off_edge := absf(td) > span * 0.5
+			var col := Color(C_ACCENT, 0.55 if off_edge else 1.0)
+			compass.draw_colored_polygon(PackedVector2Array([Vector2(mx, 3), Vector2(mx + 7, 12), Vector2(mx, 21), Vector2(mx - 7, 12)]), col)
+			if not off_edge:
+				var m: float = ob.distance()
+				_shadow_text(compass, font_med, Vector2(mx - 40, 34 + 13), ("%d m" % int(m)) if m < 1000 else ("%.1f km" % (m / 1000.0)), 11, C_ACCENT, HORIZONTAL_ALIGNMENT_CENTER, 80)
+		_shadow_text(compass, font_bold, Vector2(0, 72), "◆  " + ob.text, 15, C_TEXT, HORIZONTAL_ALIGNMENT_CENTER, W)
+		if ob.detail != "": _shadow_text(compass, font_med, Vector2(0, 90), ob.detail, 12, C_DIM, HORIZONTAL_ALIGNMENT_CENTER, W)
+	# banners: new objective / crossing into turf
+	if _obj_banner_t > 0.0:
+		var a2 := clampf(_obj_banner_t, 0.0, 1.0)
+		_shadow_text(compass, font_med, Vector2(0, 108), "NEW OBJECTIVE", 11, Color(C_ACCENT, a2), HORIZONTAL_ALIGNMENT_CENTER, W)
+	elif _turf_banner_t > 0.0:
+		var a3 := clampf(_turf_banner_t, 0.0, 1.0)
+		var st: String = main.turf.status_at(fw) if main.get("turf") and main.turf else "neutral"
+		var bc := C_ENEMY if st == "enemy" else (C_HOME if st == "home" else C_TEXT)
+		_shadow_text(compass, font_black, Vector2(0, 112), _turf_banner, 18, Color(bc, a3), HORIZONTAL_ALIGNMENT_CENTER, W)
+
+## Above the minimap: whose turf (side · crew) with the crew colour, the alert meter in enemy turf, level + XP bar.
+func _draw_turf() -> void:
+	var fw: Vector3 = main.focus_world()
+	var y := 12.0
+	if main.get("turf") and main.turf:
+		var T = main.turf
+		var who: String = T.crew_at(fw)
+		var st: String = T.status_at(fw)
+		var col := C_TEXT
+		if T.crews.has(who): col = Color(T.crews[who]["colour"])
+		elif who == "player": col = C_HOME
+		turf_ctl.draw_circle(Vector2(6, y - 4), 5.0, col)
+		turf_ctl.draw_arc(Vector2(6, y - 4), 5.5, 0, TAU, 20, Color(0, 0, 0, 0.6), 1.0, true)
+		var tcol := C_ENEMY if st == "enemy" else (C_HOME if st == "home" else C_TEXT)
+		_shadow_text(turf_ctl, font_bold, Vector2(18, y), T.label_at(fw).to_upper(), 12, tcol)
+		if st == "enemy" and T.alert > 0.01:
+			var w := 120.0
+			turf_ctl.draw_rect(Rect2(18, y + 5, w, 3), Color(1, 1, 1, 0.18))
+			turf_ctl.draw_rect(Rect2(18, y + 5, w * T.alert, 3), C_ENEMY)
+			_shadow_text(turf_ctl, font_med, Vector2(144, y + 9), "THEY'VE NOTICED YOU" if T.alert > 0.6 else "", 10, C_ENEMY)
+		var k: Vector2i = T.block_of(fw)
+		if T.pressure.has(k) and T.owner_of(k) != "player":
+			_shadow_text(turf_ctl, font_med, Vector2(18, y + 22), "TAKING THIS BLOCK  %d / %d" % [int(T.pressure[k]), T.TAKE_KOS], 10, C_ACCENT)
+	# level + xp
+	var R = main.rpg
+	var ly := 46.0
+	var need: float = R.level_cost(R.level)
+	var f := clampf(R.xp / maxf(need, 1.0), 0.0, 1.0)
+	var badge := StyleBoxFlat.new(); badge.bg_color = Color(0, 0, 0, 0.5)
+	badge.corner_radius_top_left = 4; badge.corner_radius_top_right = 4; badge.corner_radius_bottom_left = 4; badge.corner_radius_bottom_right = 4
+	turf_ctl.draw_style_box(badge, Rect2(0, ly - 12, 44, 18))
+	_shadow_text(turf_ctl, font_bold, Vector2(0, ly + 2), "LV %d" % R.level, 11, C_TEXT, HORIZONTAL_ALIGNMENT_CENTER, 44)
+	turf_ctl.draw_rect(Rect2(52, ly - 4, 124, 4), Color(1, 1, 1, 0.18))
+	turf_ctl.draw_rect(Rect2(52, ly - 4, 124 * f, 4), C_ACCENT)
+	if R.skill_points > 0: _shadow_text(turf_ctl, font_bold, Vector2(184, ly + 1), "+%d  (L)" % R.skill_points, 11, C_ACCENT)
+
 func _draw_bars() -> void:
 	if main == null or not (main.get("needs") and main.needs): return
 	var nd = main.needs

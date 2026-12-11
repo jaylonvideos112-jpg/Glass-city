@@ -1,0 +1,183 @@
+{
+  "_doc": "The 16 crews (owner-picked names, 2026-12-11), four per side. anchor = [lat, lon] on the real street the name parodies (snapped there by tools/pipeline/crew_anchors.py, kept inside the crew's side and the city limits). tools/pipeline/make_turf.py turns these into source_data/turf_blocks.json: each 200 m block inside the Toledo city limits goes to the nearest anchor; downtown (downtown_m from the origin) and everything outside the city limits are nobody's turf. colour = the crew's colour on the HUD/map.",
+  "downtown_m": 1200,
+  "block_m": 200,
+  "crews": [
+    {
+      "id": "dorsey40",
+      "name": "Dorsey 40",
+      "side": "north",
+      "street": "Dorsey Ave (Stickney Ave)",
+      "anchor": [
+        41.69027,
+        -83.52694
+      ],
+      "colour": "#c0392b"
+    },
+    {
+      "id": "ashton1200",
+      "name": "Ashton 1200",
+      "side": "north",
+      "street": "Ashton Ave (Junction Ave)",
+      "anchor": [
+        41.65272,
+        -83.57721
+      ],
+      "colour": "#e67e22"
+    },
+    {
+      "id": "bobbin",
+      "name": "Bobbin Ave Boyz",
+      "side": "north",
+      "street": "Bobbin Ave (Lewis Ave)",
+      "anchor": [
+        41.70188,
+        -83.56596
+      ],
+      "colour": "#d35400"
+    },
+    {
+      "id": "montague",
+      "name": "Montague Mob",
+      "side": "north",
+      "street": "Montague Ave (Detroit Ave)",
+      "anchor": [
+        41.68212,
+        -83.54783
+      ],
+      "colour": "#a93226"
+    },
+    {
+      "id": "stark",
+      "name": "Stark Ave Blocc",
+      "side": "east",
+      "street": "Stark Ave (Starr Ave)",
+      "anchor": [
+        41.64367,
+        -83.50459
+      ],
+      "colour": "#2471a3"
+    },
+    {
+      "id": "caldwell300",
+      "name": "Caldwell 300",
+      "side": "east",
+      "street": "Caldwell St (Main St)",
+      "anchor": [
+        41.64648,
+        -83.52123
+      ],
+      "colour": "#2e86c1"
+    },
+    {
+      "id": "eastport",
+      "name": "Eastport Mob",
+      "side": "east",
+      "street": "Eastport Homes (the projects)",
+      "anchor": [
+        41.638,
+        -83.507
+      ],
+      "colour": "#1a5276"
+    },
+    {
+      "id": "periwinkle",
+      "name": "Periwinkle Boyz",
+      "side": "east",
+      "street": "Periwinkle Ave (Navarre Ave)",
+      "anchor": [
+        41.63644,
+        -83.50608
+      ],
+      "colour": "#5dade2"
+    },
+    {
+      "id": "losbradys",
+      "name": "Los Bradys",
+      "side": "south",
+      "street": "Brady Ave (Broadway)",
+      "anchor": [
+        41.63005,
+        -83.55762
+      ],
+      "colour": "#229954"
+    },
+    {
+      "id": "stockyard",
+      "name": "Stockyard Boyz",
+      "side": "south",
+      "street": "Stockyard Ave (Western Ave)",
+      "anchor": [
+        41.63485,
+        -83.5749
+      ],
+      "colour": "#27ae60"
+    },
+    {
+      "id": "howell500",
+      "name": "Howell 500",
+      "side": "south",
+      "street": "Howell Ave (Hill Ave)",
+      "anchor": [
+        41.63808,
+        -83.60014
+      ],
+      "colour": "#1e8449"
+    },
+    {
+      "id": "barneshill",
+      "name": "Barnes Hill Gangsters",
+      "side": "south",
+      "street": "Barnes Hill (Byrne Hill / Byrne Rd)",
+      "anchor": [
+        41.62498,
+        -83.62588
+      ],
+      "colour": "#58d68d"
+    },
+    {
+      "id": "lockhart",
+      "name": "Lockhart Woodz",
+      "side": "west",
+      "street": "Lockhart Ave (Sylvania Ave)",
+      "anchor": [
+        41.69205,
+        -83.60981
+      ],
+      "colour": "#7d3c98"
+    },
+    {
+      "id": "munro",
+      "name": "Munro Mob",
+      "side": "west",
+      "street": "Munro St (Monroe St)",
+      "anchor": [
+        41.67899,
+        -83.60054
+      ],
+      "colour": "#8e44ad"
+    },
+    {
+      "id": "gentry2000",
+      "name": "Gentry 2000",
+      "side": "west",
+      "street": "Gentry Ave (Central Ave)",
+      "anchor": [
+        41.6773,
+        -83.62512
+      ],
+      "colour": "#a569bd"
+    },
+    {
+      "id": "grover",
+      "name": "Grover Blocc",
+      "side": "west",
+      "street": "Grover Rd (Secor Rd)",
+      "anchor": [
+        41.67963,
+        -83.62282
+      ],
+      "colour": "#6c3483"
+    }
+  ]
+}

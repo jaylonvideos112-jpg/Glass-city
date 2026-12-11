@@ -176,6 +176,7 @@ static func skill_label(s: String) -> String:
 
 ## Which side a world position (game coords, not rebased) is on: "north"/"east"/"south"/"west" or "" downtown.
 func side_at(p: Vector3) -> String:
+	if main and main.get("turf") and main.turf: return main.turf.side_at(p)     # turf map (crews' streets, city limits)
 	var v := Vector2(p.x, p.z)
 	if v.length() < DOWNTOWN_R: return ""
 	var best := ""; var bd := INF

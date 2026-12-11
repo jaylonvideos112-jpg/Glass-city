@@ -394,6 +394,10 @@ func _leave() -> void:
 	main.spawn_at(main.rpg.start_point())
 	main.input_enabled = true
 	if main.hud: main.hud.visible = true; main.hud.flash(D["leave"])
+	if main.objective:   # first thread of "your own rise": the detective's card points downtown
+		var o: Dictionary = D.get("first_objective", {})
+		var at = o.get("at", [186.3, 0.0, -353.5])
+		main.objective.set_objective(o.get("text", "Find out who shot you"), o.get("detail", "Det. Kowalczyk, downtown police station"), Vector3(at[0], at[1], at[2]))
 	stage = "done"
 	finished.emit()
 	queue_free()

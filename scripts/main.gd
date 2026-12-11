@@ -52,7 +52,9 @@ var activities: Node = null
 var phone: Node = null
 var peds: Node = null
 var rpg: Node = null          # RPG layer: class, side, skills, levels, perks (scripts/rpg.gd)
-var charsheet: Node = null    # character sheet, K (scripts/charsheet.gd)
+var charsheet: Node = null    # character sheet, L (scripts/charsheet.gd)
+var turf: Node = null         # turf and crews (scripts/turf.gd)
+var objective: Node = null    # current objective line + marker (scripts/objective.gd)
 var creator_open := false     # the character creator is on screen
 var first_person := false     # V toggles first-person on foot (owner, 2026-12-10)
 var input_enabled := true
@@ -162,6 +164,10 @@ func _ready() -> void:
 	rpg = load("res://scripts/rpg.gd").new(); rpg.name = "RPG"; rpg.main = self; add_child(rpg)
 	world_state.register("rpg", rpg)
 	charsheet = load("res://scripts/charsheet.gd").new(); charsheet.name = "CharSheet"; charsheet.main = self; add_child(charsheet)
+	turf = load("res://scripts/turf.gd").new(); turf.name = "Turf"; turf.main = self; add_child(turf)
+	world_state.register("turf", turf)
+	objective = load("res://scripts/objective.gd").new(); objective.name = "Objective"; objective.main = self; add_child(objective)
+	world_state.register("objective", objective)
 	if OS.get_cmdline_user_args().has("--load-world"):
 		world_state.load_file()          # otherwise the title screen's Continue loads the save
 	player.collision_mask |= 2      # bump into traffic

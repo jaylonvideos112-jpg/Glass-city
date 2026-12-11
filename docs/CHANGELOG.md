@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-11 — Turf and crews, RPG HUD
+- scripts/turf.gd: the city is cut into 200 m blocks held by the 16 crews (source_data/crews.json). Starting map source_data/turf_blocks.json (tools/pipeline/make_turf.py): inside the Toledo city limits each block goes to the nearest crew anchor, snapped onto the real street the crew is named for (tools/crew_street_points.gd scans the map chunks, tools/pipeline/crew_anchors.py snaps); downtown and the suburbs are nobody's turf. rpg.side_at() now reads the turf map.
+- Enemy turf: on foot the local crew's alert fills in about 30 s, then 2-3 locals turn out to be that crew and come for you (some armed). Knock down 4 of them on their block and it flips to you (+XP); every 3-7 game hours a crew hits one of your blocks: it falls back if you're far away (phone text), or they come at you if you're there. Saved as "turf".
+- scripts/objective.gd: the current objective line + marker (stand-in for quests, same API later); after the hospital: "Find out who shot you", marker at the downtown police station.
+- HUD ("Mix", owner's pick): Fallout-style compass bar top-centre (N/E/S/W ticks, gold objective diamond with distance, red pips for crew coming at you), objective text under it, "NEW OBJECTIVE" and "<CREW> TURF" banners; above the minimap whose turf you're on (side · crew, crew colour, red in enemy turf), the alert meter and block-taking progress, and the level badge with XP bar. Health/stamina rings unchanged.
+- 4 new tests: turf map, taking/losing blocks with save/load, enemy crew coming, HUD/objective.
+
 ## 2026-12-11 — Photoreal hospital room
 - tools/photoreal/hospital_room.py (Blender) + hospital_textures.py build a real-proportioned patient room at MediPro Glass City Hospital: vinyl floor, acoustic tile ceiling with LED panels, window with blinds over a photo view, electric bed with rails, headwall with O2, monitor, IV pole and pump, privacy curtain, over-bed table, recliner, TV, whiteboard with the hospital name, clock, sink and mirror. Exported to assets/models/hospital_room.glb and used by the opening scene (markers for cameras, detective, lamps); indoor lighting mode while you're in it.
 
