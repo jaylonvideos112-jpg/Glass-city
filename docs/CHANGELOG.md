@@ -19,6 +19,7 @@
 - The cult is a mini side story, not major and not tied to the main thread.
 - Main thread: your own rise, opening in the hospital after a drive-by, several endings; detective at your bedside, shooter unknown, antagonist per side, rise climbs territory, crew rank and money tiers.
 - Each side has its own main storyline: East drug empire and projects war; North holding the old block; South cartel connection; West fall from comfort.
+- Side enemies: East rival projects leader + narcotics cop; North a rival North crew; South the cartel's man; West your own family member.
 
 ## 2026-12-10 — Character builder: new head from real measurements
 - Owner: the first builder "looks like shit". Researched MetaHuman / GTA V / Sims workflows and facial anthropometry. New head2.py (landmark-fitted head, male + female sets, sliders as landmark moves), bake.py (high-res detail + pores baked to a normal map), ears.py, softer short hair edges, working long hair, female face differences.

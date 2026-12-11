@@ -92,3 +92,4 @@ Changes to the development bible made by the project owner. The latest explicit 
 | 2026-12-11 | Rise steps changed to all three: territory (block, side, city), crew ranks (prospect, soldier, lieutenant, boss), and money milestones. |
 | 2026-12-11 | Each side (North, East, South, West) has a different main storyline. |
 | 2026-12-11 | Side storylines: East = drug empire + projects war; North = holding the old block; South = cartel connection; West = fall from comfort. |
+| 2026-12-11 | Side antagonists: East = other projects faction's leader + a narcotics cop; North = a rival North crew; South = the cartel's man in town; West = your own family member. |
