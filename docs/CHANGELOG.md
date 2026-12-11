@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-10 — Handoff tools
+- tools/blender/game_cars.py: photoreal fleet -> game traffic GLBs + fleet_models.json (run on the machine with the built cars).
+
 ## 2026-12-10 — Business signs on buildings
 - add_signs.py: signs into already-built cells in place (no rebuild).
 - bizsigns.py: wall signs and road pylons with the owner's sign names; dealers, brand words and hotels use names he already gave.
