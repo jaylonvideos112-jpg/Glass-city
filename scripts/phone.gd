@@ -231,8 +231,16 @@ func _process(dt: float) -> void:
 const CONTACTS := [["Mike's Towing - bring my car here ($150)", "tow"], ["Boss (work schedule)", "boss"], ["Landlord / home", "home"],
 	["Glass City Transit (bus info)", "bus"], ["Mom", "mom"]]
 
+var extra_contacts: Array = []     # contacts you pick up in the game, e.g. Det. Ray Kowalczyk's card (opening scene)
+
+func add_contact(label: String, id: String) -> void:
+	for c in extra_contacts:
+		if c[1] == id: return
+	extra_contacts.append([label, id])
+
 func call_contact(id: String) -> void:
 	match id:
+		"detective": notify(["Kowalczyk: Remember something? Call me when you do.", "Kowalczyk: Nothing new on my end. Watch your back.", "Kowalczyk: Stay out of trouble. I mean it."][randi() % 3])
 		"tow":
 			var mine = null
 			for c in main.cars:
@@ -409,7 +417,7 @@ func _refresh() -> void:
 			if ms.is_empty(): lines.append("No messages.")
 		"Contacts":
 			_title.text = "Contacts"
-			for c in CONTACTS:
+			for c in CONTACTS + extra_contacts:
 				_list.append([c[0], c[1]]); lines.append(("> " if _list.size() - 1 == sel else "   ") + c[0])
 			lines.append("Enter = call · replies arrive in Messages")
 			var ms2 := messages.slice(-3)
@@ -535,7 +543,8 @@ func _headlines() -> Array:
 	return out
 
 func get_save_data() -> Dictionary:
-	return {"wallpaper": wallpaper, "messages": messages.slice(-30), "photos": photos}
+	return {"wallpaper": wallpaper, "messages": messages.slice(-30), "photos": photos, "contacts": extra_contacts}
 
 func apply_save_data(d: Dictionary) -> void:
 	wallpaper = int(d.get("wallpaper", 0)); messages = d.get("messages", []); photos = int(d.get("photos", 0))
+	extra_contacts = d.get("contacts", [])

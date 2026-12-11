@@ -3,7 +3,7 @@ extends Node
 ## side of town gives you. Saved as world-state section "rpg".
 ##
 ##   * Profile: name, class (Hustler / Bruiser / Shooter) and hometown side (North / East / South / West Toledo),
-##     picked in the character creator (scripts/creator.gd).
+##     picked in the hospital opening scene (scripts/opening.gd).
 ##   * 16 skills in four groups. Skills rise by use (`use(skill, amount)`); every skill gain also gives character XP.
 ##   * Character levels: each level gives SKILL_POINTS_PER_LEVEL points to spend on skills (character sheet, L).
 ##   * Perks: three per side (owner, 2026-12-11, "3 perks each side"); other systems ask `mod(name)` for their
@@ -88,6 +88,7 @@ var skill_points := 0
 var skills := {}          # skill -> level (1..100)
 var skill_xp := {}        # skill -> progress toward next level
 var perks: Array = []
+var appearance := {}      # hospital mirror: {"variant", "hair", "clothes"} (opening.gd indexes)
 
 func _init() -> void:
 	_reset_skills()
@@ -202,7 +203,7 @@ func summary() -> String:
 
 func get_save_data() -> Dictionary:
 	return {"created": created, "name": char_name, "class": cls, "side": side, "level": level, "xp": xp,
-		"skill_points": skill_points, "skills": skills.duplicate(), "skill_xp": skill_xp.duplicate(), "perks": perks.duplicate()}
+		"skill_points": skill_points, "skills": skills.duplicate(), "skill_xp": skill_xp.duplicate(), "perks": perks.duplicate(), "appearance": appearance}
 
 func apply_save_data(d: Dictionary) -> void:
 	created = bool(d.get("created", false))
@@ -215,3 +216,12 @@ func apply_save_data(d: Dictionary) -> void:
 		if sx.has(s): skill_xp[s] = float(sx[s])
 	perks = (d.get("perks", []) as Array).duplicate()
 	if perks.is_empty() and SIDES.has(side): perks = (SIDES[side]["perks"] as Array).duplicate()
+	appearance = d.get("appearance", {})
+	if not appearance.is_empty() and main and main.player: _apply_appearance.call_deferred()
+
+func _apply_appearance() -> void:
+	var O = load("res://scripts/opening.gd")
+	var ch := {"hair": O.HAIR[int(appearance.get("hair", 0))][1]}
+	var cc = O.CLOTHES[int(appearance.get("clothes", 0))][1]
+	if cc != null: ch["uniform"] = cc
+	main.player.set_appearance(str(appearance.get("variant", "p1")), ch)

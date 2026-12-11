@@ -215,7 +215,7 @@ Each phase starts with a fresh prompt from Claude and a detailed study of the ar
   - a compile check of every script;
   - 58 in-game headless tests.
   
-  **All 58 pass** as of 2026-11-21. 2026-12-11: 80 tests with the RPG layer's 7 (creation, skills by use and level-ups, perks reaching the game, sides and enemy territory, creator spawn, first person, save/load); 79 pass in a full run, and `peds_spawn_and_walk_on_sidewalks` fails only in the full run (passes alone, before and after the RPG change: order-dependent). One test: `godot --headless --path . -- --test=res://tests/out/r.json --only=<substring>`.
+  **All 58 pass** as of 2026-11-21. 2026-12-11: 80 tests with the RPG layer's 7 (creation, skills by use and level-ups, perks reaching the game, sides and enemy territory, the hospital opening scene played through, first person, save/load); 79 pass in a full run, and `peds_spawn_and_walk_on_sidewalks` fails only in the full run (passes alone, before and after the RPG change: order-dependent). One test: `godot --headless --path . -- --test=res://tests/out/r.json --only=<substring>`.
 - **Screenshots:** `godot --path . --rendering-driver vulkan --resolution 1280x720 -- --demo=shots --out=DIR --shotlist=FILE.json`
   - Shotlist entries: `["@cam", [x, y, z], [look_x, look_y, look_z], "name"]`, in world coords (z = −plan y).
   - The camera y must include terrain height. The build box renders on the CPU, about 10 min per shot.
@@ -343,7 +343,7 @@ docs/                    ARCHITECTURE, BUILD, DATA_SOURCES (licences), DECISIONS
 | Combat | `combat.gd`, `weapons.gd`, `gunstore.gd` | Melee with blocks, takedowns and AI that adapts; guns with lock-on, attachments and gun stores |
 | Economy and life | `money.gd`, `jobs.gd`, `business.gd`, `homes.gd`, `needs.gd`, `inventory.gd`, `activities.gd` | Cash plus "GlassPay" app and ATMs; 11 job types at 706 workplaces; businesses; renting and buying homes; hunger, stamina, fitness, weight; eating, gym, bowling, baseball, cinema, fishing |
 | Phone | `phone.gd` | Maps with GPS, wallet, jobs, messages, contacts, news, camera (photo mode) |
-| RPG layer (2026-12-11) | `rpg.gd`, `creator.gd`, `charsheet.gd` | New Game opens the character creator: name, class (Hustler / Bruiser / Shooter, each with starting skills) and side (North / East / South / West Toledo, three perks each); you wake up in your side's hospital (Nest Egg starts with $2,500, others $200). 16 skills in four groups (combat, street, stealth, body) rise by use: landing punches trains Fists or Melee (and some Strength), gun hits train Pistols or Long Guns, driving trains Driving (1 use per 100 m), sprinting trains Stamina. Skill gains give character XP; each level gives 5 skill points to spend on the character sheet (L). Perks and skills feed the existing systems through `rpg.mod(name)`: damage taken (`main.hurt`), punch damage (combat.gd), gun damage, spread and reload (weapons.gd), sprint and stamina (needs.gd), witnesses and losing the police (police.gd). `rpg.side_at(pos)` gives whose side a spot is on (nearest side centre, downtown neutral) and `in_enemy_territory()` for the enemy-territory systems to come. V toggles first person on foot (V still cycles car cameras when driving). Saved as world-state section "rpg". Not yet: appearance in the creator (GC character builder sliders), the drive-by and detective scene, perk catalogue for level-ups, crews and turf. |
+| RPG layer (2026-12-11) | `rpg.gd`, `opening.gd`, `charsheet.gd` | New Game starts the **hospital opening scene** (`opening.gd`, owner: "like the hat guy scene at the beginning of Fallout 4"): you wake up after the drive-by and Det. Ray Kowalczyk (in his hat) questions you; your answers set your name, side (North / East / South / West Toledo, its three perks shown on a card before you confirm, and you can change your mind) and class (Hustler / Bruiser / Shooter, starting skills shown); a last question about enemies is flavour. He leaves his card (a phone contact, "detective"), you set your look at the bathroom mirror (13 bodies, hair colour, clothes colour; saved in the rpg section), and you walk out of the hospital on your side. Lines are drafts in `source_data/opening.json` for the owner to rewrite; the room is built in code 500 m above the hospital (Nest Egg starts with $2,500, others $200). 16 skills in four groups (combat, street, stealth, body) rise by use: landing punches trains Fists or Melee (and some Strength), gun hits train Pistols or Long Guns, driving trains Driving (1 use per 100 m), sprinting trains Stamina. Skill gains give character XP; each level gives 5 skill points to spend on the character sheet (L). Perks and skills feed the existing systems through `rpg.mod(name)`: damage taken (`main.hurt`), punch damage (combat.gd), gun damage, spread and reload (weapons.gd), sprint and stamina (needs.gd), witnesses and losing the police (police.gd). `rpg.side_at(pos)` gives whose side a spot is on (nearest side centre, downtown neutral) and `in_enemy_territory()` for the enemy-territory systems to come. V toggles first person on foot (V still cycles car cameras when driving). Saved as world-state section "rpg". Not yet: face/body sliders (GC character builder), the drive-by itself, a perk catalogue for level-ups, crews and turf. Screenshots of the scene: run the `opening` test with a display and `GC_SHOTS=<dir>` (e.g. `xvfb-run godot --rendering-driver opengl3`). |
 | Saving | `world_state.gd` | `user://world_state.json`, one section per system |
 | Audio | `audio.gd` | Procedural engine, rain, wind, city, sirens |
 
@@ -1145,7 +1145,6 @@ Run `build_city.py` with a small lat/lon bbox into `/tmp/x`, then copy just thos
 | `scripts/charsheet.gd` | Character sheet (L; K is the car dealership catalogue): name, class, side, level and XP, your side's perks, and all 16 skills by group. With unspent level-up points, Up/Down picks a skill and Enter (or a click) puts a point into it. L or Esc closes. |
 | `scripts/city_streamer.gd` | Streams pre-generated city chunks (res://data/chunks/X_Z.bin) around a focus point. Chunk data is decoded on worker threads; meshes/colliders are built on the main thread with a per-frame budget so driving fast doesn't hitch. |
 | `scripts/combat.gd` | Hand-to-hand combat (Bible section 14) - arcade controls, but opponents that fight like people, not GTA's "take turns throwing the same punch".  YOU   Left click punch (tap: jab, cross, hook)   Right click kick   Middle click / Z  tackle (take them down) Q hold guard (blocks most strikes; tap Q just before a hit = PARRY: they stagger, your next hit counts x1.5) Ctrl dodge (brief i-frames)   Space when pinned: struggle free   Space when knocked down: get up faster Hit someone who's down: ground punches (extra damage) THEM  every fighter has a STYLE (data: life.json combat.styles) that sets their moves, speed, guard and nerve: boxer (jabs, hooks, blocks, slips), brawler (wild hooks, shoves, … |
-| `scripts/creator.gd` | Character creator (owner, 2026-12-11). New Game opens it from the title screen (menu.gd). Pick a name, a class (Hustler / Bruiser / Shooter) and your hometown side (North / East / South / West Toledo); the right-hand panel shows what each gives you. Start: the RPG profile is created (rpg.gd), starting cash is set (Nest Egg = more), and you wake up in the hospital on your side after a drive-by, with Det. Ray Kowalczyk waiting (the story's opening; the scene itself comes later). Appearance (face, body, hair, tattoos) is the next step: it will use the GC character builder's sliders.  Keys: Up/Down move between rows, Left/Right change the choice, type for the name, Enter starts. Mouse works too. |
 | `scripts/demo.gd` | Scripted demo / capture modes (used for testing and trailers). Run:  godot --path . -- --demo=drive     (modes: walk, drive, shots, fly) Optional: --out=/abs/dir for screenshots, --seconds=N to auto-quit. |
 | `scripts/grass.gd` | 3D grass (owner, 2026-11-21): real blades on every lawn, park and grass area near the camera. Each streamed chunk keeps its grass triangles (meta "grass_tris", from city_streamer.gd). Around the camera the grass is split into 8 m cells; cells within RADIUS get a MultiMeshInstance3D of blade clumps scattered over the grass triangles (area-weighted, seeded per cell so it never changes), denser close to the camera. Cells are children of their chunk, so they move with origin rebasing and vanish with the chunk. shaders/grass.gdshader sways and fades the blades. Off with --no-grass. |
 | `scripts/gun_models.gd` | Weapon models built in code (placeholder art until the Unreal pass, but with real proportions): slides, frames, angled grips, trigger guards, sights, rails, barrels, pump forends, curved magazines, stocks, a turned bat, a clip-point knife and a grenade with its spoon and pin. Parts are merged into one mesh per material (finish metal, black polymer, wood, bright steel, glass/lens). Front is -Z, grip hand at the origin. Cached per look. |
@@ -1162,6 +1161,7 @@ Run `build_city.py` with a small lat/lon bbox into `/tmp/x`, then copy just thos
 | `scripts/model_lib.gd` | Loads Blender-exported .glb models (assets/models/) as single ArrayMeshes for MultiMesh use. Every MeshInstance3D in the scene is baked into one mesh with its node transform; each source surface stays a surface with its own material. Optional `swap` maps a material name to a replacement material (e.g. the street-light "bulb" glass to the day/night-driven emissive). Returns null when the file is missing. |
 | `scripts/money.gd` | Player money (Bible section 9): physical cash plus a digital wallet in a made-up phone payment app. * Pay: cash first, then the wallet (most businesses take both). spend() returns false if you can't afford it. * ATMs (source_data/atms.json, one outside every bank): E = withdraw, R = deposit all cash. * Saved as world-state section "money". Settings: source_data/economy.json. No bank accounts, credit or loans (Bible). |
 | `scripts/needs.gd` | Player needs (Bible section 3): health and stamina are the only formal attributes, plus moderate hunger and basic fitness. Weight changes slowly with what you eat versus what you burn - a simulation, not a body ideal. hunger 100 = full, empties over ~30 game hours; at 0 you lose health slowly and stamina recovers slower. stamina drains while sprinting; at 0 you can't sprint. Max stamina and sprint speed grow with fitness. fitness rises with gym sessions and running, and slowly fades if you don't. Saved as world-state section "needs". Settings: source_data/life.json "needs". |
+| `scripts/opening.gd` | The opening scene (owner, 2026-12-11: "like the hat guy scene at the beginning of Fallout 4 ... this is where you pick your side and starter perks"). New Game starts here instead of a menu screen.  1. You wake up in a hospital bed after a drive-by. Det. Ray Kowalczyk (in his hat) is at the bedside. 2. His questions build your character: your name, where you're from (your side: North / East / South / West Toledo, with its three perks shown before you confirm), what you do for money (Hustler / Bruiser / Shooter, with starting skills), and whether anybody wants you dead (flavour; the drive-by stays a mystery). 3. He leaves his card (he becomes a phone contact) and goes. 4. You get up and look … |
 | `scripts/parked_cars.gd` | Parked cars along residential and minor streets (2026-11-21: streets must feel lived-in, never empty). Placed from the traffic road graph: on residential (class 5) and tertiary (class 4) streets with sidewalks, at the curb on each side, at deterministic spots (hashed from the street's node ids, so the same cars are there every visit), skipping the ends of each block (corners and crossings). Only streets within RADIUS of the camera get cars; each car is a static body with a box collider so you can bump into it. Models and paint come from the traffic roster (traffic.gd). Off with --no-parked. |
 | `scripts/pedestrians.gd` | Pedestrians (Bible §5): people walking the real sidewalks (both sides of every street that has them, using the road widths exported by the pipeline), crossing only at intersections, on the walk phase or when the road is clear. Cars stop for people in the crosswalk (traffic.gd reads crossing_points()). Data: source_data/pedestrians.json. Positions are WORLD coordinates (survive origin rebasing). One MeshInstance (one draw call) per person. |
 | `scripts/perf.gd` | Performance overlay (F3) and benchmark mode (--benchmark[=out.json]). Budgets live in docs/PERF_BUDGETS.md; the overlay turns a number red when it is over budget. |
@@ -1170,7 +1170,7 @@ Run `build_city.py` with a small lat/lon bbox into `/tmp/x`, then copy just thos
 | `scripts/police.gd` | Wanted level and police response (Bible section 10), GTA-style and fictional: * Crimes: hitting a car, hitting a person, ramming a police car, running a red light in front of police. A crime counts if a police car sees it (within witness range) or a bystander reports it. * Stars 1-5. Police units (stars + 1 at 3 stars and up) come after you with lights and sirens, re-routing to where you were last seen. * Escape: stay out of sight of every unit for search_s (longer at more stars); the stars blink while they search. * Busted: a unit stops by you while you're stopped/on foot for bust_s -> one night in jail (Bible): released at 8 am outside the nearest police station, fined per star. * Traffic … |
 | `scripts/replicas.gd` | Hand-made building replicas (tools/blender/replica.py): placed into the streamed chunk that holds their anchor. Materials are bound by name to the game's tiling PBR textures; window glass lights up at night per window (UV2.x = a random id per window, compared with the time of day's occupancy). |
 | `scripts/rig_char.gd` | A skinned, motion-captured person (tools/blender/rigged_people.py -> assets/models/char_<variant>.glb). 53-bone UE-mannequin-named skeleton; clips are CMU mocap retargeted per bone. Animation graph (AnimationTree, built in code): loco  = BlendSpace1D on ground speed (idle .. walk .. jog .. run .. sprint), synced, then TimeScale so the feet keep pace above the fastest clip act   = one clip scrubbed to a 0..1 time (punches, kicks, jump, sitting, getting up) mixed over loco aim   = upper body only (spine, arms, head) holding the aim pose over whatever the legs do Clothes/skin are material slots tinted from a 'look' dictionary (same keys as humans.gd). |
-| `scripts/rpg.gd` | RPG layer (owner, 2026-12-10/11: "Skyrim/Fallout mixed with GTA"): who you are, how you grow, and what your side of town gives you. Saved as world-state section "rpg".  * Profile: name, class (Hustler / Bruiser / Shooter) and hometown side (North / East / South / West Toledo), picked in the character creator (scripts/creator.gd). * 16 skills in four groups. Skills rise by use (`use(skill, amount)`); every skill gain also gives character XP. * Character levels: each level gives SKILL_POINTS_PER_LEVEL points to spend on skills (character sheet, L). * Perks: three per side (owner, 2026-12-11, "3 perks each side"); other systems ask `mod(name)` for their multipliers, so a perk is just a number … |
+| `scripts/rpg.gd` | RPG layer (owner, 2026-12-10/11: "Skyrim/Fallout mixed with GTA"): who you are, how you grow, and what your side of town gives you. Saved as world-state section "rpg".  * Profile: name, class (Hustler / Bruiser / Shooter) and hometown side (North / East / South / West Toledo), picked in the hospital opening scene (scripts/opening.gd). * 16 skills in four groups. Skills rise by use (`use(skill, amount)`); every skill gain also gives character XP. * Character levels: each level gives SKILL_POINTS_PER_LEVEL points to spend on skills (character sheet, L). * Perks: three per side (owner, 2026-12-11, "3 perks each side"); other systems ask `mod(name)` for their multipliers, so a perk is just a … |
 | `scripts/services.gd` | Public services (Bible stage 3), on top of traffic.gd's AI cars: * Glass City Transit buses run the routes in source_data/bus_routes.json (made by tools/pipeline/make_bus_routes.py) and stop at each stop for a few seconds; stops get a sign post. * Emergency dispatch: every few minutes an incident happens near the player; a police car, ambulance or fire engine drives there with lights and siren (through red lights, carefully), stays on scene, then drives on. Other cars slow down and move right when a siren comes up behind them (traffic.gd _update_pull_over). * Police cruisers also patrol as ordinary traffic. Settings: traffic.json "services". |
 | `scripts/signs.gd` | Street signs for places you can use (jobs, homes, dealers, activities): one consistent, readable style. A two-post sign on a small concrete base, a coloured header band with the kind of place, a white panel with the name and details, and a soft glow at night so you can spot them. Front faces -Z of the returned node. |
 | `scripts/stats.gd` | Player stats, saved as world-state section "stats" (scripts/world_state.gd). Distances on foot and driven, top speed, game days played, bars visited (by name), emergencies seen. New gameplay (money, wanted level, missions) should add its counters here or register its own section. |
@@ -2553,6 +2553,103 @@ Top-level keys: `_doc`, `buildings`
 }
 ```
 
+### `opening.json` (2 KB)
+Opening scene (scripts/opening.gd), owner 2026-12-11: like Fallout 4's Vault-Tec rep. You wake up in the hospital after a drive-by; Det. Ray Kowalczyk's questions set your name, side, class and starting perks; you fix your look in the bathroom mirror; he leaves his card and you walk out onto your side. DRAFT LINES: the owner rewrites any of these. {name} is replaced with the player's name.
+
+Top-level keys: `_doc`, `wake`, `ask_name`, `after_name`, `ask_side`, `sides`, `confirm_side`, `confirm_yes`, `confirm_no`, `ask_class`, `classes`, `confirm_class_yes`, `confirm_class_no`, `ask_enemies`, `enemies`, `card`, `mirror_prompt`, `leave`
+
+```json
+{
+ "_doc": "Opening scene (scripts/opening.gd), owner 2026-12-11: like Fallout 4's Vault-Tec rep. You wake up in the hospital after a drive-by; Det. Ray Kowalczyk's questions set your name, side, class and starting perks; you fix your look in the bathroom mirror; he leaves his card and you walk out onto your side. DRAFT LINES: the owner rewrites any of these. {name} is replaced with the player's name.",
+ "wake": [
+  [
+   "",
+   "(Beeping. Bright light. Your shoulder is on fire.)"
+  ],
+  [
+   "Det. Ray Kowalczyk",
+   "Easy. Don't try to sit up. You caught two last night. Doctors say you're lucky."
+  ],
+  [
+   "Det. Ray Kowalczyk",
+   "Ray Kowalczyk, Glass City PD. I've got some questions, and then you can go back to sleep."
+  ]
+ ],
+ "ask_name": "Let's start easy. What's your name?",
+ "after_name": "{name}. Okay. I'm writing that down.",
+ "ask_side": "Where you from? Which side?",
+ "sides": {
+  "north": {
+   "answer": "North side. Born and raised.",
+   "reply": "North side. Old neighbourhood, lot of guns up there lately."
+  },
+  "east": {
+   "answer": "East side. Across the river.",
+   "reply": "East side. Refinery smoke and the projects. Tough people."
+  },
+  "south": {
+   "answer": "South side. Off Brady.",
+   "reply": "South side. Everybody knows everybody down there. That cuts both ways."
+  },
+  "west": {
+   "answer": "West side.",
+   "reply": "West side? Nice houses, quiet streets. Not the kind of place people get shot."
+  }
+ },
+ "confirm_side": "So that's home. Anywhere else in this city, you're on somebody else's turf. You know that, right?",
+ "confirm_yes": "Yeah. That's home.",
+ "confirm_no": "Wait, let me say that again.",
+ "ask_class": "What do you do for money? And don't lie to me, I'll find out.",
+ "classes": {
+  "hustler": {
+   "answer": "I make deals. Buy, sell, talk.",
+   "reply": "A talker. Figures. Talkers end up owing the wrong people."
+  },
+  "bruiser": {
+   "answer": "I handle problems. With my hands.",
+   "reply": "Muscle. You don't look like you lose many fights. Last night you did."
+  },
+  "shooter": {
+   "answer": "I'm good with a gun.",
+   "reply": "Good with a gun, and you still got shot. Somebody was better last night."
+  }
+ },
+ "confirm_class_yes": "That's what I do.",
+ "confirm_class_no": "Let me put that another way.",
+ "ask_enemies": "Last question. Anybody want you dead?",
+ "enemies": [
+  [
+   "No idea. That's the truth.",
+   "Nobody ever has an idea. Funny how that works."
+  ],
+  [
+   "Half the city, probably.",
+   "Then I've got a long list to check."
+  ],
+  [
+   "I'll find out myself.",
+   "Don't. You go looking, I'll be zipping you into a bag next time."
+  ]
+ ],
+ "card": [
+  [
+   "Det. Ray Kowalczyk",
+   "Here's my card. You remember anything, you call me. Day or night."
+  ],
+  [
+   "Det. Ray Kowalczyk",
+   "And {name}? Whoever did this missed. They usually come back to fix that."
+  ],
+  [
+   "",
+   "(Kowalczyk leaves. Get up and look in the bathroom mirror.)"
+  ]
+ ],
+ "mirror_prompt": "The bathroom mirror. Left/Right to change, Up/Down to pick, Enter when you're done.",
+ "leave": "You walk out of the hospital. Kowalczyk's number is in your phone. Your side is waiting."
+}
+```
+
 ### `pedestrians.json` (1 KB)
 Pedestrians (Bible section 5). Density multiplies budget.max_peds; 'area' scales it down outside downtown. Speeds in m/s.
 
@@ -3502,7 +3599,7 @@ Top-level keys: `_doc`, `places`
 
 ## 20. Every automated test
 
-In-game tests (`tests/test_runner.gd`, 73): `manifest_and_world_bounds`, `chunk_data_schema`, `streaming_loads_around_player`, `player_spawns_on_ground`, `player_can_walk`, `player_model_from_schoolyard_addon`, `toledo_fleet_models_load`, `wanted_shows_police_lights_not_stars`, `car_enter_drive_exit`, `bar_enter_exit`, `bar_exit_after_origin_rebase`, `respawn_from_river`, `clock_one_real_hour_per_day`, `sun_path_by_season`, `night_lights_switch_on`, `weather_respects_seasons`, `weather_changes_the_look`, `world_state_save_load`, `street_lamps_light_at_night`, `car_headlights_at_night`, `rain_wets_and_dries_the_ground`, `snow_builds_and_melts`, `traffic_road_graph`, `traffic_density_follows_hour`, `traffic_spawns_and_moves_in_lanes`, `traffic_no_overlapping_cars`, `traffic_stops_at_red_light`, `traffic_stops_for_player`, `peds_density_follows_hour`, `peds_spawn_and_walk_on_sidewalks`, `peds_cross_only_at_intersections`, `traffic_stops_for_crossing_ped`, `peds_umbrellas_in_rain`, `wet_and_snowy_roads_lose_grip`, `audio_follows_car_and_weather`, `far_city_hlod_covers_horizon`, `world_state_sections_round_trip`, `buses_follow_routes_and_stop`, `npc_schedules_shape_who_is_out`, `money_cash_wallet_atm`, `wanted_level_chase_escape_bust`, `traffic_stop_ticket_or_flee`, `jobs_hire_shift_tasks_paycheck_strikes`, `business_buy_income_collect`, `homes_rent_buy_sleep_garage`, `vehicle_roster_in_traffic`, `steal_car_from_traffic`, `buy_car_new_and_used`, `car_damage_repair_upgrade_views`, `needs_hunger_stamina_fitness_weight`, `activities_food_gym_games_fishing_bowling`, `phone_apps_gps_tow_photo`, `police_close_in_offroad_and_helicopter`, `driving_feel_metrics`, `falls_hurt_and_wasted_wakes_in_hospital`, `car_knocks_down_pedestrian_crowd_scatters`, `melee_punch_kick_ko_fight_back_block`, `fight_ai_takedown_pin_sweep_parry_adapt`, `weapons_shoot_reload_store_grenade_police`, `on_foot_feel_metrics`, `emergency_responds_with_siren`, `grass_grows_on_lawns`, `parked_cars_line_side_streets`, `utility_poles_and_wires`, `traffic_driver_styles`, `house_windows_lived_in`, `rpg_create_class_side_perks`, `rpg_skills_rise_by_use_and_level_up`, `rpg_perks_change_the_game`, `rpg_sides_and_enemy_territory`, `creator_starts_in_side_hospital`, `first_person_toggle`, `rpg_save_load`
+In-game tests (`tests/test_runner.gd`, 73): `manifest_and_world_bounds`, `chunk_data_schema`, `streaming_loads_around_player`, `player_spawns_on_ground`, `player_can_walk`, `player_model_from_schoolyard_addon`, `toledo_fleet_models_load`, `wanted_shows_police_lights_not_stars`, `car_enter_drive_exit`, `bar_enter_exit`, `bar_exit_after_origin_rebase`, `respawn_from_river`, `clock_one_real_hour_per_day`, `sun_path_by_season`, `night_lights_switch_on`, `weather_respects_seasons`, `weather_changes_the_look`, `world_state_save_load`, `street_lamps_light_at_night`, `car_headlights_at_night`, `rain_wets_and_dries_the_ground`, `snow_builds_and_melts`, `traffic_road_graph`, `traffic_density_follows_hour`, `traffic_spawns_and_moves_in_lanes`, `traffic_no_overlapping_cars`, `traffic_stops_at_red_light`, `traffic_stops_for_player`, `peds_density_follows_hour`, `peds_spawn_and_walk_on_sidewalks`, `peds_cross_only_at_intersections`, `traffic_stops_for_crossing_ped`, `peds_umbrellas_in_rain`, `wet_and_snowy_roads_lose_grip`, `audio_follows_car_and_weather`, `far_city_hlod_covers_horizon`, `world_state_sections_round_trip`, `buses_follow_routes_and_stop`, `npc_schedules_shape_who_is_out`, `money_cash_wallet_atm`, `wanted_level_chase_escape_bust`, `traffic_stop_ticket_or_flee`, `jobs_hire_shift_tasks_paycheck_strikes`, `business_buy_income_collect`, `homes_rent_buy_sleep_garage`, `vehicle_roster_in_traffic`, `steal_car_from_traffic`, `buy_car_new_and_used`, `car_damage_repair_upgrade_views`, `needs_hunger_stamina_fitness_weight`, `activities_food_gym_games_fishing_bowling`, `phone_apps_gps_tow_photo`, `police_close_in_offroad_and_helicopter`, `driving_feel_metrics`, `falls_hurt_and_wasted_wakes_in_hospital`, `car_knocks_down_pedestrian_crowd_scatters`, `melee_punch_kick_ko_fight_back_block`, `fight_ai_takedown_pin_sweep_parry_adapt`, `weapons_shoot_reload_store_grenade_police`, `on_foot_feel_metrics`, `emergency_responds_with_siren`, `grass_grows_on_lawns`, `parked_cars_line_side_streets`, `utility_poles_and_wires`, `traffic_driver_styles`, `house_windows_lived_in`, `rpg_create_class_side_perks`, `rpg_skills_rise_by_use_and_level_up`, `rpg_perks_change_the_game`, `rpg_sides_and_enemy_territory`, `opening_scene_builds_character`, `first_person_toggle`, `rpg_save_load`
 
 Data tests (`tests/test_data.py`, 0): 
 
@@ -3965,6 +4062,11 @@ Changes to the development bible made by the project owner. The latest explicit 
 ## 28. Changelog (full feature history) (`docs/CHANGELOG.md`, inlined)
 
 ### Changelog
+
+#### 2026-12-11 — Hospital opening scene
+- New Game now starts in the hospital (scripts/opening.gd, lines in source_data/opening.json): Det. Ray Kowalczyk's questions set your name, side and class with perk/skill cards, he leaves his card (phone contact), you pick your look at the bathroom mirror, then walk out on your side. Replaces the menu-style creator (creator.gd removed).
+- player.set_appearance(); phone.add_contact(); appearance saved with the character.
+- Test opening_scene_builds_character plays the whole scene (passes); GC_SHOTS env saves screenshots.
 
 #### 2026-12-11 — RPG layer, phase 2 starts
 - scripts/rpg.gd: name, class, side, 16 skills that rise by use, character XP and levels with skill points, three perks per side, side_at() / enemy territory; saved as "rpg".

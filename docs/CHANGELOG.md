@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-11 — Hospital opening scene
+- New Game now starts in the hospital (scripts/opening.gd, lines in source_data/opening.json): Det. Ray Kowalczyk's questions set your name, side and class with perk/skill cards, he leaves his card (phone contact), you pick your look at the bathroom mirror, then walk out on your side. Replaces the menu-style creator (creator.gd removed).
+- player.set_appearance(); phone.add_contact(); appearance saved with the character.
+- Test opening_scene_builds_character plays the whole scene (passes); GC_SHOTS env saves screenshots.
+
 ## 2026-12-11 — RPG layer, phase 2 starts
 - scripts/rpg.gd: name, class, side, 16 skills that rise by use, character XP and levels with skill points, three perks per side, side_at() / enemy territory; saved as "rpg".
 - scripts/creator.gd: New Game opens the character creator (name, class, side with perk text); you wake up in your side's hospital.

@@ -95,7 +95,7 @@ func _run() -> void:
 		["rpg_skills_rise_by_use_and_level_up", t_rpg_skills],
 		["rpg_perks_change_the_game", t_rpg_perks],
 		["rpg_sides_and_enemy_territory", t_rpg_sides],
-		["creator_starts_in_side_hospital", t_creator],
+		["opening_scene_builds_character", t_opening],
 		["first_person_toggle", t_first_person],
 		["rpg_save_load", t_rpg_save],
 	]
@@ -1852,7 +1852,7 @@ func t_wanted_lights() -> Array:
 	if not off: return [false, "lights stayed on after losing the police"]
 	return [true, "light bar on while wanted (no stars), %.0f px tall in the chase, %.0f px near escape, fades out after" % [h_chase, h_tame]]
 
-# ------------------------------------------------------------------ RPG layer (scripts/rpg.gd, creator.gd, charsheet.gd)
+# ------------------------------------------------------------------ RPG layer (scripts/rpg.gd, opening.gd, charsheet.gd)
 func t_rpg_create() -> Array:
 	var r = main.rpg
 	if r.create("Tester", "wizard", "north"): return [false, "accepted an unknown class"]
@@ -1915,25 +1915,65 @@ func t_rpg_sides() -> Array:
 	if r.in_enemy_territory(Vector3(n.x, 0, n.y)): return [false, "home side counted as enemy ground"]
 	return [true, ", ".join(res)]
 
-func t_creator() -> Array:
+func t_opening() -> Array:
 	var keep: Vector3 = main.player.global_position + main.world_offset
-	var c = load("res://scripts/creator.gd").new(); c.main = main
-	main.add_child(c)
-	await _frames(2)
-	c.name_text = "Jay"; c.cls_i = 2; c.side_i = 3        # Shooter from West Toledo
-	var detail: String = c.detail_text()
-	c.start()
-	await _frames(5)
+	var o = load("res://scripts/opening.gd").new(); o.main = main
+	main.world.add_child(o)
+	o.begin()
+	await _frames(3)
+	var log := []
+	var steps := 0
+	# drive it like a player: talk -> name -> side (East, then change mind to West) -> class (Shooter) -> enemies -> card -> mirror
+	var side_answers := [1, 1, 3, 0]          # East, "wait", West, "that's home"
+	var class_answers := [2, 0]               # Shooter, "that's what I do"
+	var asked_side := 0; var asked_class := 0
+	while is_instance_valid(o) and o.stage != "done" and steps < 600:
+		steps += 1
+		await _frames(2)
+		if not is_instance_valid(o): break
+		if OS.has_environment("GC_SHOTS"):      # GC_SHOTS=dir: save screenshots of the scene (run with a display)
+			var key := ""
+			if steps == 60: key = "1_bedside"
+			elif o._card.text != "" and not log.has("shot_card"): key = "2_side_card"; log.append("shot_card")
+			elif o.stage == "mirror" and log.has("mirror") and not log.has("shot_mirror"): key = "3_mirror"; log.append("shot_mirror")
+			if key != "":
+				await _frames(20)
+				get_viewport().get_texture().get_image().save_png(OS.get_environment("GC_SHOTS") + "/opening_%s.png" % key)
+		if o.stage == "talk": o.advance()
+		elif o.stage == "text": o.submit_text("Jay")
+		elif o.stage == "ask":
+			var line: String = o._line.text
+			if line == o.D["ask_side"] or line == o.D["confirm_side"]:
+				o.choose(side_answers[asked_side]); asked_side += 1
+				if asked_side == 2: log.append("changed side")
+			elif line == o.D["ask_class"] or line == "So that's you.":
+				o.choose(class_answers[asked_class]); asked_class += 1
+			else: o.choose(0)
+		elif o.stage == "mirror":
+			if not log.has("mirror"):
+				log.append("mirror")
+				o.mirror["row"] = 0; o.mirror_change(1); o.mirror["row"] = 1; o.mirror_change(2)
+				await _frames(3)
+				if OS.has_environment("GC_SHOTS"):
+					o._redraw(); await _frames(30)
+					get_viewport().get_texture().get_image().save_png(OS.get_environment("GC_SHOTS") + "/opening_3_mirror.png")
+			o.mirror["row"] = 3; o.stage = ""; o.advanced.emit()
+	await _frames(40)
 	var r = main.rpg
 	var p: Vector3 = main.player.global_position + main.world_offset
 	var h: Vector2 = r.SIDES["west"]["hospital"]
 	var d := Vector2(p.x - h.x, p.z - h.y).length()
+	var contact := false
+	for c in main.phone.extra_contacts: if c[1] == "detective": contact = true
 	var ok: bool = r.created and r.char_name == "Jay" and r.cls == "shooter" and r.side == "west" and d < 5.0 \
-		and main.money.cash == r.NEST_EGG_CASH and "Nest Egg" in detail
+		and main.money.cash == r.NEST_EGG_CASH and contact and not main.cam_override and main.input_enabled \
+		and r.appearance.get("variant", "") == "m1" and log.has("changed side")
+	var detail := "%s, %d steps, woke up and walked out %.1f m from the West hospital, $%d, detective contact %s, look %s" % [r.summary(), steps, d, main.money.cash, contact, str(r.appearance)]
+	main.player.set_appearance("p1", {"hair": Color(0.08, 0.06, 0.05)}); main.player.look_dict.erase("uniform")
 	main.input_enabled = false
 	main.spawn_at(keep)
 	await _frames(3)
-	return [ok, "%s, woke up %.1f m from the West hospital with $%d" % [r.summary(), d, main.money.cash]]
+	return [ok, detail]
 
 func t_first_person() -> Array:
 	main.first_person = true

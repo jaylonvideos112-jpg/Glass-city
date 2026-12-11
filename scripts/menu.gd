@@ -123,14 +123,16 @@ func _input(e: InputEvent) -> void:
 			elif screen in ["settings", "controls"]: show_screen(_prev)
 	get_viewport().set_input_as_handled()
 
-## New Game: the character creator (scripts/creator.gd) - name, class and hometown side.
+## New Game: the hospital opening scene (scripts/opening.gd) - Det. Kowalczyk's questions set your name,
+## side, class and perks; then the bathroom mirror for your look.
 func open_creator() -> void:
-	var c = load("res://scripts/creator.gd").new(); c.main = main; c.name = "Creator"
+	var c = load("res://scripts/opening.gd").new(); c.main = main; c.name = "Opening"
 	main.creator_open = true
-	c.done.connect(func():
+	main.world.add_child(c)
+	c.begin()
+	c.finished.connect(func():
 		main.creator_open = false
 		if main.hud: main.hud.flash("L: character sheet  ·  V: first / third person  ·  H: controls"))
-	main.add_child(c)
 
 func _adjust(d: int) -> void:
 	if screen != "settings": return

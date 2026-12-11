@@ -1,0 +1,41 @@
+{
+  "_doc": "Opening scene (scripts/opening.gd), owner 2026-12-11: like Fallout 4's Vault-Tec rep. You wake up in the hospital after a drive-by; Det. Ray Kowalczyk's questions set your name, side, class and starting perks; you fix your look in the bathroom mirror; he leaves his card and you walk out onto your side. DRAFT LINES: the owner rewrites any of these. {name} is replaced with the player's name.",
+  "wake": [
+    ["", "(Beeping. Bright light. Your shoulder is on fire.)"],
+    ["Det. Ray Kowalczyk", "Easy. Don't try to sit up. You caught two last night. Doctors say you're lucky."],
+    ["Det. Ray Kowalczyk", "Ray Kowalczyk, Glass City PD. I've got some questions, and then you can go back to sleep."]
+  ],
+  "ask_name": "Let's start easy. What's your name?",
+  "after_name": "{name}. Okay. I'm writing that down.",
+  "ask_side": "Where you from? Which side?",
+  "sides": {
+    "north": {"answer": "North side. Born and raised.", "reply": "North side. Old neighbourhood, lot of guns up there lately."},
+    "east": {"answer": "East side. Across the river.", "reply": "East side. Refinery smoke and the projects. Tough people."},
+    "south": {"answer": "South side. Off Brady.", "reply": "South side. Everybody knows everybody down there. That cuts both ways."},
+    "west": {"answer": "West side.", "reply": "West side? Nice houses, quiet streets. Not the kind of place people get shot."}
+  },
+  "confirm_side": "So that's home. Anywhere else in this city, you're on somebody else's turf. You know that, right?",
+  "confirm_yes": "Yeah. That's home.",
+  "confirm_no": "Wait, let me say that again.",
+  "ask_class": "What do you do for money? And don't lie to me, I'll find out.",
+  "classes": {
+    "hustler": {"answer": "I make deals. Buy, sell, talk.", "reply": "A talker. Figures. Talkers end up owing the wrong people."},
+    "bruiser": {"answer": "I handle problems. With my hands.", "reply": "Muscle. You don't look like you lose many fights. Last night you did."},
+    "shooter": {"answer": "I'm good with a gun.", "reply": "Good with a gun, and you still got shot. Somebody was better last night."}
+  },
+  "confirm_class_yes": "That's what I do.",
+  "confirm_class_no": "Let me put that another way.",
+  "ask_enemies": "Last question. Anybody want you dead?",
+  "enemies": [
+    ["No idea. That's the truth.", "Nobody ever has an idea. Funny how that works."],
+    ["Half the city, probably.", "Then I've got a long list to check."],
+    ["I'll find out myself.", "Don't. You go looking, I'll be zipping you into a bag next time."]
+  ],
+  "card": [
+    ["Det. Ray Kowalczyk", "Here's my card. You remember anything, you call me. Day or night."],
+    ["Det. Ray Kowalczyk", "And {name}? Whoever did this missed. They usually come back to fix that."],
+    ["", "(Kowalczyk leaves. Get up and look in the bathroom mirror.)"]
+  ],
+  "mirror_prompt": "The bathroom mirror. Left/Right to change, Up/Down to pick, Enter when you're done.",
+  "leave": "You walk out of the hospital. Kowalczyk's number is in your phone. Your side is waiting."
+}

@@ -50,6 +50,7 @@ var _body: MeshInstance3D
 var seated_mesh: ArrayMesh      # same person without legs, for the driver's seat
 var rig: RigChar                # skeletal mocap character (rig_char.gd); null -> the old shader-animated mesh
 const RIG_VARIANT := "p1"        # the owner's Schoolyard add-on (tools/blender/schoolyard); was "m2"
+var variant := RIG_VARIANT       # body/face picked at the hospital mirror (opening.gd); saved in the rpg section
 var look_dict := {}
 
 ## the protagonist: dark bomber jacket over a grey tee, dark jeans, white sneakers, short hair and a beard
@@ -59,7 +60,7 @@ func _build_model() -> void:
 		"shoe": Color(0.93, 0.93, 0.92), "sleeves": 2, "legs": 0, "hair_style": 0, "beard": true}
 	look_dict = look
 	if RigChar.available(RIG_VARIANT):
-		rig = RigChar.create(RIG_VARIANT, look)
+		rig = RigChar.create(variant, look)
 		model.add_child(rig)
 		_body = rig.body
 		return
@@ -119,9 +120,20 @@ func set_act(a: float, t: float) -> void:
 	elif _body:
 		_body.set_instance_shader_parameter("act", a); _body.set_instance_shader_parameter("act_t", t)
 
+## Rebuild the body with another rigged person and look (hospital mirror). Hair and clothes tints go through
+## the look dictionary ("hair", "uniform"); variants are RigChar.VARIANTS plus "p1".
+func set_appearance(v: String, look_changes: Dictionary) -> void:
+	if not RigChar.available(v): return
+	variant = v
+	for k in look_changes: look_dict[k] = look_changes[k]
+	if rig: rig.queue_free(); rig = null
+	rig = RigChar.create(variant, look_dict)
+	model.add_child(rig)
+	_body = rig.body
+
 ## a copy of the player sitting, for the driver's seat
 func make_seated() -> Node3D:
 	if rig == null: return null
-	var r := RigChar.create(RIG_VARIANT, look_dict)
+	var r := RigChar.create(variant, look_dict)
 	r.pose_hold(20.0)
 	return r
