@@ -418,6 +418,11 @@ All game characters, NPCs and other humans will come from our own generator in `
 - **Google Drive** "GLASS CITY / Game Backups" holds dated code-only snapshots. "GLASS CITY — Master Archive" is the story canon.
 
 ## 7b. HANDOFF STATUS (2026-11-23): read this first in a new session
+
+**Ready to run on the machine that holds the built map and cars (left 2026-12-10 by the account without them):**
+1. Business signs into the 505 built pieces: `bpyenv/bin/python -I tools/photoreal/add_signs.py -- WORK [--worker N/M]` (about 7 s a cell; skips done cells), then re-assemble the tiles the usual way.
+2. New cars in the game traffic: `bpyenv/bin/python -I tools/blender/game_cars.py -- /home/claude/cars assets/models/fleet`, open the project in Godot once to import the glbs, run the `toledo_fleet_models_load` test, commit the glbs and `fleet_models.json`.
+3. Sign names: `source_data/business_signs.json` is final for the 869 surveyed businesses; change a name in `name_picks.json` (owner's picks win) and regenerate with `python3 tools/photoreal/sign_name.py source_data/business_survey.json`.
 The owner moved to a new Claude account. Everything below is the state at handoff.
 
 **Last work (2026-11-21), the lived-in Bully pass, East Toledo rebuilt with all of it:**
