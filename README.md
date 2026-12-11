@@ -23,6 +23,7 @@ It is the owner's passion project for his own city.
 - **Police, vehicles, dungeons, rating (owner, 2026-12-11):** police use **both**: GTA wanted stars (1-5) during a chase, plus a Skyrim-style bounty that follows you afterwards (pay it, serve jail time or fight). **Vehicles: all**: cars and trucks, motorbikes and bicycles, boats on the Maumee and Lake Erie, and buses and trains to ride. **Dungeons: all four kinds**: abandoned factories along the river and rail yards, sewers and tunnels under downtown, each side's gang hideouts, and cult hideouts (basements, old churches, the refinery). **Rating: mature, like GTA** (violence, drugs, crime, swearing).
 - **The cult and the crews (owner, 2026-12-11):** the cult **is a bunch of homeless crackheads** (owner: "It's crackheads", then "The cult are a bunch of homeless crackheads"): homeless addicts living in the abandoned buildings, tunnels and camps; whether the strange things around them are real is **left unclear** (there is always a possible normal explanation). **Gangs: several crews per side**, smaller sets that sometimes fight each other inside the same side as well as the other three sides. Crew names: not picked yet (owner skipped the question; ask him, never pick them). **Cult in play: all three**: dark comedy (funny, unhinged characters and side quests), dangerous enemies (ambushes, guarding the cult-hideout dungeons), and a leader using them for a bigger plan tied to the main story. **Crews: four or more per side** (16+ crews). **Joining: all**: join a crew on your own side, join any crew even an enemy side's (with consequences at home), or start your own crew.
 - **Everyday life (owner, 2026-12-11):** **radio links to the platform's own media player** (owner: "so if someone uses Spotify or Apple Music it connects that"): in-car radio plays whatever the player's Spotify / Apple Music / system player is playing, through the console or PC media controls; the game ships no licensed songs. Technical note: consoles and PCs let those apps play over a game, and the game can read and control the system now-playing session on PC (Windows media session API) and duck its own audio, but deep Spotify / Apple Music integration needs each service's developer programme and platform approval; plan for system media controls first. **Side activities: all four**: pickup basketball on street courts, street racing, gambling (dice, cards, a riverfront casino), fishing and hunting. **Relationships: friends, dating, marriage and family**. **A full phone**: calls, texts, map, banking, jobs and a social-media parody.
+- **Weapons, creator, weather, clothes (owner, 2026-12-11):** weapons are **real-world guns with parody names** (pistols, rifles, shotguns, SMGs), **melee** (bats, crowbars, pipes, knives, fists) and **throwables** (molotovs, grenades, bricks, bottles); **no junk-built weapons**. **Character creator: deep, like 2K or Skyrim** (face sliders, body, hair, tattoos; the GC character builder). **Full Toledo seasons**: snow and ice in winter, rain, summer heat, fall leaves. **Big wardrobe with stats**: parody brands, clothes give armour or perks, and crews notice your colours.
 
 ### Art direction: photoreal and dirty (owner decision, 2026-11-28) — replaces the Bully look
 - Owner, on the Weiler Homes renders: **"This is the style I want the whole game"**. That means photoreal (real-scale geometry, CC0 photo-scanned materials, real sky lighting, Cycles renders), dirty and lived-in: grime, stains, worn lawns, oil, litter, boarded windows. Reference: `tools/photoreal/build_area.py` and its renders.
@@ -676,6 +677,7 @@ The owner moved to a new Claude account. Everything below is the state at handof
 | 2026-12-11 | Cult = crackheads, its weirdness left unclear; several gang crews per side. Crew names not picked yet. |
 | 2026-12-11 | Cult plays as comedy, enemies and a leader's plan; 4+ crews per side; join your side's crew, any crew, or start your own. |
 | 2026-12-11 | Radio plays the player's Spotify / Apple Music through system media; basketball, racing, gambling, fishing and hunting; friends, dating, marriage and family; full phone. |
+| 2026-12-11 | Weapons: guns, melee, throwables (no junk-built); deep character creator; full Toledo seasons; wardrobe with stats and crew colours. |
 
 ## 12. Deeper docs
 `docs/ARCHITECTURE.md` (chunk format, modules), `docs/BUILD.md`, `docs/DATA_SOURCES.md` (every source and licence),
@@ -3909,6 +3911,7 @@ Changes to the development bible made by the project owner. The latest explicit 
 | 2026-12-11 | Cult: dark comedy + dangerous enemies + a leader with a plan; crews: 4 or more per side; joining: own side, any side, or start your own. |
 | 2026-12-11 | Cult clarified: a bunch of homeless crackheads (owner's words). |
 | 2026-12-11 | Radio: links to the console/PC media player (Spotify, Apple Music); activities: pickup basketball, street racing, gambling, fishing and hunting; relationships: marriage and family too; phone: full. |
+| 2026-12-11 | Weapons: real-world guns (parody names), melee, throwables, no junk-built; creator: deep like 2K/Skyrim; weather: full Toledo seasons; clothes: big wardrobe with stats, crew colours. |
 
 ## 28. Changelog (full feature history) (`docs/CHANGELOG.md`, inlined)
 
@@ -3920,6 +3923,7 @@ Changes to the development bible made by the project owner. The latest explicit 
 - The cult is a bunch of homeless crackheads, its weirdness left unclear; several crews per side (names still to pick).
 - Cult is comedy, enemies and a leader's plan; 4+ crews per side; you can join your side's crew, any crew, or start your own.
 - Everyday life: radio uses the player's Spotify / Apple Music; basketball, racing, gambling, fishing, hunting; friends, dating, marriage, family; full phone.
+- Weapons: guns, melee, throwables; deep character creator; full seasons; clothes with stats and crew colours.
 
 #### 2026-12-10 — Character builder: new head from real measurements
 - Owner: the first builder "looks like shit". Researched MetaHuman / GTA V / Sims workflows and facial anthropometry. New head2.py (landmark-fitted head, male + female sets, sliders as landmark moves), bake.py (high-res detail + pores baked to a normal map), ears.py, softer short hair edges, working long hair, female face differences.
