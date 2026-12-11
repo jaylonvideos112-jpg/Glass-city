@@ -10,6 +10,7 @@
 - RPG design answers: present-day; own character with Hustler/Bruiser/Shooter classes; grounded with strange edges; class + use-based skills + level points; four faction kinds; three companion kinds; optional survival mode. Main story open.
 - Hometowns: four sides to pick from at character creation (North, East, South, West Toledo); each sets start and home, faction standing, starting perks, and story/dialogue.
 - Hometown perks set: East (drug deals, drug resistance, tough, car skills, escapes), North (best guns, neighbourhood help), South (street network, block loyalty), West (more money, clean record).
+- Rivalries: all four sides are enemies; every other side is enemy territory.
 - Big-building hand-match: all 877 in-map big buildings now have hand notes from aerial, LiDAR and county photos (wall colour/material, windows, roofs, demolished ones removed, newer-than-LiDAR ones filled); tiles rebuild as their notes finish. bigspec: prefixed base colours resolve like walls; dropped trees no longer block the rest-fill.
 
 ## 2026-12-10 — GC Character Builder (from scratch)
