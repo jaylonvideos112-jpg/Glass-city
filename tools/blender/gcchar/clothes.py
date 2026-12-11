@@ -89,24 +89,30 @@ def build(o, fn, J, spec, sink=0.012):
     covered = np.zeros(len(P), np.int32)
     out = []
     layer = 0
-    for gt in spec.get("clothes", []):
+    ORDER = {"sneakers": 0, "boots": 0, "shorts": 1, "pants": 1, "jeans": 1, "tank": 2, "tshirt": 2, "longsleeve": 2,
+             "hoodie": 3, "jacket": 4}
+    for gt in sorted(spec.get("clothes", []), key=lambda g_: ORDER.get(g_["type"], 2)):   # inner layers first
         mask = region(gt, lab, pos, P, J)
         if mask.sum() < 10: continue
         layer += 1
         ty = gt["type"]
         loose = float(gt.get("loose", {"jacket": 0.7, "hoodie": 0.6}.get(ty, 0.3)))
-        off = {"sneakers": 0.0075, "boots": 0.009}.get(ty, 0.0035 + 0.0025 * layer) + 0.012 * loose * (ty not in ("sneakers", "boots"))
+        off = {"sneakers": 0.011, "boots": 0.012}.get(ty, 0.0025 + 0.003 * ORDER.get(ty, 2)) + 0.012 * loose * (ty not in ("sneakers", "boots"))
         idx = np.nonzero(mask)[0]
         Q = P + N * off
         # smooth inside the garment so the cloth drapes over the small forms of the body
         sub = set(idx.tolist())
-        it = 12 + int(12 * loose) if ty not in ("sneakers", "boots") else 14
-        for _ in range(it):
+        shoe = ty in ("sneakers", "boots")
+        edge_v = {i for i in idx if any(not mask[j] for j in nb_list[i])}      # the hem stays where it was cut
+        it = (12 + int(12 * loose) + (10 if ORDER.get(ty, 2) >= 2 else 0)) if not shoe else 40
+        for k_ in range(it):
             Qn = Q.copy()
             for i in idx:
+                if i in edge_v: continue
                 nb = [j for j in nb_list[i] if j in sub]
                 if nb: Qn[i] = Q[i] * 0.4 + Q[nb].mean(0) * 0.6
             Q = Qn
+            if shoe and k_ < it - 3: continue          # shoes bridge the toes: smooth first, push out at the end
             # keep it outside the skin by at least the base thickness
             d = fn(Q[idx]); low = d < off * 0.6
             if low.any():
@@ -117,13 +123,15 @@ def build(o, fn, J, spec, sink=0.012):
         # the garment mesh: faces whose vertices are all in the region
         bm = bmesh.new(); bm.from_mesh(me)
         bm.verts.ensure_lookup_table()
-        for v in bm.verts: v.co = Q[v.index]
+        oid = bm.verts.layers.int.new("gc_src")
+        for v in bm.verts: v.co = Q[v.index]; v[oid] = v.index
         kill = [f for f in bm.faces if not all(mask[v.index] for v in f.verts)]
         bmesh.ops.delete(bm, geom=kill, context="FACES")
         bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
         # remember which body vertex each garment vertex came from (bmesh keeps order of the survivors)
         gme = bpy.data.meshes.new(o.name + "_" + ty)
-        src = np.array([v.index for v in bm.verts], np.int64)
+        bm.verts.index_update()
+        src = np.array([v[oid] for v in bm.verts], np.int64)
         bm.to_mesh(gme); bm.free()
         _smooth_hems(gme)
         gme.materials.clear()
@@ -138,11 +146,28 @@ def build(o, fn, J, spec, sink=0.012):
     deep = covered.astype(bool)
     for _ in range(4):
         deep = deep & np.array([all(deep[j] for j in nb) if nb else False for nb in nb_list])
+    # and keep the skin near any garment edge (hems, cuffs, collars), so no gap opens between garments
+    if out:
+        from scipy.spatial import cKDTree
+        edge = []
+        for g, src in out:
+            gm = g.data
+            ev2 = np.zeros(len(gm.edges) * 2, np.int64); gm.edges.foreach_get("vertices", ev2); ev2 = ev2.reshape(-1, 2)
+            cnt = {}
+            for f in gm.polygons:
+                vs = list(f.vertices)
+                for a_, b_ in zip(vs, vs[1:] + vs[:1]):
+                    k = (min(a_, b_), max(a_, b_)); cnt[k] = cnt.get(k, 0) + 1
+            bv = sorted({i for k, c in cnt.items() if c == 1 for i in k})
+            edge += [P[src[i]] for i in bv]
+        if edge:
+            near = cKDTree(np.array(edge)).query_ball_point(P, 0.05, return_length=True) > 0
+            deep &= ~near
     build.deep = deep
     return out
 
 
-def _smooth_hems(me, iters=25):
+def _smooth_hems(me, iters=60):
     """even out the open edges (hems, cuffs, collar): 1D smoothing along each boundary loop"""
     import bmesh
     bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table()
