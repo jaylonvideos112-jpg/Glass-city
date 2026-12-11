@@ -336,6 +336,13 @@ Data tables for all of these live in `source_data/*.json`.
 
 ## 7. Characters
 
+### GC Character Builder — our own, from scratch (owner, 2026-12-10; replaces Schoolyard / MPFB for new work)
+Owner: "create me a really in-depth character builder that makes me really good models for my players and npcs ... similar to a GTA four bully or GTAV ... realistic, but don't look realistic" and "make one from scratch, no one else's add ons or plug ins". Code: `tools/blender/gcchar/` (Blender built-ins + numpy / scipy / scikit-image only).
+- **Shape as signed-distance fields:** `head.py` (about 55 face sliders: skull, brow, eyes, lids, nose, cheeks, lips, jaw, chin, ears, neck, fat, age) and `body.py` (gender, height, weight, muscle, shoulders, chest, waist, hips, belly, butt, breasts, limb lengths and sizes, hands with three-jointed fingers, feet). Muscles are ellipsoids laid along the bones (`bone_ell`). A feature-aware blur (`head.blur_weight`) melts the primitives into skin but keeps eyes, lips, nose and ears crisp.
+- **One template mesh** (`build_template.py`, ~36k triangles, ~7 min): neutral body meshed at 3 mm, head at 1.2 mm (marching cubes, `mesher.py`), cut on a neck plane, each decimated with X symmetry, joined by our own zipper stitch, folds repaired (`mesher.fix_folds`), own UV layout (body islands right half, cylindrical head island left half), vertex groups head / face / hands / feet. Every character shares its topology, UVs and weights layout. Output `$GC_CHAR_LIB/template.blend` (default `/home/claude/gcwork/gcchar/`). **Rebuild it whenever head.py or body.py change**, or characters project badly.
+- **One character** (`make_character.py -- SPEC.json OUT.(blend|glb) [preview=PNG] [rig=0]`, ~2 min): skeletal pre-warp (`warp.py`), landmark warp of the face (`head.landmarks` + biharmonic RBF), Newton projection onto the character's field (the head reads a blurred copy, `mesher.blurred_field`), feature-aware relax, fold repair, eyeballs, painted skin (`skin.py`: tone, blush, under-eye, lips, stubble / beard, painted brows, freckles, age lines, roughness map, subsurface), rig (`rig.py`: Unreal-style names root / pelvis / spine_01-03 / neck_01 / head / clavicle / upperarm / lowerarm / hand / five 3-bone fingers / thigh / calf / foot / ball, plus jaw and eye bones; Blender bone-heat weights), .glb export. Preview: `preview_lib.lookdev` (3 body views + 2 head close-ups). Head-only look-dev: `preview_head.py`; body: `preview_body.py`.
+- **Still to do:** hair (shells + cards, incl. Black hairstyles), beards as geometry, clothes and shoes, slider shape keys, presets and a random-NPC generator, a Blender UI panel, mocap test with `rigged_people.py`, look pass toward GTA IV/V faces.
+
 **Current game people:** 8 MakeHuman-based body variants (`tools/blender/people.py`, `rigged_people.py`).
 - They use a 53-bone `game_engine` skeleton with Unreal-mannequin bone names, and CMU motion-capture animations.
 - Pedestrians use a cheap shader-animated version (`humans.gd`, `pedestrian.gdshader`).
@@ -603,6 +610,7 @@ The owner moved to a new Claude account. Everything below is the state at handof
 - **Skipped for now:** fishing polish and missions.
 - **Every model photoreal (2026-12-02, owner: "From now on, every model you make has to be a photorealistic one"):** no blockout models; each new model is built to the level of the hand-made city houses or better (real frames, trim, boards, ribs, hardware, wear).
 - **Tool calls:** keep them short. The owner often interrupts to redirect; pause when asked.
+- **Characters (2026-12-10, owner: "make one from scratch, no one else's add ons or plug ins"):** new characters come from our own GC Character Builder (`tools/blender/gcchar/`, section 7). The Schoolyard rule below is kept for the existing cast only.
 - **Character models (2026-11-27, owner: "the new player models will use the blender add on that I have created"):** use the owner's **Schoolyard Character Generator** add-on.
   - The file is `tools/blender/schoolyard/schoolyard_characters_v3.py`. The master copy is in his Google Drive: "GLASS CITY / GLASS CITY – Character Generator (Blender add-on)", with its own CLAUDE.md and READ ME.
   - It builds on MPFB / MakeHuman internally. That's the owner's own tool, so it overrides the earlier "no MakeHuman" rule.
@@ -3862,10 +3870,14 @@ Changes to the development bible made by the project owner. The latest explicit 
 - 2026-12-02 (owner): the photoreal pass now goes **row by row, north to south** over 30 map rows ("start at the top of the map and go down from there making everything photo real, study the land, I want this to look like real life as close as we can make it").
 
 - 2026-12-02: trees are grown procedurally (broadleaf.py), not Poly Haven models: Poly Haven has no Midwest shade trees, island_tree_02 reads tropical, and its conifers are 7-17 million triangles each (out of memory in the build).
+| 2026-12-10 | Character models | Schoolyard add-on (owner, 2026-11-27) | **Our own GC Character Builder, from scratch** (`tools/blender/gcchar/`): "make one from scratch, no one else's add ons or plug ins"; GTA IV / V look ("realistic, but don't look realistic"). Existing Schoolyard cast stays until replaced. |
 
 ## 28. Changelog (full feature history) (`docs/CHANGELOG.md`, inlined)
 
 ### Changelog
+
+#### 2026-12-10 — GC Character Builder (from scratch)
+- tools/blender/gcchar/: our own character builder (no add-ons): SDF head (~55 sliders) and body (~25), shared template mesh, landmark + skeletal warp, projection, painted skin, own Unreal-named rig with bone-heat weights, glb export. First test man renders; hair, clothes and presets next.
 
 #### 2026-12-10 — Handoff tools
 - tools/photoreal/drive_video.py: street-view clip of full photoreal cars driving a built cell's street (wheels turn, bodies follow the ground).

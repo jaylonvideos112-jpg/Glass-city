@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-10 — GC Character Builder (from scratch)
+- tools/blender/gcchar/: our own character builder (no add-ons): SDF head (~55 sliders) and body (~25), shared template mesh, landmark + skeletal warp, projection, painted skin, own Unreal-named rig with bone-heat weights, glb export. First test man renders; hair, clothes and presets next.
+
 ## 2026-12-10 — Handoff tools
 - tools/photoreal/drive_video.py: street-view clip of full photoreal cars driving a built cell's street (wheels turn, bodies follow the ground).
 - tools/blender/game_cars.py: photoreal fleet -> game traffic GLBs + fleet_models.json (run on the machine with the built cars).
