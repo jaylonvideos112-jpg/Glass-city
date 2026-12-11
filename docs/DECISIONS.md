@@ -94,3 +94,4 @@ Changes to the development bible made by the project owner. The latest explicit 
 | 2026-12-11 | Side storylines: East = drug empire + projects war; North = holding the old block; South = cartel connection; West = fall from comfort. |
 | 2026-12-11 | Side antagonists: East = other projects faction's leader + a narcotics cop; North = a rival North crew; South = the cartel's man in town; West = your own family member. |
 | 2026-12-11 | North traitor crew: Ashton 1200; drive-by orderer: different each playthrough; endings: King of the city, Peace, Locked up, Dead (on the final mission, die and choose to retry or accept defeat; accepting ends the character for good). |
+| 2026-12-11 | Detective: Det. Ray Kowalczyk; preacher: Brother Ezekiel (owner said "Random"); cartel man: Esteban "El Contador" Ruiz; West family member: your older brother. |
