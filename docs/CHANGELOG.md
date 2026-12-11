@@ -5,7 +5,7 @@
 - Refined the same night: "like a Skyrim/fallout mixed with GTA in Toledo with accurate Toledo stuff": Bethesda-style skills and perks, dialogue choices, factions, looting, lockpicking, crafting, quests at real Toledo places; GTA driving, police and crime.
 - Camera: third-person by default with a first-person toggle (owner said yes).
 - RPG design answers: present-day; own character with Hustler/Bruiser/Shooter classes; grounded with strange edges; class + use-based skills + level points; four faction kinds; three companion kinds; optional survival mode. Main story open.
-- Hometowns: 13 to pick from at character creation (Toledo sides and the outskirt towns); each sets start and home, faction standing, starting perks, and story/dialogue.
+- Hometowns: four sides to pick from at character creation (North, East, South, West Toledo); each sets start and home, faction standing, starting perks, and story/dialogue.
 - Big-building hand-match: all 877 in-map big buildings now have hand notes from aerial, LiDAR and county photos (wall colour/material, windows, roofs, demolished ones removed, newer-than-LiDAR ones filled); tiles rebuild as their notes finish. bigspec: prefixed base colours resolve like walls; dropped trees no longer block the rest-fill.
 
 ## 2026-12-10 — GC Character Builder (from scratch)
