@@ -22,6 +22,7 @@
 - Side enemies: East rival projects leader + narcotics cop; North a rival North crew; South the cartel's man; West your own family member.
 - Ashton 1200 turns on the North; drive-by orderer changes per playthrough; endings King of the city, Peace, Locked up, Dead (accepting defeat on the final mission ends the character).
 - Names: Det. Ray Kowalczyk, Brother Ezekiel, Esteban "El Contador" Ruiz; the West fall is your older brother's doing.
+- Names: Darnell "Big D" Wiggins, Sgt. Frank Dolan, Jerome "Twelve" Banks, Grant.
 
 ## 2026-12-10 — Character builder: new head from real measurements
 - Owner: the first builder "looks like shit". Researched MetaHuman / GTA V / Sims workflows and facial anthropometry. New head2.py (landmark-fitted head, male + female sets, sliders as landmark moves), bake.py (high-res detail + pores baked to a normal map), ears.py, softer short hair edges, working long hair, female face differences.
