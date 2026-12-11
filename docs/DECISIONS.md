@@ -71,3 +71,4 @@ Changes to the development bible made by the project owner. The latest explicit 
 | 2026-12-11 | Turf flips block by block (enemies can retake); money: legit jobs, crime, businesses, looting/selling; death: hospital, lose some cash and items; housing: starting home, renting, buying and upgrading (owner: "All"). |
 | 2026-12-11 | Police: wanted stars and a bounty; vehicles: all (cars/trucks, motorbikes/bikes, boats, buses/trains); dungeons: abandoned factories, sewers/tunnels, gang hideouts, cult hideouts; rating: mature like GTA. |
 | 2026-12-11 | Cult: crackheads (owner: "It's crackheads"), strange stuff left unclear; gangs: several crews per side. Crew names not picked. |
+| 2026-12-11 | Cult: dark comedy + dangerous enemies + a leader with a plan; crews: 4 or more per side; joining: own side, any side, or start your own. |
