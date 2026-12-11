@@ -18,6 +18,9 @@ HAIR = {"black": "#141010", "dark brown": "#2a1c12", "brown": "#4a3020", "light 
 EYES = {"brown": "#4a3020", "dark brown": "#2c1c12", "hazel": "#6a5a2a", "green": "#4a6a3a", "blue": "#4a6a8a", "grey": "#6a7078"}
 STYLES = {"coily": ["afro", "fade", "waves", "cornrows", "buzz", "bald", "crop"],
           "wavy": ["crop", "fade", "buzz", "bald"], "straight": ["crop", "fade", "buzz", "bald"]}
+CLOTH = ["#1c1c1e", "#e8e6e0", "#5a6270", "#2a3a5a", "#6a2a2a", "#3a5a3a", "#8a7a5a", "#b04a2a", "#d8c8a0",
+         "#4a4a4e", "#7a8a9a", "#2a2a3a", "#9a3a5a", "#c8a030"]
+DENIM = ["#2e3c5c", "#34466a", "#4a5e80", "#22283a", "#5a6a7e", "#1c1c20"]
 # sliders that are scale factors (around 1) vs 0..1 / offset sliders
 SCALE = {"head_w", "head_l", "head_h", "jaw_w", "chin_len", "eye_size"}
 
@@ -50,12 +53,22 @@ def person(rng, n):
     hc = list(HAIR)[int(rng.integers(len(HAIR) - 1))]
     if age > 55 and rng.random() < 0.6: hc = "grey"
     style = STYLES[htype][int(rng.integers(len(STYLES[htype])))]
-    if not male and style in ("bald", "buzz"): style = "crop"
+    if not male:
+        opts = ["long", "long", "long", "crop"] + (["afro", "cornrows", "long"] if htype == "coily" else [])
+        style = opts[int(rng.integers(len(opts)))]
     ec = list(EYES)[int(rng.choice(len(EYES), p=[0.42, 0.2, 0.12, 0.08, 0.12, 0.06]))]
     skin = dict(tone=tone, hair_colour=HAIR[hc], eye_colour=EYES[ec], res=1024,
                 stubble=float(rng.random() * 0.8) if male else 0.0, freckles=float(rng.random() < 0.15) * 0.5,
                 age_lines=float(np.clip((age - 35) / 40, 0, 1)))
-    return dict(name="npc_%d" % n, body=body, head=head, skin=skin,
+    pick = lambda L: L[int(rng.integers(len(L)))]
+    top = pick(["tshirt", "tshirt", "longsleeve", "hoodie", "tank", "tshirt"])
+    clothes = [dict(type=top, colour=pick(CLOTH), loose=float(rng.random() * 0.6))]
+    if top in ("tshirt", "longsleeve") and rng.random() < 0.2:
+        clothes.append(dict(type="jacket", colour=pick(CLOTH)))
+    bottom = pick(["jeans", "jeans", "pants", "shorts"])
+    clothes.append(dict(type=bottom, colour=pick(DENIM) if bottom == "jeans" else pick(CLOTH), loose=float(rng.random() * 0.5)))
+    clothes.append(dict(type=pick(["sneakers", "sneakers", "boots"]), colour=pick(CLOTH), colour2=pick(["#f4f2ee", "#1c1c1c", "#8a6a4a"])))
+    return dict(name="npc_%d" % n, body=body, head=head, skin=skin, clothes=clothes,
                 hair=dict(style=style, colour=HAIR[hc], type=htype, length=float(rng.random()),
                           hairline=float(np.clip(rng.normal(0.3, 0.2) + (0.4 * (age > 45) if male else 0), 0, 1)),
                           fade_h=float(rng.random()), rows=int(rng.integers(6, 12))))

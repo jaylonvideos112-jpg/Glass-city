@@ -91,10 +91,19 @@ hair_o = None
 if SPEC.get("hair", {}).get("style", "bald") != "bald":
     import hair as HR
     hair_o = HR.build(fn, J, SPEC["hair"], name=o.name + "_hair")
+garments = []
+if SPEC.get("clothes"):
+    import clothes as CL
+    garments = CL.build(o, fn, J, SPEC)
+    deep = CL.build.deep
 if kv.get("rig", "1") == "1":
     from rig import build_rig
     from body import bp as _bp
     build_rig(o, eye_objs, J, _bp(bp_, "weight"), name=o.name + "_rig", rigid=[(hair_o, "head")] if hair_o else [])
+    if garments:
+        CL.attach(o, bpy.data.objects[o.name + "_rig"], garments)
+if garments:
+    print("hidden body faces", CL.hide_under(o, deep))
 
 if kv.get("preview"):
     import preview_lib as PV

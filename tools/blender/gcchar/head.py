@@ -104,21 +104,21 @@ def head_sdf(P, prm=None):
 
     # ---------------- soft masses: cheeks (buccal fat + masseter), the muzzle round the mouth
     cf = g("cheek_full") + 0.6 * fat
-    d = smin(d, ellipsoid(Qm, (0.038, -0.058, 0.072), (0.016 + 0.007 * cf, 0.022, 0.03)), 0.018)
-    d = smin(d, ellipsoid(Qm, (0.045, -0.03, 0.055), (0.015 + 0.006 * cf, 0.028, 0.03)), 0.02)        # masseter
+    d = smin(d, ellipsoid(Qm, (0.04, -0.059, 0.08), (0.017 + 0.007 * cf, 0.022, 0.028)), 0.02)
+    d = smin(d, ellipsoid(Qm, (0.044, -0.026, 0.058), (0.012 + 0.005 * cf, 0.026, 0.028)), 0.018)        # masseter
     if g("cheek_hollow") > 0:
         d = ssub(d, ellipsoid(Qm, (0.05, -0.055, 0.06), (0.012, 0.012, 0.016)), 0.012 * g("cheek_hollow"))
     mz = 0.047 + 0.004 * g("mouth_h"); mp = g("mouth_proj")
     d = smin(d, ellipsoid(Q, (0, -0.0715 - 0.004 * (mp - 0.5), mz + 0.003), (0.034, 0.019, 0.03)), 0.02)   # muzzle (orbicularis)
 
     # ---------------- lips
-    mw = 0.0268 + 0.004 * (g("mouth_w") - 0.5)
+    mw = 0.0295 + 0.004 * (g("mouth_w") - 0.5)
     lu, ll = g("lip_upper"), g("lip_lower")
     yl = -0.0948 - 0.004 * (mp - 0.5)
     def lip(zc, half_t, proj, width, droop):
         """a lip as a lens wrapped round the dental arch: thickest in the middle, tapering into the corners"""
         x = Q[..., 0] / width
-        taper = np.sqrt(np.clip(1 - x * x, 0, 1))
+        taper = np.sqrt(np.clip(1 - x ** 4, 0, 1))          # even fullness across, tapering only at the corners
         arch = 0.016 * x * x                                     # the corners sit back on the curve of the teeth
         zc_ = zc - droop * x * x
         dz = np.abs(Q[..., 2] - zc_) - half_t * (0.25 + 0.75 * taper)
@@ -150,7 +150,7 @@ def head_sdf(P, prm=None):
     nt = g("nose_tip")
     d = smin(d, ellipsoid(Q, (tip[0], tip[1] + 0.003, tip[2] - 0.002), (0.0095 + 0.003 * nt, 0.0105, 0.0095 + 0.002 * nt)), 0.005)
     ala_x = 0.0125 + 0.004 * nw + 0.002 * g("nostril_flare")
-    d = smin(d, ellipsoid(Qm, (ala_x, tip[1] + 0.012, tip[2] - 0.004), (0.0064 + 0.002 * nw, 0.0088, 0.0066)), 0.006)
+    d = smin(d, ellipsoid(Qm, (ala_x, tip[1] + 0.012, tip[2] - 0.004), (0.0055 + 0.002 * nw, 0.0095, 0.0062)), 0.009)
     # nostrils from below, and the crease where the wing meets the cheek (alar groove)
     d = ssub(d, ellipsoid(Qm, (0.0068 + 0.002 * nw, tip[1] + 0.007, tip[2] - 0.0085), (0.0038 + 0.001 * nw, 0.0058, 0.0028)), 0.0015)
     d = ssub(d, capsule(Qm, (ala_x + 0.006, tip[1] + 0.015, tip[2] + 0.004), (ala_x + 0.005, tip[1] + 0.017, tip[2] - 0.008), 0.0011), 0.003)
@@ -225,7 +225,7 @@ def landmarks(prm=None):
     tip = (0.0, -0.117 - 0.008 * (np_ - 0.5), 0.125 - 0.047 * nl + 0.004 * g("nose_tip_up"))
     ala_x = 0.0125 + 0.004 * g("nose_w") + 0.002 * g("nostril_flare")
     mz = 0.047 + 0.004 * g("mouth_h"); mp = g("mouth_proj")
-    mw = 0.0268 + 0.004 * (g("mouth_w") - 0.5); yl = -0.0948 - 0.004 * (mp - 0.5)
+    mw = 0.0295 + 0.004 * (g("mouth_w") - 0.5); yl = -0.0948 - 0.004 * (mp - 0.5)
     jw = 0.0435 * g("jaw_w") + 0.004 * (g("jaw_line") - 0.5); ja = g("jaw_angle")
     gon = (jw, -0.004 * ja, 0.032 + 0.006 * (0.5 - ja))
     cl = g("chin_len"); chin_c = (0.0, -0.0865 - 0.006 * (g("chin_proj") - 0.5), 0.017 * cl)

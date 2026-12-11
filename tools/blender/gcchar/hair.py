@@ -14,7 +14,7 @@ hairline (0 = low .. 1 = receding), fade_h (fade height), part (-1 left .. 0 non
 """
 import numpy as np
 
-STYLES = ("bald", "buzz", "waves", "fade", "crop", "afro", "cornrows")
+STYLES = ("bald", "buzz", "waves", "fade", "crop", "afro", "cornrows", "long")
 CROWN = np.array([0.0, 0.045, 0.225], np.float32)
 CENTRE = np.array([0.0, 0.012, 0.12], np.float32)
 EAR = np.array([0.073, 0.014, 0.104], np.float32)
@@ -48,6 +48,8 @@ def thickness(Ph, h):
     top = sstep(0.12, 0.2, Ph[..., 2])
     if st == "crop":
         return (0.004 + 0.008 * L) * (0.55 + 0.45 * top)
+    if st == "long":
+        return (0.008 + 0.004 * L) * (0.6 + 0.4 * top)
     if st == "fade":
         fh = 0.155 + 0.03 * float(h.get("fade_h", 0.5))
         return (0.004 + 0.012 * L) * sstep(fh - 0.012, fh + 0.008, Ph[..., 2])
@@ -113,6 +115,16 @@ def hair_sdf_fn(fn_h, h):
         out = d - t * m
         # cut the shell off below the hairline, so its edge sits on the skin
         out = np.maximum(out, (hairline_z(Ph, hl) - 0.004 - Ph[..., 2]))
+        if st == "long":
+            # the fall of the hair: a rounded curtain behind and beside the head down toward the shoulders,
+            # kept off the face (nothing in front of the cheeks) and cut level at the ends
+            L = float(h.get("length", 0.5))
+            from sdf import ellipsoid
+            dr = ellipsoid(Ph, (0, 0.03, 0.11), (0.094 + 0.008 * L, 0.104, 0.16 + 0.06 * L))
+            dr = np.maximum(dr, -0.035 - Ph[..., 1] + 0.25 * np.maximum(0.13 - Ph[..., 2], 0))
+            dr = np.maximum(dr, (-0.035 - 0.09 * L) - Ph[..., 2])
+            dr = np.maximum(dr, Ph[..., 2] - 0.2)
+            out = np.minimum(out, dr)
         return out
     return f
 
@@ -164,7 +176,8 @@ def build(fn, J, h, name="hair", res=1024):
     f = hair_sdf_fn(fn_h, h)
     if f is None: return None
     big = 0.17 if h.get("style") == "afro" else 0.12
-    v, tri = sdf_to_mesh(f, (-big, -0.14, 0.03), (big, 0.17 if big > 0.12 else 0.15, 0.24 + (0.07 if big > 0.12 else 0.02)), 0.0022)
+    zlo = -0.15 if h.get("style") == "long" else 0.03
+    v, tri = sdf_to_mesh(f, (-big, -0.14, zlo), (big, 0.17 if big > 0.12 else 0.15, 0.24 + (0.07 if big > 0.12 else 0.02)), 0.0022)
     # drop the inside of the shell (under the skin), keep the outer surface
     inner = fn_h(v.astype(np.float32)) < 0.0012
     keepf = ~inner[tri].all(1)
@@ -172,7 +185,7 @@ def build(fn, J, h, name="hair", res=1024):
     me = bpy.data.meshes.new(name); me.from_pydata((v * hs + c).tolist(), [], tri.tolist()); me.update()
     o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o)
     bpy.context.view_layer.objects.active = o
-    n0 = len(me.polygons); target = 7000 if h.get("style") == "afro" else 4500
+    n0 = len(me.polygons); target = 7000 if h.get("style") in ("afro", "long") else 4500
     if n0 > target:
         md = o.modifiers.new("dec", "DECIMATE"); md.ratio = target / n0; md.use_symmetry = True; md.symmetry_axis = "X"
         bpy.ops.object.modifier_apply(modifier="dec")
@@ -184,7 +197,7 @@ def build(fn, J, h, name="hair", res=1024):
     co = np.array([vv.co for vv in me.vertices], np.float32)
     Ph = (co - c) / hs
     th = np.arctan2(Ph[:, 0], -(Ph[:, 1] - CENTRE[1]))
-    u = 0.5 + th / (2 * np.pi); vv_ = (Ph[:, 2] - 0.03) / 0.3
+    u = 0.5 + th / (2 * np.pi); vv_ = (Ph[:, 2] + 0.15) / 0.45
     for poly in me.polygons:
         us = [u[me.loops[li].vertex_index] for li in poly.loop_indices]
         wrap = max(us) - min(us) > 0.5
