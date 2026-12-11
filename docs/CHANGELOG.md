@@ -13,7 +13,7 @@
 - Open-ended story: the Yelly main story is dropped; some of its missions become side missions; the city and names stay the same. Ballclub and food spots use the owner's existing names (Swamp Rats, Half and Half Field, Tommy Paprika's, Silver Screen Casino).
 - Old story cast dropped (all new people); old chapters can become side missions later; Albanian crew dropped.
 - Loose main thread with an ending, play continues after; whole map can be taken; five perks per side.
-- Perks added: North Steady Hand, Plant Discount; South Fast Feet; West More Athletic.
+- Perks evened to three per side (East Dealer, Tough as Iron, Grease Monkey; North Best Guns, Old Neighbourhood, Steady Hand; South Street Network, Block Loyalty, Fast Feet; West Nest Egg, Clean Record, More Athletic).
 
 ## 2026-12-10 — Character builder: new head from real measurements
 - Owner: the first builder "looks like shit". Researched MetaHuman / GTA V / Sims workflows and facial anthropometry. New head2.py (landmark-fitted head, male + female sets, sliders as landmark moves), bake.py (high-res detail + pores baked to a normal map), ears.py, softer short hair edges, working long hair, female face differences.

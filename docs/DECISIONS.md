@@ -82,3 +82,4 @@ Changes to the development bible made by the project owner. The latest explicit 
 | 2026-12-11 | Old cast: no, all new people; old missions: all can become side missions depending on later decisions; Albanian crew: dropped. |
 | 2026-12-11 | Main line: loose thread with an ending; game keeps going after; you can take over the whole map; every side gets 5 perks. |
 | 2026-12-11 | Perks added: North Steady Hand, Plant Discount; South Fast Feet; West More Athletic (owner's own). |
+| 2026-12-11 | Perks even, 3 per side (owner: "3 perks each side"): East Dealer, Tough as Iron, Grease Monkey; North Best Guns, Old Neighbourhood, Steady Hand; South Street Network, Block Loyalty, Fast Feet; West Nest Egg, Clean Record, More Athletic. Rail Rat and Plant Discount dropped. |
