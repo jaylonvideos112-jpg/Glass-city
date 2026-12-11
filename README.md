@@ -27,7 +27,7 @@ It is the owner's passion project for his own city.
 - **Skills, online, platforms, mods (owner, 2026-12-11):** **skills in all four groups**: combat (pistols, long guns, melee, fists), street (speech, bartering, intimidation, dealing), stealth (sneaking, lockpicking, pickpocketing, hacking), body and driving (stamina, strength, driving, swimming). **Online: all three** (owner: "All"): taken in order: the single-player game first, then co-op with friends, then a GTA Online-style shared world. **Platforms: PC, PlayStation, Xbox and Switch** (note: the photoreal look targets PC and current consoles; Switch would need a scaled-down build). **Mod support** like Skyrim on PC.
 - **Quests, choices, difficulty, scaling (owner, 2026-12-11):** quests use **all three**: a quest log with map markers, an option to turn markers off and play from directions only, and jobs that come in as phone texts and calls. **Most missions can be finished several ways** (talk, sneak or shoot; skills open routes and endings). **Difficulty levels** from easy to hard, with survival mode on top. **Enemy levels scale with you from a floor set by area** (owner picked "2-3": scaling plus the mix), so some blocks and dungeons always stay harder.
 - **Toledo flavour (owner, 2026-12-11):** game features from real Toledo: **a parody minor-league ballgame** at the downtown ballpark (the **Glass City Swamp Rats** at **Half and Half Field**, names the owner already picked) with games you can attend; **famous food spots** under the owner's existing parody names (Tony Packo's is **Tommy Paprika's**, the casino is the **Silver Screen Casino**, and so on) that give buffs; **the zoo**, visitable, with a zoo-escape side story; **Jeep-plant-style jobs** (work shifts or steal from the plant). History and legends: **local legends and ghost stories** as side quests, and **glass-making history** (old glass factories and their secrets). **No Michigan references** (owner chose to leave it out; no Toledo War jokes).
-- **Story shape and endgame (owner, 2026-12-11):** a **loose main thread**, Skyrim style: a light story you can follow or ignore, with an ending (story itself still to write with the owner). **The game keeps going** after any ending. **You can take over the whole map** for your side if you're strong enough. **Every side gets five perks** (East already has five; three more each for North, South and West to pick).
+- **Story shape and endgame (owner, 2026-12-11):** a **loose main thread**, Skyrim style: a light story you can follow or ignore, with an ending (story itself still to write with the owner). **The game keeps going** after any ending. **You can take over the whole map** for your side if you're strong enough. **More perks per side** (owner asked for five each, then picked): **North** adds **Steady Hand** (less weapon sway, faster reloads) and **Plant Discount** (cheaper cars and parts) = 4; **South** adds **Fast Feet** (faster running, more stamina) = 3; **West** adds **More Athletic** (owner's own: better body stats) = 3; East keeps 5.
 
 ### Art direction: photoreal and dirty (owner decision, 2026-11-28) — replaces the Bully look
 - Owner, on the Weiler Homes renders: **"This is the style I want the whole game"**. That means photoreal (real-scale geometry, CC0 photo-scanned materials, real sky lighting, Cycles renders), dirty and lived-in: grime, stains, worn lawns, oil, litter, boarded windows. Reference: `tools/photoreal/build_area.py` and its renders.
@@ -688,6 +688,7 @@ The owner moved to a new Claude account. Everything below is the state at handof
 | 2026-12-11 | Open-ended story game: the Yelly main story is dropped as the main story; some of its missions become side missions; city, names and references stay as in the Master Archive. |
 | 2026-12-11 | Old story cast dropped (all new people); any old chapter can become side missions later; Albanian crew dropped. |
 | 2026-12-11 | Loose main thread with an ending; play continues after; you can take over the whole map; every side gets five perks. |
+| 2026-12-11 | Added perks: North Steady Hand + Plant Discount; South Fast Feet; West More Athletic. Totals East 5, North 4, South 3, West 3. |
 
 ## 12. Deeper docs
 `docs/ARCHITECTURE.md` (chunk format, modules), `docs/BUILD.md`, `docs/DATA_SOURCES.md` (every source and licence),
@@ -3928,6 +3929,7 @@ Changes to the development bible made by the project owner. The latest explicit 
 | 2026-12-11 | Open-ended story game: Yelly main story dropped as the main story (owner: "that main story is getting botched because I want this to kind of be like an open ended story game"); some of its missions become side missions; all city names and references stay the same. |
 | 2026-12-11 | Old cast: no, all new people; old missions: all can become side missions depending on later decisions; Albanian crew: dropped. |
 | 2026-12-11 | Main line: loose thread with an ending; game keeps going after; you can take over the whole map; every side gets 5 perks. |
+| 2026-12-11 | Perks added: North Steady Hand, Plant Discount; South Fast Feet; West More Athletic (owner's own). |
 
 ## 28. Changelog (full feature history) (`docs/CHANGELOG.md`, inlined)
 
@@ -3946,6 +3948,7 @@ Changes to the development bible made by the project owner. The latest explicit 
 - Open-ended story: the Yelly main story is dropped; some of its missions become side missions; the city and names stay the same. Ballclub and food spots use the owner's existing names (Swamp Rats, Half and Half Field, Tommy Paprika's, Silver Screen Casino).
 - Old story cast dropped (all new people); old chapters can become side missions later; Albanian crew dropped.
 - Loose main thread with an ending, play continues after; whole map can be taken; five perks per side.
+- Perks added: North Steady Hand, Plant Discount; South Fast Feet; West More Athletic.
 
 #### 2026-12-10 — Character builder: new head from real measurements
 - Owner: the first builder "looks like shit". Researched MetaHuman / GTA V / Sims workflows and facial anthropometry. New head2.py (landmark-fitted head, male + female sets, sliders as landmark moves), bake.py (high-res detail + pores baked to a normal map), ears.py, softer short hair edges, working long hair, female face differences.
