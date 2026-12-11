@@ -1,0 +1,197 @@
+{
+"_doc": "photoreal cells converted for the game (tools/photoreal/cells_to_godot.py); read by scripts/photoreal_map.gd",
+"cells": [
+{
+"cell": "r09_c+00",
+"bounds_game": [
+-30.2,
+-662.2,
+1000.4,
+337.5
+],
+"offset": [
+0.0,
+0.0
+],
+"piece": "main",
+"tris": 1078835,
+"glb": true
+},
+{
+"cell": "r09_c+01",
+"bounds_game": [
+707.2,
+-1062.3,
+2283.7,
+371.7
+],
+"offset": [
+0.0,
+0.0
+],
+"piece": "main",
+"tris": 242869,
+"glb": true
+},
+{
+"cell": "r09_c+02",
+"bounds_game": [
+1979.4,
+-1140.3,
+3011.5,
+338.8
+],
+"offset": [
+0.0,
+0.0
+],
+"piece": "main",
+"tris": 477855,
+"glb": true
+},
+{
+"cell": "r09_c+03",
+"bounds_game": [
+2834.3,
+-655.1,
+4012.6,
+342.0
+],
+"offset": [
+0.0,
+0.0
+],
+"piece": "main",
+"tris": 284921,
+"glb": true
+},
+{
+"cell": "r10_c+00",
+"bounds_game": [
+-99.2,
+-116.0,
+1010.2,
+1350.3
+],
+"offset": [
+0.0,
+0.0
+],
+"piece": "main",
+"tris": 304289,
+"glb": true
+},
+{
+"cell": "r10_c+01",
+"bounds_game": [
+479.1,
+-116.0,
+2011.6,
+1347.7
+],
+"offset": [
+0.0,
+0.0
+],
+"piece": "main",
+"tris": 413274,
+"glb": true
+},
+{
+"cell": "r10_c+02",
+"bounds_game": [
+1989.0,
+327.6,
+3007.8,
+1311.2
+],
+"offset": [
+0.0,
+0.0
+],
+"piece": "main",
+"tris": 427853,
+"glb": true
+},
+{
+"cell": "r10_c+03",
+"bounds_game": [
+2995.9,
+330.5,
+4004.2,
+1341.4
+],
+"offset": [
+0.0,
+0.0
+],
+"piece": "main",
+"tris": 343197,
+"glb": true
+},
+{
+"cell": "r11_c+00",
+"bounds_game": [
+-99.2,
+1236.2,
+1003.4,
+2323.5
+],
+"offset": [
+0.0,
+0.0
+],
+"piece": "main",
+"tris": 393899,
+"glb": true
+},
+{
+"cell": "r11_c+01",
+"bounds_game": [
+479.1,
+1292.9,
+2014.9,
+2288.9
+],
+"offset": [
+0.0,
+0.0
+],
+"piece": "main",
+"tris": 414975,
+"glb": true
+},
+{
+"cell": "r11_c+02",
+"bounds_game": [
+1985.9,
+1302.8,
+3005.3,
+2299.9
+],
+"offset": [
+0.0,
+0.0
+],
+"piece": "main",
+"tris": 435339,
+"glb": true
+},
+{
+"cell": "r11_c+03",
+"bounds_game": [
+2995.6,
+1287.2,
+4008.0,
+2284.8
+],
+"offset": [
+0.0,
+0.0
+],
+"piece": "main",
+"tris": 271879,
+"glb": true
+}
+]
+}
