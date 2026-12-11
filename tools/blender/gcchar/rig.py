@@ -12,7 +12,8 @@ from mathutils import Vector
 from body import hand_points_world
 
 
-def build_rig(obj, eyes, J, fat, name="rig"):
+def build_rig(obj, eyes, J, fat, name="rig", rigid=()):
+    """rigid: extra (object, bone name) pairs that ride a bone without skinning (hair on the head)"""
     arm = bpy.data.armatures.new(name); ro = bpy.data.objects.new(name, arm)
     bpy.context.scene.collection.objects.link(ro)
     bpy.context.view_layer.objects.active = ro
@@ -66,7 +67,7 @@ def build_rig(obj, eyes, J, fat, name="rig"):
         ro.data.bones[b].use_deform = False          # eyes ride their bones; the jaw is for a later face rig
     bpy.ops.object.parent_set(type="ARMATURE_AUTO")
     bpy.context.view_layer.update()
-    for e, sname in zip(eyes, ("eye_l", "eye_r")):
+    for e, sname in list(zip(eyes, ("eye_l", "eye_r"))) + list(rigid):
         mw = e.matrix_world.copy()
         e.parent = ro; e.parent_type = "BONE"; e.parent_bone = sname
         bpy.context.view_layer.update(); e.matrix_world = mw

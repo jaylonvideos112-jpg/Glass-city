@@ -87,10 +87,14 @@ sys.argv = [sys.argv[0]]
 import skin as SK
 SK.paint(o, eye_objs, SPEC, J, hp_)
 o["gc_spec"] = json.dumps(SPEC)
+hair_o = None
+if SPEC.get("hair", {}).get("style", "bald") != "bald":
+    import hair as HR
+    hair_o = HR.build(fn, J, SPEC["hair"], name=o.name + "_hair")
 if kv.get("rig", "1") == "1":
     from rig import build_rig
     from body import bp as _bp
-    build_rig(o, eye_objs, J, _bp(bp_, "weight"), name=o.name + "_rig")
+    build_rig(o, eye_objs, J, _bp(bp_, "weight"), name=o.name + "_rig", rigid=[(hair_o, "head")] if hair_o else [])
 
 if kv.get("preview"):
     import preview_lib as PV

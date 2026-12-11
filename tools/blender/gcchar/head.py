@@ -94,27 +94,27 @@ def head_sdf(P, prm=None):
     ja = g("jaw_angle")
     gon = (jw, 0.0 - 0.004 * ja, 0.032 + 0.006 * (0.5 - ja))
     cl = g("chin_len"); chz = 0.0 + 0.0
-    chin_c = (0.0, -0.084 - 0.006 * (g("chin_proj") - 0.5), 0.017 * cl)
+    chin_c = (0.0, -0.0865 - 0.006 * (g("chin_proj") - 0.5), 0.017 * cl)
     cw = 0.017 + 0.006 * (g("chin_w") - 0.5)
     d = smin(d, capsule(Qm, (jw - 0.004, 0.006, 0.09), gon, 0.012), 0.016)                         # ramus
-    d = smin(d, capsule(Qm, gon, (cw, chin_c[1] + 0.006, 0.012 * cl), 0.0125 + 0.002 * g("jaw_line")), 0.018)  # body
+    d = smin(d, capsule(Qm, gon, (cw, chin_c[1] + 0.006, 0.012 * cl), 0.0112 + 0.002 * g("jaw_line")), 0.018)  # body
     d = smin(d, ellipsoid(Q, chin_c, (cw + 0.008, 0.0125, 0.0165 * cl)), 0.014)                   # mental protuberance
     if g("chin_cleft") > 0:
         d = ssub(d, capsule(Q, (0, chin_c[1] - 0.012, 0.006), (0, chin_c[1] - 0.012, 0.024), 0.0018 * g("chin_cleft")), 0.004)
 
     # ---------------- soft masses: cheeks (buccal fat + masseter), the muzzle round the mouth
     cf = g("cheek_full") + 0.6 * fat
-    d = smin(d, ellipsoid(Qm, (0.038, -0.058, 0.072), (0.019 + 0.007 * cf, 0.024, 0.032)), 0.02)
+    d = smin(d, ellipsoid(Qm, (0.038, -0.058, 0.072), (0.016 + 0.007 * cf, 0.022, 0.03)), 0.018)
     d = smin(d, ellipsoid(Qm, (0.045, -0.03, 0.055), (0.015 + 0.006 * cf, 0.028, 0.03)), 0.02)        # masseter
     if g("cheek_hollow") > 0:
         d = ssub(d, ellipsoid(Qm, (0.05, -0.055, 0.06), (0.012, 0.012, 0.016)), 0.012 * g("cheek_hollow"))
-    mz = 0.0445 + 0.004 * g("mouth_h"); mp = g("mouth_proj")
-    d = smin(d, ellipsoid(Q, (0, -0.075 - 0.004 * (mp - 0.5), mz + 0.003), (0.033, 0.021, 0.03)), 0.02)   # muzzle (orbicularis)
+    mz = 0.047 + 0.004 * g("mouth_h"); mp = g("mouth_proj")
+    d = smin(d, ellipsoid(Q, (0, -0.0715 - 0.004 * (mp - 0.5), mz + 0.003), (0.034, 0.019, 0.03)), 0.02)   # muzzle (orbicularis)
 
     # ---------------- lips
-    mw = 0.024 + 0.004 * (g("mouth_w") - 0.5)
+    mw = 0.0268 + 0.004 * (g("mouth_w") - 0.5)
     lu, ll = g("lip_upper"), g("lip_lower")
-    yl = -0.0975 - 0.004 * (mp - 0.5)
+    yl = -0.0948 - 0.004 * (mp - 0.5)
     def lip(zc, half_t, proj, width, droop):
         """a lip as a lens wrapped round the dental arch: thickest in the middle, tapering into the corners"""
         x = Q[..., 0] / width
@@ -162,7 +162,7 @@ def head_sdf(P, prm=None):
     lq = Qm - V(ex, ey, ez)
     u = np.clip(lq[..., 0] / 0.0152, -1.2, 1.2) - 0.06        # across the fissure (inner corner a little lower)
     v = lq[..., 2] - 0.0018 * tilt * u
-    top = (0.0024 + 0.002 * eo) * np.clip(1 - u * u, 0, 1) ** 0.7
+    top = (0.0015 + 0.0018 * eo) * np.clip(1 - u * u, 0, 1) ** 0.7
     bot = -(0.0042 + 0.0012 * eo) * np.clip(1 - u * u, 0, 1) ** 0.85
     opening = np.maximum(np.maximum(v - top, bot - v), lq[..., 1] - 0.0)  # inside the almond, front half only
     lid = smax(lid, -opening, 0.0008)
@@ -224,11 +224,11 @@ def landmarks(prm=None):
     nl = 1.0 + 0.12 * g("nose_len"); np_ = g("nose_proj")
     tip = (0.0, -0.117 - 0.008 * (np_ - 0.5), 0.125 - 0.047 * nl + 0.004 * g("nose_tip_up"))
     ala_x = 0.0125 + 0.004 * g("nose_w") + 0.002 * g("nostril_flare")
-    mz = 0.0445 + 0.004 * g("mouth_h"); mp = g("mouth_proj")
-    mw = 0.024 + 0.004 * (g("mouth_w") - 0.5); yl = -0.0975 - 0.004 * (mp - 0.5)
+    mz = 0.047 + 0.004 * g("mouth_h"); mp = g("mouth_proj")
+    mw = 0.0268 + 0.004 * (g("mouth_w") - 0.5); yl = -0.0948 - 0.004 * (mp - 0.5)
     jw = 0.0435 * g("jaw_w") + 0.004 * (g("jaw_line") - 0.5); ja = g("jaw_angle")
     gon = (jw, -0.004 * ja, 0.032 + 0.006 * (0.5 - ja))
-    cl = g("chin_len"); chin_c = (0.0, -0.084 - 0.006 * (g("chin_proj") - 0.5), 0.017 * cl)
+    cl = g("chin_len"); chin_c = (0.0, -0.0865 - 0.006 * (g("chin_proj") - 0.5), 0.017 * cl)
     cb = g("cheekbones")
     pts = [(0, ey + 0.004, ez + 0.0), (0, -0.094, 0.125), tip, (0, tip[1] + 0.012, tip[2] - 0.006),
            (0, yl - 0.008, mz + 0.006), (0, yl - 0.007, mz - 0.007), (0, chin_c[1] - 0.012, chin_c[2]),

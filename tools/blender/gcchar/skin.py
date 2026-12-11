@@ -150,7 +150,13 @@ def paint(o, eyes, spec, J, hp):
         fh = (np.abs(np.sin((Hq[..., 2] - 0.15) * 900)) < 0.25) * fall(Hm, (0.0, -0.08, 0.165), (0.05, 0.05, 0.02), 1.0)
         nl = fall(Hm, (0.026, -0.098, 0.062), (0.01, 0.02, 0.02), 1.0)
         mul(np.maximum(fh, nl), (0.75, 0.68, 0.66), 0.6 * al)
-    # palms and soles are paler
+    # scalp hair painted on the skin (hairline, buzz cuts, fades, waves, and the skin under a hair mesh)
+    hspec = spec.get("hair", {})
+    if hspec.get("style", "bald") != "bald":
+        import hair as HR
+        hrgb = srgb2lin(hexrgb(hspec.get("colour", sk.get("hair_colour", "#1c140e"))))
+        ha, _ = HR.scalp_paint(Hq, hspec, hrgb)
+        tint(ha * (Hq[..., 2] > 0.03), hrgb * 0.8, 1.0)
     rough = np.full(pos.shape[:2], 0.52, np.float32)
     rough -= 0.12 * fall(Hm, (0.0, -0.11, 0.1), (0.02, 0.03, 0.06), 1.0)      # oilier T-zone
     rough -= 0.15 * np.clip(lipm * 2, 0, 1)

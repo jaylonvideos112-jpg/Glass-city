@@ -38,7 +38,16 @@ sc = bpy.context.scene
 
 
 def make(name, v, f):
+    """mesh object from marching cubes output, made exactly left/right symmetric (keep +x, mirror it)"""
     me = bpy.data.meshes.new(name); me.from_pydata(v.tolist(), [], f.tolist()); me.update()
+    bm = bmesh.new(); bm.from_mesh(me)
+    geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
+    bmesh.ops.bisect_plane(bm, geom=geom, plane_co=(0, 0, 0), plane_no=(1, 0, 0), clear_inner=True, dist=1e-6)
+    for v_ in bm.verts:
+        if abs(v_.co.x) < 1e-5: v_.co.x = 0.0
+    bmesh.ops.mirror(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], axis="X", merge_dist=1e-5)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me); bm.free()
     o = bpy.data.objects.new(name, me); sc.collection.objects.link(o); return o
 
 
