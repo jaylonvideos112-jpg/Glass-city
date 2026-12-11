@@ -67,7 +67,25 @@ func begin() -> void:
 	if main.hud: main.hud.visible = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_bed_view()
+	_indoor(true)
 	_run.call_deferred()
+
+## Indoors: the sun, the sky's ambient light, fog and bloom are for the street. Turn them down while you're in the
+## room (the room's own lamps light it) and put them back when you walk out.
+var _saved := {}
+func _indoor(on: bool) -> void:
+	var env: Environment = main.env
+	if on:
+		_saved = {"amb": env.ambient_light_energy, "glow": env.glow_intensity, "fog": env.fog_enabled, "exp": env.tonemap_exposure, "suns": []}
+		env.ambient_light_energy = 0.08; env.glow_intensity = 0.05; env.fog_enabled = false; env.tonemap_exposure = 0.85
+		for n in main.find_children("*", "DirectionalLight3D", true, false):
+			if n.visible: _saved["suns"].append(n); n.visible = false
+	elif not _saved.is_empty():
+		env.ambient_light_energy = _saved["amb"]; env.glow_intensity = _saved["glow"]; env.fog_enabled = _saved["fog"]
+		env.tonemap_exposure = _saved["exp"]
+		for n in _saved["suns"]:
+			if is_instance_valid(n): n.visible = true
+		_saved = {}
 
 # ------------------------------------------------------------------ the room
 func _box(size: Vector3, pos: Vector3, col: Color, solid := false, emit := 0.0) -> void:
@@ -79,7 +97,39 @@ func _box(size: Vector3, pos: Vector3, col: Color, solid := false, emit := 0.0) 
 		var sb := StaticBody3D.new(); var cs := CollisionShape3D.new(); var sh := BoxShape3D.new(); sh.size = size
 		cs.shape = sh; sb.position = pos; sb.add_child(cs); add_child(sb)
 
+## The room: a photoreal patient room at MediPro Glass City Hospital (West Toledo), modelled in Blender by
+## tools/photoreal/hospital_room.py -> assets/models/hospital_room.glb. Markers in the model place the cameras,
+## the detective and the lights. Falls back to plain boxes if the model is missing.
+var markers := {}
 func _build_room() -> void:
+	if ResourceLoader.exists("res://assets/models/hospital_room.glb"):
+		var room: Node3D = (load("res://assets/models/hospital_room.glb") as PackedScene).instantiate()
+		room.name = "HospitalRoom"; add_child(room)
+		for n in room.find_children("MK_*", "", true, false): markers[str(n.name)] = n
+		_box(Vector3(6, 0.2, 7), Vector3(0, -0.1, 0), Color(0, 0, 0), true)      # walkable floor
+		get_child(get_child_count() - 2).visible = false                        # (its mesh stays hidden)
+		_room_lights()
+	else:
+		_build_box_room()
+	_place_detective()
+
+func _mk(name: String, fallback: Vector3) -> Vector3:
+	return (markers[name] as Node3D).position if markers.has(name) else fallback
+
+## Ceiling LED troffers (soft shadows), daylight through the window, a warm fill from the bedside.
+func _room_lights() -> void:
+	for k in ["MK_lamp_1", "MK_lamp_2"]:
+		var l := SpotLight3D.new(); l.position = _mk(k, Vector3(0, 2.5, 0)); l.rotation.x = -PI / 2
+		l.spot_angle = 80.0; l.spot_range = 6.0; l.light_energy = 1.1; l.light_color = Color(1.0, 0.97, 0.92)
+		l.shadow_enabled = true; l.light_size = 0.4; add_child(l)
+	var w := OmniLight3D.new(); w.position = _mk("MK_window_light", Vector3(2.1, 1.7, -1.5)); w.omni_range = 5.5
+	w.light_energy = 0.45; w.light_color = Color(0.82, 0.9, 1.0); add_child(w)
+	var f := OmniLight3D.new(); f.position = Vector3(-0.2, 1.5, -1.2); f.omni_range = 3.0; f.light_energy = 0.3
+	f.light_color = Color(1.0, 0.92, 0.82); add_child(f)
+	var m := OmniLight3D.new(); m.position = _mk("MK_mirror_cam", Vector3(1.4, 1.6, 2.9)) + Vector3(0, 0.6, -0.3)
+	m.omni_range = 2.5; m.light_energy = 0.8; add_child(m)
+
+func _build_box_room() -> void:
 	var wall := Color(0.52, 0.56, 0.52); var floor_c := Color(0.33, 0.34, 0.31)
 	_box(Vector3(6, 0.2, 7), Vector3(0, -0.1, 0), floor_c, true)            # floor
 	_box(Vector3(6, 0.2, 7), Vector3(0, 3.0, 0), Color(0.6, 0.6, 0.58))     # ceiling
@@ -106,11 +156,13 @@ func _build_room() -> void:
 	l3.light_color = Color(0.8, 0.88, 1.0); add_child(l3)
 	var l4 := OmniLight3D.new(); l4.position = Vector3(-1.6, 1.6, -1.6); l4.omni_range = 3.5; l4.light_energy = 0.9
 	l4.light_color = Color(1.0, 0.93, 0.85); add_child(l4)          # soft light on the detective's face from the bed side
+
+func _place_detective() -> void:
 	# Det. Ray Kowalczyk: brown coat and his hat, standing at the bedside
 	var v := "m2" if RigChar.available("m2") else "m1"
 	if RigChar.available(v):
 		detective = RigChar.create(v, {"uniform": Color(0.33, 0.26, 0.18)})
-		detective.position = Vector3(-0.5, 0, -0.4)
+		detective.position = _mk("MK_det_spot", Vector3(-0.5, 0, -0.4))
 		add_child(detective)
 		face_bed()
 		var hat := Node3D.new(); hat.name = "Hat"
@@ -125,7 +177,7 @@ func _build_room() -> void:
 
 ## Turn the detective to face the bed (RigChar models face -Z at rotation 0).
 func face_bed() -> void:
-	var to := Vector3(-1.9, 0, -1.6) - detective.position
+	var to := _mk("MK_cam_bed", Vector3(-1.9, 0, -1.6)) - detective.position; to.y = 0
 	detective.rotation.y = atan2(to.x, to.z) + PI
 
 ## Sit the hat on top of his head: the head bone's height plus a little, read from the posed skeleton.
@@ -142,13 +194,14 @@ func _head_of_detective() -> Vector3:
 	return to_global(detective.position + Vector3(0, 1.62, 0)) if detective else to_global(Vector3(-0.6, 1.62, -0.6))
 
 func _bed_view() -> void:
-	main.camera.global_position = to_global(Vector3(-1.9, 1.05, -1.9))
+	main.camera.global_position = to_global(_mk("MK_cam_bed", Vector3(-1.9, 1.05, -1.9)))
 	main.camera.look_at(_head_of_detective(), Vector3.UP)
-	main.camera.fov = 62.0
+	main.camera.fov = 66.0
 
 func _mirror_view() -> void:
-	var face := to_global(Vector3(1.6, 1.55, 2.2))
-	main.camera.global_position = to_global(Vector3(1.6, 1.6, 3.25))
+	var stand := _mk("MK_mirror_stand", Vector3(1.6, 0, 2.2))
+	var face := to_global(stand + Vector3(0, 1.55, 0))
+	main.camera.global_position = to_global(_mk("MK_mirror_cam", Vector3(1.6, 1.6, 3.25)))
 	main.camera.look_at(face, Vector3.UP)
 	main.camera.fov = 45.0
 
@@ -326,7 +379,7 @@ func _run() -> void:
 	for l in D["card"]: await say(l[0], l[1])
 	if detective: detective.visible = false
 	# the bathroom mirror
-	main.player.global_position = to_global(Vector3(1.6, 0.1, 2.2))
+	main.player.global_position = to_global(_mk("MK_mirror_stand", Vector3(1.6, 0, 2.2)) + Vector3(0, 0.1, 0))
 	main.player.model.visible = true
 	main.player.model.rotation.y = PI
 	_mirror_view()
@@ -336,6 +389,7 @@ func _run() -> void:
 	_leave()
 
 func _leave() -> void:
+	_indoor(false)
 	main.cam_override = false
 	main.spawn_at(main.rpg.start_point())
 	main.input_enabled = true

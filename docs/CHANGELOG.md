@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-11 — Photoreal hospital room
+- tools/photoreal/hospital_room.py (Blender) + hospital_textures.py build a real-proportioned patient room at MediPro Glass City Hospital: vinyl floor, acoustic tile ceiling with LED panels, window with blinds over a photo view, electric bed with rails, headwall with O2, monitor, IV pole and pump, privacy curtain, over-bed table, recliner, TV, whiteboard with the hospital name, clock, sink and mirror. Exported to assets/models/hospital_room.glb and used by the opening scene (markers for cameras, detective, lamps); indoor lighting mode while you're in it.
+
 ## 2026-12-11 — Hospital opening scene
 - New Game now starts in the hospital (scripts/opening.gd, lines in source_data/opening.json): Det. Ray Kowalczyk's questions set your name, side and class with perk/skill cards, he leaves his card (phone contact), you pick your look at the bathroom mirror, then walk out on your side. Replaces the menu-style creator (creator.gd removed).
 - player.set_appearance(); phone.add_contact(); appearance saved with the character.
