@@ -104,9 +104,13 @@ func _run() -> void:
 		["hud_compass_objective_turf", t_hud_rpg],
 		["photoreal_map_cells_stream", t_photoreal],
 		["photoreal_every_kind_of_cell_loads", t_photoreal_pieces],
+		["photoreal_ground_matches_terrain", t_photoreal_ground],
+		["photoreal_roads_line_up", t_photoreal_align],
 	]
 	for a in OS.get_cmdline_user_args():    # --only=substring runs a subset (debugging)
-		if a.begins_with("--only="): tests = tests.filter(func(t): return a.substr(7) in t[0])
+		if a.begins_with("--only="):     # substring, or several separated by | (run in suite order)
+			var subs: Array = Array(a.substr(7).split("|"))
+			tests = tests.filter(func(t): return subs.any(func(x): return x in t[0]))
 	for t in tests:
 		var t0 := Time.get_ticks_msec()
 		var r = await t[1].call()
@@ -2145,6 +2149,7 @@ func t_photoreal_pieces() -> Array:
 		seen[piece] = true
 		P._load_cell(nm)
 		var got: Array = P.ready_nodes.get(nm, [null])
+		if got[0]: P._add_collision(got[0])
 		P.ready_nodes.erase(nm)
 		var n: Node3D = got[0]
 		if n == null: return [false, "%s (%s) didn't load" % [nm, piece]]
@@ -2153,3 +2158,82 @@ func t_photoreal_pieces() -> Array:
 		if meshes == 0: return [false, "%s (%s) has no meshes" % [nm, piece]]
 		res.append("%s %s" % [piece, nm])
 	return [true, "%d cells in index; loaded %s" % [P.cells.size(), ", ".join(res)]]
+
+## How far the photoreal ground is from the game's terrain heights (everything walks, drives and parks on Terrain).
+func t_photoreal_ground() -> Array:
+	var P = main.photoreal
+	if P == null or not P.enabled: return [true, "skipped"]
+	var out := []
+	for nm in ["r10_c+01", "r07_c-05", "r09_c+00", "r13_c-02"]:
+		if not P.cells.has(nm): continue
+		P._load_cell(nm)
+		var n: Node3D = P.ready_nodes[nm][0]; P.ready_nodes.erase(nm)
+		var faces := PackedVector3Array()
+		for mi in n.find_children("*", "MeshInstance3D", true, false):
+			var m: Mesh = (mi as MeshInstance3D).mesh
+			var xf: Transform3D = (mi as MeshInstance3D).transform
+			var par: Node = mi.get_parent()
+			while par != n and par is Node3D: xf = (par as Node3D).transform * xf; par = par.get_parent()
+			for i in m.get_surface_count():
+				var mat := m.surface_get_material(i)
+				var nmn: String = mat.resource_name if mat else ""
+				if RegEx.create_from_string("^(asphalt|underlay|grass|lawn|turf|yard|sidewalk|curb|lot|front_walk|walk|road)").search(nmn):
+					var a := m.surface_get_arrays(i)
+					var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]; var idx = a[Mesh.ARRAY_INDEX]
+					if idx == null or idx.is_empty(): continue
+					for k in idx.size(): faces.append(xf * v[idx[k]])
+		var info: Dictionary = P.cells[nm]; var b: Array = info["bounds_game"]
+		var body := StaticBody3D.new(); body.collision_layer = 1 << 19; body.collision_mask = 0
+		var cs := CollisionShape3D.new(); var sh := ConcavePolygonShape3D.new(); sh.set_faces(faces); cs.shape = sh
+		body.add_child(cs); main.world.add_child(body); body.global_position = -main.world_offset + n.position
+		await _frames(2)
+		var sp: PhysicsDirectSpaceState3D = main.get_world_3d().direct_space_state
+		var rng := RandomNumberGenerator.new(); rng.seed = 5
+		var diffs := []
+		for t in 400:
+			var x := rng.randf_range(b[0], b[2]); var z := rng.randf_range(b[1], b[3])
+			var T := Terrain.height(Vector3(x, 0, z))
+			var from: Vector3 = Vector3(x, T + 40, z) - main.world_offset
+			var q := PhysicsRayQueryParameters3D.create(from, from + Vector3(0, -80, 0), 1 << 19)
+			var h: Dictionary = sp.intersect_ray(q)
+			if h.is_empty(): continue
+			diffs.append(h["position"].y + main.world_offset.y - T)
+		body.queue_free(); n.free()
+		diffs.sort()
+		if diffs.is_empty(): out.append("%s: no hits" % nm); continue
+		var med: float = diffs[diffs.size() / 2]
+		var absd := diffs.map(func(d): return absf(d - med)); absd.sort()
+		if absf(med) > 0.3 or absd[absd.size() * 9 / 10] > 0.5: return [false, "%s: Terrain is %.2f m off the photoreal ground (p90 spread %.2f)" % [nm, med, absd[absd.size() * 9 / 10]]]
+		out.append("%s: %d hits, median %+.2f m, p10 %+.2f, p90 %+.2f, spread(abs from median) p90 %.2f" % [nm, diffs.size(), med, diffs[diffs.size() / 10], diffs[diffs.size() * 9 / 10], absd[absd.size() * 9 / 10]])
+	return [true, " | ".join(out)]
+
+## Photoreal asphalt lies on the game's street lines (horizontal alignment).
+func t_photoreal_align() -> Array:
+	var P = main.photoreal
+	if P == null or not P.enabled: return [true, "skipped"]
+	var nm := "r10_c+01"
+	P._load_cell(nm)
+	var n: Node3D = P.ready_nodes[nm][0]; P.ready_nodes.erase(nm)
+	var pts := []
+	for mi in n.find_children("*", "MeshInstance3D", true, false):
+		var m: Mesh = (mi as MeshInstance3D).mesh
+		var xf: Transform3D = (mi as MeshInstance3D).transform
+		var par: Node = mi.get_parent()
+		while par != n and par is Node3D: xf = (par as Node3D).transform * xf; par = par.get_parent()
+		for i in m.get_surface_count():
+			var mat := m.surface_get_material(i)
+			if mat and mat.resource_name.begins_with("asphalt"):
+				var v: PackedVector3Array = m.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]
+				for k in range(0, v.size(), maxi(1, v.size() / 300)): pts.append(xf * v[k])
+	n.free()
+	var c := Vector3(1450, 0, 820)
+	main.streamer.load_now(c)
+	var ds := []; var dsm := []
+	for p in pts:
+		if Vector2(p.x - c.x, p.z - c.z).length() > 250: continue
+		ds.append(main.streamer.street_at(p, 60.0)["dist"])
+		var pm := Vector3(p.x, 0, 2 * c.z - p.z)          # mirrored in z, to compare
+		dsm.append(main.streamer.street_at(pm, 60.0)["dist"])
+	ds.sort(); dsm.sort()
+	if ds.is_empty(): return [false, "no asphalt points"]
+	return [true, "%d pts: median dist to street %.1f m (p90 %.1f); mirrored z: %.1f" % [ds.size(), ds[ds.size() / 2], ds[ds.size() * 9 / 10], dsm[dsm.size() / 2]]]

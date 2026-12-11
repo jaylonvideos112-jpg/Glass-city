@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-11 — Photoreal ground and collision
+- tools/photoreal_ground.gd builds data/photoreal/ground.bin (8 m) from the converted cells' ground; Terrain.height() uses it first, so people, cars and spawns sit on the photoreal ground (was up to ~6 m off).
+- photoreal_map.gd: every loaded cell has its own collision (not water, leaves, paint, glass, signs, wires); the old city's collision underneath is switched off while the cell is loaded. Collision faces come from the glTF importer meshes on the worker; bodies are made on the main thread (two startup deadlocks fixed).
+- Tests photoreal_ground_matches_terrain and photoreal_roads_line_up. Cells load on a dedicated thread; caches keyed by ids so unloaded cells free their memory (a full test run had run out of memory). Full suite: 81 of 81 pass. Test runner: --only=a|b.
+
 ## 2026-12-11 — Whole photoreal map converted for the game
 - All 503 built cells converted (main map, Sylvania, Maumee/Perrysburg, Clay High, Perrysburg High, countryside ring): 3.1 GB in data/photoreal, pushed to city-data. cells_to_godot.py: --budget and --min-free-gb.
 - photoreal_map.gd: material fix-up moved to the main thread (fixed a startup deadlock); tests load only cells within 250 m. New test photoreal_every_kind_of_cell_loads.

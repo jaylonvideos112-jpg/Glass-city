@@ -8,6 +8,9 @@ extends Node3D
 ##     cell, from lib/<model>.glb loaded once; trees fade out at TREE_FAR, small props at PROP_FAR
 ##   * where a photoreal cell is loaded, the old generated city's meshes under it are hidden; its collision, street data
 ##     and everything the game systems read from it stay, so walking, driving, peds and traffic still work
+##   * each cell gets its own collision (ground, buildings, bridges, walls: not leaves, water, paint or glass decals),
+##     and the old city's collision under it is switched off, so you walk and drive on the photoreal map; Terrain.height()
+##     reads the photoreal ground (data/photoreal/ground.bin) so people, cars and spawns match it too
 ##   * satellite cells (the moved town cores) are placed with their layout offset
 ## Off with --no-photoreal. This node sits in main.world and is shifted by origin rebasing like the other world nodes.
 
@@ -20,7 +23,14 @@ const PROP_FAR := 260.0
 var main: Node
 var cells := {}          # name -> info (bounds_game, offset, ...)
 var loaded := {}         # name -> Node3D
-var pending := {}        # name -> task id
+var pending := {}        # name -> true while queued or loading
+## Cells load on one thread of our own, not the WorkerThreadPool: building a glTF scene asks the main thread for render
+## resources, and at startup / teleports the main thread waits on the chunk loader's pool tasks; with our tasks holding
+## the pool's (two) threads nobody could finish (deadlock).
+var _thread: Thread
+var _sem := Semaphore.new()
+var _queue: Array = []
+var _quit := false
 var ready_nodes := {}    # name -> [Node3D, info] built off-thread
 var _mutex := Mutex.new()
 var _lib := {}           # model -> Array of [Mesh, Transform3D]
@@ -29,7 +39,9 @@ var _hidden_chunks := {} # chunk key -> the chunk node we hid
 var enabled := false
 
 func _ready() -> void:
-	if "--no-photoreal" in OS.get_cmdline_user_args() or not FileAccess.file_exists(DIR + "index.json"): return
+	if "--no-photoreal" in OS.get_cmdline_user_args() or not FileAccess.file_exists(DIR + "index.json"):
+		Terrain.use_photoreal = false
+		return
 	var idx = JSON.parse_string(FileAccess.get_file_as_string(DIR + "index.json"))
 	if not (idx is Dictionary): return
 	var only := OS.get_environment("GC_PHOTOREAL_ONLY").split(",", false)     # e.g. screenshots on a small machine
@@ -41,6 +53,25 @@ func _ready() -> void:
 	if OS.get_environment("GC_PHOTOREAL_R") != "":
 		LOAD_R = float(OS.get_environment("GC_PHOTOREAL_R")); UNLOAD_R = LOAD_R + 400.0
 	position = -main.world_offset if main else Vector3.ZERO
+	_thread = Thread.new(); _thread.start(_loader)
+
+func _loader() -> void:
+	while true:
+		_sem.wait()
+		_mutex.lock()
+		if _quit: _mutex.unlock(); return
+		var nm = _queue.pop_front() if not _queue.is_empty() else null
+		_mutex.unlock()
+		if nm != null: _load_cell(nm)
+
+func _exit_tree() -> void:
+	if _thread and _thread.is_started():
+		_mutex.lock(); _quit = true; _queue.clear(); _mutex.unlock()
+		_sem.post()
+		# wait only while the loader is idle-able: a load in progress may need the main thread, which is here
+		var t0 := Time.get_ticks_msec()
+		while _thread.is_alive() and Time.get_ticks_msec() - t0 < 3000: OS.delay_msec(10)
+		if not _thread.is_alive(): _thread.wait_to_finish()
 
 ## Cell rectangle in game metres (x0, z0, x1, z1) with its layout offset applied.
 func _rect(c: Dictionary) -> Rect2:
@@ -53,10 +84,11 @@ func _process(dt: float) -> void:
 	var done := ready_nodes.duplicate(); ready_nodes.clear()
 	_mutex.unlock()
 	for nm in done:
-		WorkerThreadPool.wait_for_task_completion(pending[nm]); pending.erase(nm)
+		pending.erase(nm)
 		var n: Node3D = done[nm][0]
 		if n == null: continue
 		_fix_materials(n)          # main thread: texture loads and uploads from a worker can deadlock (GL, blocked main)
+		_add_collision(n)
 		add_child(n); loaded[nm] = n
 		_hide_old()
 	_t += dt
@@ -71,7 +103,9 @@ func update_focus(fw: Vector3) -> void:
 		var r := _rect(cells[nm])
 		var d := _rect_dist(r, p)
 		if d < LOAD_R and not loaded.has(nm) and not pending.has(nm):
-			pending[nm] = WorkerThreadPool.add_task(_load_cell.bind(nm))
+			pending[nm] = true
+			_mutex.lock(); _queue.append(nm); _mutex.unlock()
+			_sem.post()
 		elif d > UNLOAD_R and loaded.has(nm):
 			loaded[nm].queue_free(); loaded.erase(nm)
 			_unhide_old()
@@ -104,7 +138,9 @@ func _gltf_packed(path: String) -> Node:
 	var b := f.get_buffer(n)
 	var doc := GLTFDocument.new(); var st := GLTFState.new()
 	if doc.append_from_buffer(b, "", st) != OK: return null
-	return doc.generate_scene(st)
+	var sc := doc.generate_scene(st)
+	if sc: sc.set_meta("faces", _collision_faces(st))
+	return sc
 
 func _lib_parts(model: String) -> Array:
 	_mutex.lock()
@@ -136,7 +172,9 @@ func _load_cell(nm: String) -> void:
 	root.position = Vector3(o[0], 0, -o[1])
 	if info.get("glb", true):
 		var sc := _gltf_packed(DIR + "cells/" + nm + ".glbz")
-		if sc: root.add_child(sc)
+		if sc:
+			root.add_child(sc)
+			root.set_meta("faces", sc.get_meta("faces")); sc.remove_meta("faces")   # body made on the main thread
 	var J = JSON.parse_string(FileAccess.get_file_as_string(DIR + "cells/" + nm + ".json"))
 	if J is Dictionary:
 		for model: String in J.get("instances", {}):
@@ -158,6 +196,43 @@ func _load_cell(nm: String) -> void:
 				if not tree: mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if model.begins_with("src_grate") else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 				root.add_child(mmi)
 	_mutex.lock(); ready_nodes[nm] = [root, info]; _mutex.unlock()
+
+## Physics objects are created here, on the main thread: from a worker they wait for the main thread, which may itself
+## be waiting on the chunk loader (startup deadlock).
+func _add_collision(n: Node3D) -> void:
+	if not n.has_meta("faces"): return
+	var faces: PackedVector3Array = n.get_meta("faces"); n.remove_meta("faces")
+	if faces.is_empty(): return
+	var body := StaticBody3D.new(); body.name = "collision"
+	var cs := CollisionShape3D.new(); var sh := ConcavePolygonShape3D.new()
+	sh.backface_collision = true; sh.set_faces(faces); cs.shape = sh
+	body.add_child(cs); n.add_child(body)
+
+var NO_COLLIDE := RegEx.create_from_string("(?i)(water|river|lake|leaf|leaves|shrub|hedge|paint|puddle|field_line|road_paint|glass|sign|led|lamp|wire|cable|graffiti|decal|crosswalk|stripe)")
+## The triangles of a cell that you can stand on or bump into, in the cell's own space. Read from the glTF state's
+## importer meshes (CPU side): asking the generated ArrayMeshes for their arrays goes through the rendering server and,
+## from a worker, waits for the main thread.
+func _collision_faces(st: GLTFState) -> PackedVector3Array:
+	var out := PackedVector3Array()
+	var nodes := st.get_nodes(); var meshes := st.get_meshes()
+	for ni in nodes.size():
+		var gn: GLTFNode = nodes[ni]
+		if gn.mesh < 0: continue
+		var xf := Transform3D.IDENTITY
+		var k := ni
+		while k >= 0:
+			xf = (nodes[k] as GLTFNode).xform * xf
+			k = (nodes[k] as GLTFNode).parent
+		var im: ImporterMesh = (meshes[gn.mesh] as GLTFMesh).mesh
+		if im == null: continue
+		for i in im.get_surface_count():
+			var mat := im.get_surface_material(i)
+			if mat and NO_COLLIDE.search(mat.resource_name): continue
+			var a := im.get_surface_arrays(i)
+			var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]; var ix = a[Mesh.ARRAY_INDEX]
+			if ix == null or (ix as PackedInt32Array).is_empty(): continue
+			for j in (ix as PackedInt32Array): out.append(xf * v[j])
+	return out
 
 # ------------------------------------------------------------------ materials
 ## Blender material name -> the game's own Poly Haven set (textures/pbr, the same scans the Blender build used), laid
@@ -233,8 +308,8 @@ func _fix_materials(root: Node) -> void:
 	for mi in root.find_children("*", "MeshInstance3D", true, false): meshes.append((mi as MeshInstance3D).mesh)
 	for mmi in root.find_children("*", "MultiMeshInstance3D", true, false): meshes.append((mmi as MultiMeshInstance3D).multimesh.mesh)
 	for mesh: Mesh in meshes:
-		if mesh == null or _mesh_done.has(mesh): continue
-		_mesh_done[mesh] = true
+		if mesh == null or _mesh_done.has(mesh.get_instance_id()): continue     # ids, not the meshes: freed cells must free
+		_mesh_done[mesh.get_instance_id()] = true
 		for i in mesh.get_surface_count():
 			var mat := mesh.surface_get_material(i)
 			if mat == null: continue
@@ -252,8 +327,8 @@ func _fix_materials(root: Node) -> void:
 				bm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 				for prop in ["albedo_texture", "normal_texture", "roughness_texture", "metallic_texture", "ao_texture", "emission_texture"]:
 					var tx = bm.get(prop)
-					if tx is ImageTexture and not _mip_done.has(tx):
-						_mip_done[tx] = true
+					if tx is ImageTexture and not _mip_done.has(tx.get_instance_id()):
+						_mip_done[tx.get_instance_id()] = true
 						var img: Image = tx.get_image()
 						if img and not img.has_mipmaps():
 							if img.is_compressed(): img.decompress()
@@ -283,8 +358,16 @@ func _unhide_old() -> void:
 		if not covers(c):
 			_set_visuals(s.loaded[k], true); _hidden_chunks.erase(k)
 
+## Old chunk under a photoreal cell: meshes hidden and collision off (the cell has its own), or both back.
 static func _set_visuals(n: Node, on: bool) -> void:
 	for ch in n.get_children():
 		if ch is GeometryInstance3D: (ch as GeometryInstance3D).visible = on
 		elif ch is Label3D: (ch as Label3D).visible = on
-		if not (ch is StaticBody3D): _set_visuals(ch, on)
+		if ch is CollisionObject3D:
+			var co := ch as CollisionObject3D
+			if not on:
+				if not co.has_meta("pr_layer"): co.set_meta("pr_layer", co.collision_layer)
+				co.collision_layer = 0
+			elif co.has_meta("pr_layer"):
+				co.collision_layer = co.get_meta("pr_layer"); co.remove_meta("pr_layer")
+		_set_visuals(ch, on)
