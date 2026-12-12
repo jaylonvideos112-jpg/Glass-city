@@ -11,11 +11,16 @@ extends Node3D
 ##   * each cell gets its own collision (ground, buildings, bridges, walls: not leaves, water, paint or glass decals),
 ##     and the old city's collision under it is switched off, so you walk and drive on the photoreal map; Terrain.height()
 ##     reads the photoreal ground (data/photoreal/ground.bin) so people, cars and spawns match it too
+##   * past the full-detail radius, out to FAR_R, each cell shows its far block model (data/photoreal/lod/<cell>.res,
+##     tools/photoreal_lod.gd: a 12.5 m grid of roof / ground / tree-crown heights), so the skyline reaches the horizon
 ##   * satellite cells (the moved town cores) are placed with their layout offset
 ## Off with --no-photoreal. This node sits in main.world and is shifted by origin rebasing like the other world nodes.
 
 const DIR := "res://data/photoreal/"
 var LOAD_R := 900.0      # GC_PHOTOREAL_R env overrides (small machines, screenshots)
+var FAR_R := 6000.0      # far block models out to here
+var far := {}            # name -> MeshInstance3D (far block model)
+var only := PackedStringArray()
 var UNLOAD_R := 1300.0
 const TREE_FAR := 380.0
 const PROP_FAR := 260.0
@@ -44,12 +49,12 @@ func _ready() -> void:
 		return
 	var idx = JSON.parse_string(FileAccess.get_file_as_string(DIR + "index.json"))
 	if not (idx is Dictionary): return
-	var only := OS.get_environment("GC_PHOTOREAL_ONLY").split(",", false)     # e.g. screenshots on a small machine
-	for c in idx.get("cells", []):
-		if only.is_empty() or c["cell"] in only: cells[c["cell"]] = c
+	only = OS.get_environment("GC_PHOTOREAL_ONLY").split(",", false)     # full detail only for these (small machines)
+	for c in idx.get("cells", []): cells[c["cell"]] = c
 	enabled = not cells.is_empty()
 	for a in OS.get_cmdline_user_args():          # headless tests on the 7 GB sandbox: only the nearest cells
-		if a.begins_with("--test="): LOAD_R = 250.0; UNLOAD_R = 650.0
+		if a.begins_with("--test="): LOAD_R = 250.0; UNLOAD_R = 650.0; FAR_R = 2500.0
+	if OS.get_environment("GC_FAR_R") != "": FAR_R = float(OS.get_environment("GC_FAR_R"))
 	if OS.get_environment("GC_PHOTOREAL_R") != "":
 		LOAD_R = float(OS.get_environment("GC_PHOTOREAL_R")); UNLOAD_R = LOAD_R + 400.0
 	position = -main.world_offset if main else Vector3.ZERO
@@ -64,7 +69,7 @@ func _add_lake() -> void:
 	var pm := PlaneMesh.new(); pm.size = Vector2(60000, 60000); pm.subdivide_width = 0; pm.subdivide_depth = 0
 	lake.mesh = pm
 	var wy: float = float(main.streamer.manifest.get("water_y", -1.6)) if main and main.streamer else -1.6
-	lake.position = Vector3(0, wy - 0.05, 0)       # a hair under the river surfaces so they win where both draw
+	lake.position = Vector3(0, wy - 0.02, 0)       # just under the river surfaces (-1.6) and just over the riverbed (-1.655)
 	if main and main.streamer: lake.material_override = main.streamer._mat("water")
 	lake.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(lake)
@@ -104,6 +109,9 @@ func _process(dt: float) -> void:
 		_fix_materials(n)          # main thread: texture loads and uploads from a worker can deadlock (GL, blocked main)
 		_add_collision(n)
 		add_child(n); loaded[nm] = n
+		if far.has(nm):                 # the full model replaces its far blocks
+			if far[nm] != null and is_instance_valid(far[nm]): far[nm].queue_free()
+			far.erase(nm)
 		_hide_old()
 	_t += dt
 	if _t < 0.5: return
@@ -118,7 +126,8 @@ func update_focus(fw: Vector3) -> void:
 	for nm in cells:
 		var r := _rect(cells[nm])
 		var d := _rect_dist(r, p)
-		if d < LOAD_R and not loaded.has(nm) and not pending.has(nm):
+		_far_cell(nm, d)
+		if d < LOAD_R and not loaded.has(nm) and not pending.has(nm) and (only.is_empty() or nm in only):
 			pending[nm] = true
 			_mutex.lock(); _queue.append(nm); _mutex.unlock()
 			_sem.post()
@@ -139,6 +148,22 @@ func load_now(fw: Vector3) -> void:
 
 func is_idle() -> bool:
 	return pending.is_empty()
+
+## The far block model: shown while the cell is beyond the full-detail radius but inside FAR_R (and while its full
+## model is still loading); tiny, so it loads on the spot.
+func _far_cell(nm: String, d: float) -> void:
+	var want := d < FAR_R and not loaded.has(nm)
+	if want and not far.has(nm):
+		var path := DIR + "lod/" + nm + ".res"
+		if not ResourceLoader.exists(path): far[nm] = null; return
+		var mi := MeshInstance3D.new(); mi.mesh = load(path); mi.name = "far_" + nm
+		var o: Array = cells[nm].get("offset", [0, 0])
+		mi.position = Vector3(o[0], o[2] if o.size() > 2 else 0.0, -o[1])
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(mi); far[nm] = mi
+	elif not want and far.has(nm):
+		if far[nm] != null and is_instance_valid(far[nm]): far[nm].queue_free()
+		far.erase(nm)
 
 # ------------------------------------------------------------------ loading (worker thread)
 func _gltf_scene(path: String) -> Node:
@@ -224,7 +249,7 @@ func _add_collision(n: Node3D) -> void:
 	sh.backface_collision = true; sh.set_faces(faces); cs.shape = sh
 	body.add_child(cs); n.add_child(body)
 
-var NO_COLLIDE := RegEx.create_from_string("(?i)(water|river|lake|leaf|leaves|shrub|hedge|paint|puddle|field_line|road_paint|glass|sign|led|lamp|wire|cable|graffiti|decal|crosswalk|stripe)")
+var NO_COLLIDE := RegEx.create_from_string("(?i)(water|river|lake|maumee|ottawa|swan|creek|pond|channel|harbor|canal|reservoir|leaf|leaves|shrub|hedge|paint|puddle|field_line|road_paint|glass|sign|led|lamp|wire|cable|graffiti|decal|crosswalk|stripe)")
 ## The triangles of a cell that you can stand on or bump into, in the cell's own space. Read from the glTF state's
 ## importer meshes (CPU side): asking the generated ArrayMeshes for their arrays goes through the rendering server and,
 ## from a worker, waits for the main thread.
@@ -351,6 +376,20 @@ func _fix_materials(root: Node) -> void:
 							img.generate_mipmaps(); (tx as ImageTexture).set_image(img)
 
 # ------------------------------------------------------------------ the old generated city under photoreal cells
+## Move each instance of a chunk multimesh to the photoreal ground height (Terrain.height reads ground.bin).
+func _reground(mmi: MultiMeshInstance3D) -> void:
+	var mm := mmi.multimesh
+	var root := mmi.get_parent() as Node3D
+	if root == null: return
+	var ro: Vector3 = root.global_position + main.world_offset
+	for i in mm.instance_count:
+		var t := mm.get_instance_transform(i)
+		var w := ro + t.origin
+		var gy := Terrain.height(w)
+		t.origin.y = gy - ro.y + (0.02 if mmi.name.begins_with("furniture_") else 0.07)
+		mm.set_instance_transform(i, t)
+	mmi.set_meta("pr_grounded", true)
+
 func covers(world: Vector3) -> bool:
 	var p := Vector2(world.x, world.z)
 	for nm in loaded:
@@ -374,9 +413,21 @@ func _unhide_old() -> void:
 		if not covers(c):
 			_set_visuals(s.loaded[k], true); _hidden_chunks.erase(k)
 
-## Old chunk under a photoreal cell: meshes hidden and collision off (the cell has its own), or both back.
-static func _set_visuals(n: Node, on: bool) -> void:
+## Old chunk under a photoreal cell: meshes hidden and collision off (the cell has its own), or both back. The street
+## furniture (hydrants, benches, bins, news boxes, mailboxes) and the lamps' night light pools stay, set down onto the
+## photoreal ground: the photoreal build has no street furniture of its own.
+func _set_visuals(n: Node, on: bool) -> void:
+	if not on and n.has_meta("lamp_heads") and not n.has_meta("pr_heads"):     # night lamp lights at the new ground
+		var ro: Vector3 = (n as Node3D).global_position + main.world_offset
+		var hs: Array = n.get_meta("lamp_heads")
+		for i in hs.size():
+			var hv: Vector3 = hs[i]
+			hs[i] = Vector3(hv.x, Terrain.height(ro + Vector3(hv.x, 0, hv.z)) - ro.y + 6.6, hv.z)
+		n.set_meta("pr_heads", true)
 	for ch in n.get_children():
+		if ch is MultiMeshInstance3D and (String(ch.name).begins_with("furniture_") or ch.name == "lamp_pools"):
+			if not on and not ch.has_meta("pr_grounded"): _reground(ch as MultiMeshInstance3D)
+			continue
 		if ch is GeometryInstance3D: (ch as GeometryInstance3D).visible = on
 		elif ch is Label3D: (ch as Label3D).visible = on
 		if ch is CollisionObject3D:

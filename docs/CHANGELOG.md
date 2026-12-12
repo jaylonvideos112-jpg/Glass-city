@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-12 — Environment: far view, street furniture
+- tools/photoreal_lod.gd: a far block model for every photoreal cell (12.5 m grid of roof / ground / tree heights and colours); photoreal_map.gd shows them out to 6 km, so the city reaches the horizon instead of ending at 900 m. Old HLOD off with the photoreal map.
+- Hydrants, benches, bins, news boxes, mailboxes, night light pools and lamp lights from the old chunks stay under photoreal cells, set down on the photoreal ground.
+- The Maumee and other rivers (material names like `maumee`) count as water: no collision on the river surface, far view leaves them open; lake plane at -1.62 (between the river surface -1.6 and the riverbed -1.655).
+- Owner: no own player character.
+
 ## 2026-12-12 — Lifelike NPC bodies
 - 24 realistic people (was 12 caricatures): m1-m12, f1-f12 with older people, heavier / thinner / muscular builds, more hair, separate tops and bottoms, real iris colours, MakeHuman logos painted out. rigged_people.py: BULLY=0, MPFB2 macro targets for age, garment lists, works without the mocap files.
 - Shared mocap clips: assets/models/anim_people.res (tools/extract_anims.gd); RigChar uses it for models without clips. RigChar.VARIANTS lists all 24, so the streets pick from them.

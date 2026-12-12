@@ -40,6 +40,7 @@ static func _load() -> void:
 
 ## Photoreal ground at (x, z), or NAN where the photoreal map has none (any of the 4 corners empty).
 static func photoreal_height(x: float, z: float) -> float:
+	if not _loaded: _load()
 	if _p_w == 0 or not use_photoreal: return NAN
 	var gx := (x - _p_x0) / _p_cell; var gz := (z - _p_z0) / _p_cell
 	var i := floori(gx); var j := floori(gz)

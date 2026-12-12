@@ -64,7 +64,9 @@ func _ready() -> void:
 	for c in manifest["chunks"]:
 		available[Vector2i(int(c[0]), int(c[1]))] = true
 	_make_materials()
-	if not OS.get_cmdline_user_args().has("--no-hlod"):
+	# the photoreal map draws its own far view (photoreal_map.gd far blocks), so the old far city stays off with it
+	var photoreal_on: bool = FileAccess.file_exists(DATA_DIR + "photoreal/index.json") and not OS.get_cmdline_user_args().has("--no-photoreal")
+	if not OS.get_cmdline_user_args().has("--no-hlod") and not photoreal_on:
 		hlod = Hlod.new(); hlod.name = "HLOD"
 		add_child(hlod)
 		hlod.position = -world_offset

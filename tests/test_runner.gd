@@ -2123,6 +2123,17 @@ func t_photoreal() -> Array:
 		if P.is_idle(): break
 		await get_tree().process_frame
 	await _frames(10)
+	if OS.get_environment("GC_SHOTS") != "" and OS.get_environment("GC_SKYLINE") != "":
+		# the far view: camera up high looking across the city (far blocks out to the horizon)
+		main.cam_override = true
+		var cam: Camera3D = main.camera
+		for i2 in 2:
+			var yaw2 := float(i2) * 2.4 + 0.6
+			cam.global_position = main.player.global_position + Vector3(0, 120, 0)
+			cam.look_at(cam.global_position + Vector3(-sin(yaw2), -0.22, -cos(yaw2)), Vector3.UP)
+			await _frames(20)
+			get_viewport().get_texture().get_image().save_png(OS.get_environment("GC_SHOTS") + "/skyline_%d.png" % i2)
+		main.cam_override = false
 	if P.loaded.is_empty(): return [false, "no photoreal cell loaded near Weiler Homes"]
 	var nm: String = P.loaded.keys()[0]
 	var meshes := 0; var mm := 0
