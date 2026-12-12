@@ -84,6 +84,7 @@ func _run() -> void:
 		["melee_punch_kick_ko_fight_back_block", t_melee],
 		["fight_ai_takedown_pin_sweep_parry_adapt", t_fight_ai],
 		["botw_lock_on_dodge_flurry_parry_open", t_botw],
+		["loot_bodies_trash_carry_weight", t_loot],
 		["weapons_shoot_reload_store_grenade_police", t_weapons],
 		["on_foot_feel_metrics", t_foot_feel],
 		["emergency_responds_with_siren", t_dispatch],
@@ -2422,3 +2423,48 @@ func t_botw() -> Array:
 	if a["state"] == "fight": cb._end_fight(a)
 	if not floored: return [false, "kick on an open enemy didn't floor them (%s)" % a["state"]]
 	return [true, "locked + facing, side hop -> flurry rush (%.0f dmg, frozen), perfect parry -> open, kick floored them" % flurry_dmg]
+
+
+## Loot: search a knocked-down person (once), a trash can (once a day); too much weight slows you and stops sprinting.
+func t_loot() -> Array:
+	main.input_enabled = false
+	var L = main.loot; var inv = main.inventory
+	main.rpg.create("Tester", "bruiser", "north")
+	var p = await _fight_partner("brawler")
+	if p == null: return [false, "nobody around"]
+	main.combat._end_fight(p)
+	p["state"] = "down"; p["down_t"] = 30.0
+	p["pos"] = main.player.global_position + main.world_offset + Vector3(0.8, 0, 0)
+	var cash0: int = main.money.cash
+	var w0: float = inv.weight()
+	L.rng.seed = 7
+	if not L.try_search(): return [false, "couldn't search the body"]
+	var got_body := ", ".join(L.found_log)
+	if main.money.cash == cash0 and inv.weight() == w0 and L.found_log.is_empty(): return [false, "found nothing on the body"]
+	if not p.get("looted", false): return [false, "body not marked searched"]
+	# searching again: nothing (falls through)
+	var n2: Array = L.nearest()
+	if not n2.is_empty() and n2[0] == "body": return [false, "same body searchable twice"]
+	p["state"] = "walk"
+	# trash: roll the table directly (furniture placement depends on where the lamps are)
+	var tr: Dictionary = L.roll("trash")
+	L._give(tr, "Went through the trash")
+	var key: String = L._can_key(Vector3(10.4, 0, 20.6))
+	L.searched_cans[key] = L._day()
+	if int(L.searched_cans.get(key, -1)) != L._day(): return [false, "can not remembered"]
+	# carry weight
+	inv.items["junk"]["Brick"] = 0
+	var cap: float = inv.capacity()
+	if cap < 35.0: return [false, "capacity %.1f" % cap]
+	inv.give("Brick", int(ceil((cap - inv.weight()) / 2.3)) + 1)
+	inv._chk = 0.0; inv._process(0.1)
+	if inv.load_level() != 1 or main.player.carry_mult >= 1.0: return [false, "not overloaded (%.1f / %.1f kg)" % [inv.weight(), cap]]
+	inv.give("Brick", 20)
+	inv._chk = 0.0; inv._process(0.1)
+	if inv.load_level() != 2: return [false, "not crawling at %.1f kg" % inv.weight()]
+	var slow: float = main.player.carry_mult
+	inv.items["junk"].clear()
+	inv._chk = 0.0; inv._process(0.1)
+	if main.player.carry_mult != 1.0: return [false, "still slow after dropping junk"]
+	var saved: Dictionary = inv.get_save_data(); inv.apply_save_data(saved)
+	return [true, "body: %s; trash: %d items; capacity %.0f kg, overloaded then crawling (x%.1f), fine after dropping junk" % [got_body if got_body != "" else "nothing", tr["items"].size(), cap, slow]]

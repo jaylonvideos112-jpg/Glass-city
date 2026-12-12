@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-12 — Loot and carry weight
+- scripts/loot.gd + source_data/items.json: E searches knocked-down people (body / crew / cop tables, theft if seen) and trash cans (once a day each); cash, ammo and items.
+- inventory.gd: item weights, capacity from Strength, overloaded / crawling speed (player.gd `carry_mult`, no sprint), new categories, Shift+D drops junk. police.json: crime "theft".
+- Test loot_bodies_trash_carry_weight.
+
 ## 2026-12-12 — Breath of the Wild combat moves
 - combat.gd: X lock-on (marker, camera follow, facing and strafing; player.gd `lock_face`); locked dodges are a side hop or a backflip; perfect dodge starts a flurry rush (slow motion, frozen enemy, double damage, dash in); perfect parry knocks the enemy open (double damage, heavy hits floor them) and works on tackles too. Dodges no longer slide on after landing.
 - Test botw_lock_on_dodge_flurry_parry_open; street_life test sets midday.

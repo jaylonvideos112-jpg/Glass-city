@@ -48,6 +48,7 @@ var homes: Node = null
 var vehicles: Node = null
 var needs: Node = null
 var inventory: Node = null
+var loot: Node = null         # E searches knocked-down people and trash cans (scripts/loot.gd)
 var activities: Node = null
 var phone: Node = null
 var peds: Node = null
@@ -163,6 +164,8 @@ func _ready() -> void:
 	Car.driver_hurt = hurt
 	inventory = load("res://scripts/inventory.gd").new(); inventory.name = "Inventory"; inventory.main = self; add_child(inventory)
 	world_state.register("inventory", inventory)
+	loot = load("res://scripts/loot.gd").new(); loot.name = "Loot"; loot.main = self; add_child(loot)
+	world_state.register("loot", loot)
 	activities = load("res://scripts/activities.gd").new(); activities.name = "Activities"; activities.main = self; add_child(activities)
 	world_state.register("activities", activities)
 	phone = load("res://scripts/phone.gd").new(); phone.name = "Phone"; phone.main = self; add_child(phone)
@@ -290,6 +293,8 @@ func _unhandled_input(e: InputEvent) -> void:
 		if current_car == null and money and money.try_withdraw(player.global_position):
 			return
 		if current_car == null and bars.try_interact(player):
+			return
+		if current_car == null and loot and loot.try_search():
 			return
 	if e.is_action_pressed("reset_car") and current_car:
 		current_car.reset_upright()

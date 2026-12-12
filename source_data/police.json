@@ -13,7 +13,8 @@
   "shoot_ped": 3,
   "shoot_police": 4,
   "explosion": 3,
-  "armed_assault": 2
+  "armed_assault": 2,
+  "theft": 1
  },
  "witness_police_m": 80,
  "witness_ped_m": 35,
