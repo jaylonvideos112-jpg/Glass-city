@@ -106,6 +106,7 @@ func _run() -> void:
 		["photoreal_every_kind_of_cell_loads", t_photoreal_pieces],
 		["photoreal_ground_matches_terrain", t_photoreal_ground],
 		["photoreal_roads_line_up", t_photoreal_align],
+		["npc_bodies_animate", t_npc_bodies],
 	]
 	for a in OS.get_cmdline_user_args():    # --only=substring runs a subset (debugging)
 		if a.begins_with("--only="):     # substring, or several separated by | (run in suite order)
@@ -2239,3 +2240,39 @@ func t_photoreal_align() -> Array:
 	ds.sort(); dsm.sort()
 	if ds.is_empty(): return [false, "no asphalt points"]
 	return [true, "%d pts: median dist to street %.1f m (p90 %.1f); mirrored z: %.1f" % [ds.size(), ds[ds.size() / 2], ds[ds.size() * 9 / 10], dsm[dsm.size() / 2]]]
+
+## Every NPC body loads, gets the shared mocap clips if it has none, and actually moves its bones when walking.
+func t_npc_bodies() -> Array:
+	var bad := []
+	var row := Node3D.new(); main.world.add_child(row)
+	var p: Vector3 = main.player.global_position
+	var fwd := Vector3(-sin(main.cam_yaw), 0, -cos(main.cam_yaw))
+	var right := Vector3(fwd.z, 0, -fwd.x)
+	var rigs := []
+	var i := 0
+	for v in RigChar.VARIANTS:
+		if not RigChar.available(v): bad.append(v + " missing"); continue
+		var r := RigChar.create(v, {})
+		row.add_child(r)
+		var k := i % 12; var line := i / 12
+		r.global_position = p + fwd * (6.0 + line * 2.2) + right * ((k - 5.5) * 0.9)
+		r.global_position.y = Terrain.height(r.global_position + main.world_offset) - main.world_offset.y
+		r.look_at(r.global_position - fwd, Vector3.UP); r.rotate_y(PI)
+		rigs.append(r); i += 1
+	var before := {}
+	for r in rigs: before[r] = r.skel.get_bone_global_pose(r.skel.find_bone("calf_l")).origin
+	for f in 40:
+		for r in rigs: r.update(1.0 / 60.0, 1.4)
+		await get_tree().process_frame
+	for r in rigs:
+		var after: Vector3 = r.skel.get_bone_global_pose(r.skel.find_bone("calf_l")).origin
+		if after.distance_to(before[r]) < 0.005: bad.append(r.get_child(0).name + " didn't move")
+	if OS.get_environment("GC_SHOTS") != "":
+		for r in rigs: r.update(0.0, 0.0)
+		for f in 30:
+			for r in rigs: r.update(1.0 / 60.0, 0.0)
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(OS.get_environment("GC_SHOTS") + "/npc_lineup.png")
+	row.queue_free()
+	if not bad.is_empty(): return [false, ", ".join(bad)]
+	return [true, "%d bodies load and walk (shared clips where the model has none)" % rigs.size()]

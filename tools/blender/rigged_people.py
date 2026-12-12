@@ -34,16 +34,43 @@ VARIANTS = {
     "m5": ({"caucasian-male-young": 1.0}, "young_caucasian_male2", "male_elegantsuit01", "short02", "shoes04", "eyebrow005", "blue", 1.8),
     "m6": ({"african-male-young": 0.8, "universal-male-young-averagemuscle-maxweight": 0.4}, "middleage_african_male",
            "male_casualsuit06", "short04", "shoes06", "eyebrow006", "brown", 1.77),
-    "f1": ({"caucasian-female-young": 1.0}, "young_caucasian_female", "female_casualsuit01", "ponytail01", "shoes05", "eyebrow008", "blue", 1.66),
+    "f1": ({"caucasian-female-young": 1.0}, "young_caucasian_female", ["toigo_basic_tucked_t-shirt", "cortu_jeans_shorts"], "ponytail01", "shoes05", "eyebrow008", "blue", 1.66),
     "f2": ({"african-female-young": 1.0}, "young_african_female", "female_elegantsuit01", "bob02", "shoes04", "eyebrow009", "brown", 1.68),
     "f3": ({"asian-female-young": 1.0}, "young_asian_female", "female_sportsuit01", "bob01", "shoes06", "eyebrow010", "brown", 1.6),
     "f4": ({"caucasian-female-young": 0.5, "asian-female-young": 0.5, "universal-female-young-averagemuscle-maxweight": 0.45},
            "middleage_caucasian_female", "female_casualsuit02", "long01", "shoes05", "eyebrow011", "green", 1.63),
-    "f5": ({"caucasian-female-young": 1.0}, "young_caucasian_female2", "female_casualsuit01", "braid01", "shoes02", "eyebrow008", "brownlight", 1.69),
+    "f5": ({"caucasian-female-young": 1.0}, "young_caucasian_female2", ["toigo_turtleneck_halter_top", "toigo_wool_pants"], "braid01", "shoes02", "eyebrow008", "brownlight", 1.69),
     "f6": ({"african-female-young": 0.8, "universal-female-young-averagemuscle-maxweight": 0.35}, "middleage_african_female",
            "female_elegantsuit01", "afro01", "shoes01", "eyebrow012", "brown", 1.65),
 }
-LOGO_TEES = ("female_casualsuit01", "female_casualsuit02", "male_casualsuit02", "male_casualsuit04", "male_casualsuit06")
+# the lifelike crowd (2026-12-12, owner: "make npcs for the gta 6 lifelike"): realistic bodies (BULLY=0), more ages,
+# builds and looks. suit may be a list of garments. Ages from MPFB2's old targets + the old skins.
+VARIANTS.update({
+    "m7":  ({"african-male-old": 1.0}, "old_african_male", "male_worksuit01", "short04", "shoes03", "eyebrow004", "brown", 1.75),
+    "m8":  ({"caucasian-male-young": 1.0, "universal-male-young-averagemuscle-maxweight": 0.85}, "middleage_caucasian_male",
+            "male_casualsuit06", "short03", "shoes02", "eyebrow002", "blue", 1.79),
+    "m9":  ({"african-male-young": 0.5, "caucasian-male-young": 0.5, "universal-male-young-averagemuscle-minweight": 0.6},
+            "young_african_male", ["elvs_crude_t-shirt_male", "cortu_cargo_pants"], "afro01", "shoes05", "eyebrow003", "brown", 1.80),
+    "m10": ({"caucasian-male-old": 1.0, "universal-male-old-averagemuscle-averageweight": 0.3}, "old_caucasian_male",
+            ["toigo_fisherman_sweater", "toigo_wool_pants"], "short02", "shoes04", "eyebrow005", "bluegreen", 1.74),
+    "m11": ({"african-male-young": 1.0, "universal-male-young-maxmuscle-averageweight": 0.8}, "young_african_male",
+            ["namuhekam_male_polo_shirt", "cortu_cargo_pants"], "short01", "shoes06", "eyebrow001", "brown", 1.86),
+    "m12": ({"asian-male-young": 1.0, "universal-male-young-averagemuscle-maxweight": 0.5}, "middleage_asian_male",
+            "male_casualsuit04", "short02", "shoes02", "eyebrow002", "brown", 1.70),
+    "f7":  ({"african-female-old": 1.0}, "old_african_female", "female_casualsuit02", "bob02", "shoes04", "eyebrow009", "brown", 1.62),
+    "f8":  ({"caucasian-female-young": 1.0, "universal-female-young-averagemuscle-maxweight": 0.75}, "middleage_caucasian_female",
+            "female_sportsuit01", "ponytail01", "shoes05", "eyebrow008", "green", 1.65),
+    "f9":  ({"african-female-young": 0.5, "caucasian-female-young": 0.5}, "young_african_female",
+            ["toigo_basic_tucked_t-shirt", "toigo_wool_pants"], "cortu_strawberry_cloud_hair", "shoes05", "eyebrow010", "brown", 1.67),
+    "f10": ({"caucasian-female-old": 1.0}, "old_caucasian_female", ["toigo_fisherman_sweater", "toigo_harem_pants"], "bob01",
+            "shoes01", "eyebrow011", "blue", 1.60),
+    "f11": ({"asian-female-young": 1.0}, "middleage_asian_female", ["toigo_fisherman_sweater", "toigo_wool_pants"], "toigo_inverted_bob", "shoes04",
+            "eyebrow012", "brown", 1.61),
+    "f12": ({"african-female-young": 1.0, "universal-female-young-maxmuscle-averageweight": 0.5}, "young_african_female",
+            "female_sportsuit01", "afro01", "shoes06", "eyebrow009", "brown", 1.70),
+})
+LOGO_TEES = ("female_casualsuit01", "female_casualsuit02", "male_casualsuit02", "male_casualsuit04", "male_casualsuit06",
+             "male_casualsuit05", "female_sportsuit01")
 FPS = 30
 
 # name, bvh, mode, window (seconds or None), extra
@@ -90,10 +117,17 @@ def load_obj():
         elif line.startswith("f "): F.append((cur, [int(t.split("/")[0]) - 1 for t in line.split()[1:]]))
     return np.array(V), F
 
+MACRO = os.environ.get("MHMACRO", "/home/claude/dl/mpfb_src/data/targets/macrodetails")   # MPFB2's CC0 age/ethnicity targets
+def _target_file(name):
+    for d in (D, MACRO, os.path.join(MACRO, "universal")):
+        f = os.path.join(d, name + ".target.gz")
+        if os.path.exists(f): return f
+    raise FileNotFoundError(name)
+
 def apply_targets(V, mix):
     V = V.copy()
     for name, w in mix.items():
-        for line in gzip.open(os.path.join(D, name + ".target.gz"), "rt"):
+        for line in gzip.open(_target_file(name), "rt"):
             if not line.strip() or line[0] == "#": continue
             a = line.split(); V[int(a[0])] += w * np.array([float(a[1]), float(a[2]), float(a[3])])
     return V
@@ -121,6 +155,14 @@ def tex(path, size=1024, alpha=False, delogo=False):
         for k in range(1, n):
             x, y, w, h, a = stats[k]
             if a > 60 and max(w, h) < size * 0.3: keep[lab == k] = 255
+        # also prints that aren't red (the grey MakeHuman ring): pixels far from the local fabric colour, small blobs only
+        bg = cv2.medianBlur(bgr, 31)
+        diff = (np.abs(bgr.astype(np.int16) - bg.astype(np.int16)).sum(axis=2) > 70).astype(np.uint8) * 255
+        diff = cv2.morphologyEx(diff, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+        n2, lab2, st2, _ = cv2.connectedComponentsWithStats(diff)
+        for k in range(1, n2):
+            x, y, w, h, a = st2[k]
+            if 40 < a and max(w, h) < size * 0.22: keep[lab2 == k] = 255
         keep = cv2.dilate(keep, np.ones((15, 15), np.uint8))
         im[:, :, :3] = cv2.inpaint(bgr, keep, 9, cv2.INPAINT_TELEA)
     base = os.path.basename(path).lower()
@@ -267,7 +309,8 @@ def build_body(var, rig, W):
     def clo_path(kind, name):
         for f in os.listdir(os.path.join(SYS, kind, name)):
             if f.endswith(".mhclo"): return os.path.join(SYS, kind, name, f)
-    proxies = [("suit", "clothes", suit), ("shoes", "clothes", shoes), ("hair", "hair", hair), ("brows", "eyebrows", brows),
+    suits = suit if isinstance(suit, list) else [suit]
+    proxies = [("suit" if i == 0 else "suit%d" % i, "clothes", sname) for i, sname in enumerate(suits)] + [("shoes", "clothes", shoes), ("hair", "hair", hair), ("brows", "eyebrows", brows),
                ("lashes", "eyelashes", "eyelashes01"), ("eyes", "eyes", "high-poly")]
     clos = []
     delete = set()
@@ -299,7 +342,10 @@ def build_body(var, rig, W):
         Vp = conv(mhclo.fit(c, V))
         _, UVp, Fp = mhclo.load_obj(c["obj"])
         mm = mhclo.material(c["material"])
-        alpha = role in ("hair", "brows", "lashes")
+        if role == "eyes":       # the variant's iris colour (the eye proxy's own material is a placeholder)
+            em = os.path.join(SYS, "eyes", "materials", eyes + ".mhmat")
+            if os.path.exists(em): mm = mhclo.material(em)
+        alpha = role in ("hair", "brows", "lashes", "eyes")    # eyes: the cornea shell is see-through in the texture alpha
         m = tex_mat(("a_" if alpha else ("eyes" if role == "eyes" else "cloth_")) + (role if alpha or role == "eyes" else name),
                     mm["diffuse"], mm["normal"], alpha=alpha, rough=0.45 if role == "hair" else 0.8, delogo=(name in LOGO_TEES))
         o = mesh_obj(role, Vp, Fp, UVp, [m])
@@ -317,7 +363,7 @@ def build_body(var, rig, W):
                 if bi not in vgs: vgs[bi] = o.vertex_groups.new(name=bones[bi])
                 vgs[bi].add([i], w / tot, "REPLACE")
         bpy.context.view_layer.objects.active = o
-        if role in ("suit", "shoes"):
+        if role.startswith("suit") or role == "shoes":
             bpy.ops.object.select_all(action="DESELECT"); o.select_set(True); bpy.ops.object.shade_smooth()
         objs.append(o)
     return body, P, J, objs
@@ -564,9 +610,12 @@ def build(var):
     for o in objs:
         o.parent = ob
         md = o.modifiers.new("Armature", "ARMATURE"); md.object = ob
-    for name, code, mode, win, extra in CLIPS:
-        try: retarget(ob, order, code, mode, win, extra, name)
-        except Exception as ex: print("  clip", name, "FAILED", ex)
+    if os.path.isdir(BVH):
+        for name, code, mode, win, extra in CLIPS:
+            try: retarget(ob, order, code, mode, win, extra, name)
+            except Exception as ex: print("  clip", name, "FAILED", ex)
+    else:   # no mocap here: the game gives the model the shared clips (assets/models/anim_people.res, scripts/rig_char.gd)
+        print("  no BVH dir: model only, shared clips in game")
     for o in bpy.context.scene.objects: o.select_set(True)
     bpy.ops.export_scene.gltf(filepath="%s/char_%s.glb" % (OUT, var), export_format="GLB", export_animations=True,
                               export_animation_mode="ACTIONS", export_extras=True, export_skins=True,

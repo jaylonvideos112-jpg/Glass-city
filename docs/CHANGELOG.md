@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-12 — Lifelike NPC bodies
+- 24 realistic people (was 12 caricatures): m1-m12, f1-f12 with older people, heavier / thinner / muscular builds, more hair, separate tops and bottoms, real iris colours, MakeHuman logos painted out. rigged_people.py: BULLY=0, MPFB2 macro targets for age, garment lists, works without the mocap files.
+- Shared mocap clips: assets/models/anim_people.res (tools/extract_anims.gd); RigChar uses it for models without clips. RigChar.VARIANTS lists all 24, so the streets pick from them.
+- Test npc_bodies_animate.
+
 ## 2026-12-12 — Player likeness, MPFB2 version
 - tools/blender/player_mpfb.py: the player built in MPFB2 (CC0 MakeHuman assets) from the owner's reference photo (photo not stored): body/face sliders, warm light-brown skin, beard painted into the skin texture, chin-length curls, black headband fitted to the head, grey top with the hood down, grey sweats, chain. Renders front / 3/4 / side / full. Version A of the "couple of programs" comparison; the Schoolyard generator is out (owner: "looked horrible"). Version B (`-- OUT b`, owner: "whatever you could do on your own"): same face with hand-built coils (3,200 helix strands from the scalp, swept off the face), a zip line and drawstrings on the hoodie, lighter skin.
 

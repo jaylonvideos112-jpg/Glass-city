@@ -13,7 +13,7 @@ const SPEEDS := {"idle": 0.0, "walk": 1.47, "walk_fast": 2.12, "jog": 2.79, "run
 const LOOPS := ["idle", "walk", "walk_fast", "jog", "run", "sprint", "crouch_walk", "limp", "carry_walk", "aim", "sit"]
 const UPPER := ["spine_01", "spine_02", "spine_03", "neck_01", "head", "clavicle_l", "clavicle_r", "upperarm_l", "upperarm_r",
 	"lowerarm_l", "lowerarm_r", "hand_l", "hand_r"]
-const VARIANTS := ["m1", "m2", "m3", "m4", "m5", "m6", "f1", "f2", "f3", "f4", "f5", "f6"]
+const VARIANTS := ["m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8", "m9", "m10", "m11", "m12", "f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9", "f10", "f11", "f12"]
 
 var skel: Skeleton3D
 var player: AnimationPlayer
@@ -27,6 +27,8 @@ var _act_target := 0.0
 var _aim_w := 0.0
 var _aim_target := 0.0
 var _loco_kind := "normal"
+
+static var _shared_lib: AnimationLibrary
 
 static func available(variant: String) -> bool:
 	return ResourceLoader.exists("res://assets/models/char_%s.glb" % variant)
@@ -51,6 +53,14 @@ func _setup(inst: Node, look: Dictionary) -> void:
 	skel = _find(inst, "Skeleton3D") as Skeleton3D
 	player = _find(inst, "AnimationPlayer") as AnimationPlayer
 	body = _find(inst, "MeshInstance3D") as MeshInstance3D
+	if player == null or player.get_animation_list().is_empty():
+		# models built without the mocap files share the clips in anim_people.res (tools/extract_anims.gd); same
+		# 53-bone skeleton and node layout (Armature/Skeleton3D), so the tracks resolve as they are
+		if player == null:
+			player = AnimationPlayer.new(); player.name = "AnimationPlayer"; inst.add_child(player)
+		if _shared_lib == null: _shared_lib = load("res://assets/models/anim_people.res")
+		if player.has_animation_library(""): player.remove_animation_library("")
+		player.add_animation_library("", _shared_lib)
 	if player:
 		for lib_name in player.get_animation_library_list():
 			var lib := player.get_animation_library(lib_name)
