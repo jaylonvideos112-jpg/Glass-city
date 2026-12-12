@@ -217,9 +217,10 @@ func trigger() -> bool:
 	var me: Vector3 = main.player.global_position + main.world_offset
 	if main.peds:
 		for p in main.peds.peds:
-			if p["state"] in ["walk", "wait", "cross", "fight"] and not p.get("cop", false) and (p["pos"] - me).length() < float(d.get("loud", 60)) * (0.3 if _mods().get("quiet", false) else 1.0):
+			if p["state"] in ["walk", "wait", "cross", "fight", "scene"] and not p.get("cop", false) and (p["pos"] - me).length() < float(d.get("loud", 60)) * (0.3 if _mods().get("quiet", false) else 1.0):
 				if p["state"] == "fight" and p.get("gun", "") != "": continue
 				main.peds._flee(p, me)
+		if main.street_life and not _mods().get("quiet", false): main.street_life.incident(me, "gunfire")   # further out, a few film
 	if main.police and not _mods().get("quiet", false): main.police.report("shots_fired", me)
 	if int(mag[current]) <= 0: reload()
 	return true

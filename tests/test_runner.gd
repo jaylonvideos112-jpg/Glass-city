@@ -107,6 +107,7 @@ func _run() -> void:
 		["photoreal_ground_matches_terrain", t_photoreal_ground],
 		["photoreal_roads_line_up", t_photoreal_align],
 		["npc_bodies_animate", t_npc_bodies],
+		["street_life_scenes_reactions_events", t_street_life],
 	]
 	for a in OS.get_cmdline_user_args():    # --only=substring runs a subset (debugging)
 		if a.begins_with("--only="):     # substring, or several separated by | (run in suite order)
@@ -2287,3 +2288,71 @@ func t_npc_bodies() -> Array:
 	row.queue_free()
 	if not bad.is_empty(): return [false, ", ".join(bad)]
 	return [true, "%d bodies load and walk (shared clips where the model has none)" % rigs.size()]
+
+
+## Street life: two people stop and chat (and go back to walking), trouble makes a crowd film it, a bump gets a line,
+## an argument ends in a shove, and catching a mugger pays.
+func t_street_life() -> Array:
+	var S = main.street_life
+	main.rpg.create("Tester", "bruiser", "north")
+	main.spawn_at(Vector3(186.3, 0, -353.5))
+	await _frames(40)
+	var me: Vector3 = main.player.global_position + main.world_offset
+	var ws := []
+	for p in main.peds.peds:
+		if p["state"] in ["walk", "wait", "cross", "flee", "scene"]: ws.append(p)
+	if ws.size() < 8: return [false, "only %d people around" % ws.size()]
+	for i in 8:
+		var p: Dictionary = ws[i]
+		if p["state"] == "scene": S.end_scene(p)
+		p["state"] = "walk"; p["pos"] = me + Vector3(20 + i * 1.5, 0, 6)
+	# chat: a pair stops, faces each other, poses, then walks on
+	var a: Dictionary = ws[0]; var b: Dictionary = ws[1]
+	S.cool(a, 99.0); S.cool(b, 99.0)          # (no greetings / new scenes for this pair during the check)
+	S.begin_scene(a, "chat", 1.0, b["pos"]); S.begin_scene(b, "chat", 1.0, a["pos"])
+	for i in 20: await get_tree().physics_frame
+	if a["state"] != "scene" or not a.has("scene_pose"): return [false, "chat didn't run (%s)" % a["state"]]
+	for i in 300:
+		if a["state"] != "scene": break
+		await get_tree().physics_frame
+	if a["state"] != "walk": return [false, "chat didn't end (%s, t %.2f, in list %s)" % [a["state"], float(a.get("scene_t", -9)), main.peds.peds.has(a)]]
+	# trouble 30 m away: some film it, some run
+	S._last_inc.clear()
+	var f0: int = S.films
+	for i in range(2, 8): ws[i]["pos"] = me + Vector3(30, 0, -6 + i * 2.0)
+	S.D["react"]["film_share"] = 0.6; S.D["react"]["flee_share"] = 0.4
+	S.incident(me, "fight")
+	var filming := 0; var fled := 0
+	for i in range(2, 8):
+		if ws[i].get("scene", "") == "film": filming += 1
+		elif ws[i]["state"] == "flee": fled += 1
+	if S.films == f0 or filming == 0: return [false, "nobody filmed (fled %d)" % fled]
+	for i in 10: await get_tree().physics_frame
+	# bump: walk into someone fast
+	var c: Dictionary = ws[0]; c.erase("sl_cool"); S.end_scene(c); c["state"] = "walk"
+	c["pos"] = me + Vector3(0.5, 0, 0)
+	main.player.velocity = Vector3(5, 0, 0)
+	S._bumps_and_greets(me)
+	var spoke: bool = S.bubbles.any(func(x): return x[1] == c)
+	if not spoke: return [false, "bump got no line"]
+	# argument -> shove
+	for p in ws: if p["state"] == "scene": S.end_scene(p)
+	for i in range(0, 8): ws[i]["state"] = "walk"; ws[i]["pos"] = me + Vector3(30 + i * 1.2, 0, 0)
+	S.event = {}
+	if not S.start_event("argument", me): return [false, "argument couldn't cast"]
+	S.event["shove_at"] = 0.3
+	var victim: Dictionary = S.event["b"]
+	for i in 40: await get_tree().physics_frame
+	if not (victim["state"] in ["fly", "down", "injured"]): return [false, "shoved person didn't go down (%s)" % victim["state"]]
+	S.event = {}
+	# mugging: knock the robber down, get paid
+	for i in range(0, 8):
+		if ws[i]["state"] in ["walk", "scene", "flee"]: S.end_scene(ws[i]); ws[i]["state"] = "walk"; ws[i]["pos"] = me + Vector3(-30 - i * 1.2, 0, 0)
+	if not S.start_event("mugging", me): return [false, "mugging couldn't cast"]
+	var cash0: int = main.money.cash
+	var xp0: float = main.rpg.xp
+	main.peds.knock_down(S.event["robber"], Vector3(4, 0, 0))
+	for i in 5: await get_tree().physics_frame
+	if not S.event.is_empty(): return [false, "catching the robber didn't end the mugging"]
+	if main.money.cash <= cash0: return [false, "no reward"]
+	return [true, "chat, %d filmed / %d ran, bump line, shove, mugging paid $%d (+%.0f xp)" % [filming, fled, main.money.cash - cash0, main.rpg.xp - xp0]]

@@ -1,0 +1,46 @@
+{
+  "_doc": "Street life (scripts/street_life.gd, GTA 6 feel, owner 2026-12-12): what people on the sidewalks do besides walk, how they react to you and to trouble, and the little street events that happen around you. Chances are per check (every 0.5 s per person in range). Lines are drafts the owner can edit; {name} = the player's name, {crew} = the crew whose turf it is.",
+  "range_m": 70,
+  "bubble_m": 26,
+  "max_bubbles": 4,
+  "scenes": {
+    "chat":  {"chance": 0.010, "pair_m": 4.0, "dur": [8, 24]},
+    "phone": {"chance": 0.004, "dur": [5, 14]},
+    "stoop": {"chance": 0.012, "seat_m": 14.0, "dur": [25, 70], "only_area": ["residential"]},
+    "smoke": {"chance": 0.003, "dur": [6, 14]}
+  },
+  "react": {
+    "bump_speed": 2.4,
+    "bump_m": 0.95,
+    "greet_m": 4.0,
+    "greet_chance": 0.25,
+    "watch_m": [10, 45],
+    "film_share": 0.35,
+    "flee_share": 0.45
+  },
+  "events": {
+    "every_s": [55, 140],
+    "near_m": [22, 60],
+    "kinds": {
+      "argument": {"weight": 3, "hours": [10, 26]},
+      "mugging":  {"weight": 2, "hours": [17, 29], "reward": [40, 160], "xp": 60},
+      "preacher": {"weight": 1, "hours": [9, 20], "downtown_only": true},
+      "dice":     {"weight": 2, "hours": [19, 28], "not_downtown": true}
+    }
+  },
+  "lines": {
+    "chat": ["Nah, he still owes me forty.", "You goin' to the Rats game Friday?", "Swear the plant hiring again.", "Who parked like that?", "My cousin said the sewers be talkin' at night.", "Tommy Paprika's or nothin'.", "It's colder than a Buckeye's heart out here.", "Light rail? In Glass City? Never.", "That pothole ate my rim, bro.", "They tore down the old Southwyck lot again.", "Girl, stop.", "I'm not even mad, I'm just disappointed."],
+    "phone": ["...nah, I'm on my way.", "Send it again, it didn't come through.", "Why you callin' me private?", "I'm outside. I said I'm OUTSIDE."],
+    "greet_home": ["What's good, {name}.", "Ayy, you good?", "Look who's out.", "Stay up.", "There go {name}."],
+    "glare_enemy": ["You lost?", "Wrong block.", "{crew} out here. Keep walkin'.", "Nah. Not over here.", "Who you with?"],
+    "bump": ["Watch it!", "Excuse YOU.", "Damn, bro.", "You blind?", "Really?", "Move!"],
+    "film": ["I'm postin' this.", "Yo, you seein' this?", "Somebody call somebody.", "Not on my street, man.", "That's goin' up tonight."],
+    "argue": ["You said Tuesday!", "Don't touch my car again.", "Say it to my face.", "That was MY parking spot.", "I know you took it.", "Keep my name out your mouth."],
+    "shove": ["Get off me!", "Oh, it's like that?"],
+    "mug_victim": ["Hey! He took my bag!", "Somebody stop him!", "My phone! He got my phone!"],
+    "mug_robber": ["Move!", "Out the way!"],
+    "mug_thanks": ["You got it back? You're real for that.", "Bless you. Here, for your trouble.", "Thank you! Take this."],
+    "preacher": ["The glass will break, children!", "Brother Ezekiel hears the city under the city!", "Repent before the sirens!", "The river remembers what you did!", "Come down where it's warm. Come down below."],
+    "dice": ["Come on, seven!", "Snake eyes. Pay up.", "Shoot again, scared money.", "Nah, that hit the curb, re-roll."]
+  }
+}

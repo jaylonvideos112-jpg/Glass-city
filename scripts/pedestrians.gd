@@ -405,6 +405,8 @@ func knock_down(p: Dictionary, vel: Vector3) -> void:
 	for o in peds:
 		if o != p and o["state"] in ["walk", "wait", "cross"] and (o["pos"] - p["pos"]).length() < 18.0:
 			_flee(o, p["pos"])
+	var sl = main.get("street_life")
+	if sl: sl.incident(p["pos"], "knockdown")      # further out, some stop and film it
 
 func _flee(o: Dictionary, from: Vector3) -> void:
 	o["state"] = "flee"; o["flee_t"] = rng.randf_range(10.0, 18.0)
@@ -453,6 +455,14 @@ func _step_special(p: Dictionary, dt: float) -> bool:
 			p["down_t"] -= dt
 			if p["down_t"] < -90.0 and (p["pos"] - main.focus_world()).length() > 40.0:
 				_despawn(p); return true          # taken away by the ambulance
+		"scene":       # stopped for a while: chatting, on the phone, filming trouble, on a stoop (scripts/street_life.gd)
+			var sl = main.get("street_life")
+			if sl: sl.step_scene(p, dt)
+			else: p["state"] = "walk"
+			if p["state"] == "scene":
+				_ground(p, false)
+				var sp: Array = p.get("scene_pose", [0.0, 0.0])
+				if pose[0] <= 0.0: pose = sp
 		"flee":
 			p["flee_t"] -= dt
 			var fd: Vector3 = p["flee_dir"]
@@ -474,7 +484,7 @@ func _step_special(p: Dictionary, dt: float) -> bool:
 			return false
 	if is_instance_valid(mi):
 		var lying: float = p.get("spin", 0.0)
-		var b := Basis(Vector3.UP, p.get("fall_yaw", p["yaw"]) if not (p["state"] in ["flee", "fight", "surrender"]) else p["yaw"])
+		var b := Basis(Vector3.UP, p.get("fall_yaw", p["yaw"]) if not (p["state"] in ["flee", "fight", "surrender", "scene"]) else p["yaw"])
 		var rig: bool = mi is RigChar
 		var yoff: float = float(p.get("y_off", 0.0))
 		if rig and p["state"] in ["down", "injured"]:

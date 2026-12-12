@@ -173,7 +173,7 @@ func _set_act_clip(clip: String) -> void:
 ## punch, 3 kick, 4 guard, 6 hook, 7 tackle, 11 hands up, 14/15 aim rifle/pistol, 20 sit, 21 get up
 func set_act(a: float, t: float) -> void:
 	var ia := int(a + 0.5)
-	_aim_target = 1.0 if ia in [14, 15] else 0.0
+	_aim_target = 1.0 if ia in [14, 15, 16] else 0.0      # 16: phone up (texting / filming): arms only
 	var clip := ""; var tt := t
 	match ia:
 		1, 6, 7: clip = "punch"
@@ -181,6 +181,8 @@ func set_act(a: float, t: float) -> void:
 		3: clip = "kick"
 		4: clip = "punch"; tt = 0.18           # fists up, ready
 		11: clip = "wave"; tt = 0.35
+		17: clip = "wave"                       # waving through the clip (greeting, arguing hands)
+		18: clip = "sit"; tt = 0.22             # crouched (dice on the corner)
 		20: clip = "sit"; tt = 0.5
 		21: clip = "get_up"
 	if clip == "":

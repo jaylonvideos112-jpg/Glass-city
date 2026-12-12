@@ -354,6 +354,7 @@ func start_fight(p: Dictionary) -> void:
 	ped_hp(p); _style_of(p)
 	if not p.has("gun") and p["style"] == "dirty" and rng.randf() < 0.25: p["gun"] = "pistol"      # some carry
 	p["state"] = "fight"; p["fight_t"] = 0.0
+	if main.get("street_life") and main.street_life: main.street_life.incident(p["pos"], "fight")   # a crowd forms and films
 	p["ai"] = {"mode": "approach", "t": rng.randf_range(0.2, 0.6), "move": "", "circle": 1.0 if rng.randf() < 0.5 else -1.0,
 		"morale": 1.0, "counter": false}
 

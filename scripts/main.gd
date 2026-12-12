@@ -54,6 +54,7 @@ var peds: Node = null
 var rpg: Node = null          # RPG layer: class, side, skills, levels, perks (scripts/rpg.gd)
 var charsheet: Node = null    # character sheet, L (scripts/charsheet.gd)
 var turf: Node = null         # turf and crews (scripts/turf.gd)
+var street_life: Node = null  # what people on the street do: scenes, reactions, events, speech (scripts/street_life.gd)
 var photoreal: Node3D = null  # the photoreal map cells streamed in (scripts/photoreal_map.gd)
 var objective: Node = null    # current objective line + marker (scripts/objective.gd)
 var creator_open := false     # the character creator is on screen
@@ -170,6 +171,7 @@ func _ready() -> void:
 	world_state.register("rpg", rpg)
 	charsheet = load("res://scripts/charsheet.gd").new(); charsheet.name = "CharSheet"; charsheet.main = self; add_child(charsheet)
 	turf = load("res://scripts/turf.gd").new(); turf.name = "Turf"; turf.main = self; add_child(turf)
+	street_life = load("res://scripts/street_life.gd").new(); street_life.name = "StreetLife"; street_life.main = self; add_child(street_life)
 	world_state.register("turf", turf)
 	objective = load("res://scripts/objective.gd").new(); objective.name = "Objective"; objective.main = self; add_child(objective)
 	world_state.register("objective", objective)

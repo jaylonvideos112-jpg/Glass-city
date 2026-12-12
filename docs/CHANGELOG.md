@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-12 — Street life
+- scripts/street_life.gd + source_data/street_life.json: people stop to chat, phone and smoke; bump into them and they react; greetings on your turf and glares in enemy turf; crowds film fights, knockdowns and gunfire or run; street events (argument and shove, mugging with a reward for catching the robber, street preacher, night dice game); speech lines over heads.
+- pedestrians.gd: state "scene"; knockdowns report to street life. weapons.gd / combat.gd: gunfire and fights report too, and gunfire also scatters people standing in scenes.
+- rig_char.gd: act codes 16 (phone up), 17 (talking hands), 18 (crouch).
+- Test street_life_scenes_reactions_events.
+
 ## 2026-12-12 — Environment: far view, street furniture
 - tools/photoreal_lod.gd: a far block model for every photoreal cell (12.5 m grid of roof / ground / tree heights and colours); photoreal_map.gd shows them out to 6 km, so the city reaches the horizon instead of ending at 900 m. Old HLOD off with the photoreal map.
 - Hydrants, benches, bins, news boxes, mailboxes, night light pools and lamp lights from the old chunks stay under photoreal cells, set down on the photoreal ground.
