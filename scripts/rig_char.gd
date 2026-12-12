@@ -33,6 +33,12 @@ static var _shared_lib: AnimationLibrary
 static func available(variant: String) -> bool:
 	return ResourceLoader.exists("res://assets/models/char_%s.glb" % variant)
 
+## bodies the streets pick from; GC_VARIANTS=m1,f2,... limits them (screenshots on small machines: every body's
+## textures load uncompressed, ~70 MB each in a software renderer)
+static func street_variants() -> Array:
+	var e := OS.get_environment("GC_VARIANTS")
+	return Array(e.split(",", false)) if e != "" else Array(VARIANTS)
+
 static func create(variant: String, look := {}) -> RigChar:
 	var r := RigChar.new()
 	r.name = "Rig"

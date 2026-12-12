@@ -373,7 +373,8 @@ func _process(dt: float) -> void:
 	# first seconds: a hint about the controls
 	if _hint_t > 0.0:
 		_hint_t -= dt
-		if prompt_label.text == "": _set_prompt("Press H for controls  ·  Tab for your phone")
+		if prompt_label.text == "": _set_prompt("Press H for controls  ·  Up arrow for your phone")
+	if main.get("dialogue") and main.dialogue and main.dialogue.talking != "": _set_prompt("")      # (under the conversation panel)
 	flash_t -= dt
 	flash_label.visible = flash_t > 0
 	flash_label.modulate.a = clampf(flash_t, 0.0, 1.0)

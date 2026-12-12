@@ -90,6 +90,7 @@ func _run() -> void:
 		["companion_follows_fights_waits", t_companion],
 		["bus_ride_every_side", t_bus_ride],
 		["pawn_shop_buys_valuables", t_pawn],
+		["showcase_shots", t_showcase],
 		["respawn_nearest_real_clinic", t_respawn_clinic],
 		["weapons_shoot_reload_store_grenade_police", t_weapons],
 		["on_foot_feel_metrics", t_foot_feel],
@@ -2702,3 +2703,83 @@ func t_pawn() -> Array:
 	if main.inventory.items["valuables"].size() != 0: return [false, "valuables kept"]
 	if main.inventory.count("junk", "Old shoe") != 1: return [false, "worthless junk sold"]
 	return [true, "sold a chain and a watch for $%d (%d%%), kept the worthless shoe" % [got, roundi(main.pawn.offer() * 100)]]
+
+
+## Screenshots of gameplay for the owner (only does anything with GC_SHOTS=dir and a display):
+## street, a fight with lock-on, the bus ride, Kowalczyk's dialogue, crafting.
+func _snap(name: String) -> void:
+	await _frames(8)
+	get_viewport().get_texture().get_image().save_jpg(OS.get_environment("GC_SHOTS") + "/" + name + ".jpg", 0.85)
+
+func t_showcase() -> Array:
+	if not OS.has_environment("GC_SHOTS"): return [true, "skipped (no GC_SHOTS)"]
+	main.rpg.create("Jay", "bruiser", "east")
+	main.tod.set_date("fall", 3, 16.5)
+	main.input_enabled = false
+	if main.hud: main.hud.visible = true
+	main.objective.set_objective("Find out who shot you", "Det. Kowalczyk, downtown police station", Vector3(186.3, 0, -353.5))
+	var part := OS.get_environment("GC_SHOW_PART")       # "talk": only the dialogue and crafting shots
+	if part == "talk": return await _showcase_talk()
+	# 1 street: East Toledo, standing on the sidewalk
+	var stop: Vector3 = main.rpg.start_point()
+	main.spawn_at(stop)
+	await _frames(240)
+	main.cam_yaw = 0.6; main.cam_pitch = -0.12
+	await _snap("1_street")
+	# 2 fight with lock-on
+	var p = await _fight_partner("boxer")
+	if p != null:
+		var me: Vector3 = main.player.global_position + main.world_offset
+		main.cam_yaw = atan2(-(p["pos"].x - me.x), -(p["pos"].z - me.z)) + 0.5
+		main.combat.locked = null; main.combat.toggle_lock()
+		p["ai"]["mode"] = "wind"; p["ai"]["move"] = "hook"; p["ai"]["t"] = 0.3
+		main.combat.attack("punch")
+		await _frames(10)
+		await _snap("2_fight_lock_on")
+		main.combat.locked = null; main.combat._end_fight(p)
+	# 3 bus ride shots
+	var ride = load("res://scripts/bus_ride.gd").new(); ride.main = main
+	main.add_child(ride)
+	ride._build("east")
+	ride._make_bus()
+	main.cam_override = true
+	ride._fade.color.a = 0.0
+	for k in [["3_bus_leaving_hospital", 60.0, "side"], ["4_bus_chase", ride.length * 0.45, "chase"], ["5_bus_arriving", ride.length - 120.0, "front"]]:
+		await ride._load_at(ride.at(k[1])[0])
+		await _frames(150)
+		var d: float = k[1]
+		for i in 40:
+			d += 0.25
+			var bp: Vector3 = ride._place_bus(d) - main.world_offset
+			var fwd: Vector3 = -ride.bus.global_transform.basis.z; var right := fwd.cross(Vector3.UP)
+			match k[2]:
+				"side": main.camera.global_position = bp + right * 7.0 + Vector3(0, 1.4, 0) - fwd * 2.0; main.camera.look_at(bp + Vector3(0, 1.6, 0) + fwd * 2.0, Vector3.UP)
+				"chase": main.camera.global_position = bp - fwd * 22.0 + Vector3(0, 11.0, 0) + right * 4.0; main.camera.look_at(bp + fwd * 10.0, Vector3.UP)
+				"front": main.camera.global_position = bp + fwd * 20.0 + right * 5.0 + Vector3(0, 1.2, 0); main.camera.look_at(bp + Vector3(0, 1.8, 0), Vector3.UP)
+			await _frames(1)
+		await _snap(k[0])
+	ride.bus.queue_free(); ride.queue_free()
+	main.cam_override = false
+	return await _showcase_talk()
+
+func _showcase_talk() -> Array:
+	# 6 dialogue with Kowalczyk
+	main.quests.state.clear(); main.quests.start("who_shot_you")
+	var sp: Array = main.dialogue.D["speakers"]["kowalczyk_station"]["at"]
+	main.spawn_at(Vector3(float(sp[0]) + 1.4, 0, float(sp[1]) + 0.8))
+	await _frames(200)
+	main.dialogue._t = 0.0; main.dialogue._process(0.1)
+	await _frames(30)
+	var dn = main.dialogue.speakers.get("kowalczyk_station")
+	if dn:
+		var me2: Vector3 = main.player.global_position
+		main.cam_yaw = atan2(-(dn.global_position.x - me2.x), -(dn.global_position.z - me2.z)) + 0.35
+	main.dialogue.try_talk(); main.dialogue.choose(0)
+	await _snap("6_dialogue_speech_check")
+	main.dialogue.close()
+	# 7 crafting menu
+	main.inventory.give("Cloth", 4); main.inventory.give("Duct tape", 2); main.inventory.give("Scrap metal", 2); main.inventory.give("Gold chain")
+	main.inventory.open = true; main.inventory.crafting_view = true; main.inventory.refresh()
+	await _snap("7_crafting")
+	main.inventory.open = false; main.inventory.crafting_view = false; main.inventory.refresh()
+	return [true, "shots saved"]

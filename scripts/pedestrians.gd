@@ -220,7 +220,8 @@ func goal_point(goal: String, from: Vector3):
 
 var _use_rig := RigChar.available("m1")
 func _new_rig() -> RigChar:
-	var v: String = RigChar.VARIANTS[rng.randi() % RigChar.VARIANTS.size()]
+	var vs: Array = RigChar.street_variants()
+	var v: String = vs[rng.randi() % vs.size()]
 	var look := {"skin": _pick("skin"), "hair": _pick("hair"), "top": _pick("tops"), "bottom": _pick("bottoms"),
 		"shoe": _pick("shoes"), "sleeves": [0, 0, 1, 1, 2][rng.randi() % 5], "legs": 1 if rng.randf() < 0.14 else 0}
 	var r := RigChar.create(v, look)

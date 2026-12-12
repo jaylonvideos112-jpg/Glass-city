@@ -2,8 +2,8 @@ extends Node
 ## Talking with choices and skill checks (owner 2026-12-12: "talk with choices and speech checks", Fallout / Skyrim).
 ## Speakers (source_data/dialogues.json) stand in the world near where they belong and are built when you come
 ## within 120 m; E within 2.5 m talks. The conversation panel shows who's talking, the line and numbered choices
-## (1-9 or click; Esc leaves). Skill checks show their odds, e.g. "[Speech 64%]": chance = 50% + (skill - dc) x 2%,
-## clamped 5-95%; a pass or fail goes to a different node, and either way the skill gets a little use.
+## (1-9 or click; Esc leaves). Skill checks show their odds, e.g. "[Speech 64%]": chance = 50% + (skill - dc) x 1.2%,
+## clamped 10-95% (a starting character with 5 in a skill still has ~26% against dc 25); a pass or fail goes to a different node, and either way the skill gets a little use.
 ## Effects (flags, xp, cash, items, quest stages, companions) are listed in the JSON's _doc. Flags are saved here
 ## ("dialogue"); quests.gd reads them.
 
@@ -122,7 +122,7 @@ func _fill(s: String) -> String:
 
 func chance(c: Dictionary) -> float:
 	var sk: float = float(main.rpg.skill(c["skill"])) if main.get("rpg") and main.rpg else 10.0
-	return clampf(0.5 + (sk - float(c["dc"])) * 0.02, 0.05, 0.95)
+	return clampf(0.5 + (sk - float(c["dc"])) * 0.012, 0.1, 0.95)
 
 func _visible(c: Dictionary, key: String) -> bool:
 	if c.get("once", false) and used.has(key): return false

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-12 — First look at gameplay screenshots, fixes
+- Skill checks were too harsh for skills you haven't trained (5% at the start): now 50% + 1.2% per point over / under the dc, 10-95%.
+- Control hint said "Tab for your phone" (Tab is the weapon wheel): now "Up arrow"; hidden while talking.
+- tests: showcase_shots saves gameplay screenshots (GC_SHOTS, GC_SHOW_PART=talk); RigChar.street_variants() + GC_VARIANTS limit street bodies for small machines.
+- Seen in the shots, still to fix: the bus is a plain yellow box with wheels poking through (needs a real city bus model); the player body's default clothes texture smears; NPC and building textures load uncompressed (a software renderer needs ~6 GB, so screenshots here must limit full-detail cells).
+
 ## 2026-12-12 — Opening bus ride, real-clinic respawn, pawn shop, gun stores
 - Everyone wakes at the West hospital; scripts/bus_ride.gd films the bus home (4 shots) on routes from tools/make_bus_ride.gd (source_data/bus_ride.json); rpg.start_point() = the side's stop.
 - Respawn at the nearest real hospital / urgent care / health centre (tools/pipeline/make_respawn_points.py -> stations.json "respawn"); East side hospital = Woodville Road Health Center.
