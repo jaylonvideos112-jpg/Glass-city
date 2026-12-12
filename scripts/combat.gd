@@ -5,6 +5,16 @@ extends Node
 ## YOU   Left click punch (tap: jab, cross, hook)   Right click kick   Middle click / Z  tackle (take them down)
 ##       Q hold guard (blocks most strikes; tap Q just before a hit = PARRY: they stagger, your next hit counts x1.5)
 ##       Ctrl dodge (brief i-frames)   Space when pinned: struggle free   Space when knocked down: get up faster
+## BREATH OF THE WILD MOVES (owner, 2026-12-12: "combat similar to Zelda Breath of the Wild")
+##       X lock on to the nearest person in front (X again lets go; Tab-style switching with X while locked + mouse
+##         flick isn't needed: X picks the next one if the locked one goes down). Locked: the camera keeps them in
+##         view, you face them, you strafe and back-step, and Ctrl dodges relative to them: left/right = SIDE HOP,
+##         back = BACKFLIP, forward/none = a quick step back.
+##       PERFECT DODGE: side hop or backflip just as a strike is about to land (their windup's end or the strike
+##         itself, within reach) -> FLURRY RUSH: the world slows to a crawl for ~1.5 s, they're frozen open, and every
+##         swing you throw lands at double damage, dashing you to them.
+##       PERFECT PARRY: tap Q just before a hit (any melee hit, a tackle too) -> they're knocked OPEN for ~1.6 s
+##         (stumbling, no guard): hits on an open enemy do double damage and heavy hits put them down.
 ##       Hit someone who's down: ground punches (extra damage)
 ## THEM  every fighter has a STYLE (data: life.json combat.styles) that sets their moves, speed, guard and nerve:
 ##       boxer (jabs, hooks, blocks, slips), brawler (wild hooks, shoves, tackles), kicker (front kicks, sweeps),
@@ -40,6 +50,13 @@ var pstate_t := 0.0
 var pinned_by = null
 var escape := 0.0                 # 0..1 struggle meter while pinned
 var times_taken_down := 0
+var locked = null                 # lock-on target (ped dict) or null
+var flurry_until := 0             # Time.get_ticks_msec() when the slow-mo flurry rush ends (0 = none)
+var flurry_target = null
+var flurries := 0
+var _flip := 0.0                  # backflip / side hop animation 0..1 (model tilt)
+var _flip_kind := ""
+var _mark: Label3D = null
 # habits over the last ~20 s (the AI reads these)
 var habit := {"guard": 0.0, "attack": 0.0, "dodge": 0.0}
 
@@ -47,6 +64,8 @@ const DEFAULTS := {"punch_dmg": [16, 22, 30], "kick_dmg": 34, "punch_s": 0.32, "
 	"reach_m": 1.35, "kick_reach_m": 1.6, "lock_m": 3.6, "combo_window_s": 0.55, "stamina_punch": 3.0,
 	"stamina_kick": 6.0, "stamina_tackle": 12.0, "ped_hp": [70, 140], "fight_back": 0.4, "block_keep": 0.2,
 	"parry_window_s": 0.25, "dodge_m": 3.5, "dodge_s": 0.28, "max_attackers": 2, "join_chance": 0.3,
+	"lock_range_m": 14.0, "lock_keep_m": 20.0, "open_s": 1.6, "open_mult": 2.0, "flurry_s": 1.5, "flurry_scale": 0.2,
+	"flurry_mult": 2.0, "perfect_dodge_wind_s": 0.22, "hop_m": 3.0, "flip_m": 3.8,
 	"styles": {
 		"boxer": {"w": 3, "hp": 1.1, "speed": 1.15, "guard": 0.55, "evade": 0.35, "nerve": 0.7,
 			"moves": {"jab": 5, "hook": 3, "shove": 1}},
@@ -91,6 +110,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		if e.physical_keycode == KEY_Q: set_guard(e.pressed)
 		elif e.physical_keycode == KEY_Z and e.pressed: attack("tackle")
 		elif e.physical_keycode == KEY_CTRL and e.pressed: dodge()
+		elif e.physical_keycode == KEY_X and e.pressed: toggle_lock()
 
 func _can_fight() -> bool:
 	if main.get("weapons") and main.weapons.armed_gun(): return false      # guns use the mouse for aim / fire
@@ -116,7 +136,13 @@ func attack(kind: String) -> bool:
 	_combo_t = 0.0
 	guard = false
 	habit["attack"] += 1.0
-	target = _pick_target(true)
+	target = locked if locked != null and kind != "tackle" else _pick_target(true)
+	if in_flurry() and flurry_target != null and main.peds.peds.has(flurry_target):
+		# flurry rush: dash in next to them
+		target = flurry_target
+		var me: Vector3 = main.player.global_position + main.world_offset
+		var to: Vector3 = flurry_target["pos"] - me; to.y = 0
+		if to.length() > 1.0: main.player.global_position += to - to.normalized() * 0.9
 	# opponents who see the windup may block or slip it
 	if target != null and target["state"] == "fight": _react_to_windup(target)
 	return true
@@ -124,13 +150,129 @@ func attack(kind: String) -> bool:
 func dodge() -> void:
 	if _dodge_t > 0.0 or main.current_car or pstate != "": return
 	var pl = main.player
-	var dir := Vector3(pl.input_dir.x, 0, -pl.input_dir.y)
-	if dir.length() < 0.2: dir = Vector3(0, 0, 1)
-	dir = Basis(Vector3.UP, main.cam_yaw) * dir.normalized()
-	_dodge_v = dir * float(C["dodge_m"]) / float(C["dodge_s"])
+	var inp := Vector2(pl.input_dir.x, pl.input_dir.y)
+	var dir: Vector3
+	var dist: float = float(C["dodge_m"])
+	_flip_kind = ""
+	if locked != null:
+		# relative to the target: left/right = side hop, back = backflip, else a quick step back
+		var me: Vector3 = pl.global_position + main.world_offset
+		var to: Vector3 = locked["pos"] - me; to.y = 0
+		var f := to.normalized() if to.length() > 0.05 else Vector3(0, 0, -1)
+		var r := f.cross(Vector3.UP)
+		if absf(inp.x) > 0.3 and absf(inp.x) >= absf(inp.y):
+			dir = r * signf(inp.x); dist = float(C["hop_m"]); _flip_kind = "hop"
+		elif inp.y < -0.3:
+			dir = -f; dist = float(C["flip_m"]); _flip_kind = "flip"
+		else:
+			dir = -f; dist = float(C["dodge_m"]) * 0.6
+	else:
+		dir = Vector3(inp.x, 0, -inp.y)
+		if dir.length() < 0.2: dir = Vector3(0, 0, 1)
+		dir = Basis(Vector3.UP, main.cam_yaw) * dir.normalized()
+	_dodge_v = dir * dist / float(C["dodge_s"])
 	_dodge_t = float(C["dodge_s"])
+	if _flip_kind != "": _flip = 0.0; pl.velocity.y = 3.2 if _flip_kind == "flip" else 2.2
 	act = {}
 	habit["dodge"] += 1.0
+	if _flip_kind != "":
+		var who = _incoming_strike()
+		if who != null: start_flurry(who)
+
+## the fighter whose strike is about to land on you right now (end of windup or mid-strike, within reach), or null
+func _incoming_strike():
+	var me: Vector3 = main.player.global_position + main.world_offset
+	for p in main.peds.peds:
+		if p["state"] != "fight" or not p.has("ai") or p.get("gun", "") != "": continue
+		var ai: Dictionary = p["ai"]
+		var mv: String = ai.get("move", "")
+		if mv == "" or not C["moves"].has(mv): continue
+		var m: Dictionary = C["moves"][mv]
+		var reach: float = float(m.get("lunge_m", m["reach"])) + 0.6
+		if (p["pos"] - me).length() > reach: continue
+		if (ai["mode"] == "wind" and float(ai["t"]) < float(C["perfect_dodge_wind_s"])) or (ai["mode"] == "strike" and not ai.get("hit", false)):
+			return p
+	return null
+
+## slow motion; the dodged enemy is frozen open and your swings land at double damage
+func start_flurry(p: Dictionary) -> void:
+	flurries += 1
+	flurry_target = p
+	locked = p if locked == null else locked
+	_open(p, float(C["flurry_s"]) + 0.5)
+	Engine.time_scale = float(C["flurry_scale"])
+	flurry_until = Time.get_ticks_msec() + int(float(C["flurry_s"]) * 1000.0)
+	if main.hud: main.hud.flash("FLURRY RUSH")
+
+func in_flurry() -> bool: return flurry_until > 0
+
+func _end_flurry() -> void:
+	flurry_until = 0; flurry_target = null
+	Engine.time_scale = 1.0
+	var pl = main.player
+	if pl: pl.velocity.x = clampf(pl.velocity.x, -4.0, 4.0); pl.velocity.z = clampf(pl.velocity.z, -4.0, 4.0)
+
+## knocked off balance: no guard, no moves, stumbling, takes double damage
+func _open(p: Dictionary, t: float) -> void:
+	if not p.has("ai"): return
+	p["ai"]["mode"] = "open"; p["ai"]["t"] = t; p["ai"]["hit"] = true
+	if pinned_by == p: _break_pin()
+
+func is_open(p: Dictionary) -> bool:
+	return p.has("ai") and p["ai"].get("mode", "") == "open"
+
+# ------------------------------------------------------------------ lock-on
+func toggle_lock() -> void:
+	if locked != null: locked = null; return
+	locked = _lock_candidate(null)
+	if locked == null and main.hud: main.hud.flash("Nobody to lock on to")
+
+func _lock_candidate(skip):
+	var pl = main.player
+	var me: Vector3 = pl.global_position + main.world_offset
+	var camf := Vector3(-sin(main.cam_yaw), 0, -cos(main.cam_yaw))
+	var best = null; var bs := 1e9
+	for p in main.peds.peds:
+		if p == skip or p["state"] in ["fly", "down", "injured"]: continue
+		var to: Vector3 = p["pos"] - me; to.y = 0
+		var d := to.length()
+		if d > float(C["lock_range_m"]) or d < 0.05: continue
+		var ang := camf.angle_to(to / d)
+		if ang > deg_to_rad(70.0): continue
+		var score := d * 0.15 + ang * 2.0 - (3.0 if p["state"] == "fight" else 0.0)
+		if score < bs: bs = score; best = p
+	return best
+
+func _step_lock(dt: float) -> void:
+	var pl = main.player
+	if locked != null:
+		var gone: bool = not main.peds.peds.has(locked) or locked["state"] in ["fly", "down", "injured", "flee"] \
+			or (locked["pos"] - (pl.global_position + main.world_offset)).length() > float(C["lock_keep_m"]) or main.current_car != null
+		if gone:
+			var was = locked
+			locked = null
+			# a fight still going: hop to the next one in it
+			if main.current_car == null:
+				var nx = _lock_candidate(was)
+				if nx != null and nx["state"] == "fight": locked = nx
+	if locked == null:
+		pl.lock_face = Vector3.ZERO
+		if _mark: _mark.visible = false
+		return
+	if _mark == null:           # the lock marker over their head
+		_mark = Label3D.new(); _mark.text = "▼"; _mark.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		_mark.no_depth_test = true; _mark.font_size = 48; _mark.pixel_size = 0.004; _mark.outline_size = 8
+		_mark.modulate = Color(1.0, 0.82, 0.25); main.world.add_child(_mark)
+	_mark.visible = true
+	_mark.modulate = Color(1.0, 0.3, 0.2) if is_open(locked) else Color(1.0, 0.82, 0.25)
+	_mark.global_position = Vector3(locked["pos"].x, float(locked.get("y", locked["pos"].y)) + 2.25, locked["pos"].z) - main.world_offset
+	var to: Vector3 = locked["pos"] - (pl.global_position + main.world_offset); to.y = 0
+	pl.lock_face = to.normalized() if to.length() > 0.05 else pl.lock_face
+	target = locked
+	if not main.first_person:     # the camera swings round behind you to keep them in view
+		var want := atan2(-to.x, -to.z)
+		var rdt: float = dt / maxf(Engine.time_scale, 0.05)
+		main.cam_yaw = lerp_angle(main.cam_yaw, want, 1.0 - exp(-5.0 * rdt))
 
 ## mash Space: out from under a pin (stronger with fitness), or up off the ground sooner
 func struggle() -> void:
@@ -165,7 +307,14 @@ func _set_pstate(s: String, t: float) -> void:
 func _physics_process(dt: float) -> void:
 	var pl = main.player
 	if pl == null: return
-	_combo_t += dt; _guard_pressed_t += dt
+	if flurry_until > 0 and (Time.get_ticks_msec() >= flurry_until or main.dying or main.current_car != null): _end_flurry()
+	var rdt: float = dt / maxf(Engine.time_scale, 0.05)       # real seconds (your moves run at full speed in a flurry)
+	_step_lock(dt)
+	if _flip_kind != "":
+		_flip = minf(1.0, _flip + rdt / float(C["dodge_s"]) * 0.8)
+		if _flip_kind == "flip": pl.model.rotation.x = -TAU * _flip     # heels over head, backwards
+		if _flip >= 1.0: _flip_kind = ""; pl.model.rotation.x = 0.0
+	_combo_t += dt; _guard_pressed_t += rdt
 	for k in habit: habit[k] = maxf(0.0, habit[k] - dt * 0.05 * maxf(habit[k], 1.0))
 	if guard: habit["guard"] += dt * 0.5
 	if _combo_t > float(C["combo_window_s"]) and act.is_empty(): combo = 0
@@ -186,7 +335,8 @@ func _physics_process(dt: float) -> void:
 	if _dodge_t > 0.0:
 		_dodge_t -= dt
 		pl.velocity.x = _dodge_v.x; pl.velocity.z = _dodge_v.z
-	if target != null and (not main.peds.peds.has(target) or target["state"] in ["fly", "injured"]
+		if _dodge_t <= 0.0: pl.velocity.x *= 0.2; pl.velocity.z *= 0.2      # land it, don't slide on
+	if target != null and target != locked and (not main.peds.peds.has(target) or target["state"] in ["fly", "injured"]
 			or (target["pos"] - main.focus_world()).length() > float(C["lock_m"]) + 1.5):
 		target = null
 	if target == null and _can_fight() and _anyone_close(): target = _pick_target(false)
@@ -194,9 +344,10 @@ func _physics_process(dt: float) -> void:
 		var to: Vector3 = target["pos"] - (pl.global_position + main.world_offset)
 		pl.model.rotation.y = lerp_angle(pl.model.rotation.y, atan2(-to.x, -to.z), 1.0 - exp(-18.0 * dt))
 	pl.move_mult = 0.25 if (not act.is_empty() or guard) else 1.0
+	if in_flurry(): pl.move_mult = 1.0 / maxf(Engine.time_scale, 0.05)
 	var shown := 0.0; var shown_t := 0.0
 	if not act.is_empty():
-		act["t"] += dt
+		act["t"] += rdt
 		var f: float = act["t"] / act["dur"]
 		match act["kind"]:
 			"punch": shown = 6.0 if int(act["combo"]) == 2 else (1.0 + float(act["combo"] % 2))
@@ -279,6 +430,8 @@ func _resolve_hit() -> void:
 		dmg = float(wp.def(wp.current)["dmg"]) * (1.2 if int(act["combo"]) == 2 else 1.0)
 	if t["state"] in ["down", "injured"]: dmg *= 1.3                    # ground punches
 	if counter_bonus > 0.0: dmg *= 1.5; counter_bonus = 0.0
+	var opened: bool = is_open(t)
+	if opened: dmg *= float(C["flurry_mult"] if in_flurry() and t == flurry_target else C["open_mult"]); blocked = false
 	if blocked:
 		dmg *= 0.25
 		if rng.randf() < 0.5: ai["counter"] = true                    # they'll punish you for that
@@ -289,7 +442,11 @@ func _resolve_hit() -> void:
 		rp.use("melee" if (wp and wp.kind() == "melee" and kind == "punch") else "fists", 1.0)
 		rp.use("strength", 0.3)
 	var heavy: bool = kind == "kick" or kind == "tackle" or int(act["combo"]) == 2
+	var keep_open: float = float(t["ai"]["t"]) if opened else 0.0
 	hit_ped(t, dmg, to.normalized(), heavy and not blocked, kind == "tackle")
+	if opened and in_flurry() and t["state"] == "fight": _open(t, keep_open)         # stays frozen through the rush
+	elif opened and heavy and t["state"] == "fight" and float(t["hp"]) > 0.0:
+		main.peds.knock_down(t, to.normalized() * 5.0); t["get_up_fight"] = true      # a heavy hit on an open enemy floors them
 
 # ------------------------------------------------------------------ people
 func ped_hp(p: Dictionary) -> float:
@@ -316,7 +473,7 @@ func hit_ped(p: Dictionary, dmg: float, dir: Vector3, heavy: bool, takedown := f
 	p["hp"] = float(p["hp"]) - dmg
 	p["react_t"] = 0.35
 	var ai: Dictionary = p.get("ai", {})
-	if ai.get("mode", "") in ["wind", "strike"] and heavy:
+	if ai.get("mode", "") in ["wind", "strike"] and heavy and not in_flurry():
 		ai["mode"] = "recover"; ai["t"] = 0.5                         # you interrupted their move
 	if p["state"] in ["down", "injured"]:
 		p["down_t"] = maxf(float(p.get("down_t", 0.0)), 2.5)
@@ -418,7 +575,7 @@ func step_fighter(p: Dictionary, dt: float) -> void:
 			main.peds._flee(p, me)
 		if pinned_by == p: _break_pin()
 		return
-	if float(p.get("react_t", 0.0)) > 0.0 and ai["mode"] != "pin": return
+	if float(p.get("react_t", 0.0)) > 0.0 and not (ai["mode"] in ["pin", "open"]): return
 	p["yaw"] = lerp_angle(p["yaw"], atan2(-to.x, -to.z), clampf(dt * 10.0, 0.0, 1.0))
 	ai["t"] = float(ai["t"]) - dt
 	match ai["mode"]:
@@ -461,6 +618,9 @@ func step_fighter(p: Dictionary, dt: float) -> void:
 			if ai["t"] <= 0.0: ai["mode"] = "circle"; ai["t"] = rng.randf_range(0.5, 1.5) / float(st["speed"])
 		"block":
 			if ai["t"] <= 0.0: ai["mode"] = "circle"; ai["t"] = 0.15 if ai.get("counter", false) else 0.5
+		"open":         # parried or perfect-dodged: stumbling back, guard down
+			p["pos"] = p["pos"] - dirn * maxf(0.0, 0.8 - (float(C["open_s"]) - float(ai["t"]))) * 1.2 * dt
+			if ai["t"] <= 0.0: ai["mode"] = "recover"; ai["t"] = 0.3
 		"evade":
 			var side2 := dirn.cross(Vector3.UP) * float(ai.get("side", 1.0))
 			p["pos"] = p["pos"] + side2 * 5.0 * dt
@@ -554,14 +714,16 @@ func _ped_strike(p: Dictionary, mv: String, d: float) -> void:
 	var fx: String = m["fx"]
 	if pstate == "down":
 		main.hurt(dmg, "fight"); return
-	# guard: a tap of Q right before the hit is a parry
+	# guard: a tap of Q right before the hit is a PERFECT PARRY (even a tackle): they're knocked open
+	if guard and _guard_pressed_t < float(C["parry_window_s"]):
+		parries += 1
+		counter_bonus = 1.2
+		_open(p, float(C["open_s"]))
+		var push: Vector3 = p["pos"] - (main.player.global_position + main.world_offset); push.y = 0
+		p["pos"] = p["pos"] + push.normalized() * 0.5
+		if main.hud: main.hud.flash("PERFECT PARRY")
+		return
 	if guard and fx != "takedown":
-		if _guard_pressed_t < float(C["parry_window_s"]):
-			parries += 1
-			counter_bonus = 1.2
-			p["ai"]["mode"] = "recover"; p["ai"]["t"] = 0.9; p["react_t"] = 0.4
-			if main.hud: main.hud.flash("PARRY - counter!")
-			return
 		dmg *= float(C["block_keep"])
 		if fx == "down" and rng.randf() < 0.5: fx = ""      # a solid stance can hold off a sweep
 		elif fx != "down": fx = ""
@@ -603,6 +765,7 @@ func ped_pose(p: Dictionary) -> Array:
 			var m2: Dictionary = C["moves"][ai["move"]]
 			return [float(m2["pose"]), 1.0 - float(ai["t"]) / maxf(float(m2["strike"]), 0.01) * 0.6]
 		"block": return [4.0, 0.5]
+		"open": return [5.0, clampf(1.0 - float(ai["t"]) / float(C["open_s"]), 0.0, 1.0) * 0.8]
 		"evade": return [13.0, 0.5]
 		"pin": return [10.0, fmod(float(ai.get("gnp_t", 0.0)) * 2.5, 1.0)]
 	return [4.0, 0.5]

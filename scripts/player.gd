@@ -14,6 +14,7 @@ var want_jump := false
 var model: Node3D
 var anim_t := 0.0
 var move_mult := 1.0            # combat.gd slows you while you swing or guard
+var lock_face := Vector3.ZERO   # combat.gd lock-on: face this way (toward the locked target) instead of where you move
 var crouch_mult := 1.0          # weapons.gd: crouched in cover
 var aim_mult := 1.0             # weapons.gd: aiming
 var cover_n := Vector3.ZERO     # weapons.gd: in cover, the wall's outward normal (you slide along it, not into it)
@@ -102,7 +103,10 @@ func _physics_process(dt: float) -> void:
 	if is_on_floor(): _fall_v = 0.0
 	# face movement direction + simple walk cycle
 	var hv := Vector2(velocity.x, velocity.z)
-	if hv.length() > 0.3:
+	if lock_face != Vector3.ZERO:              # locked on: strafe and back-step while facing them
+		model.rotation.y = lerp_angle(model.rotation.y, atan2(-lock_face.x, -lock_face.z), 1.0 - exp(-14.0 * dt))
+		anim_t += dt * hv.length() * 1.6
+	elif hv.length() > 0.3:
 		var yaw := atan2(-velocity.x, -velocity.z)
 		model.rotation.y = lerp_angle(model.rotation.y, yaw, 1.0 - exp(-12.0 * dt))
 		anim_t += dt * hv.length() * 1.6

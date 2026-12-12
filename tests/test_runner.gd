@@ -83,6 +83,7 @@ func _run() -> void:
 		["car_knocks_down_pedestrian_crowd_scatters", t_knockdown],
 		["melee_punch_kick_ko_fight_back_block", t_melee],
 		["fight_ai_takedown_pin_sweep_parry_adapt", t_fight_ai],
+		["botw_lock_on_dodge_flurry_parry_open", t_botw],
 		["weapons_shoot_reload_store_grenade_police", t_weapons],
 		["on_foot_feel_metrics", t_foot_feel],
 		["emergency_responds_with_siren", t_dispatch],
@@ -2295,6 +2296,7 @@ func t_npc_bodies() -> Array:
 func t_street_life() -> Array:
 	var S = main.street_life
 	main.rpg.create("Tester", "bruiser", "north")
+	main.tod.set_date("fall", 3, 12.5)          # midday: plenty of people
 	main.spawn_at(Vector3(186.3, 0, -353.5))
 	await _frames(40)
 	var me: Vector3 = main.player.global_position + main.world_offset
@@ -2356,3 +2358,67 @@ func t_street_life() -> Array:
 	if not S.event.is_empty(): return [false, "catching the robber didn't end the mugging"]
 	if main.money.cash <= cash0: return [false, "no reward"]
 	return [true, "chat, %d filmed / %d ran, bump line, shove, mugging paid $%d (+%.0f xp)" % [filming, fled, main.money.cash - cash0, main.rpg.xp - xp0]]
+
+
+## Breath of the Wild moves: lock on and face the target; a side hop right as a hook lands starts a slow-mo flurry
+## rush (double damage, they stay frozen); a perfect parry knocks them open (double damage, a kick floors them).
+func t_botw() -> Array:
+	main.input_enabled = false
+	if main.current_car: main.toggle_vehicle()
+	var cb = main.combat
+	main.needs.health = 100.0
+	var a = await _fight_partner("brawler")
+	if a == null: return [false, "nobody to fight"]
+	main.cam_yaw = atan2(-(a["pos"].x - (main.player.global_position + main.world_offset).x), -(a["pos"].z - (main.player.global_position + main.world_offset).z))
+	cb.locked = null
+	cb.toggle_lock()
+	if cb.locked != a: return [false, "lock-on didn't pick the fighter"]
+	a["ai"]["mode"] = "circle"; a["ai"]["t"] = 99.0
+	for i in 30: await get_tree().physics_frame
+	var to: Vector3 = a["pos"] - (main.player.global_position + main.world_offset)
+	var face := Vector3(-sin(main.player.model.rotation.y), 0, -cos(main.player.model.rotation.y))
+	if face.angle_to(Vector3(to.x, 0, to.z)) > 0.35: return [false, "not facing the locked target"]
+	# perfect dodge: side hop as the hook comes in
+	a["ai"]["mode"] = "wind"; a["ai"]["move"] = "hook"; a["ai"]["t"] = 0.1
+	main.player.input_dir = Vector2(1, 0)
+	cb._dodge_t = 0.0
+	cb.dodge()
+	main.player.input_dir = Vector2.ZERO
+	if not cb.in_flurry(): return [false, "no flurry rush from a side hop (mode %s)" % a["ai"]["mode"]]
+	if Engine.time_scale > 0.5: return [false, "no slow motion"]
+	if not cb.is_open(a): return [false, "flurried enemy not open"]
+	a["hp"] = 1000.0; a["hp_max"] = 1000.0
+	var hp0: float = a["hp"]
+	cb.act = {}; cb.combo = 0
+	cb.attack("punch")
+	for i in 30:
+		await get_tree().physics_frame
+		if cb.act.is_empty(): break
+	var flurry_dmg: float = hp0 - float(a["hp"])
+	if flurry_dmg < float(cb.C["punch_dmg"][0]) * 1.9 * 0.5: return [false, "flurry hit too weak (%.1f)" % flurry_dmg]
+	if not cb.is_open(a): return [false, "enemy unfroze mid-rush"]
+	cb._end_flurry()
+	if Engine.time_scale != 1.0: return [false, "time scale not restored"]
+	# perfect parry: they're knocked open, a kick floors them
+	a["ai"]["mode"] = "strike"; a["ai"]["move"] = "hook"; a["ai"]["t"] = 0.12; a["ai"]["hit"] = false; a["react_t"] = 0.0
+	main.player.global_position = Vector3(a["pos"].x + 1.0, main.player.global_position.y, a["pos"].z) - Vector3(main.world_offset.x, 0, main.world_offset.z)
+	cb._dodge_t = 0.0
+	cb.set_guard(false); cb.set_guard(true)
+	var h0: float = main.needs.health
+	for i in 60:
+		await get_tree().physics_frame
+		if cb.is_open(a): break
+	cb.set_guard(false)
+	if not cb.is_open(a): return [false, "parry didn't open them (mode %s, parries %d)" % [a["ai"]["mode"], cb.parries]]
+	if main.needs.health < h0 - 0.01: return [false, "parried hit still hurt"]
+	cb.act = {}; cb.counter_bonus = 0.0; cb.locked = a
+	main.player.global_position = Vector3(a["pos"].x + 1.0, main.player.global_position.y, a["pos"].z) - Vector3(main.world_offset.x, 0, main.world_offset.z)   # step in
+	cb.attack("kick")
+	for i in 120:
+		await get_tree().physics_frame
+		if cb.act.is_empty(): break
+	var floored: bool = a["state"] in ["fly", "down"]
+	cb.locked = null
+	if a["state"] == "fight": cb._end_fight(a)
+	if not floored: return [false, "kick on an open enemy didn't floor them (%s)" % a["state"]]
+	return [true, "locked + facing, side hop -> flurry rush (%.0f dmg, frozen), perfect parry -> open, kick floored them" % flurry_dmg]
