@@ -86,6 +86,7 @@ func _run() -> void:
 		["botw_lock_on_dodge_flurry_parry_open", t_botw],
 		["loot_bodies_trash_carry_weight", t_loot],
 		["crafting_items_weapons_gear_cars", t_crafting],
+		["quest_dialogue_speech_checks", t_quest_dialogue],
 		["weapons_shoot_reload_store_grenade_police", t_weapons],
 		["on_foot_feel_metrics", t_foot_feel],
 		["emergency_responds_with_siren", t_dispatch],
@@ -2521,3 +2522,55 @@ func t_crafting() -> Array:
 	if not K.weapon_mods.has("bat"): return [false, "mods lost on save/load"]
 	main.homes.home = {}
 	return [true, "bandage, bench-only at home, bat dmg x%.2f, vest damage x%.2f, %s" % [d1, main.rpg.mod("damage_taken") / dt0, car_note]]
+
+
+## Quest + dialogue: the opening's quest, talk to Kowalczyk (speech check shows odds and rolls), take the lead,
+## pick up the casings at the scene, hand them in; quest done, objective cleared, XP paid.
+func t_quest_dialogue() -> Array:
+	var Dg = main.dialogue; var Qs = main.quests
+	main.rpg.create("Tester", "hustler", "west")
+	Dg.flags.clear(); Dg.used.clear(); Qs.state.clear(); Qs.clues_taken.clear()
+	Qs.start("who_shot_you")
+	if main.objective.text != "Find out who shot you": return [false, "objective not set by quest (%s)" % main.objective.text]
+	var sp: Array = Dg.D["speakers"]["kowalczyk_station"]["at"]
+	main.spawn_at(Vector3(float(sp[0]) + 1.2, 0, float(sp[1])))
+	await _frames(10)
+	Dg._t = 0.0; Dg._process(0.1)
+	if not Dg.speakers.has("kowalczyk_station"): return [false, "detective not standing at the station"]
+	if not Dg.try_talk(): return [false, "E didn't start the conversation"]
+	var labels: Array = Dg.shown.map(func(x): return Dg._label_of(x[0]))
+	if labels.size() != 2: return [false, "start choices: %s" % str(labels)]
+	Dg.choose(0)           # "You said you'd find who shot me"
+	if Dg.node_id != "file": return [false, "went to %s" % Dg.node_id]
+	var speech: String = Dg._label_of(Dg.shown[0][0])
+	if speech.find("%") < 0: return [false, "no odds on the speech check: " + speech]
+	var xp0: float = main.rpg.xp
+	Dg.choose(0)           # speech check
+	if not (Dg.node_id in ["file_pass", "file_fail"]): return [false, "speech check went to %s" % Dg.node_id]
+	var rolled: String = "passed" if Dg.last_roll["pass"] else "failed"
+	Dg.choose(0)           # leave with the lead
+	if Dg.talking != "": return [false, "conversation didn't close"]
+	if Qs.stage_of("who_shot_you") != "scene": return [false, "stage %s after the lead" % Qs.stage_of("who_shot_you")]
+	# the clue
+	var c: Array = Qs.Q["clues"]["drive_by_casings"]["at"]
+	main.spawn_at(Vector3(float(c[0]), 0, float(c[1])))
+	await _frames(5)
+	if not Qs.try_clue(): return [false, "couldn't pick up the casings"]
+	if Qs.stage_of("who_shot_you") != "back": return [false, "stage %s after casings" % Qs.stage_of("who_shot_you")]
+	if Qs.try_clue(): return [false, "casings twice"]
+	# hand them in
+	main.spawn_at(Vector3(float(sp[0]) + 1.2, 0, float(sp[1])))
+	await _frames(5)
+	Dg._t = 0.0; Dg._process(0.1)
+	if not Dg.try_talk(): return [false, "couldn't talk again"]
+	var opts: Array = Dg.shown.map(func(x): return x[0]["text"])
+	if not "I found these where it happened." in opts: return [false, "no hand-in choice: %s" % str(opts)]
+	Dg.choose(opts.find("I found these where it happened."))
+	Dg.choose(0)           # "Here. Find them."
+	Dg.choose(0)
+	if Qs.stage_of("who_shot_you") != "done": return [false, "quest not done (%s)" % Qs.stage_of("who_shot_you")]
+	if main.inventory.count("misc", "Shell casings") != 0: return [false, "casings not handed over"]
+	if main.objective.text != "": return [false, "objective still '%s'" % main.objective.text]
+	var sv: Dictionary = Qs.get_save_data(); Qs.state.clear(); Qs.apply_save_data(sv)
+	if Qs.stage_of("who_shot_you") != "done": return [false, "quest state lost on save/load"]
+	return [true, "talked, speech check %s (%s), lead -> scene -> casings -> handed in, quest done, +%.0f xp" % [rolled, speech, main.rpg.xp - xp0]]

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-12 — Dialogue with skill checks, quests
+- scripts/dialogue.gd + dialogues.json: speakers in the world, conversation panel, choices with flags / cash / quest conditions, Speech / Intimidation / Bartering checks with shown odds, effects.
+- scripts/quests.gd + quests.json: staged quests driving the objective, clue spots, rewards. "Who Shot You" (Kowalczyk at the station -> casings -> hand in) starts from the opening.
+- items.json: Shell casings. Test quest_dialogue_speech_checks.
+
 ## 2026-12-12 — Crafting and upgrades
 - scripts/crafting.gd + source_data/crafting.json: 10 recipes (items, a weapon, weapon mods, worn gear, car upgrade levels); bench recipes at home; skill requirements. Hooks: weapons.mods_for, combat melee damage, rpg.mod, inventory weight; M key.
 - Committed the new NPC bodies' textures and .import files that the lifelike NPC commit had missed (fresh clones lacked them). Git auto-gc turned off in this checkout (it filled the disk packing city-data).

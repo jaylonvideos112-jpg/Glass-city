@@ -7,6 +7,7 @@
     "Groceries (1 meal)":  {"cat": "food", "weight": 1.0, "value": 8},
     "Energy drink":        {"cat": "food", "weight": 0.4, "value": 3},
     "Half a sandwich":     {"cat": "food", "weight": 0.2, "value": 0},
+    "Shell casings":       {"cat": "misc", "weight": 0.05, "value": 0, "quest": true},
     "Bandage":             {"cat": "misc", "weight": 0.1, "value": 5},
     "Painkillers":         {"cat": "misc", "weight": 0.1, "value": 12},
     "Lighter":             {"cat": "misc", "weight": 0.05, "value": 1},

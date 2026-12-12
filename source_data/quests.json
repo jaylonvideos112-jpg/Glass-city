@@ -1,0 +1,20 @@
+{
+  "_doc": "Quests (scripts/quests.gd). Each quest has stages in order; a stage sets the HUD objective (text, detail, marker 'at' = world metres [x, z]) and ends when its 'done' condition is met: {talk: speaker id} (set by dialogue effect quest_stage / flag), {flag: name}, {reach: [x, z, radius]}, {item: [name, count]}. 'reward' on the last stage: xp, cash, items. Dialogue can also jump stages (effect 'quest': [id, stage]). Lines and story beats past the detective are DRAFTS for the owner to rewrite (the story canon lives in the Master Archive).",
+  "quests": {
+    "who_shot_you": {
+      "name": "Who Shot You",
+      "stages": [
+        {"id": "station", "text": "Find out who shot you", "detail": "Det. Kowalczyk, downtown police station", "at": [186.3, -353.5], "done": {"flag": "kowalczyk_lead"}},
+        {"id": "scene", "text": "Look around where it happened", "detail": "The drive-by spot (Kowalczyk's notes)", "at": [262.0, -298.0], "done": {"item": ["Shell casings", 1]}},
+        {"id": "back", "text": "Bring the casings to Kowalczyk", "detail": "Downtown police station", "at": [186.3, -353.5], "done": {"flag": "casings_handed_in"},
+         "reward": {"xp": 150, "cash": 0}}
+      ],
+      "after": "Story continues here: owner to write what the casings lead to."
+    }
+  },
+  "clues": {
+    "_doc": "searchable spots a quest stage puts in the world: E within 2 m gives the item once (loot.gd asks quests.gd first)",
+    "drive_by_casings": {"quest": "who_shot_you", "stage": "scene", "at": [262.0, -298.0], "item": "Shell casings",
+      "line": "Brass in the gutter. Somebody emptied a whole clip out here."}
+  }
+}

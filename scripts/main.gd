@@ -49,6 +49,8 @@ var vehicles: Node = null
 var needs: Node = null
 var inventory: Node = null
 var crafting: Node = null     # recipes, weapon / gear / car upgrades from looted parts (scripts/crafting.gd)
+var dialogue: Node = null     # talking with choices and skill checks (scripts/dialogue.gd)
+var quests: Node = null       # quest stages -> objective (scripts/quests.gd)
 var loot: Node = null         # E searches knocked-down people and trash cans (scripts/loot.gd)
 var activities: Node = null
 var phone: Node = null
@@ -169,6 +171,10 @@ func _ready() -> void:
 	world_state.register("loot", loot)
 	crafting = load("res://scripts/crafting.gd").new(); crafting.name = "Crafting"; crafting.main = self; add_child(crafting)
 	world_state.register("crafting", crafting)
+	dialogue = load("res://scripts/dialogue.gd").new(); dialogue.name = "Dialogue"; dialogue.main = self; add_child(dialogue)
+	world_state.register("dialogue", dialogue)
+	quests = load("res://scripts/quests.gd").new(); quests.name = "Quests"; quests.main = self; add_child(quests)
+	world_state.register("quests", quests)
 	activities = load("res://scripts/activities.gd").new(); activities.name = "Activities"; activities.main = self; add_child(activities)
 	world_state.register("activities", activities)
 	phone = load("res://scripts/phone.gd").new(); phone.name = "Phone"; phone.main = self; add_child(phone)
@@ -296,6 +302,10 @@ func _unhandled_input(e: InputEvent) -> void:
 		if current_car == null and money and money.try_withdraw(player.global_position):
 			return
 		if current_car == null and bars.try_interact(player):
+			return
+		if current_car == null and dialogue and dialogue.try_talk():
+			return
+		if current_car == null and quests and quests.try_clue():
 			return
 		if current_car == null and loot and loot.try_search():
 			return

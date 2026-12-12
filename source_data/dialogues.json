@@ -1,0 +1,42 @@
+{
+  "_doc": "Talking (scripts/dialogue.gd). speakers: people who stand in the world and talk when you press E near them (variant = RigChar body, look = RigChar look, hat = detective hat, at = world metres [x, z], yaw in degrees, tree = which dialogue, when = optional {quest: id, stage: id} or {flag: name} to only be there then). trees: node id -> {who, line, choices}; the first node is 'start'. A choice: text, to (next node, 'end' closes), need / not (flags), quest_stage [quest, stage] to show it only then, check {skill, dc}: a speech / intimidation / bartering roll shown as [Speech 64%] (chance = 50% + (skill - dc) x 2%, 5-95%), with pass / fail nodes instead of 'to'; once = the choice disappears after it's picked. do = effects: {flag: name}, {unflag: name}, {xp: n}, {cash: n}, {take_cash: n}, {item: [name, n]}, {take_item: [name, n]}, {quest: [id, stage]} (start a quest or jump to a stage), {companion: id} (they join you). {name} = the player's name. All lines are DRAFTS for the owner to rewrite.",
+  "speakers": {
+    "kowalczyk_station": {"name": "Det. Ray Kowalczyk", "variant": "m2", "look": {"uniform": [0.33, 0.26, 0.18]}, "hat": true,
+      "at": [189.0, -350.0], "yaw": 200, "tree": "kowalczyk"}
+  },
+  "trees": {
+    "kowalczyk": {
+      "start": {"who": "Det. Ray Kowalczyk", "line": "{name}. Up and walking. Most people I visit in that ward don't get to.",
+        "choices": [
+          {"text": "You said you'd find who shot me. Did you?", "to": "file", "quest_stage": ["who_shot_you", "station"]},
+          {"text": "I found these where it happened.", "to": "casings", "quest_stage": ["who_shot_you", "back"]},
+          {"text": "Just passing through.", "to": "end"}]},
+      "file": {"who": "Det. Ray Kowalczyk", "line": "I've got a file as thin as a parking ticket and a captain who wants it closed by Friday.",
+        "choices": [
+          {"text": "[Speech] Let me look at the file. Two sets of eyes.", "check": {"skill": "speech", "dc": 25}, "pass": "file_pass", "fail": "file_fail", "once": true},
+          {"text": "[Intimidation] I'm not asking, Ray.", "check": {"skill": "intimidation", "dc": 35}, "pass": "file_scared", "fail": "file_angry", "once": true},
+          {"text": "[$50] Maybe this helps you find the page.", "need_cash": 50, "to": "file_bribe", "do": [{"take_cash": 50}]},
+          {"text": "Then where do I even start?", "to": "file_plain"}]},
+      "file_pass": {"who": "Det. Ray Kowalczyk", "line": "...Fine. Off the record. Witness says the car stopped on the corner a block east of here, and whoever was in the back seat dumped a full clip. Nobody's picked up the brass. My guys don't go over there after dark.",
+        "choices": [{"text": "I'll go look.", "to": "end", "do": [{"flag": "kowalczyk_lead"}, {"flag": "kowalczyk_trusts"}, {"xp": 40}]}]},
+      "file_fail": {"who": "Det. Ray Kowalczyk", "line": "Nice try. It's an open case. ...But if you happened to walk a block east of here, nobody'd stop you. Corner by the lot.",
+        "choices": [{"text": "Thanks for nothing. And something.", "to": "end", "do": [{"flag": "kowalczyk_lead"}]}]},
+      "file_scared": {"who": "Det. Ray Kowalczyk", "line": "Easy. Easy. One block east, the corner by the lot. Shell casings, probably still in the gutter. Now back up.",
+        "choices": [{"text": "That wasn't so hard.", "to": "end", "do": [{"flag": "kowalczyk_lead"}, {"flag": "kowalczyk_spooked"}, {"xp": 30}]}]},
+      "file_angry": {"who": "Det. Ray Kowalczyk", "line": "You're threatening a cop in a police station. Bold. Get out of my sight. ...One block east. Then don't come back angry.",
+        "choices": [{"text": "...", "to": "end", "do": [{"flag": "kowalczyk_lead"}, {"flag": "kowalczyk_annoyed"}]}]},
+      "file_bribe": {"who": "Det. Ray Kowalczyk", "line": "I didn't see that. I also didn't tell you the car stopped one block east, by the lot. Casings are still out there, if the street sweeper's as lazy as usual.",
+        "choices": [{"text": "Pleasure doing business.", "to": "end", "do": [{"flag": "kowalczyk_lead"}, {"flag": "kowalczyk_bought"}]}]},
+      "file_plain": {"who": "Det. Ray Kowalczyk", "line": "Where it happened. A block east of here, by the lot. If you find anything, bring it to me before you do something stupid with it.",
+        "choices": [{"text": "Okay.", "to": "end", "do": [{"flag": "kowalczyk_lead"}]}]},
+      "casings": {"who": "Det. Ray Kowalczyk", "line": "Nine millimetre. Same stamp on all of them. That narrows it to about half this city. ...But it's a start. Leave it with me.",
+        "choices": [
+          {"text": "Here. Find them.", "to": "casings_done", "do": [{"take_item": ["Shell casings", 1]}, {"flag": "casings_handed_in"}]},
+          {"text": "[Bartering] They're worth something to you. What's it worth to me?", "check": {"skill": "bartering", "dc": 30}, "pass": "casings_paid", "fail": "casings_done", "do": [{"take_item": ["Shell casings", 1]}, {"flag": "casings_handed_in"}]}]},
+      "casings_paid": {"who": "Det. Ray Kowalczyk", "line": "Unbelievable. ...Here. Informant fund. Don't spend it all on bullets.",
+        "choices": [{"text": "I'll be around.", "to": "end", "do": [{"cash": 100}]}]},
+      "casings_done": {"who": "Det. Ray Kowalczyk", "line": "I'll run them. Keep your phone on, {name}.",
+        "choices": [{"text": "Yeah.", "to": "end"}]}
+    }
+  }
+}

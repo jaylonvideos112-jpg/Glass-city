@@ -398,6 +398,7 @@ func _leave() -> void:
 		var o: Dictionary = D.get("first_objective", {})
 		var at = o.get("at", [186.3, 0.0, -353.5])
 		main.objective.set_objective(o.get("text", "Find out who shot you"), o.get("detail", "Det. Kowalczyk, downtown police station"), Vector3(at[0], at[1], at[2]))
+	if main.get("quests") and main.quests: main.quests.start("who_shot_you")     # the same thread as a tracked quest (quests.json)
 	stage = "done"
 	finished.emit()
 	queue_free()
