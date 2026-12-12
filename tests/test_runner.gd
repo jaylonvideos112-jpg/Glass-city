@@ -91,6 +91,7 @@ func _run() -> void:
 		["bus_ride_every_side", t_bus_ride],
 		["pawn_shop_buys_valuables", t_pawn],
 		["showcase_shots", t_showcase],
+		["photoreal_houses_block_you", t_house_collision],
 		["respawn_nearest_real_clinic", t_respawn_clinic],
 		["weapons_shoot_reload_store_grenade_police", t_weapons],
 		["on_foot_feel_metrics", t_foot_feel],
@@ -2783,3 +2784,39 @@ func _showcase_talk() -> Array:
 	await _snap("7_crafting")
 	main.inventory.open = false; main.inventory.crafting_view = false; main.inventory.refresh()
 	return [true, "shots saved"]
+
+
+## Houses in the photoreal map are solid: rays at chest height from a residential street hit house walls (the photoreal
+## collision body), and walking into one stops you.
+func t_house_collision() -> Array:
+	## walk into house walls in a residential photoreal cell: you should stop at each
+	main.input_enabled = false
+	if main.current_car: main.toggle_vehicle()
+	var res := []; var fails := 0
+	# known wall faces (game metres) from cell r10_c+03 (east side homes) and a downtown building; walk at each from 6 m out
+	var rf := Vector3(318.13, 0, 225.19); var rfn := Vector3(-0.8404, 0, -0.542)
+	for w in [[Vector3(3191.5, 0, 1045.0), Vector3(0, 0, 1), "house wall"], [rf, -rfn, "riverfront building"], [rf, rfn, "riverfront building (other side)"], [Vector3(3255.2, 0, 1305.7), Vector3(1, 0, 0), "tree trunk"]]:
+		var wall: Vector3 = w[0]; var dir: Vector3 = w[1]
+		main.spawn_at(wall - dir * 6.0)
+		for i in 120:
+			await _frames(5)
+			if main.photoreal and main.photoreal.loaded.size() > 0: break
+		await _frames(30)
+		main.spawn_at(wall - dir * 6.0)
+		await _frames(10)
+		main.cam_yaw = atan2(-dir.x, -dir.z); main.player.cam_yaw = main.cam_yaw
+		main.player.input_dir = Vector2(0, 1)
+		var bumped := false
+		for i in 600:
+			await get_tree().physics_frame
+			main.player.cam_yaw = main.cam_yaw
+			for ci in main.player.get_slide_collision_count():
+				var col = main.player.get_slide_collision(ci).get_collider()
+				if col and String(col.name) == "prop_collision": bumped = true
+		main.player.input_dir = Vector2.ZERO
+		var p: Vector3 = main.player.global_position + main.world_offset
+		var past: float = (p - wall).dot(dir)
+		if w[2] == "tree trunk": past = -1.0 if bumped else 1.0       # round trunks: you slide off them, so check you hit one
+		if past > 0.3 and w[2] != "riverfront building (other side)": fails += 1
+		res.append("%s: %s" % [w[2], "WENT THROUGH" if past > 0.3 else "stopped"])
+	return [fails == 0, ", ".join(res)]

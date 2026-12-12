@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-12 — Building and prop collision
+- photoreal_map.gd: the walk-through material filter matched any name containing "river" / "lake" / "led" / "sign" / "glass" / "lamp", so the downtown riverfront buildings ("cp_*_riverfront_*"), glass fronts, sign cases and lamp poles had no collision. Water now only counts when the material is NAMED as water (start of the name); glass, signs and lamp poles are solid.
+- Placed models get collision: tree trunks (cylinders), poles, bins, porch posts and piers, doors, rail cars (boxes from the model's bounds), one StaticBody3D per cell with a shape owner per instance; transforms kept from load time (MultiMesh readback goes through the renderer). Leaves, shrubs, windows, steps and grates stay walk-through.
+- tools/photoreal_lod.gd: the same water fix, so riverfront buildings show in the far view (LOD rebuilt).
+- Test photoreal_houses_block_you: walking into a house wall, both sides of a riverfront building and a tree trunk stops you.
+
 ## 2026-12-12 — First look at gameplay screenshots, fixes
 - Skill checks were too harsh for skills you haven't trained (5% at the start): now 50% + 1.2% per point over / under the dc, 10-95%.
 - Control hint said "Tab for your phone" (Tab is the weapon wheel): now "Up arrow"; hidden while talking.

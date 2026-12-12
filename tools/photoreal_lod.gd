@@ -10,7 +10,7 @@ extends SceneTree
 const DIR := "res://data/photoreal/"
 const G := 12.5
 var NO := RegEx.create_from_string("(?i)(leaf|leaves|shrub|hedge|paint|wire|cable|sign|glass|lamp|led|decal|stripe|crosswalk)")
-var WATER := RegEx.create_from_string("(?i)(water|river|lake|maumee|ottawa|swan|creek|pond|bay|channel|harbor|canal|reservoir)")
+var WATER := RegEx.create_from_string("(?i)^(water|river|lake|maumee|ottawa|swan|creek|pond|bay|channel|harbor|canal|reservoir|pool_water|cs_pond|cs_pitwater|golf_water|join_water)")   # start of the name only: "cp_cap_riverfront_*" are buildings
 
 func _init() -> void:
 	var only := []; var force := false

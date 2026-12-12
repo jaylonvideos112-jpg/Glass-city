@@ -108,6 +108,7 @@ func _process(dt: float) -> void:
 		if n == null: continue
 		_fix_materials(n)          # main thread: texture loads and uploads from a worker can deadlock (GL, blocked main)
 		_add_collision(n)
+		_add_prop_collision(n)
 		add_child(n); loaded[nm] = n
 		if far.has(nm):                 # the full model replaces its far blocks
 			if far[nm] != null and is_instance_valid(far[nm]): far[nm].queue_free()
@@ -226,11 +227,14 @@ func _load_cell(nm: String) -> void:
 			for part in parts:
 				var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D
 				mm.mesh = part[0]; mm.instance_count = xs.size()
+				var xfs: Array[Transform3D] = []
 				for i in xs.size():
 					var a: Array = xs[i]
 					var t := Transform3D(Basis(Vector3(a[0], a[1], a[2]), Vector3(a[3], a[4], a[5]), Vector3(a[6], a[7], a[8])), Vector3(a[9], a[10], a[11]))
 					mm.set_instance_transform(i, t * part[1])
+					xfs.append(t * part[1])
 				var mmi := MultiMeshInstance3D.new(); mmi.multimesh = mm; mmi.name = _safe(model)
+				mmi.set_meta("xfs", xfs)        # for prop collision (reading MultiMesh transforms back goes through the renderer)
 				mmi.visibility_range_end = TREE_FAR if tree else PROP_FAR
 				mmi.visibility_range_end_margin = 40.0
 				mmi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
@@ -249,7 +253,55 @@ func _add_collision(n: Node3D) -> void:
 	sh.backface_collision = true; sh.set_faces(faces); cs.shape = sh
 	body.add_child(cs); n.add_child(body)
 
-var NO_COLLIDE := RegEx.create_from_string("(?i)(water|river|lake|maumee|ottawa|swan|creek|pond|channel|harbor|canal|reservoir|leaf|leaves|shrub|hedge|paint|puddle|field_line|road_paint|glass|sign|led|lamp|wire|cable|graffiti|decal|crosswalk|stripe)")
+## Surfaces you walk through: water (only materials NAMED as water: "riverfront" or "lakeside" buildings are solid),
+## leaves and shrubs, ground paint and puddles, LEDs, wires, decals. Glass, signs and lamp poles are solid (2026-12-12:
+## the old pattern also matched "cp_cap_riverfront_*", so downtown riverfront buildings had no collision).
+## Placed models (MultiMeshes) get simple shapes so you can't walk through them: tree trunks (a cylinder), poles,
+## bins, porch posts and piers, doors, rail cars (their box). Leaves, shrubs, windows, steps and grates stay walk-through.
+## One StaticBody3D per cell with a shape owner per instance (no node per instance).
+const PROP_NO_COLLIDE := ["shrub", "hp_hp_win", "hp_hp_attic", "hp_hp_steps", "src_grate"]
+static var _trunk: CylinderShape3D
+var _prop_boxes := {}
+func _add_prop_collision(root: Node3D) -> void:
+	var body: StaticBody3D = null
+	if _trunk == null:
+		_trunk = CylinderShape3D.new(); _trunk.radius = 0.28; _trunk.height = 3.2
+	for mmi in root.get_children():
+		if not (mmi is MultiMeshInstance3D): continue
+		var nm := String(mmi.name)
+		var skip := false
+		for k in PROP_NO_COLLIDE:
+			if nm.begins_with(k): skip = true
+		if skip:
+			mmi.remove_meta("xfs"); continue
+		var mm: MultiMesh = (mmi as MultiMeshInstance3D).multimesh
+		var xfs: Array = mmi.get_meta("xfs", []); mmi.remove_meta("xfs")
+		if mm == null or mm.mesh == null or xfs.is_empty(): continue
+		var tree := nm.begins_with("src_bl_") or nm.begins_with("src_cf_") or nm.begins_with("src_tree")
+		var shape: Shape3D
+		var off := Transform3D.IDENTITY
+		var ab: AABB = mm.mesh.get_aabb()
+		if tree:
+			shape = _trunk
+			off = Transform3D(Basis(), Vector3(ab.get_center().x, 1.6, ab.get_center().z))
+		else:
+			if ab.size.y < 0.4 or ab.size.length() < 0.3: continue        # flat bits: nothing to bump into
+			var key := "%.2f,%.2f,%.2f" % [ab.size.x, ab.size.y, ab.size.z]
+			if not _prop_boxes.has(key):
+				var bx := BoxShape3D.new(); bx.size = ab.size; _prop_boxes[key] = bx
+			shape = _prop_boxes[key]
+			off = Transform3D(Basis(), ab.get_center())
+		if body == null:
+			body = StaticBody3D.new(); body.name = "prop_collision"
+		for xf0 in xfs:
+			var t: Transform3D = (xf0 as Transform3D) * off
+			if tree: t = Transform3D(Basis(), t.origin)          # trunks stand upright whatever the model's scale / lean
+			var o := body.create_shape_owner(body)
+			body.shape_owner_set_transform(o, t)
+			body.shape_owner_add_shape(o, shape)
+	if body: root.add_child(body)
+
+var NO_COLLIDE := RegEx.create_from_string("(?i)^(water|river|lake|maumee|ottawa|swan|creek|pond|channel|harbor|canal|reservoir|pool_water|cs_pond|cs_pitwater|golf_water|join_water|leaf|leaves|shrub|hedge|puddle|field_line|road_paint|paint|bridge_paint|led)|(_led\\b|_led\\.|wire|cable|graffiti|decal|crosswalk|stripe|lamp_glow|sign_face)")
 ## The triangles of a cell that you can stand on or bump into, in the cell's own space. Read from the glTF state's
 ## importer meshes (CPU side): asking the generated ArrayMeshes for their arrays goes through the rendering server and,
 ## from a worker, waits for the main thread.
