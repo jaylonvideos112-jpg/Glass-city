@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://b7qwslaov0uq3"
+path="res://.godot/imported/src_utility_box_01_utility_box_01_arm_2k.jpg-faa18941d6126e95f5cb48c877880d57.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "ba850a756ffe29b0ee3240facc4c74ff"
+}
+
+[deps]
+
+source_file="res://data/photoreal/lib/src_utility_box_01_utility_box_01_arm_2k.jpg"
+dest_files=["res://.godot/imported/src_utility_box_01_utility_box_01_arm_2k.jpg-faa18941d6126e95f5cb48c877880d57.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://el3m6pblvtcq"
+path="res://.godot/imported/src_fire_hydrant_fire_hydrant_nor_gl_2k.jpg-e37b8813b4f19f07896f972eb02e895c.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "a96e7e2765b98ad2918a6de2e7452222"
+}
+
+[deps]
+
+source_file="res://data/photoreal/lib/src_fire_hydrant_fire_hydrant_nor_gl_2k.jpg"
+dest_files=["res://.godot/imported/src_fire_hydrant_fire_hydrant_nor_gl_2k.jpg-e37b8813b4f19f07896f972eb02e895c.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1
