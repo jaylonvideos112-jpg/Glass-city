@@ -1,0 +1,24 @@
+{
+  "_doc": "Crafting and upgrades (scripts/crafting.gd, owner 2026-12-12: 'crafting and upgrades for guns, cars and gear' like Fallout / Skyrim). needs = items used up (inventory names from items.json); bench = only at your home (within bench_m of your rented / owned place); skill = rpg skill and minimum level; makes = one of: item (into the inventory), weapon (given if you don't have it), weapon_mod (a crafted upgrade on a weapon you own: fx multiply like gun-store attachments), gear (worn, fx into rpg.mod names), car_mod (one level of that upgrade, max 3, on the car you're in or standing next to: the same levels the auto shops sell). Names are drafts for the owner.",
+  "bench_m": 30,
+  "recipes": {
+    "bandage":       {"name": "Bandage", "needs": {"Cloth": 2}, "makes": {"item": "Bandage"}},
+    "shiv":          {"name": "Shiv", "needs": {"Scrap metal": 1, "Duct tape": 1}, "makes": {"weapon": "knife"}},
+    "spiked_bat":    {"name": "Nails in the bat", "bench": true, "needs": {"Screws": 3, "Duct tape": 1}, "requires_weapon": "bat",
+                      "makes": {"weapon_mod": "bat", "mod": "spiked", "fx": {"dmg": 1.3}}},
+    "taped_grip":    {"name": "Taped knife grip", "needs": {"Duct tape": 1, "Cloth": 1}, "requires_weapon": "knife",
+                      "makes": {"weapon_mod": "knife", "mod": "taped", "fx": {"dmg": 1.15}}},
+    "trigger_job":   {"name": "Trigger job (pistol)", "bench": true, "skill": ["pistols", 20], "needs": {"Spring": 2, "Gun oil": 1, "Screws": 2},
+                      "requires_weapon": "pistol", "makes": {"weapon_mod": "pistol", "mod": "trigger_job", "fx": {"spread": 0.85, "recoil": 0.8}}},
+    "rifle_tune":    {"name": "Bedded action (rifle)", "bench": true, "skill": ["long_guns", 25], "needs": {"Screws": 3, "Gun oil": 2, "Spring": 1},
+                      "requires_weapon": "rifle", "makes": {"weapon_mod": "rifle", "mod": "bedded", "fx": {"spread": 0.8, "dmg": 1.1}}},
+    "scrap_vest":    {"name": "Scrap-plate vest", "bench": true, "needs": {"Cloth": 4, "Scrap metal": 3, "Duct tape": 2},
+                      "makes": {"gear": "scrap_vest", "fx": {"damage_taken": 0.85, "sprint": 0.95}, "weight": 4.5}},
+    "knuckle_wraps": {"name": "Knuckle wraps", "needs": {"Cloth": 2, "Duct tape": 1},
+                      "makes": {"gear": "wraps", "fx": {"melee_damage": 1.12}, "weight": 0.1}},
+    "tuned_ecu":     {"name": "Re-flashed engine computer", "bench": true, "skill": ["driving", 20], "needs": {"Electronics": 2, "Screws": 2},
+                      "makes": {"car_mod": "engine"}},
+    "street_tires":  {"name": "Shaved street tires", "bench": true, "needs": {"Car parts": 2},
+                      "makes": {"car_mod": "suspension"}}
+  }
+}

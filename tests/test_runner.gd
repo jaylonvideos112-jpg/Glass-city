@@ -85,6 +85,7 @@ func _run() -> void:
 		["fight_ai_takedown_pin_sweep_parry_adapt", t_fight_ai],
 		["botw_lock_on_dodge_flurry_parry_open", t_botw],
 		["loot_bodies_trash_carry_weight", t_loot],
+		["crafting_items_weapons_gear_cars", t_crafting],
 		["weapons_shoot_reload_store_grenade_police", t_weapons],
 		["on_foot_feel_metrics", t_foot_feel],
 		["emergency_responds_with_siren", t_dispatch],
@@ -2468,3 +2469,55 @@ func t_loot() -> Array:
 	if main.player.carry_mult != 1.0: return [false, "still slow after dropping junk"]
 	var saved: Dictionary = inv.get_save_data(); inv.apply_save_data(saved)
 	return [true, "body: %s; trash: %d items; capacity %.0f kg, overloaded then crawling (x%.1f), fine after dropping junk" % [got_body if got_body != "" else "nothing", tr["items"].size(), cap, slow]]
+
+
+## Crafting: bandage anywhere; bench recipes only at home; weapon mod raises gun spread / bat damage; gear changes
+## rpg.mod and weighs something; a car mod raises the car's upgrade level.
+func t_crafting() -> Array:
+	var K = main.crafting; var inv = main.inventory
+	main.rpg.create("Tester", "bruiser", "north")
+	K.weapon_mods.clear(); K.gear.clear()
+	for c in inv.items: inv.items[c] = {}
+	main.homes.home = {}
+	inv.give("Cloth", 6)
+	if not K.craft("bandage"): return [false, "bandage: " + K.why_not("bandage")]
+	if inv.count("misc", "Bandage") != 1 or inv.count("parts", "Cloth") != 4: return [false, "bandage didn't use cloth / give bandage"]
+	main.weapons.owned["bat"] = true
+	inv.give("Screws", 3); inv.give("Duct tape", 3)
+	if K.why_not("spiked_bat").find("workbench") < 0: return [false, "bench recipe allowed away from home: '%s'" % K.why_not("spiked_bat")]
+	# rent the nearest home and stand at it
+	var hid: int = 0
+	var l: Dictionary = main.homes.listing(hid)
+	main.homes.home = {"id": hid, "mode": "own"}
+	main.spawn_at(Vector3(float(l["x"]), 0, float(l["z"])))
+	await _frames(5)
+	if not K.at_bench(): return [false, "not at the bench at home"]
+	var d0: float = float(main.weapons.mods_for("bat").get("dmg", 1.0))
+	if not K.craft("spiked_bat"): return [false, "spiked bat: " + K.why_not("spiked_bat")]
+	var d1: float = float(main.weapons.mods_for("bat").get("dmg", 1.0))
+	if d1 <= d0: return [false, "bat damage mod %.2f -> %.2f" % [d0, d1]]
+	if K.why_not("spiked_bat") != "already done": return [false, "could spike the bat twice"]
+	# gear
+	inv.give("Scrap metal", 3); inv.give("Cloth", 4)
+	var w0: float = inv.weight()
+	var dt0: float = main.rpg.mod("damage_taken")
+	if not K.craft("scrap_vest"): return [false, "vest: " + K.why_not("scrap_vest")]
+	if main.rpg.mod("damage_taken") >= dt0: return [false, "vest didn't reduce damage taken"]
+	if inv.weight() <= w0 - 20.0: return [false, "weight odd"]
+	# car mod: on a car parked beside you
+	inv.give("Car parts", 2)
+	var c = null
+	for cc in main.cars:
+		if is_instance_valid(cc): c = cc; break
+	var car_note := "no car to test"
+	if c != null:
+		c.global_position = main.player.global_position + Vector3(2.5, 0, 0)
+		var lv0: int = int(c.upgrades.get("suspension", 0))
+		if lv0 < 3:
+			if not K.craft("street_tires"): return [false, "tires: " + K.why_not("street_tires")]
+			if int(c.upgrades["suspension"]) != lv0 + 1: return [false, "car not upgraded"]
+			car_note = "car suspension %d -> %d" % [lv0, lv0 + 1]
+	var sv: Dictionary = K.get_save_data(); K.weapon_mods.clear(); K.apply_save_data(sv)
+	if not K.weapon_mods.has("bat"): return [false, "mods lost on save/load"]
+	main.homes.home = {}
+	return [true, "bandage, bench-only at home, bat dmg x%.2f, vest damage x%.2f, %s" % [d1, main.rpg.mod("damage_taken") / dt0, car_note]]

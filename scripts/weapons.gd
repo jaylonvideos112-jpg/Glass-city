@@ -775,6 +775,9 @@ func mods_for(id: String) -> Dictionary:
 	for m in attachments.get(id, []):
 		var a: Dictionary = W.get("attachments", {}).get(m, {})
 		for k in a.get("fx", {}): out[k] = a["fx"][k] if not (out.has(k) and typeof(out[k]) == TYPE_FLOAT) else float(out[k]) * float(a["fx"][k])
+	if main.get("crafting") and main.crafting:      # crafted upgrades (crafting.gd) stack on top
+		var cm: Dictionary = main.crafting.mods_for(id)
+		for k in cm: out[k] = float(out.get(k, 1.0)) * float(cm[k])
 	return out
 
 # ------------------------------------------------------------------ gun stores

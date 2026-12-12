@@ -3,7 +3,7 @@ extends Node
 ## CARRY WEIGHT (owner 2026-12-12, Fallout / Skyrim): every item has a weight (source_data/items.json; guns from
 ## weapons.gd count by "weapon_weight", reserve ammo too). Capacity = base + Strength skill x per_strength_kg.
 ## Over capacity you walk at 60% and can't sprint; over 130% you crawl at 30%. I opens the list (weight shown);
-## a number eats a food item; D then a number drops junk (Shift+D drops all junk). Saved as section "inventory".
+## a number eats a food item; Shift+D drops all junk; M switches to crafting (crafting.gd). Saved as section "inventory".
 
 var main: Node
 const CATS := ["weapons", "food", "misc", "valuables", "ammo", "parts", "junk"]
@@ -51,6 +51,7 @@ func weight() -> float:
 		for g in wp.owned:
 			if g != "fists" and wp.owned[g]: w += float(ww.get(g, ww["_default"]))
 		for a in wp.ammo: w += int(wp.ammo[a]) * (0.02 if String(a).contains("rifle") else 0.012)
+	if main.get("crafting") and main.crafting: w += main.crafting.gear_weight()
 	return w
 
 func capacity() -> float:
@@ -99,9 +100,14 @@ func eat_item(item: String) -> bool:
 	main.hud.flash("Ate %s" % item.to_lower())
 	return true
 
+var crafting_view := false
 func refresh() -> void:
+	if _label == null: return
 	_label.visible = open
 	if not open: return
+	if crafting_view and main.get("crafting") and main.crafting:
+		_label.text = "\n".join(main.crafting.lines() + ["Carrying %.1f / %.0f kg" % [weight(), capacity()]])
+		return
 	var lines := ["INVENTORY  ·  I = close  ·  number = eat  ·  Shift+D = drop all junk",
 		"Carrying %.1f / %.0f kg%s" % [weight(), capacity(), ["", "  OVERLOADED", "  WAY TOO HEAVY"][load_level()]]]
 	_food_order = []
@@ -122,7 +128,14 @@ func refresh() -> void:
 func _unhandled_input(e: InputEvent) -> void:
 	if not (e is InputEventKey and e.pressed and not e.echo): return
 	if e.physical_keycode == KEY_I:
-		open = not open; refresh(); get_viewport().set_input_as_handled()
+		open = not open; crafting_view = false; refresh(); get_viewport().set_input_as_handled()
+	elif e.physical_keycode == KEY_M and (main.current_car == null or open):
+		if open and crafting_view: open = false; crafting_view = false
+		else: open = true; crafting_view = true
+		refresh(); get_viewport().set_input_as_handled()
+	elif open and crafting_view and e.physical_keycode >= KEY_0 and e.physical_keycode <= KEY_9:
+		var n: int = 9 if e.physical_keycode == KEY_0 else e.physical_keycode - KEY_1
+		main.crafting.pick(n); refresh(); get_viewport().set_input_as_handled()
 	elif open and e.physical_keycode == KEY_D and e.shift_pressed:
 		var n := drop_junk()
 		main.hud.flash("Dropped %d junk" % n); refresh(); get_viewport().set_input_as_handled()

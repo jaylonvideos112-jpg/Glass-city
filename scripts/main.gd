@@ -48,6 +48,7 @@ var homes: Node = null
 var vehicles: Node = null
 var needs: Node = null
 var inventory: Node = null
+var crafting: Node = null     # recipes, weapon / gear / car upgrades from looted parts (scripts/crafting.gd)
 var loot: Node = null         # E searches knocked-down people and trash cans (scripts/loot.gd)
 var activities: Node = null
 var phone: Node = null
@@ -166,6 +167,8 @@ func _ready() -> void:
 	world_state.register("inventory", inventory)
 	loot = load("res://scripts/loot.gd").new(); loot.name = "Loot"; loot.main = self; add_child(loot)
 	world_state.register("loot", loot)
+	crafting = load("res://scripts/crafting.gd").new(); crafting.name = "Crafting"; crafting.main = self; add_child(crafting)
+	world_state.register("crafting", crafting)
 	activities = load("res://scripts/activities.gd").new(); activities.name = "Activities"; activities.main = self; add_child(activities)
 	world_state.register("activities", activities)
 	phone = load("res://scripts/phone.gd").new(); phone.name = "Phone"; phone.main = self; add_child(phone)

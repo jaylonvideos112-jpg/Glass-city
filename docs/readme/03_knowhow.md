@@ -88,6 +88,8 @@
 - **Spawning:** anything placed by the game (spawns, test teleports, the traffic graph) must use the terrain height, not y = 0. The traffic graph nodes did use y = 0, and the tests teleported the player underground.
 
 ### Tests
+- A GDScript parse error in `tests/test_runner.gd` (e.g. `var x := obj.untyped_call()` on an untyped node) makes the runner hang forever printing mesh errors, filling the disk with log. Run tests with `timeout`, send the output to a file you delete, and type such variables explicitly (`var key: String = ...`).
+- `git commit` can start an automatic `git gc` that repacks the multi-GB city-data history into a temp pack and fills the disk: `git config gc.auto 0` in the sandbox checkout.
 - **Tests share one world**, so later tests inherit the player's position. Tests that need roads call `_tr_reset_to_spawn()`, which returns to `main.start_pos`, the real spawn.
 - **Traffic edge ids** are renumbered on every graph rebuild. Remap `c["next"]` (stale indexes crashed `_step`).
 

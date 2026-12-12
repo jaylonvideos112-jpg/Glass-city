@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-12 — Crafting and upgrades
+- scripts/crafting.gd + source_data/crafting.json: 10 recipes (items, a weapon, weapon mods, worn gear, car upgrade levels); bench recipes at home; skill requirements. Hooks: weapons.mods_for, combat melee damage, rpg.mod, inventory weight; M key.
+- Committed the new NPC bodies' textures and .import files that the lifelike NPC commit had missed (fresh clones lacked them). Git auto-gc turned off in this checkout (it filled the disk packing city-data).
+- Test crafting_items_weapons_gear_cars.
+
 ## 2026-12-12 — Loot and carry weight
 - scripts/loot.gd + source_data/items.json: E searches knocked-down people (body / crew / cop tables, theft if seen) and trash cans (once a day each); cash, ammo and items.
 - inventory.gd: item weights, capacity from Strength, overloaded / crawling speed (player.gd `carry_mult`, no sprint), new categories, Shift+D drops junk. police.json: crime "theft".

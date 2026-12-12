@@ -427,7 +427,7 @@ func _resolve_hit() -> void:
 		_: dmg = float(C["punch_dmg"][int(act["combo"])])
 	var wp = main.get("weapons")
 	if wp and wp.kind() == "melee" and kind == "punch":                # a bat or a knife swings through the same moves
-		dmg = float(wp.def(wp.current)["dmg"]) * (1.2 if int(act["combo"]) == 2 else 1.0)
+		dmg = float(wp.def(wp.current)["dmg"]) * (1.2 if int(act["combo"]) == 2 else 1.0) * float(wp.mods_for(wp.current).get("dmg", 1.0))
 	if t["state"] in ["down", "injured"]: dmg *= 1.3                    # ground punches
 	if counter_bonus > 0.0: dmg *= 1.5; counter_bonus = 0.0
 	var opened: bool = is_open(t)
