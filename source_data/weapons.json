@@ -121,6 +121,20 @@
    "name": "Harbor Ammo Supply",
    "x": 5152.2,
    "z": 1983.3
+  },
+  {
+   "id": 8,
+   "name": "Spires Armory",
+   "x": 3417.0,
+   "z": 3208.0,
+   "_real": "real gun shop spot (owner 2026-12-12)"
+  },
+  {
+   "id": 9,
+   "name": "ValuMart",
+   "x": -6230.0,
+   "z": 4786.0,
+   "_real": "ValuMart supercenter gun counter (owner: 'Walmarts also sell guns')"
   }
  ],
  "categories": [

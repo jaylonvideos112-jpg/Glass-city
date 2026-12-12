@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-12 — Opening bus ride, real-clinic respawn, pawn shop, gun stores
+- Everyone wakes at the West hospital; scripts/bus_ride.gd films the bus home (4 shots) on routes from tools/make_bus_ride.gd (source_data/bus_ride.json); rpg.start_point() = the side's stop.
+- Respawn at the nearest real hospital / urgent care / health centre (tools/pipeline/make_respawn_points.py -> stations.json "respawn"); East side hospital = Woodville Road Health Center.
+- scripts/pawn.gd + pawn_shops.json: Cash Now Regret Later sells valuables and junk. weapons.json: Spires Armory and the ValuMart gun counter.
+- Tests bus_ride_every_side, respawn_nearest_real_clinic, pawn_shop_buys_valuables; opening test follows the ride.
+
 ## 2026-12-12 — Companions
 - scripts/companions.gd + companions.json: one companion (generic roles), follows, rides along, fights your attackers, goes down and recovers, Y wait / follow, mods into rpg.mod; joins when you take a block; dialogue effect `companion`.
 - Test companion_follows_fights_waits.

@@ -52,6 +52,7 @@ var crafting: Node = null     # recipes, weapon / gear / car upgrades from loote
 var dialogue: Node = null     # talking with choices and skill checks (scripts/dialogue.gd)
 var quests: Node = null       # quest stages -> objective (scripts/quests.gd)
 var companions: Node = null   # one person who rolls with you (scripts/companions.gd)
+var pawn: Node = null         # Cash Now Regret Later: sell valuables and junk (scripts/pawn.gd)
 var loot: Node = null         # E searches knocked-down people and trash cans (scripts/loot.gd)
 var activities: Node = null
 var phone: Node = null
@@ -170,6 +171,7 @@ func _ready() -> void:
 	world_state.register("inventory", inventory)
 	loot = load("res://scripts/loot.gd").new(); loot.name = "Loot"; loot.main = self; add_child(loot)
 	world_state.register("loot", loot)
+	pawn = load("res://scripts/pawn.gd").new(); pawn.name = "Pawn"; pawn.main = self; add_child(pawn)
 	crafting = load("res://scripts/crafting.gd").new(); crafting.name = "Crafting"; crafting.main = self; add_child(crafting)
 	world_state.register("crafting", crafting)
 	dialogue = load("res://scripts/dialogue.gd").new(); dialogue.name = "Dialogue"; dialogue.main = self; add_child(dialogue)
@@ -306,6 +308,8 @@ func _unhandled_input(e: InputEvent) -> void:
 			return
 		if current_car == null and bars.try_interact(player):
 			return
+		if current_car == null and pawn and pawn.try_key():
+			return
 		if current_car == null and dialogue and dialogue.try_talk():
 			return
 		if current_car == null and quests and quests.try_clue():
@@ -372,10 +376,13 @@ func spawn_at(wp: Vector3) -> void:
 	last_safe = player.global_position + world_offset
 	_cam_t = Vector3.ZERO
 
-## nearest hospital: medical bill, half a day gone, wanted level cleared, health back
+## the real hospital / urgent care / health centre nearest where you went down (stations.json "respawn", owner
+## 2026-12-12): medical bill, half a day gone, wanted level cleared, health back
+var woke_at := {}
 func _wake_in_hospital(cause: String) -> void:
 	if hospitals.is_empty():
-		hospitals = JSON.parse_string(FileAccess.get_file_as_string("res://source_data/stations.json"))["stations"]["hospital"]
+		var st: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://source_data/stations.json"))["stations"]
+		hospitals = st.get("respawn", st["hospital"])
 	if current_car: toggle_vehicle()
 	var pw := focus_world(); var best: Dictionary = {}; var bd := 1e18
 	for h in hospitals:
@@ -386,9 +393,11 @@ func _wake_in_hospital(cause: String) -> void:
 	if police and police.stars > 0:
 		police.stars = 0; police.searching = false; police._release_units()
 	if tod: tod.total_hours += 6.0; tod.apply_now()
+	woke_at = best
 	if not best.is_empty():
 		var sp := Vector3(float(best["x"]), 0, float(best["z"]))
 		streamer.load_now(sp)
+		if photoreal: photoreal.load_now(sp)
 		var y: float = services._ground_y(sp) if services else 0.0
 		player.global_position = Vector3(sp.x, y + 1.0, sp.z) - world_offset
 		player.velocity = Vector3.ZERO
@@ -397,7 +406,7 @@ func _wake_in_hospital(cause: String) -> void:
 	times_wasted += 1
 	dying = false
 	input_enabled = true
-	if hud: hud.flash("You woke up in the hospital (%s) - medical bill $%d" % [{"fall": "bad fall", "crash": "car crash", "hit": "hit by a car", "drown": "nearly drowned", "shot": "gunshot wounds", "explosion": "caught in a blast", "fight": "beaten up"}.get(cause, cause), bill])
+	if hud: hud.flash("You woke up at the %s (%s) - medical bill $%d" % [best.get("kind", "hospital"), {"fall": "bad fall", "crash": "car crash", "hit": "hit by a car", "drown": "nearly drowned", "shot": "gunshot wounds", "explosion": "caught in a blast", "fight": "beaten up"}.get(cause, cause), bill])
 
 ## people on foot get hit by traffic that can't stop in time
 func _check_traffic_hits() -> void:

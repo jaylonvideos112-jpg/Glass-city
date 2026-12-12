@@ -38,6 +38,7 @@ var side := ""
 var cls := ""
 var mirror := {"row": 0, "body": 0, "hair": 0, "clothes": 0}
 var detective: Node3D
+var fast_ride := false          # tests: film the bus ride with short shots
 var _ui: CanvasLayer
 var _who: Label
 var _line: Label
@@ -54,7 +55,7 @@ func _ready() -> void:
 
 ## Start the scene (call after adding it under main.world).
 func begin() -> void:
-	var hv: Vector2 = RPG.SIDES["north"]["hospital"]
+	var hv: Vector2 = RPG.SIDES["west"]["hospital"]       # everyone wakes at MediPro (West); the bus takes you home
 	var h := Vector3(hv.x, 0, hv.y)
 	position = h - main.world_offset + Vector3(0, ROOM_UP, 0)
 	main.streamer.load_now(h)
@@ -390,8 +391,13 @@ func _run() -> void:
 
 func _leave() -> void:
 	_indoor(false)
+	if _ui: _ui.visible = false
+	# the bus home: one cutscene from the hospital to a stop in your turf (bus_ride.gd)
+	var ride = load("res://scripts/bus_ride.gd").new(); ride.main = main
+	ride.fast = fast_ride
+	main.add_child(ride)
+	await ride.play(main.rpg.side)
 	main.cam_override = false
-	main.spawn_at(main.rpg.start_point())
 	main.input_enabled = true
 	if main.hud: main.hud.visible = true; main.hud.flash(D["leave"])
 	if main.objective:   # first thread of "your own rise": the detective's card points downtown

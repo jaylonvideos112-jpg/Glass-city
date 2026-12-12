@@ -88,6 +88,9 @@ func _run() -> void:
 		["crafting_items_weapons_gear_cars", t_crafting],
 		["quest_dialogue_speech_checks", t_quest_dialogue],
 		["companion_follows_fights_waits", t_companion],
+		["bus_ride_every_side", t_bus_ride],
+		["pawn_shop_buys_valuables", t_pawn],
+		["respawn_nearest_real_clinic", t_respawn_clinic],
 		["weapons_shoot_reload_store_grenade_police", t_weapons],
 		["on_foot_feel_metrics", t_foot_feel],
 		["emergency_responds_with_siren", t_dispatch],
@@ -1937,6 +1940,7 @@ func t_rpg_sides() -> Array:
 func t_opening() -> Array:
 	var keep: Vector3 = main.player.global_position + main.world_offset
 	var o = load("res://scripts/opening.gd").new(); o.main = main
+	o.fast_ride = true
 	main.world.add_child(o)
 	o.begin()
 	await _frames(3)
@@ -1980,14 +1984,14 @@ func t_opening() -> Array:
 	await _frames(40)
 	var r = main.rpg
 	var p: Vector3 = main.player.global_position + main.world_offset
-	var h: Vector2 = r.SIDES["west"]["hospital"]
-	var d := Vector2(p.x - h.x, p.z - h.y).length()
+	var stop: Vector3 = r.start_point()          # the bus brought them to the stop in West turf
+	var d := Vector2(p.x - stop.x, p.z - stop.z).length()
 	var contact := false
 	for c in main.phone.extra_contacts: if c[1] == "detective": contact = true
-	var ok: bool = r.created and r.char_name == "Jay" and r.cls == "shooter" and r.side == "west" and d < 5.0 \
+	var ok: bool = r.created and r.char_name == "Jay" and r.cls == "shooter" and r.side == "west" and d < 8.0 \
 		and main.money.cash == r.NEST_EGG_CASH and contact and not main.cam_override and main.input_enabled \
 		and r.appearance.get("variant", "") == "m1" and log.has("changed side")
-	var detail := "%s, %d steps, woke up and walked out %.1f m from the West hospital, $%d, detective contact %s, look %s" % [r.summary(), steps, d, main.money.cash, contact, str(r.appearance)]
+	var detail := "%s, %d steps, woke up, rode the bus, stepped off %.1f m from the West stop, $%d, detective contact %s, look %s" % [r.summary(), steps, d, main.money.cash, contact, str(r.appearance)]
 	main.player.set_appearance("p1", {"hair": Color(0.08, 0.06, 0.05)}); main.player.look_dict.erase("uniform")
 	main.input_enabled = false
 	main.spawn_at(keep)
@@ -2632,3 +2636,69 @@ func t_companion() -> Array:
 	if Cm.who != "block_muscle": return [false, "lost on save/load"]
 	Cm.dismiss(false)
 	return [true, "joined on block taken, caught up from 20 m, %d punches in a fight, waited, went down and got up, saved" % Cm.hits]
+
+
+## The opening bus ride for every side: route from the West hospital to a stop in that side's turf; the cutscene runs
+## its shots and leaves you at the stop with control back.
+func t_bus_ride() -> Array:
+	var out := []
+	for side in ["north", "east", "south", "west"]:
+		var ride = load("res://scripts/bus_ride.gd").new(); ride.main = main; ride.fast = true
+		main.add_child(ride)
+		ride._build(side)
+		var h: Vector3 = ride.path[0]
+		if Vector2(h.x + 4974, h.z + 2549).length() > 300.0: return [false, "%s route doesn't start at the hospital" % side]
+		var stop: Vector3 = ride.stop_for(side)
+		if main.turf.side_at(stop) != side: return [false, "%s stop is in %s turf" % [side, main.turf.side_at(stop)]]
+		var km: float = ride.length / 1000.0
+		await ride.play(side)
+		var p: Vector3 = main.player.global_position + main.world_offset
+		var d := Vector2(p.x - stop.x, p.z - stop.z).length()
+		if d > 8.0: return [false, "%s: ended %.1f m from the stop" % [side, d]]
+		if main.cam_override or not main.player.model.visible: return [false, "%s: camera / player not given back" % side]
+		out.append("%s %.1f km" % [side, km])
+	main.input_enabled = false
+	return [true, "rides: " + ", ".join(out)]
+
+## Dying sends you to the real hospital / urgent care / health centre nearest where you went down.
+func t_respawn_clinic() -> Array:
+	main.input_enabled = false
+	if main.current_car: main.toggle_vehicle()
+	var res := []
+	for spot in [Vector3(1200, 0, 1500), Vector3(-6900, 0, -3300)]:
+		main.spawn_at(spot)
+		await _frames(3)
+		main._wake_in_hospital("fight")
+		var w: Dictionary = main.woke_at
+		var best := 1e18
+		for h in main.hospitals: best = minf(best, Vector2(float(h["x"]) - spot.x, float(h["z"]) - spot.z).length())
+		var dw := Vector2(float(w["x"]) - spot.x, float(w["z"]) - spot.z).length()
+		if absf(dw - best) > 0.1: return [false, "not the nearest place"]
+		var p: Vector3 = main.player.global_position + main.world_offset
+		if Vector2(p.x - float(w["x"]), p.z - float(w["z"])).length() > 3.0: return [false, "not placed at it"]
+		res.append("%s %.0f m away" % [w["kind"], dw])
+	main.input_enabled = false
+	return [true, ", ".join(res)]
+
+
+## Cash Now Regret Later: sign at the real spot, E sells valuables and junk with a value; Bartering raises the offer.
+func t_pawn() -> Array:
+	main.input_enabled = false
+	main.rpg.create("Tester", "hustler", "west")
+	var S: Dictionary = main.pawn.P["shops"][0]
+	main.spawn_at(Vector3(float(S["x"]), 0, float(S["z"])))
+	await _frames(5)
+	main.pawn._t = 0.0; main.pawn._process(0.1)
+	if main.pawn._signs.is_empty(): return [false, "no sign near the shop"]
+	var sg: Node3D = main.pawn._signs[0]
+	main.player.global_position = sg.global_position + Vector3(0, 0.5, 1.0)
+	main.inventory.items["valuables"] = {}; main.inventory.items["junk"] = {}
+	main.inventory.give("Gold chain"); main.inventory.give("Watch"); main.inventory.give("Old shoe")
+	var c0: int = main.money.cash
+	if not main.pawn.try_key(): return [false, "E at the sign didn't sell"]
+	var got: int = main.money.cash - c0
+	var want := int(round((180 + 60) * main.pawn.offer()))
+	if absi(got - want) > 1: return [false, "paid %d, expected %d" % [got, want]]
+	if main.inventory.items["valuables"].size() != 0: return [false, "valuables kept"]
+	if main.inventory.count("junk", "Old shoe") != 1: return [false, "worthless junk sold"]
+	return [true, "sold a chain and a watch for $%d (%d%%), kept the worthless shoe" % [got, roundi(main.pawn.offer() * 100)]]

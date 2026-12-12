@@ -97,7 +97,82 @@
     "z": -2549.0,
     "note": "West Toledo: MediPro Glass City Hospital (opening scene)"
    }
+  ],
+  "respawn": [
+   {
+    "x": 4397.0,
+    "z": 1980.0,
+    "kind": "hospital",
+    "real": "Mercy Health - Saint Charles Hospital"
+   },
+   {
+    "x": -398.0,
+    "z": -1785.0,
+    "kind": "hospital",
+    "real": "Mercy Saint Vincent Medical Center"
+   },
+   {
+    "x": 4771.0,
+    "z": 3548.0,
+    "kind": "hospital",
+    "real": "ProMedica Bay Park Hospital"
+   },
+   {
+    "x": -6842.0,
+    "z": -445.0,
+    "kind": "health center",
+    "real": "Main Campus Medical Center"
+   },
+   {
+    "x": -7241.0,
+    "z": -4475.0,
+    "kind": "hospital",
+    "real": "Mercy Health \u2014 St. Anne Hospital"
+   },
+   {
+    "x": -635.0,
+    "z": -158.0,
+    "kind": "health center",
+    "real": "Nexus Health Care"
+   },
+   {
+    "x": -4709.0,
+    "z": -2313.0,
+    "kind": "hospital",
+    "real": "ProMedica Toledo Hospital"
+   },
+   {
+    "x": 5767.0,
+    "z": 1867.0,
+    "kind": "urgent care",
+    "real": "ProMedica Urgent Care"
+   },
+   {
+    "x": -6963.0,
+    "z": -3394.0,
+    "kind": "urgent care",
+    "real": "ProMedica Urgent Care - Toledo"
+   },
+   {
+    "x": -8088.0,
+    "z": -4103.0,
+    "kind": "health center",
+    "real": "Woodley Medical"
+   },
+   {
+    "x": -8076.0,
+    "z": -4066.0,
+    "kind": "health center",
+    "real": "Woodley Medical Arts"
+   },
+   {
+    "x": 1067.0,
+    "z": 1384.0,
+    "kind": "health center",
+    "real": "Woodville Road Health Center"
+   }
   ]
  },
- "_layout": "condensed"
+ "_layout": "condensed",
+ "_doc_respawn": "stations.respawn: made by tools/pipeline/make_respawn_points.py; the real hospital / urgent care / health centre nearest where you died is where you wake (main.gd). 'real' is only for reference, never shown."
 }

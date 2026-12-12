@@ -359,6 +359,7 @@ docs/                    ARCHITECTURE, BUILD, DATA_SOURCES (licences), DECISIONS
 | Crafting and upgrades (2026-12-12, Fallout / Skyrim) | `crafting.gd`, `source_data/crafting.json` | **M** opens the crafting list (in the inventory panel); a number makes a recipe (0 = 10th). Recipes use looted parts. Anywhere: bandage, shiv (the knife), taped knife grip, knuckle wraps. At your workbench (within 30 m of the home you rent or own): nails in the bat (+30% bat damage), trigger job on the pistol (Pistols 20: tighter spread, less recoil), bedded rifle action (Long Guns 25), a scrap-plate vest (-15% damage taken, -5% sprint, 4.5 kg), and car work on the car you're in or beside: a re-flashed engine computer (Driving 20) and shaved street tires add a level of the auto shops' engine / suspension upgrades (max 3). Weapon mods stack with gun-store attachments (`weapons.mods_for`); gear multiplies `rpg.mod` numbers and counts toward carry weight. +10 XP per thing made. Recipe names are drafts. Saved as "crafting". |
 | Dialogue and quests (2026-12-12, Fallout / Skyrim) | `dialogue.gd`, `quests.gd`, `source_data/dialogues.json`, `source_data/quests.json` | **Talking:** speakers stand where they belong (built within 120 m, name tag up close); E within 2.5 m opens the conversation panel: who, the line, numbered choices (1-9 / click, Esc leaves). Choices can need flags or cash, show only on a quest stage, disappear once used, and carry **skill checks** shown with their odds, e.g. "[Speech 64%]" (50% + (skill - dc) x 2%, 5-95%; Speech, Intimidation, Bartering…), each with its own pass and fail branch; checks train the skill. Effects: flags, XP, cash, items, quest stages, companions. **Quests:** stages in order, each sets the HUD objective and marker and ends on a flag, an item or reaching a spot; clue spots give a quest item on E; the last stage pays a reward. **First quest "Who Shot You"** (starts when you walk out of the hospital): Det. Ray Kowalczyk now stands at the downtown police station; get the lead out of him by Speech, Intimidation, a $50 bribe or just asking (he remembers how you got it: flags), pick up the shell casings a block east, bring them back (a Bartering check gets $100 for them); +150 XP. Where the story goes from there is for the owner to write; all lines are drafts. Saved as "dialogue" (flags, used choices) and "quests". |
 | Companions (2026-12-12, Fallout / Skyrim) | `companions.gd`, `source_data/companions.json` | One person rolls with you at a time. Generic roles for now ("Block muscle", "Lookout": names and lines are drafts until the owner names real companions). Taking a block from a crew gets a local offering to roll with you; dialogue can recruit too (effect `companion`). They follow a couple of metres behind (run to catch up, catch up off-screen past 60 m), ride along in your car (hidden, back out beside you), fight anyone fighting you with their own punches (no crime for you), go down when hurt and get back up 15-20 s later, and say things now and then. While they're with you and standing their mods multiply `rpg.mod` (Block muscle: -8% damage taken; Lookout: fewer witnesses, wanted level fades faster). **Y**: wait here / follow. Saved as "companions". |
+| Opening bus ride, respawn, pawn shop, more gun stores (2026-12-12) | `bus_ride.gd`, `tools/make_bus_ride.gd`, `source_data/bus_ride.json`, `pawn.gd`, `source_data/pawn_shops.json`, `tools/pipeline/make_respawn_points.py` | **Everyone wakes at the big West hospital** (MediPro Glass City Hospital) for the opening, whatever side they pick. Walking out starts **one bus cutscene** (outside chase shots): pulling away from the hospital (low tracking shot), the middle of the route (high chase), the last stretch into your neighbourhood (the bus passes a planted camera) and the stop, where it leaves you on the curb. Routes are real roads from the hospital to a real Glass City Transit stop inside your side's turf (north 11.1 km, east 10.3, south 8.0, west 2.2; `tools/make_bus_ride.gd` rebuilds them); each shot loads the city behind black first. `rpg.start_point()` is now that stop. **Respawn after death:** the real hospital, urgent care or health centre nearest where you went down (12 real places on the main map, stations.json "respawn" from the business survey; the HUD says only "hospital / urgent care / health center", no real names). East Toledo's side clinic is the real Woodville Road Health Center. **Pawn shop "Cash Now Regret Later"** at the real pawn shop spot downtown: E at its sign sells all valuables and junk worth anything at 55% of value + 0.3% per Bartering point (max 85%). **Gun stores:** besides Harbor Ammo Supply, **Spires Armory** at a real gun shop spot on the East side and the **ValuMart** supercenter's gun counter. |
 | Saving | `world_state.gd` | `user://world_state.json`, one section per system |
 | Audio | `audio.gd` | Procedural engine, rain, wind, city, sirens |
 
@@ -1162,6 +1163,7 @@ Run `build_city.py` with a small lat/lon bbox into `/tmp/x`, then copy just thos
 | `scripts/activities.gd` | Activities (Bible section 3/9): eating out, groceries and cooking at home, gyms, bowling, watching the Glass City Swamp Rats, going to the movies, and fishing. T is the activity key at each place's sign. * Restaurants / fast food (the workplaces of those kinds): T eats a meal. * Grocery / convenience stores: T buys groceries (meals to cook at home) - also snacks. * Your home: T cooks a meal from your groceries (or your fish). * Gyms: T works out (an hour; fitness up). Bowling alleys: T bowls a game (Space to roll, timing matters). * Ballparks: T buys a ticket when the Swamp Rats play (evenings), watch the game (3 h). * Cinemas: T watches a movie (2 h). Fishing spots: T casts; when the … |
 | `scripts/audio.gd` | Procedural game audio: no sound files, everything is synthesised (placeholder quality until real recordings). engine  - the car you drive: harmonic hum at engine rpm with a 5-gear model, louder with throttle; tyre hiss on wet roads rain    - filtered noise, loudness follows the weather's precipitation rate (muffled indoors) wind    - slow gusty low noise, stronger in storms and at height city    - distant traffic hum, from the number of AI cars nearby and the hour thunder - low rumble a moment after each lightning flash (weather.gd emits `lightning`) Levels live in source_data/audio.json. --mute silences everything (tests, benchmarks). |
 | `scripts/bars.gd` | Themed bars: street exteriors (neon sign, awning, door) streamed in with the city chunks, and one enterable interior per brand. Interiors are built on demand 3 km under the street the player came from, so the city stays streamed in around them. All themes are data (THEMES) so they port cleanly. |
+| `scripts/bus_ride.gd` | The opening's bus ride (owner 2026-12-12: "After the hospital they catch the bus and it takes them to their side, all in one cutscene"; everyone wakes at the West hospital; the bus drops you at a stop in your turf; outside chase shots). Route per side: source_data/bus_ride.json (tools/make_bus_ride.gd: real roads from the hospital to a real bus stop in that side's turf). The ride is filmed as a few cinematic shots along the route with fades between them: 1. pulling away from the hospital (low tracking shot beside the bus) 2. middle of the route (wide, high chase from behind) 3. the last stretch into your neighbourhood (low front shot, the bus passing the camera) 4. at the stop: doors side, … |
 | `scripts/business.gd` | Business ownership (Bible section 9): buy nearly any business on the map (the workplaces in source_data/workplaces.json). Simple, passive income: no staff or stock to manage. * Price depends on the kind of business, its size and where it is (downtown costs more) - business.json. * Income accrues every game day; it goes to your phone wallet automatically, or (with auto-deposit off, key N at the sign) piles up at the business for you to collect in person. * Buy / collect with B at the business's sign. Saved as world-state section "business". |
 | `scripts/car.gd` | Player-drivable car. Size and performance come from a roster entry in source_data/vehicles.json (`spec`, set by vehicles.gd before the car enters the tree); the body mesh is the same low-poly shape the AI traffic uses. Inputs (throttle/steer/handbrake) are set by main.gd or the demo autopilot. Damage (Bible section 8): hard hits lower `health` (0-1000), which cuts power and top speed and adds smoke; at 0 the engine dies. Repairs at auto shops (vehicles.gd). |
 | `scripts/charsheet.gd` | Character sheet (L; K is the car dealership catalogue): name, class, side, level and XP, your side's perks, and all 16 skills by group. With unspent level-up points, Up/Down picks a skill and Enter (or a click) puts a point into it. L or Esc closes. |
@@ -1190,6 +1192,7 @@ Run `build_city.py` with a small lat/lon bbox into `/tmp/x`, then copy just thos
 | `scripts/objective.gd` | Current objective (2026-12-11): the one line the HUD always shows under the compass, with an optional world marker (a gold diamond on the compass and a dot on the minimap). A stand-in until the quest system exists: quests will call the same set_objective() / clear(). Saved as world-state section "objective". |
 | `scripts/opening.gd` | The opening scene (owner, 2026-12-11: "like the hat guy scene at the beginning of Fallout 4 ... this is where you pick your side and starter perks"). New Game starts here instead of a menu screen.  1. You wake up in a hospital bed after a drive-by. Det. Ray Kowalczyk (in his hat) is at the bedside. 2. His questions build your character: your name, where you're from (your side: North / East / South / West Toledo, with its three perks shown before you confirm), what you do for money (Hustler / Bruiser / Shooter, with starting skills), and whether anybody wants you dead (flavour; the drive-by stays a mystery). 3. He leaves his card (he becomes a phone contact) and goes. 4. You get up and look … |
 | `scripts/parked_cars.gd` | Parked cars along residential and minor streets (2026-11-21: streets must feel lived-in, never empty). Placed from the traffic road graph: on residential (class 5) and tertiary (class 4) streets with sidewalks, at the curb on each side, at deterministic spots (hashed from the street's node ids, so the same cars are there every visit), skipping the ends of each block (corners and crossings). Only streets within RADIUS of the camera get cars; each car is a static body with a box collider so you can bump into it. Models and paint come from the traffic roster (traffic.gd). Off with --no-parked. |
+| `scripts/pawn.gd` | Pawn shop (owner 2026-12-12): "Cash Now Regret Later" at a real pawn shop spot downtown. Its sign stands on the curb when you're within 260 m; E at the sign sells every valuable and every junk item worth anything, at the items.json value x the offer (55% + 0.3% per Bartering point, max 85%). Bartering gets a little use per sale. Data: source_data/pawn_shops.json. |
 | `scripts/pedestrians.gd` | Pedestrians (Bible §5): people walking the real sidewalks (both sides of every street that has them, using the road widths exported by the pipeline), crossing only at intersections, on the walk phase or when the road is clear. Cars stop for people in the crosswalk (traffic.gd reads crossing_points()). Data: source_data/pedestrians.json. Positions are WORLD coordinates (survive origin rebasing). One MeshInstance (one draw call) per person. |
 | `scripts/perf.gd` | Performance overlay (F3) and benchmark mode (--benchmark[=out.json]). Budgets live in docs/PERF_BUDGETS.md; the overlay turns a number red when it is over budget. |
 | `scripts/phone.gd` | The smartphone (Bible section 12): Up arrow takes it out (GTA V). Arrow keys move, Enter opens, Backspace goes back / closes. Apps: Maps (island map + GPS to any place), GlassPay (balance and history), Jobs (job board), Messages (every notification), Contacts (call a tow to bring your car), My Stuff (cars, businesses, home), News (Glass City Gazette), Profile (stats and needs), Camera (photo mode with zoom and filters), Settings (wallpaper). GPS: the waypoint shows on the radar with a route along the roads and a light beam in the world. Saved as world-state section "phone" (wallpaper, messages, photos taken). |
@@ -1283,6 +1286,7 @@ Run `build_city.py` with a small lat/lon bbox into `/tmp/x`, then copy just thos
 | `tools/pipeline/make_island.py` | Island outline around the real-data area (owner decisions 2026-11-15): the real map stays whole; a band of made-up countryside (2-6 km) surrounds it out to a natural coastline; real Lake Erie / Maumee Bay stays open to the lake. usage: make_island.py <erie.json> <out island.json> Writes {"real": [S, W, N, E], "ring": [[lat, lon], ...], "islets": [...]} in lat/lon. |
 | `tools/pipeline/make_phone_map.py` | The phone's map (scripts/phone.gd Maps app): a styled map of the whole island with the real road network, water, parks, the made-up countryside and town/river labels. usage: make_phone_map.py <out png> [width px] (bounds are written next to it as phone_map.json) |
 | `tools/pipeline/make_phone_map_condensed.py` | The phone's map for the condensed photoreal map (2026-12-12): Lake Erie (named Lake Glassmere in game) all round, the land outline from map_layout.json (kept land and the countryside ring), the river and ponds from the chunks' water, every road from the chunks (data/chunks via tools/dump_roads.gd), and town / neighbourhood labels from the manifest. Writes textures/phone_map.png and source_data/phone_map.json (world-metre bounds). usage: python3 tools/pipeline/make_phone_map_condensed.py ROADS.json [width px] |
+| `tools/pipeline/make_respawn_points.py` | Respawn points after death (owner 2026-12-12: "Whatever real life urgent care or health center you are closest to is where you spawn after death"). Takes the real hospitals, urgent cares and health centres from source_data/business_survey.json that sit inside the condensed map's main box (1:1 real area), converts plan (x east, y north) to game (x east, z south) and writes them to source_data/stations.json "respawn" with a generic kind (no real names shown in game). main.gd _wake_in_hospital picks the nearest one. usage: python3 tools/pipeline/make_respawn_points.py |
 | `tools/pipeline/make_street_names.py` | Give every street a parody name (owner decision 2026-11-15): a sound-alike of the real name that is not itself a real street here; if no good sound-alike exists, a random name from the word bank. usage: make_street_names.py <osm tiles dir> [more tile dirs...] <out json> Keeps the direction (North/South/...) and the type (Street/Avenue/...). Numbered streets ("15th Street") and route numbers (Interstate 75, US 24) keep their numbers. Hand edits in the output file are preserved on re-runs (entries marked "fixed": true, or any entry whose value differs from what this script would generate is left alone only if listed under "_fixed"). |
 | `tools/pipeline/make_textures.py` | Procedural low-poly-friendly textures (512px, tileable) for the city. |
 | `tools/pipeline/make_toledo_fleet.py` | Toledo's 200 most-driven vehicles (model + generation), as weights for GLASS CITY traffic and parked cars. There is no public per-model registration count for Toledo / Lucas County, so this is an ESTIMATE built from: * Toledo used-car market (CarGurus "popular models" for Toledo, 2026) - what is actually on local roads, * Ohio DMV registrations (Vinitel 2026: Chevrolet top make, Silverado 1500 = 3.9% of Ohio cars), * US vehicles-in-operation (Experian Q2 2026: F-150 3.7%, Silverado 2.8%, Ram 1500 1.3%, Tundra 0.9%; US fleet average age 12.8 years, ~1 in 5 vehicles 15+ years old, 8.3% older than 25 model years), * Toledo new sales (CarEdge, late 2026: Ram 1500 #1, RAV4, Grand Cherokee, CR-V, … |
@@ -1349,6 +1353,7 @@ Run `build_city.py` with a small lat/lon bbox into `/tmp/x`, then copy just thos
 | `tools/crew_street_points.gd` | Dev tool (2026-12-11): scans every map chunk for the parody streets the 16 crews are named after and writes their segment midpoints (game x,z) to a JSON file, so tools/pipeline/crew_anchors.py can snap each crew anchor onto its street. usage: godot --headless --path . -s tools/crew_street_points.gd -- OUT.json |
 | `tools/dump_roads.gd` | Dev tool (2026-12-12): writes every road segment and street name in data/chunks to a JSON (game x/z, class, name) for tools/pipeline/make_phone_map_condensed.py, plus the water triangles. usage: godot --headless --path . -s tools/dump_roads.gd -- OUT.json |
 | `tools/extract_anims.gd` | Dev tool (2026-12-12): saves the people's mocap clips (from char_m1.glb, retargeted from CMU mocap by tools/blender/rigged_people.py) as a standalone AnimationLibrary, assets/models/anim_people.res, so character models built without the mocap files (no BVH on this machine) share the same clips (RigChar loads it when a model has none). usage: godot --headless --path . -s tools/extract_anims.gd |
+| `tools/make_bus_ride.gd` | Dev tool (2026-12-12): plans the opening's bus ride (owner: "After the hospital they catch the bus and it takes them to their side, all in one cutscene"). Everyone wakes at the West hospital; for each side it picks the real bus stop (bus_routes.json stops) nearest that side's centre inside the side's turf, finds a driving route from the hospital along the road graph in data/chunks (Dijkstra, big roads cheaper, one-ways obeyed), and writes source_data/bus_ride.json: per side the stop, the route polyline (game x/z) and its length. usage: godot --headless --path . -s tools/make_bus_ride.gd |
 | `tools/make_readme.py` | Assemble README.md: the complete GLASS CITY brief, in one file. Hand-written parts live in docs/readme/*.md (brief, bible summary, know-how); everything that can be read from the repo is generated here: a file-by-file index (from each file's header comment/docstring), every data file and its names (cars, bars, banks, dealers, workplaces, schools, places, bus routes, homes ...), the full test list, the landmark replica list, build settings, demo shot names, the other docs inlined in full, and the street-name table. Run after every change (owner's rule): python3 tools/make_readme.py usage: python3 tools/make_readme.py [REPO] |
 | `tools/pack_glbz.gd` | Dev tool (2026-12-11): packs a .glb into Godot's zstd-compressed file format (.glbz, about a third of the size) for the photoreal map cells; scripts/photoreal_map.gd reads it back with FileAccess.open_compressed + append_from_buffer. usage: godot --headless -s tools/pack_glbz.gd -- IN.glb OUT.glbz [IN2.glb OUT2.glbz ...] |
 | `tools/photoreal_ground.gd` | Dev tool (2026-12-11): the ground height map of the photoreal map, data/photoreal/ground.bin, read by Terrain.height() before the old 16 m terrain.bin. It is taken from the converted cells themselves (so it matches what you see, and the moved town cores and the countryside ring are where the game puts them): every ground surface (roads, walks, curbs, lots, lawns, the underlay) of every cell in data/photoreal/index.json is rasterized onto an 8 m grid in game coordinates, keeping the highest ground surface at each point. Points no cell covers stay empty (old terrain there). File: "PRG1", x0, z0, cell (f32), w, h (s32), raw size (u32), deflate(u16 heights: (y + 50) * 100; 0 = empty). usage: … |
@@ -1424,6 +1429,11 @@ Top-level keys: `_doc`, `volume`, `engine`
 List of 48 records.
 
 Bars (48): Easy Pour (real: Martini & Nuzzis); Last Call (real: Maumee Bay Brewpub); Shot Clock (real: Beastro Bar); The Salty Hull (real: Olde Cock n' Bull Tavern); Corner Tap (real: Fowl & Fodder); Easy Pour (real: Plate One); The Salty Hull (real: Exclusive Bar & Grill); Shot Clock (real: Chasers); Shot Clock (real: Kyoto Ka); Cardboard Club (real: The Blarney Irish Pub); Two Buck Tavern (real: Chevys Place); Neon Coyote (real: Sukit); Velvet Mile (real: Patron Saints Brewery); Neon Coyote (real: Great Black Swamp Brewing Co); Easy Pour (real: Casual Pint); Tipsy Tom's (real: The Bronze Boar); Shot Clock (real: Tin Can Toledo); The Salty Hull (real: Quality Bar); Neon Coyote (real: Manhattan's); Velvet Mile (real: Attic On Adams); Cardboard Club (real: Fleetwood's Tap Room); Easy Pour (real: Peacock Cafe); Erie Tiki (real: Georgjz419); Two Buck Tavern (real: Wesley's Bar & Grill); Two Buck Tavern (real: Pub 51); Cardboard Club (real: Eastside Cantina); Easy Pour (real: Earnest Brew Works); Cardboard Club (real: FireFly); BAR (real: Fassett Tavern); Cardboard Club (real: #BoxLyfe Bar); The Salty Hull (real: Arnie's); Erie Tiki (real: Fusion Bistro and Bar); Velvet Mile (real: Lenny's); Velvet Mile (real: Longhorn Saloon); Dollar Draft (real: Zelma's Place); Erie Tiki (real: Six Pack on Reynolds); Happy Hour Hut (real: Sophie's Spot); Dollar Draft (real: Pic-Rose); BAR (real: The Thirsty Turtle); Dollar Draft (real: Tribes Tavern); Shot Clock (real: Jeds on Campus); Last Call (real: Commodore Club of Toledo); Tipsy Tom's (real: Glass House Lounge); Erie Tiki (real: Jake's Saloon); Happy Hour Hut (real: Whale's Tale); The Salty Hull (real: Anchor Inn); Corner Tap (real: Louie's Cafe); Alligator Club (real: Crox Bar & Grill)
+
+### `bus_ride.json` (15 KB)
+made by tools/make_bus_ride.gd: the opening bus ride from the West hospital to a real bus stop in each side's turf (game x/z metres). opening.gd / bus_ride.gd films it.
+
+Top-level keys: `_doc`, `hospital`, `sides`
 
 ### `bus_routes.json` (95 KB)
 made by tools/pipeline/make_bus_routes.py; operator name is a placeholder the owner can change
@@ -2736,6 +2746,13 @@ Top-level keys: `_doc`, `wake`, `ask_name`, `after_name`, `ask_side`, `sides`, `
 }
 ```
 
+### `pawn_shops.json` (1 KB)
+Pawn shops (scripts/pawn.gd). Owner 2026-12-12: 'Cash Now Regret Later' at a real pawn shop spot (the real one downtown, game x/z metres).
+
+Top-level keys: `_doc`, `shops`
+
+1 named records: Cash Now Regret Later
+
 ### `pedestrians.json` (1 KB)
 Pedestrians (Bible section 5). Density multiplies budget.max_peds; 'area' scales it down outside downtown. Speeds in m/s.
 
@@ -3315,10 +3332,10 @@ Owner, 2026-12-09: "Keep all the names for the signs" -> the 239 parody names he
 
 Top-level keys: `_doc`, `chains`, `pools`, `cuisine`
 
-### `stations.json` (1 KB)
+### `stations.json` (3 KB)
 police stations, fire stations, hospitals in the real area (world metres); used by police.gd/services.gd Condensed photoreal map (2026-12-12): the one real-area hospital fell outside the map, so the hospitals are the three side hospitals inside it (rpg.gd SIDES); East Toledo's (Oregon) is outside the condensed map too, so East wakes at the North one until a new East hospital spot is picked.
 
-Top-level keys: `_doc`, `stations`, `_layout`
+Top-level keys: `_doc`, `stations`, `_layout`, `_doc_respawn`
 
 ```json
 {
@@ -3420,9 +3437,84 @@ Top-level keys: `_doc`, `stations`, `_layout`
     "z": -2549.0,
     "note": "West Toledo: MediPro Glass City Hospital (opening scene)"
    }
+  ],
+  "respawn": [
+   {
+    "x": 4397.0,
+    "z": 1980.0,
+    "kind": "hospital",
+    "real": "Mercy Health - Saint Charles Hospital"
+   },
+   {
+    "x": -398.0,
+    "z": -1785.0,
+    "kind": "hospital",
+    "real": "Mercy Saint Vincent Medical Center"
+   },
+   {
+    "x": 4771.0,
+    "z": 3548.0,
+    "kind": "hospital",
+    "real": "ProMedica Bay Park Hospital"
+   },
+   {
+    "x": -6842.0,
+    "z": -445.0,
+    "kind": "health center",
+    "real": "Main Campus Medical Center"
+   },
+   {
+    "x": -7241.0,
+    "z": -4475.0,
+    "kind": "hospital",
+    "real": "Mercy Health — St. Anne Hospital"
+   },
+   {
+    "x": -635.0,
+    "z": -158.0,
+    "kind": "health center",
+    "real": "Nexus Health Care"
+   },
+   {
+    "x": -4709.0,
+    "z": -2313.0,
+    "kind": "hospital",
+    "real": "ProMedica Toledo Hospital"
+   },
+   {
+    "x": 5767.0,
+    "z": 1867.0,
+    "kind": "urgent care",
+    "real": "ProMedica Urgent Care"
+   },
+   {
+    "x": -6963.0,
+    "z": -3394.0,
+    "kind": "urgent care",
+    "real": "ProMedica Urgent Care - Toledo"
+   },
+   {
+    "x": -8088.0,
+    "z": -4103.0,
+    "kind": "health center",
+    "real": "Woodley Medical"
+   },
+   {
+    "x": -8076.0,
+    "z": -4066.0,
+    "kind": "health center",
+    "real": "Woodley Medical Arts"
+   },
+   {
+    "x": 1067.0,
+    "z": 1384.0,
+    "kind": "health center",
+    "real": "Woodville Road Health Center"
+   }
   ]
  },
- "_layout": "condensed"
+ "_layout": "condensed",
+ "_doc_respawn": "stations.respawn: made by tools/pipeline/make_respawn_points.py; the real hospital / urgent care / health centre nearest where you died is where you wake (main.gd). 'real' is only for reference, never shown."
 }
 ```
 
@@ -3828,12 +3920,12 @@ Makes: **Halden Motor Co. (Detroit-style mainstream)**; **Corvane (American truc
 | strato_furia | Strato | Furia | exotic | 240000 | 0.002 |
 | takumi_wagon | Takumi | Hikari Wagon | wagon | 26000 | 0.02 |
 
-### `weapons.json` (3 KB)
+### `weapons.json` (4 KB)
 Weapons (Bible section 14): arcade, fictional game stats only. slot = number key. Prices in $. Gun stores: places list (world x/z, sign at the nearest curb).
 
 Top-level keys: `_doc`, `weapons`, `ammo`, `start_ammo`, `headshot_mult`, `aim_assist_deg`, `stores`, `categories`, `attachments`, `finishes`, `_layout`
 
-23 named records: Fists, Baseball bat, Folding knife, Pistol, Pump shotgun, Carbine rifle, Grenade, Pistol ammo (30), Shells (12), Rifle ammo (60), Harbor Ammo Supply, Scope, Extended magazine, Suppressor, Grip, Flashlight, Black, Olive drab, Desert tan, Brushed steel, Gold, Pink
+25 named records: Fists, Baseball bat, Folding knife, Pistol, Pump shotgun, Carbine rifle, Grenade, Pistol ammo (30), Shells (12), Rifle ammo (60), Harbor Ammo Supply, Spires Armory, ValuMart, Scope, Extended magazine, Suppressor, Grip, Flashlight, Black, Olive drab, Desert tan, Brushed steel, Gold, Pink
 
 ### `workplaces.json` (43 KB)
 made by tools/pipeline/make_workplaces.py (made-up names); x/z world metres
@@ -3844,7 +3936,7 @@ Top-level keys: `_doc`, `places`, `_layout`
 
 ## 20. Every automated test
 
-In-game tests (`tests/test_runner.gd`, 88): `manifest_and_world_bounds`, `chunk_data_schema`, `streaming_loads_around_player`, `player_spawns_on_ground`, `player_can_walk`, `player_model_from_schoolyard_addon`, `toledo_fleet_models_load`, `wanted_shows_police_lights_not_stars`, `car_enter_drive_exit`, `bar_enter_exit`, `bar_exit_after_origin_rebase`, `respawn_from_river`, `clock_one_real_hour_per_day`, `sun_path_by_season`, `night_lights_switch_on`, `weather_respects_seasons`, `weather_changes_the_look`, `world_state_save_load`, `street_lamps_light_at_night`, `car_headlights_at_night`, `rain_wets_and_dries_the_ground`, `snow_builds_and_melts`, `traffic_road_graph`, `traffic_density_follows_hour`, `traffic_spawns_and_moves_in_lanes`, `traffic_no_overlapping_cars`, `traffic_stops_at_red_light`, `traffic_stops_for_player`, `peds_density_follows_hour`, `peds_spawn_and_walk_on_sidewalks`, `peds_cross_only_at_intersections`, `traffic_stops_for_crossing_ped`, `peds_umbrellas_in_rain`, `wet_and_snowy_roads_lose_grip`, `audio_follows_car_and_weather`, `far_city_hlod_covers_horizon`, `world_state_sections_round_trip`, `buses_follow_routes_and_stop`, `npc_schedules_shape_who_is_out`, `money_cash_wallet_atm`, `wanted_level_chase_escape_bust`, `traffic_stop_ticket_or_flee`, `jobs_hire_shift_tasks_paycheck_strikes`, `business_buy_income_collect`, `homes_rent_buy_sleep_garage`, `vehicle_roster_in_traffic`, `steal_car_from_traffic`, `buy_car_new_and_used`, `car_damage_repair_upgrade_views`, `needs_hunger_stamina_fitness_weight`, `activities_food_gym_games_fishing_bowling`, `phone_apps_gps_tow_photo`, `police_close_in_offroad_and_helicopter`, `driving_feel_metrics`, `falls_hurt_and_wasted_wakes_in_hospital`, `car_knocks_down_pedestrian_crowd_scatters`, `melee_punch_kick_ko_fight_back_block`, `fight_ai_takedown_pin_sweep_parry_adapt`, `botw_lock_on_dodge_flurry_parry_open`, `loot_bodies_trash_carry_weight`, `crafting_items_weapons_gear_cars`, `quest_dialogue_speech_checks`, `companion_follows_fights_waits`, `weapons_shoot_reload_store_grenade_police`, `on_foot_feel_metrics`, `emergency_responds_with_siren`, `grass_grows_on_lawns`, `parked_cars_line_side_streets`, `utility_poles_and_wires`, `traffic_driver_styles`, `house_windows_lived_in`, `rpg_create_class_side_perks`, `rpg_skills_rise_by_use_and_level_up`, `rpg_perks_change_the_game`, `rpg_sides_and_enemy_territory`, `opening_scene_builds_character`, `first_person_toggle`, `rpg_save_load`, `turf_map_crews_and_sides`, `turf_take_and_lose_blocks`, `turf_enemy_crew_comes`, `hud_compass_objective_turf`, `photoreal_map_cells_stream`, `photoreal_every_kind_of_cell_loads`, `photoreal_ground_matches_terrain`, `photoreal_roads_line_up`, `npc_bodies_animate`, `street_life_scenes_reactions_events`
+In-game tests (`tests/test_runner.gd`, 91): `manifest_and_world_bounds`, `chunk_data_schema`, `streaming_loads_around_player`, `player_spawns_on_ground`, `player_can_walk`, `player_model_from_schoolyard_addon`, `toledo_fleet_models_load`, `wanted_shows_police_lights_not_stars`, `car_enter_drive_exit`, `bar_enter_exit`, `bar_exit_after_origin_rebase`, `respawn_from_river`, `clock_one_real_hour_per_day`, `sun_path_by_season`, `night_lights_switch_on`, `weather_respects_seasons`, `weather_changes_the_look`, `world_state_save_load`, `street_lamps_light_at_night`, `car_headlights_at_night`, `rain_wets_and_dries_the_ground`, `snow_builds_and_melts`, `traffic_road_graph`, `traffic_density_follows_hour`, `traffic_spawns_and_moves_in_lanes`, `traffic_no_overlapping_cars`, `traffic_stops_at_red_light`, `traffic_stops_for_player`, `peds_density_follows_hour`, `peds_spawn_and_walk_on_sidewalks`, `peds_cross_only_at_intersections`, `traffic_stops_for_crossing_ped`, `peds_umbrellas_in_rain`, `wet_and_snowy_roads_lose_grip`, `audio_follows_car_and_weather`, `far_city_hlod_covers_horizon`, `world_state_sections_round_trip`, `buses_follow_routes_and_stop`, `npc_schedules_shape_who_is_out`, `money_cash_wallet_atm`, `wanted_level_chase_escape_bust`, `traffic_stop_ticket_or_flee`, `jobs_hire_shift_tasks_paycheck_strikes`, `business_buy_income_collect`, `homes_rent_buy_sleep_garage`, `vehicle_roster_in_traffic`, `steal_car_from_traffic`, `buy_car_new_and_used`, `car_damage_repair_upgrade_views`, `needs_hunger_stamina_fitness_weight`, `activities_food_gym_games_fishing_bowling`, `phone_apps_gps_tow_photo`, `police_close_in_offroad_and_helicopter`, `driving_feel_metrics`, `falls_hurt_and_wasted_wakes_in_hospital`, `car_knocks_down_pedestrian_crowd_scatters`, `melee_punch_kick_ko_fight_back_block`, `fight_ai_takedown_pin_sweep_parry_adapt`, `botw_lock_on_dodge_flurry_parry_open`, `loot_bodies_trash_carry_weight`, `crafting_items_weapons_gear_cars`, `quest_dialogue_speech_checks`, `companion_follows_fights_waits`, `bus_ride_every_side`, `pawn_shop_buys_valuables`, `respawn_nearest_real_clinic`, `weapons_shoot_reload_store_grenade_police`, `on_foot_feel_metrics`, `emergency_responds_with_siren`, `grass_grows_on_lawns`, `parked_cars_line_side_streets`, `utility_poles_and_wires`, `traffic_driver_styles`, `house_windows_lived_in`, `rpg_create_class_side_perks`, `rpg_skills_rise_by_use_and_level_up`, `rpg_perks_change_the_game`, `rpg_sides_and_enemy_territory`, `opening_scene_builds_character`, `first_person_toggle`, `rpg_save_load`, `turf_map_crews_and_sides`, `turf_take_and_lose_blocks`, `turf_enemy_crew_comes`, `hud_compass_objective_turf`, `photoreal_map_cells_stream`, `photoreal_every_kind_of_cell_loads`, `photoreal_ground_matches_terrain`, `photoreal_roads_line_up`, `npc_bodies_animate`, `street_life_scenes_reactions_events`
 
 Data tests (`tests/test_data.py`, 0): 
 
@@ -4308,10 +4400,19 @@ Changes to the development bible made by the project owner. The latest explicit 
 | 2026-12-12 | Melee lock-on key | — | X locks on (Tab is the weapon wheel, middle mouse is tackle, V is first person). Owner can change it. |
 | 2026-12-12 | Loot and carry weight | Bible §3 "no weight or volume" | Owner picked loot with carry weight (Fallout / Skyrim). Inventory now has weights: 35 kg + Strength; overloaded = slow, no sprint. Selling waits for the owner to pick where (pawn shop). |
 | 2026-12-12 | First quest | — | "Find out who shot you" became the quest "Who Shot You": Kowalczyk at the downtown station gives a lead (Speech / Intimidation / bribe / ask), casings a block east, hand them in. Story past that is the owner's to write; lines are drafts. |
+| 2026-12-12 | Opening start | Wake at your own side's hospital | **Everyone wakes at the big West hospital**; after the hospital they catch the bus and it takes them to a stop in their side's turf, all in one cutscene (outside chase shots). Bus company stays "Glass City Transit" for now (owner skipped renaming). |
+| 2026-12-12 | Respawn after death | Nearest side hospital | **The real urgent care / health centre / hospital nearest where you die.** East Toledo's clinic: the real Woodville Road Health Center. |
+| 2026-12-12 | Pawn shop and gun stores | — | Pawn shop **Cash Now Regret Later** at the real pawn shop spot. Gun stores: "sprinkle a couple around the map, Walmarts also sell guns": **Spires Armory** (real gun shop spot) and the **ValuMart** gun counter, plus Harbor Ammo Supply. Lock-on key stays X. |
 
 ## 28. Changelog (full feature history) (`docs/CHANGELOG.md`, inlined)
 
 ### Changelog
+
+#### 2026-12-12 — Opening bus ride, real-clinic respawn, pawn shop, gun stores
+- Everyone wakes at the West hospital; scripts/bus_ride.gd films the bus home (4 shots) on routes from tools/make_bus_ride.gd (source_data/bus_ride.json); rpg.start_point() = the side's stop.
+- Respawn at the nearest real hospital / urgent care / health centre (tools/pipeline/make_respawn_points.py -> stations.json "respawn"); East side hospital = Woodville Road Health Center.
+- scripts/pawn.gd + pawn_shops.json: Cash Now Regret Later sells valuables and junk. weapons.json: Spires Armory and the ValuMart gun counter.
+- Tests bus_ride_every_side, respawn_nearest_real_clinic, pawn_shop_buys_valuables; opening test follows the ride.
 
 #### 2026-12-12 — Companions
 - scripts/companions.gd + companions.json: one companion (generic roles), follows, rides along, fights your attackers, goes down and recovers, Y wait / follow, mods into rpg.mod; joins when you take a block; dialogue effect `companion`.

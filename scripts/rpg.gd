@@ -40,7 +40,7 @@ const CLASSES := {
 const SIDES := {
 	"north": {"label": "North Toledo", "hospital": Vector2(-1214, -1302), "centre": Vector2(-175, -4141),
 		"perks": ["best_guns", "old_neighbourhood", "steady_hand"]},
-	"east": {"label": "East Toledo", "hospital": Vector2(-1214, -1302),   # (was Oregon, x 8966: off the condensed map)
+	"east": {"label": "East Toledo", "hospital": Vector2(1067, 1384),   # Woodville Road Health Center (owner 2026-12-12)
 			 "centre": Vector2(3984, 312),
 		"perks": ["dealer", "tough_as_iron", "grease_monkey"]},
 	"south": {"label": "South Toledo", "hospital": Vector2(-6787, 3896), "centre": Vector2(-3502, 3651),
@@ -196,8 +196,13 @@ func in_enemy_territory(p: Vector3) -> bool:
 func start_cash() -> int:
 	return NEST_EGG_CASH if has_perk("nest_egg") else START_CASH
 
-## Where a new character wakes up: the hospital on their side (after the drive-by).
+## Where a new character ends the opening: the bus stop in their side's turf (bus_ride.json); everyone wakes at the
+## West hospital first and the bus brings them here.
 func start_point() -> Vector3:
+	var R = JSON.parse_string(FileAccess.get_file_as_string("res://source_data/bus_ride.json"))
+	if R is Dictionary and R["sides"].has(side):
+		var s: Array = R["sides"][side]["stop"]
+		return Vector3(float(s[0]), 0, float(s[1]))
 	var h: Vector2 = SIDES.get(side, SIDES["north"])["hospital"]
 	return Vector3(h.x, 0, h.y)
 

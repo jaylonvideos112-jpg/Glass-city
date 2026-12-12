@@ -1,0 +1,6 @@
+{
+  "_doc": "Pawn shops (scripts/pawn.gd). Owner 2026-12-12: 'Cash Now Regret Later' at a real pawn shop spot (the real one downtown, game x/z metres).",
+  "shops": [
+    {"name": "Cash Now Regret Later", "x": -207.0, "z": 257.0}
+  ]
+}
