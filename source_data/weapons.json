@@ -117,48 +117,6 @@
  "aim_assist_deg": 6.0,
  "stores": [
   {
-   "id": 0,
-   "name": "Lakeside Arms",
-   "x": -13141.6,
-   "z": 7932.4
-  },
-  {
-   "id": 1,
-   "name": "Glass City Gun & Pawn",
-   "x": -10600.8,
-   "z": 5872.8
-  },
-  {
-   "id": 2,
-   "name": "Maumee Sporting Goods",
-   "x": -7689.1,
-   "z": 8441.9
-  },
-  {
-   "id": 3,
-   "name": "Pinewick Firearms",
-   "x": -1665.2,
-   "z": 7292.7
-  },
-  {
-   "id": 4,
-   "name": "Kingsferry Outfitters",
-   "x": 3758.8,
-   "z": 7112.0
-  },
-  {
-   "id": 5,
-   "name": "Eastshore Arms",
-   "x": 6589.7,
-   "z": 5877.4
-  },
-  {
-   "id": 6,
-   "name": "Stonebridge Gun Club",
-   "x": -13054.8,
-   "z": 4153.1
-  },
-  {
    "id": 7,
    "name": "Harbor Ammo Supply",
    "x": 5152.2,
@@ -305,5 +263,6 @@
    "price": 200,
    "color": "#d07aa4"
   }
- }
+ },
+ "_layout": "condensed"
 }

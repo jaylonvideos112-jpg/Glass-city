@@ -14,13 +14,19 @@ def opt(k, d=None):
 status = json.load(open(os.path.join(HERE, "cells_status.json")))
 
 def write_index():
+    """index.json: every converted cell with bounds and its piece's offset [dx, dy, dz] (dz = the height step that
+    lines a moved town's ground up with its new neighbours, WORK/map/offsets.json from assemble.py)."""
+    offp = os.path.join(WORK, "map", "offsets.json")
+    offs = json.load(open(offp)) if os.path.exists(offp) else {}
     cells = []
     for f in sorted(os.listdir(os.path.join(OUT, "cells"))):
         if not f.endswith(".json"): continue
         nm = f[:-5]
         if not os.path.exists(os.path.join(OUT, "cells", nm + ".glbz")): continue
         j = json.load(open(os.path.join(OUT, "cells", f)))
-        cells.append({"cell": nm, "bounds_game": [round(v, 1) for v in j["bounds_game"]], "offset": j["offset"], "piece": j["piece"], "tris": j["tris"], "glb": j["glb"]})
+        off = list(j["offset"])
+        if j["piece"] in offs: off = [offs[j["piece"]][0], offs[j["piece"]][1], offs[j["piece"]][2]]
+        cells.append({"cell": nm, "bounds_game": [round(v, 1) for v in j["bounds_game"]], "offset": off, "piece": j["piece"], "tris": j["tris"], "glb": j["glb"]})
     json.dump({"_doc": "photoreal cells converted for the game (tools/photoreal/cells_to_godot.py); read by scripts/photoreal_map.gd", "cells": cells},
               open(os.path.join(OUT, "index.json"), "w"), indent=0)
     return len(cells)

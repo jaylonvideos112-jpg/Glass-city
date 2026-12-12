@@ -54,6 +54,20 @@ func _ready() -> void:
 		LOAD_R = float(OS.get_environment("GC_PHOTOREAL_R")); UNLOAD_R = LOAD_R + 400.0
 	position = -main.world_offset if main else Vector3.ZERO
 	_thread = Thread.new(); _thread.start(_loader)
+	_add_lake()
+
+## Lake Glassmere (Lake Erie) round the island: the converted cells are land only. One big plane at the game's water
+## level with the chunks' water material; it follows the player in x/z so it never ends (it's flat anyway).
+var lake: MeshInstance3D
+func _add_lake() -> void:
+	lake = MeshInstance3D.new(); lake.name = "Lake"
+	var pm := PlaneMesh.new(); pm.size = Vector2(60000, 60000); pm.subdivide_width = 0; pm.subdivide_depth = 0
+	lake.mesh = pm
+	var wy: float = float(main.streamer.manifest.get("water_y", -1.6)) if main and main.streamer else -1.6
+	lake.position = Vector3(0, wy - 0.05, 0)       # a hair under the river surfaces so they win where both draw
+	if main and main.streamer: lake.material_override = main.streamer._mat("water")
+	lake.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(lake)
 
 func _loader() -> void:
 	while true:
@@ -94,7 +108,9 @@ func _process(dt: float) -> void:
 	_t += dt
 	if _t < 0.5: return
 	_t = 0.0
-	update_focus(main.focus_world())
+	var fw: Vector3 = main.focus_world()
+	if lake: lake.position.x = snappedf(fw.x, 1000.0); lake.position.z = snappedf(fw.z, 1000.0)
+	update_focus(fw)
 	_hide_old()
 
 func update_focus(fw: Vector3) -> void:
@@ -169,7 +185,7 @@ func _load_cell(nm: String) -> void:
 	var info: Dictionary = cells[nm]
 	var root := Node3D.new(); root.name = "pr_" + nm
 	var o: Array = info.get("offset", [0, 0])
-	root.position = Vector3(o[0], 0, -o[1])
+	root.position = Vector3(o[0], o[2] if o.size() > 2 else 0.0, -o[1])     # dz: a moved town's height step
 	if info.get("glb", true):
 		var sc := _gltf_packed(DIR + "cells/" + nm + ".glbz")
 		if sc:

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-12 — The game runs on the condensed photoreal map
+- tools/condense_chunks.gd: game chunks rebuilt for the condensed layout (main kept, moved town cores moved with dx/dy/dz, ring roads added and linked, dropped land removed): 52,734 -> 6,362 chunks. Old 1:1 chunks kept in WORK/chunks_real.
+- tools/pipeline/condense_positions.py: workplaces, homes, ATMs, activities, dealers, stations, gun stores moved into the moved towns or removed where the land is gone. Hospitals: the three side hospitals; East's (Oregon) is off the map, so East wakes at the North one for now.
+- Phone map redrawn from the condensed map (tools/dump_roads.gd, tools/pipeline/make_phone_map_condensed.py).
+- Photoreal: moved towns get their height step (dz); ground.bin rebuilt; Lake Glassmere water plane round the island.
+- Full suite: 77 + the 3 that failed in the full run pass alone; peds_spawn_and_walk_on_sidewalks now fails (one person 0.6 m into the road at a corner near the spawn).
+
 ## 2026-12-11 — Photoreal ground and collision
 - tools/photoreal_ground.gd builds data/photoreal/ground.bin (8 m) from the converted cells' ground; Terrain.height() uses it first, so people, cars and spawns sit on the photoreal ground (was up to ~6 m off).
 - photoreal_map.gd: every loaded cell has its own collision (not water, leaves, paint, glass, signs, wires); the old city's collision underneath is switched off while the cell is loaded. Collision faces come from the glTF importer meshes on the worker; bodies are made on the main thread (two startup deadlocks fixed).

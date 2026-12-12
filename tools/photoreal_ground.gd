@@ -32,7 +32,7 @@ func _init() -> void:
 		if sc == null: print("  no scene ", c["cell"]); continue
 		var tris := 0
 		for mi in sc.find_children("*", "MeshInstance3D", true, false):
-			var xf: Transform3D = Transform3D(Basis(), Vector3(o[0], 0, -o[1])) * _global(mi, sc)
+			var xf: Transform3D = Transform3D(Basis(), Vector3(o[0], o[2] if o.size() > 2 else 0.0, -o[1])) * _global(mi, sc)
 			var m: Mesh = (mi as MeshInstance3D).mesh
 			for i in m.get_surface_count():
 				var mat := m.surface_get_material(i)

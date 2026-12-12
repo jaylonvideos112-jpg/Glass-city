@@ -1,1 +1,1 @@
-{"_doc": "world-metre bounds of textures/phone_map.png (x left..right, z top..bottom)", "x0": -31781.686642644527, "x1": 28105.291590026303, "z0": -15273.034136837132, "z1": 22575.59273287547, "w": 3600, "h": 2274}
+{"_doc": "world-metre bounds of textures/phone_map.png (x left..right, z top..bottom); condensed photoreal map, tools/pipeline/make_phone_map_condensed.py", "x0": -15500.0, "x1": 10300.0, "z0": -11500.0, "z1": 15100.0, "w": 3600, "h": 3711}

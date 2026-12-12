@@ -2114,6 +2114,8 @@ func t_photoreal() -> Array:
 	var P = main.photoreal
 	if P == null or not P.enabled: return [true, "no converted cells in data/photoreal (skipped)"]
 	var at := Vector3(1150, 0, 530)                 # Weiler Homes, 601 Fassett St
+	if OS.get_environment("GC_SHOT_AT") != "":      # screenshots elsewhere: GC_SHOT_AT=x,z (game metres)
+		var xz := OS.get_environment("GC_SHOT_AT").split(","); at = Vector3(float(xz[0]), 0, float(xz[1]))
 	main.spawn_at(at)
 	P.load_now(at)
 	for i in 600:

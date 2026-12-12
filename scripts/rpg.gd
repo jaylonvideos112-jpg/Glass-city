@@ -40,7 +40,8 @@ const CLASSES := {
 const SIDES := {
 	"north": {"label": "North Toledo", "hospital": Vector2(-1214, -1302), "centre": Vector2(-175, -4141),
 		"perks": ["best_guns", "old_neighbourhood", "steady_hand"]},
-	"east": {"label": "East Toledo", "hospital": Vector2(8966, -991), "centre": Vector2(3984, 312),
+	"east": {"label": "East Toledo", "hospital": Vector2(-1214, -1302),   # (was Oregon, x 8966: off the condensed map)
+			 "centre": Vector2(3984, 312),
 		"perks": ["dealer", "tough_as_iron", "grease_monkey"]},
 	"south": {"label": "South Toledo", "hospital": Vector2(-6787, 3896), "centre": Vector2(-3502, 3651),
 		"perks": ["street_network", "block_loyalty", "fast_feet"]},
