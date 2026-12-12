@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://doiobdqfhwcfo"
-path="res://.godot/imported/char_f5_braid01_diffuse_a.png-09e566313852639f4720005664839e66.ctex"
+path.s3tc="res://.godot/imported/char_f5_braid01_diffuse_a.png-09e566313852639f4720005664839e66.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "da7d2566234cf1fb2665aab714399de9"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/char_f5_braid01_diffuse_a.png"
-dest_files=["res://.godot/imported/char_f5_braid01_diffuse_a.png-09e566313852639f4720005664839e66.ctex"]
+dest_files=["res://.godot/imported/char_f5_braid01_diffuse_a.png-09e566313852639f4720005664839e66.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

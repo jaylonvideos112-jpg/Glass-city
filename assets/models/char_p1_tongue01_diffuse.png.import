@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cpy40e6lckdiv"
-path="res://.godot/imported/char_p1_tongue01_diffuse.png-f7837814133cd9cf4d21e4376c86c8d2.ctex"
+path.s3tc="res://.godot/imported/char_p1_tongue01_diffuse.png-f7837814133cd9cf4d21e4376c86c8d2.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "03f3c7040385e3ed039d14478b4cedb3"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/char_p1_tongue01_diffuse.png"
-dest_files=["res://.godot/imported/char_p1_tongue01_diffuse.png-f7837814133cd9cf4d21e4376c86c8d2.ctex"]
+dest_files=["res://.godot/imported/char_p1_tongue01_diffuse.png-f7837814133cd9cf4d21e4376c86c8d2.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

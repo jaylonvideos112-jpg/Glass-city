@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bqvnjli35ftkn"
-path="res://.godot/imported/hospital_room_laminate_floor_02_nor.jpg-0d3826aef933580ec0625b056535edf8.ctex"
+path.s3tc="res://.godot/imported/hospital_room_laminate_floor_02_nor.jpg-0d3826aef933580ec0625b056535edf8.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "31ca47e2530996b0831024d694896b75"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/hospital_room_laminate_floor_02_nor.jpg"
-dest_files=["res://.godot/imported/hospital_room_laminate_floor_02_nor.jpg-0d3826aef933580ec0625b056535edf8.ctex"]
+dest_files=["res://.godot/imported/hospital_room_laminate_floor_02_nor.jpg-0d3826aef933580ec0625b056535edf8.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

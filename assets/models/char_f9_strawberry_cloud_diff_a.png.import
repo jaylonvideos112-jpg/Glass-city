@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://byf7y8vfvrprf"
-path="res://.godot/imported/char_f9_strawberry_cloud_diff_a.png-724cc0d9de540a5040f0d1e4356ab628.ctex"
+path.s3tc="res://.godot/imported/char_f9_strawberry_cloud_diff_a.png-724cc0d9de540a5040f0d1e4356ab628.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "361abbad716b0bebe90b14cfc5f9646c"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/char_f9_strawberry_cloud_diff_a.png"
-dest_files=["res://.godot/imported/char_f9_strawberry_cloud_diff_a.png-724cc0d9de540a5040f0d1e4356ab628.ctex"]
+dest_files=["res://.godot/imported/char_f9_strawberry_cloud_diff_a.png-724cc0d9de540a5040f0d1e4356ab628.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

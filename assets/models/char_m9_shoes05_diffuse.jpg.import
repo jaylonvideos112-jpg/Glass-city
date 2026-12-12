@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://csrpvxayo2xdp"
-path="res://.godot/imported/char_m9_shoes05_diffuse.jpg-fae461d37f1b6a45eeb63b4c274ec877.ctex"
+path.s3tc="res://.godot/imported/char_m9_shoes05_diffuse.jpg-fae461d37f1b6a45eeb63b4c274ec877.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ff1f0ba7f1c9aacb01e1ec36442098b1"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/char_m9_shoes05_diffuse.jpg"
-dest_files=["res://.godot/imported/char_m9_shoes05_diffuse.jpg-fae461d37f1b6a45eeb63b4c274ec877.ctex"]
+dest_files=["res://.godot/imported/char_m9_shoes05_diffuse.jpg-fae461d37f1b6a45eeb63b4c274ec877.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

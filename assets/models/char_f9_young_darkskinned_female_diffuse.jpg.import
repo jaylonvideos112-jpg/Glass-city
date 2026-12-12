@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://kitydifx0ncq"
-path="res://.godot/imported/char_f9_young_darkskinned_female_diffuse.jpg-ae0dadc6ae9bb0d7a3ad1e35f6ee6e44.ctex"
+path.s3tc="res://.godot/imported/char_f9_young_darkskinned_female_diffuse.jpg-ae0dadc6ae9bb0d7a3ad1e35f6ee6e44.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d9a63964eb558027b804285e09c5f18a"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/char_f9_young_darkskinned_female_diffuse.jpg"
-dest_files=["res://.godot/imported/char_f9_young_darkskinned_female_diffuse.jpg-ae0dadc6ae9bb0d7a3ad1e35f6ee6e44.ctex"]
+dest_files=["res://.godot/imported/char_f9_young_darkskinned_female_diffuse.jpg-ae0dadc6ae9bb0d7a3ad1e35f6ee6e44.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

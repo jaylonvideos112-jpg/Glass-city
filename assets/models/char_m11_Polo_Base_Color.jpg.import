@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://4jny3lgr43em"
-path="res://.godot/imported/char_m11_Polo_Base_Color.jpg-8748818a44abff09fcbcf51d0bd1b494.ctex"
+path.s3tc="res://.godot/imported/char_m11_Polo_Base_Color.jpg-8748818a44abff09fcbcf51d0bd1b494.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0177c0d52dced6d822a7655c70bd31b8"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/char_m11_Polo_Base_Color.jpg"
-dest_files=["res://.godot/imported/char_m11_Polo_Base_Color.jpg-8748818a44abff09fcbcf51d0bd1b494.ctex"]
+dest_files=["res://.godot/imported/char_m11_Polo_Base_Color.jpg-8748818a44abff09fcbcf51d0bd1b494.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

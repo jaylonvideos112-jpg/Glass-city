@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bx0faa0mbr15q"
-path="res://.godot/imported/hospital_room_jersey_melange_nor.jpg-6c6b35f7e3972e79bdfe9755153227fa.ctex"
+path.s3tc="res://.godot/imported/hospital_room_jersey_melange_nor.jpg-6c6b35f7e3972e79bdfe9755153227fa.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "4bde44ae8f583c918da8fd171de15f99"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/hospital_room_jersey_melange_nor.jpg"
-dest_files=["res://.godot/imported/hospital_room_jersey_melange_nor.jpg-6c6b35f7e3972e79bdfe9755153227fa.ctex"]
+dest_files=["res://.godot/imported/hospital_room_jersey_melange_nor.jpg-6c6b35f7e3972e79bdfe9755153227fa.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

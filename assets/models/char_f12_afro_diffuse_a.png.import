@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b4ko75jtvkuq8"
-path="res://.godot/imported/char_f12_afro_diffuse_a.png-f2eb734b638f95f362d81611959a7be3.ctex"
+path.s3tc="res://.godot/imported/char_f12_afro_diffuse_a.png-f2eb734b638f95f362d81611959a7be3.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d957d0146ea6650fa96d8f5675184dd5"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/char_f12_afro_diffuse_a.png"
-dest_files=["res://.godot/imported/char_f12_afro_diffuse_a.png-f2eb734b638f95f362d81611959a7be3.ctex"]
+dest_files=["res://.godot/imported/char_f12_afro_diffuse_a.png-f2eb734b638f95f362d81611959a7be3.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

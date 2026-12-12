@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://u5ejw3j7qujq"
-path="res://.godot/imported/char_m11_cargo_pants_diff.jpg-f41a03d6f4406e2090318927f1ac9e19.ctex"
+path.s3tc="res://.godot/imported/char_m11_cargo_pants_diff.jpg-f41a03d6f4406e2090318927f1ac9e19.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "15a92adffde166c07fcd9159b620e3d2"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/char_m11_cargo_pants_diff.jpg"
-dest_files=["res://.godot/imported/char_m11_cargo_pants_diff.jpg-f41a03d6f4406e2090318927f1ac9e19.ctex"]
+dest_files=["res://.godot/imported/char_m11_cargo_pants_diff.jpg-f41a03d6f4406e2090318927f1ac9e19.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

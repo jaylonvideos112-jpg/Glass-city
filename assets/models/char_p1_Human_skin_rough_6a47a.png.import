@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmrymcqo74fft"
-path="res://.godot/imported/char_p1_Human_skin_rough_6a47a.png-b7deeb64d9b5b6ec96ce0f7410686878.ctex"
+path.s3tc="res://.godot/imported/char_p1_Human_skin_rough_6a47a.png-b7deeb64d9b5b6ec96ce0f7410686878.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "01d3dcaf2d53ed9e0abd99e712f74b6c"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/char_p1_Human_skin_rough_6a47a.png"
-dest_files=["res://.godot/imported/char_p1_Human_skin_rough_6a47a.png-b7deeb64d9b5b6ec96ce0f7410686878.ctex"]
+dest_files=["res://.godot/imported/char_p1_Human_skin_rough_6a47a.png-b7deeb64d9b5b6ec96ce0f7410686878.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

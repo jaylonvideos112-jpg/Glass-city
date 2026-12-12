@@ -65,6 +65,13 @@ func _make_bus() -> void:
 	var mi := MeshInstance3D.new(); mi.mesh = tr.vehicle_mesh(v, paint)
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	bus.add_child(mi)
+	if tr.has_model(v):          # the modelled bus has no wheels of its own
+		var wr: float = tr.wheel_r(v)
+		for az in [-1.0, 1.0]:
+			for sx in [-1.0, 1.0]:
+				var wm := MeshInstance3D.new(); wm.mesh = tr.WheelMesh.make(wr, 0.3)
+				wm.position = Vector3(sx * (float(v["size"][1]) * 0.5 - 0.15), wr, az * float(v["size"][0]) * tr.axle_f(v))
+				bus.add_child(wm)
 	main.world.add_child(bus)
 
 func _fade_to(a: float, t: float) -> void:

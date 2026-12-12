@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://nu37m7ii166"
-path="res://.godot/imported/yard_shrub_yard_shrub_leaf.png-7a48c2150a203e946231bb920fb200f3.ctex"
+path.s3tc="res://.godot/imported/yard_shrub_yard_shrub_leaf.png-7a48c2150a203e946231bb920fb200f3.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "488b7af4646457145a67093d9aed23d8"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/yard_shrub_yard_shrub_leaf.png"
-dest_files=["res://.godot/imported/yard_shrub_yard_shrub_leaf.png-7a48c2150a203e946231bb920fb200f3.ctex"]
+dest_files=["res://.godot/imported/yard_shrub_yard_shrub_leaf.png-7a48c2150a203e946231bb920fb200f3.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

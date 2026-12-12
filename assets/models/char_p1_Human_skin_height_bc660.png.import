@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://vj3ns55hf7qs"
-path="res://.godot/imported/char_p1_Human_skin_height_bc660.png-1cb8f622e18a76395f69362d4dd30488.ctex"
+path.s3tc="res://.godot/imported/char_p1_Human_skin_height_bc660.png-1cb8f622e18a76395f69362d4dd30488.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "19675ff01775a5742c061716869e8c5e"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/char_p1_Human_skin_height_bc660.png"
-dest_files=["res://.godot/imported/char_p1_Human_skin_height_bc660.png-1cb8f622e18a76395f69362d4dd30488.ctex"]
+dest_files=["res://.godot/imported/char_p1_Human_skin_height_bc660.png-1cb8f622e18a76395f69362d4dd30488.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

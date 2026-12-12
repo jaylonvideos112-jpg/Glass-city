@@ -21,7 +21,8 @@ signal finished
 const RPG = preload("res://scripts/rpg.gd")
 const SIDE_KEYS := ["north", "east", "south", "west"]
 const CLASS_KEYS := ["hustler", "bruiser", "shooter"]
-const MIRROR_BODIES := ["p1", "m1", "m2", "m3", "m4", "m5", "m6", "f1", "f2", "f3", "f4", "f5", "f6"]
+const MIRROR_BODIES := ["m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8", "m9", "m10", "m11", "m12",
+	"f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9", "f10", "f11", "f12"]     # the 24 lifelike bodies (the old Schoolyard "p1" is gone)
 const HAIR := [["Black", Color(0.06, 0.05, 0.04)], ["Dark brown", Color(0.2, 0.12, 0.07)], ["Brown", Color(0.36, 0.22, 0.12)],
 	["Blonde", Color(0.75, 0.6, 0.35)], ["Red", Color(0.5, 0.18, 0.08)], ["Grey", Color(0.55, 0.55, 0.55)]]
 const CLOTHES := [["As you came in", null], ["Black", Color(0.08, 0.08, 0.09)], ["Grey", Color(0.45, 0.46, 0.48)],
@@ -322,7 +323,7 @@ func apply_look() -> void:
 	if cc == null: main.player.look_dict.erase("uniform")
 	else: ch["uniform"] = cc
 	var v: String = MIRROR_BODIES[mirror["body"]]
-	if not RigChar.available(v): v = "p1"
+	if not RigChar.available(v): v = "m1"
 	main.player.set_appearance(v, ch)
 	main.rpg.appearance = {"variant": v, "hair": mirror["hair"], "clothes": mirror["clothes"]}
 

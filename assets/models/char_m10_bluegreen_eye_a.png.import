@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ebvavdofhmi0"
-path="res://.godot/imported/char_m10_bluegreen_eye_a.png-17a35b7c752ae81a0fd3f7811c76e3d7.ctex"
+path.s3tc="res://.godot/imported/char_m10_bluegreen_eye_a.png-17a35b7c752ae81a0fd3f7811c76e3d7.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "92a43ea2878d9951eef7789c3786592f"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/char_m10_bluegreen_eye_a.png"
-dest_files=["res://.godot/imported/char_m10_bluegreen_eye_a.png-17a35b7c752ae81a0fd3f7811c76e3d7.ctex"]
+dest_files=["res://.godot/imported/char_m10_bluegreen_eye_a.png-17a35b7c752ae81a0fd3f7811c76e3d7.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

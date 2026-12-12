@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cpkauxpo0f1wd"
-path="res://.godot/imported/metal_trash_can_metal_trash_can_diff_1k.jpg-54404869f59494832c8a753d9a00e3e7.ctex"
+path.s3tc="res://.godot/imported/metal_trash_can_metal_trash_can_diff_1k.jpg-54404869f59494832c8a753d9a00e3e7.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a1ec28c37ef4620dba7e180c72e85c07"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/metal_trash_can_metal_trash_can_diff_1k.jpg"
-dest_files=["res://.godot/imported/metal_trash_can_metal_trash_can_diff_1k.jpg-54404869f59494832c8a753d9a00e3e7.ctex"]
+dest_files=["res://.godot/imported/metal_trash_can_metal_trash_can_diff_1k.jpg-54404869f59494832c8a753d9a00e3e7.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

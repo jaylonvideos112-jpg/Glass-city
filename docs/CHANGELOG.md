@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-12 — Look: city bus, darker streets, lifelike player body, compressed textures
+- tools/blender/city_bus.py -> assets/models/bus_city.glb: a 40-foot low-floor Glass City Transit bus (white with a blue band, window band with pillars, doors, windshield and destination sign, wheel arches, bike rack); traffic.json bus uses it (glb, axle 0.27, wheels 0.5 m); traffic.gd colours the "stripe" material from bus_paint2; the opening bus ride adds its wheels.
+- photoreal_map.gd: streets use the darker asphalt_02 scan (asphalt_04, which read nearly white, stays for parking lots).
+- The player's default body is a lifelike MPFB body (m1) instead of the Schoolyard "p1"; the mirror offers all 24 lifelike bodies; old saves with p1 get m1.
+- 318 character / car textures switched to VRAM compression (they loaded uncompressed: ~70 MB per character body in memory).
+
 ## 2026-12-12 — Building and prop collision
 - photoreal_map.gd: the walk-through material filter matched any name containing "river" / "lake" / "led" / "sign" / "glass" / "lamp", so the downtown riverfront buildings ("cp_*_riverfront_*"), glass fronts, sign cases and lamp poles had no collision. Water now only counts when the material is NAMED as water (start of the name); glass, signs and lamp poles are solid.
 - Placed models get collision: tree trunks (cylinders), poles, bins, porch posts and piers, doors, rail cars (boxes from the model's bounds), one StaticBody3D per cell with a shape owner per instance; transforms kept from load time (MultiMesh readback goes through the renderer). Leaves, shrubs, windows, steps and grates stay walk-through.

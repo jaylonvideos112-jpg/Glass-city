@@ -422,6 +422,7 @@ func _model_mesh(v: Dictionary, paint: Color, with_wheels: bool) -> ArrayMesh:
 				col = Color(GLASS, 0.5)
 				if glass != null: st = glass
 			"chrome": col = Color(0.62, 0.64, 0.66, 0.3)
+			"stripe": col = Color(Color(T.get("bus_paint2", "#1d4fa8")), 1.0)     # livery band (city bus)
 			"trim": col = Color(0.05, 0.05, 0.055, 0.0)
 			"head": st = head; col = Color.WHITE
 			"tail": st = tail; col = Color.WHITE

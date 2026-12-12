@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bly3wtk7r78nl"
-path="res://.godot/imported/char_f12_eyelashes01_a.png-00b0447038452d7974239594e14aa063.ctex"
+path.s3tc="res://.godot/imported/char_f12_eyelashes01_a.png-00b0447038452d7974239594e14aa063.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "050add4f6a49b84709d4e478963163c9"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/char_f12_eyelashes01_a.png"
-dest_files=["res://.godot/imported/char_f12_eyelashes01_a.png-00b0447038452d7974239594e14aa063.ctex"]
+dest_files=["res://.godot/imported/char_f12_eyelashes01_a.png-00b0447038452d7974239594e14aa063.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

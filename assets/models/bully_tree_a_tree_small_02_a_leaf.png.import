@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://intmxb887st5"
-path="res://.godot/imported/bully_tree_a_tree_small_02_a_leaf.png-fecc6aacd860badc5d14c5337d46ec82.ctex"
+path.s3tc="res://.godot/imported/bully_tree_a_tree_small_02_a_leaf.png-fecc6aacd860badc5d14c5337d46ec82.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d4046ea280391150c6e7111008fdca60"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/bully_tree_a_tree_small_02_a_leaf.png"
-dest_files=["res://.godot/imported/bully_tree_a_tree_small_02_a_leaf.png-fecc6aacd860badc5d14c5337d46ec82.ctex"]
+dest_files=["res://.godot/imported/bully_tree_a_tree_small_02_a_leaf.png-fecc6aacd860badc5d14c5337d46ec82.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

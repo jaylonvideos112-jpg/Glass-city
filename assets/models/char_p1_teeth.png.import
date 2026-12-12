@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://csok7pnkns7t0"
-path="res://.godot/imported/char_p1_teeth.png-523726f3157c1ca817ead0db2de83775.ctex"
+path.s3tc="res://.godot/imported/char_p1_teeth.png-523726f3157c1ca817ead0db2de83775.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "232913c8e0adfce4c0f5550203aaf54f"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/char_p1_teeth.png"
-dest_files=["res://.godot/imported/char_p1_teeth.png-523726f3157c1ca817ead0db2de83775.ctex"]
+dest_files=["res://.godot/imported/char_p1_teeth.png-523726f3157c1ca817ead0db2de83775.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

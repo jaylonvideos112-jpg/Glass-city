@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://clos8vu3t5k68"
-path="res://.godot/imported/hospital_room_fabric_leather_02_nor.jpg-266124202945a185e8b7c94b56ae33ce.ctex"
+path.s3tc="res://.godot/imported/hospital_room_fabric_leather_02_nor.jpg-266124202945a185e8b7c94b56ae33ce.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f47e267c5109367182ec1d41c16e2b25"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/hospital_room_fabric_leather_02_nor.jpg"
-dest_files=["res://.godot/imported/hospital_room_fabric_leather_02_nor.jpg-266124202945a185e8b7c94b56ae33ce.ctex"]
+dest_files=["res://.godot/imported/hospital_room_fabric_leather_02_nor.jpg-266124202945a185e8b7c94b56ae33ce.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

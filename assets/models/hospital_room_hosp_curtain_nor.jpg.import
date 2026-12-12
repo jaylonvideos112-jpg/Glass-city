@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dabre3mb0g0um"
-path="res://.godot/imported/hospital_room_hosp_curtain_nor.jpg-6f549a8dea79b34a8cf5e84c3f51f12b.ctex"
+path.s3tc="res://.godot/imported/hospital_room_hosp_curtain_nor.jpg-6f549a8dea79b34a8cf5e84c3f51f12b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "85b765d86b85873894c67842dd8847a9"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/hospital_room_hosp_curtain_nor.jpg"
-dest_files=["res://.godot/imported/hospital_room_hosp_curtain_nor.jpg-6f549a8dea79b34a8cf5e84c3f51f12b.ctex"]
+dest_files=["res://.godot/imported/hospital_room_hosp_curtain_nor.jpg-6f549a8dea79b34a8cf5e84c3f51f12b.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

@@ -30,7 +30,7 @@ func _run() -> void:
 		["streaming_loads_around_player", t_streaming],
 		["player_spawns_on_ground", t_spawn],
 		["player_can_walk", t_walk],
-		["player_model_from_schoolyard_addon", t_player_model],
+		["player_model_lifelike_body", t_player_model],
 		["toledo_fleet_models_load", t_fleet_models],
 		["wanted_shows_police_lights_not_stars", t_wanted_lights],
 		["car_enter_drive_exit", t_car],
@@ -1992,9 +1992,9 @@ func t_opening() -> Array:
 	for c in main.phone.extra_contacts: if c[1] == "detective": contact = true
 	var ok: bool = r.created and r.char_name == "Jay" and r.cls == "shooter" and r.side == "west" and d < 8.0 \
 		and main.money.cash == r.NEST_EGG_CASH and contact and not main.cam_override and main.input_enabled \
-		and r.appearance.get("variant", "") == "m1" and log.has("changed side")
+		and r.appearance.get("variant", "") == "m2" and log.has("changed side")
 	var detail := "%s, %d steps, woke up, rode the bus, stepped off %.1f m from the West stop, $%d, detective contact %s, look %s" % [r.summary(), steps, d, main.money.cash, contact, str(r.appearance)]
-	main.player.set_appearance("p1", {"hair": Color(0.08, 0.06, 0.05)}); main.player.look_dict.erase("uniform")
+	main.player.set_appearance("m1", {"hair": Color(0.08, 0.06, 0.05)}); main.player.look_dict.erase("uniform")
 	main.input_enabled = false
 	main.spawn_at(keep)
 	await _frames(3)
@@ -2719,7 +2719,7 @@ func t_showcase() -> Array:
 	main.input_enabled = false
 	if main.hud: main.hud.visible = true
 	main.objective.set_objective("Find out who shot you", "Det. Kowalczyk, downtown police station", Vector3(186.3, 0, -353.5))
-	var part := OS.get_environment("GC_SHOW_PART")       # "talk": only the dialogue and crafting shots
+	var part := OS.get_environment("GC_SHOW_PART")       # "talk": dialogue + crafting; "street": shots 1-2; "street1": shot 1; "bus1": street + the bus leaving
 	if part == "talk": return await _showcase_talk()
 	# 1 street: East Toledo, standing on the sidewalk
 	var stop: Vector3 = main.rpg.start_point()
@@ -2727,6 +2727,7 @@ func t_showcase() -> Array:
 	await _frames(240)
 	main.cam_yaw = 0.6; main.cam_pitch = -0.12
 	await _snap("1_street")
+	if part in ["street1"]: return [true, "street shot saved"]
 	# 2 fight with lock-on
 	var p = await _fight_partner("boxer")
 	if p != null:
@@ -2738,6 +2739,7 @@ func t_showcase() -> Array:
 		await _frames(10)
 		await _snap("2_fight_lock_on")
 		main.combat.locked = null; main.combat._end_fight(p)
+	if part == "street": return [true, "street shots saved"]
 	# 3 bus ride shots
 	var ride = load("res://scripts/bus_ride.gd").new(); ride.main = main
 	main.add_child(ride)
@@ -2759,7 +2761,9 @@ func t_showcase() -> Array:
 				"front": main.camera.global_position = bp + fwd * 20.0 + right * 5.0 + Vector3(0, 1.2, 0); main.camera.look_at(bp + Vector3(0, 1.8, 0), Vector3.UP)
 			await _frames(1)
 		await _snap(k[0])
+		if part == "bus1": break
 	ride.bus.queue_free(); ride.queue_free()
+	if part == "bus1": return [true, "street + bus shots saved"]
 	main.cam_override = false
 	return await _showcase_talk()
 

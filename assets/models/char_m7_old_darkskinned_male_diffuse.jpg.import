@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dhqwkw8w0pfoq"
-path="res://.godot/imported/char_m7_old_darkskinned_male_diffuse.jpg-2699d0a47caeac684b249a1f65dac6e9.ctex"
+path.s3tc="res://.godot/imported/char_m7_old_darkskinned_male_diffuse.jpg-2699d0a47caeac684b249a1f65dac6e9.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "528372067eb2ffe90662143c4e4ca04e"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/char_m7_old_darkskinned_male_diffuse.jpg"
-dest_files=["res://.godot/imported/char_m7_old_darkskinned_male_diffuse.jpg-2699d0a47caeac684b249a1f65dac6e9.ctex"]
+dest_files=["res://.godot/imported/char_m7_old_darkskinned_male_diffuse.jpg-2699d0a47caeac684b249a1f65dac6e9.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

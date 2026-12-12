@@ -332,7 +332,8 @@ func _collision_faces(st: GLTFState) -> PackedVector3Array:
 ## on in world space (triplanar) so it tiles at real size with mipmaps; "vc" multiplies by the vertex colour the converter
 ## wrote from the build's per-face colours (house siding and roof colours sampled from the aerial / photos).
 const MAT_RULES := [
-	["^(asphalt|underlay_road|road|parking|st_road)", "asphalt_04", 3.0, false],
+	["^(asphalt|underlay_road|road|st_road)", "asphalt_02", 3.0, false],     # darker street asphalt (asphalt_04 read nearly white)
+	["^parking", "asphalt_04", 3.0, false],
 	["^(lot|drive|front_walk|walk_fill|pool_deck)", "concrete_pavement", 2.5, false],
 	["^(sidewalk|curb|foundation|parapet|pier|bridge_concrete|arch_concrete|concrete)", "brushed_concrete", 2.5, false],
 	["^(grass|turf|yard|lawn|underlay$|field)", "grass_ground", 2.2, false],

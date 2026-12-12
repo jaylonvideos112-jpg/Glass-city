@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bkc80qcc6tksx"
-path="res://.godot/imported/char_p1_Human_skin_albedo_e7516.png-38d2817a82b499b606eceb995a75b772.ctex"
+path.s3tc="res://.godot/imported/char_p1_Human_skin_albedo_e7516.png-38d2817a82b499b606eceb995a75b772.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "80dab3957ffa8aaa609169a52aa800ca"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/char_p1_Human_skin_albedo_e7516.png"
-dest_files=["res://.godot/imported/char_p1_Human_skin_albedo_e7516.png-38d2817a82b499b606eceb995a75b772.ctex"]
+dest_files=["res://.godot/imported/char_p1_Human_skin_albedo_e7516.png-38d2817a82b499b606eceb995a75b772.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

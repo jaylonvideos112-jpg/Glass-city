@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://mttnx0sdodrv"
-path="res://.godot/imported/char_f12_eyebrow009_a.png-a47cf2bfe7f5cbcff2f8f0a097d4a37a.ctex"
+path.s3tc="res://.godot/imported/char_f12_eyebrow009_a.png-a47cf2bfe7f5cbcff2f8f0a097d4a37a.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "bcef0fb1f3992a84cc0f7a7aa27adcc2"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/char_f12_eyebrow009_a.png"
-dest_files=["res://.godot/imported/char_f12_eyebrow009_a.png-a47cf2bfe7f5cbcff2f8f0a097d4a37a.ctex"]
+dest_files=["res://.godot/imported/char_f12_eyebrow009_a.png-a47cf2bfe7f5cbcff2f8f0a097d4a37a.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

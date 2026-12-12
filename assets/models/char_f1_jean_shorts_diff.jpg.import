@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ivvo5v4b8k1o"
-path="res://.godot/imported/char_f1_jean_shorts_diff.jpg-14b30497daa6282906131fab93ba928c.ctex"
+path.s3tc="res://.godot/imported/char_f1_jean_shorts_diff.jpg-14b30497daa6282906131fab93ba928c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a142f7f8e11187ce08d6ed94234fce0d"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/char_f1_jean_shorts_diff.jpg"
-dest_files=["res://.godot/imported/char_f1_jean_shorts_diff.jpg-14b30497daa6282906131fab93ba928c.ctex"]
+dest_files=["res://.godot/imported/char_f1_jean_shorts_diff.jpg-14b30497daa6282906131fab93ba928c.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

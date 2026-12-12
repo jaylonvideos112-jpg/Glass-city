@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c61spyw3fufx1"
-path="res://.godot/imported/char_f1_T-shirt_basic.jpg-b810b8a6e45c540f7a19908d4b0d8dd7.ctex"
+path.s3tc="res://.godot/imported/char_f1_T-shirt_basic.jpg-b810b8a6e45c540f7a19908d4b0d8dd7.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c91b792f2a613f7b021211a4e0c0743d"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/char_f1_T-shirt_basic.jpg"
-dest_files=["res://.godot/imported/char_f1_T-shirt_basic.jpg-b810b8a6e45c540f7a19908d4b0d8dd7.ctex"]
+dest_files=["res://.godot/imported/char_f1_T-shirt_basic.jpg-b810b8a6e45c540f7a19908d4b0d8dd7.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

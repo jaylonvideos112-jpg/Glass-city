@@ -51,7 +51,7 @@ const Humans := preload("res://scripts/humans.gd")
 var _body: MeshInstance3D
 var seated_mesh: ArrayMesh      # same person without legs, for the driver's seat
 var rig: RigChar                # skeletal mocap character (rig_char.gd); null -> the old shader-animated mesh
-const RIG_VARIANT := "p1"        # the owner's Schoolyard add-on (tools/blender/schoolyard); was "m2"
+const RIG_VARIANT := "m1"        # a lifelike MPFB body (2026-12-12; was the Schoolyard "p1", which looked bad in game)
 var variant := RIG_VARIANT       # body/face picked at the hospital mirror (opening.gd); saved in the rpg section
 var look_dict := {}
 
@@ -126,7 +126,7 @@ func set_act(a: float, t: float) -> void:
 		_body.set_instance_shader_parameter("act", a); _body.set_instance_shader_parameter("act_t", t)
 
 ## Rebuild the body with another rigged person and look (hospital mirror). Hair and clothes tints go through
-## the look dictionary ("hair", "uniform"); variants are RigChar.VARIANTS plus "p1".
+## the look dictionary ("hair", "uniform"); variants are RigChar.VARIANTS (p1, the old Schoolyard body, still loads).
 func set_appearance(v: String, look_changes: Dictionary) -> void:
 	if not RigChar.available(v): return
 	variant = v

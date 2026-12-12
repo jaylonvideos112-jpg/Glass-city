@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cd52p1pi6aix8"
-path="res://.godot/imported/char_f8_ponytail01_diffuse_a.png-0b79a87fb4a7f3da6a93444526a1a1e4.ctex"
+path.s3tc="res://.godot/imported/char_f8_ponytail01_diffuse_a.png-0b79a87fb4a7f3da6a93444526a1a1e4.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "319bf65e969c1307dced346a6ecba267"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/char_f8_ponytail01_diffuse_a.png"
-dest_files=["res://.godot/imported/char_f8_ponytail01_diffuse_a.png-0b79a87fb4a7f3da6a93444526a1a1e4.ctex"]
+dest_files=["res://.godot/imported/char_f8_ponytail01_diffuse_a.png-0b79a87fb4a7f3da6a93444526a1a1e4.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

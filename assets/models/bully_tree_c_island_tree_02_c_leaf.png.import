@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cem5vqfkebljn"
-path="res://.godot/imported/bully_tree_c_island_tree_02_c_leaf.png-69766df9345599ee1ebdc216c4a5b611.ctex"
+path.s3tc="res://.godot/imported/bully_tree_c_island_tree_02_c_leaf.png-69766df9345599ee1ebdc216c4a5b611.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b37d35a2f0f26aad60302c795f893acb"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/bully_tree_c_island_tree_02_c_leaf.png"
-dest_files=["res://.godot/imported/bully_tree_c_island_tree_02_c_leaf.png-69766df9345599ee1ebdc216c4a5b611.ctex"]
+dest_files=["res://.godot/imported/bully_tree_c_island_tree_02_c_leaf.png-69766df9345599ee1ebdc216c4a5b611.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

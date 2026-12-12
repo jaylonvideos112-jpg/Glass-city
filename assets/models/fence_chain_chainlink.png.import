@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bijiqvhokfo5d"
-path="res://.godot/imported/fence_chain_chainlink.png-dfba252ae4571ccc12cd67f2b2fe92a1.ctex"
+path.s3tc="res://.godot/imported/fence_chain_chainlink.png-dfba252ae4571ccc12cd67f2b2fe92a1.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3eb239d5c2c129d0e70c090e49c83b09"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/fence_chain_chainlink.png"
-dest_files=["res://.godot/imported/fence_chain_chainlink.png-dfba252ae4571ccc12cd67f2b2fe92a1.ctex"]
+dest_files=["res://.godot/imported/fence_chain_chainlink.png-dfba252ae4571ccc12cd67f2b2fe92a1.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ba5i7h4ahyxee"
-path="res://.godot/imported/char_m8_middleage_lightskinned_male_diffuse.jpg-ac0d1d48e9559cfb55be4b2730b808fb.ctex"
+path.s3tc="res://.godot/imported/char_m8_middleage_lightskinned_male_diffuse.jpg-ac0d1d48e9559cfb55be4b2730b808fb.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "acf903de69d588879d5a4fd994fb759d"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/char_m8_middleage_lightskinned_male_diffuse.jpg"
-dest_files=["res://.godot/imported/char_m8_middleage_lightskinned_male_diffuse.jpg-ac0d1d48e9559cfb55be4b2730b808fb.ctex"]
+dest_files=["res://.godot/imported/char_m8_middleage_lightskinned_male_diffuse.jpg-ac0d1d48e9559cfb55be4b2730b808fb.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

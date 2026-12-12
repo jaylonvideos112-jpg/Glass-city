@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bnnbqg64m7otw"
-path="res://.godot/imported/char_p1_SY_Hair_tex_ecc158.png-fbdb05843e9eaa1856d9408e49c7669b.ctex"
+path.s3tc="res://.godot/imported/char_p1_SY_Hair_tex_ecc158.png-fbdb05843e9eaa1856d9408e49c7669b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1a32440f793ed42e7915bb06fa7de142"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/char_p1_SY_Hair_tex_ecc158.png"
-dest_files=["res://.godot/imported/char_p1_SY_Hair_tex_ecc158.png-fbdb05843e9eaa1856d9408e49c7669b.ctex"]
+dest_files=["res://.godot/imported/char_p1_SY_Hair_tex_ecc158.png-fbdb05843e9eaa1856d9408e49c7669b.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

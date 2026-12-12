@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bsmdqpriho8ip"
-path="res://.godot/imported/hospital_room_hosp_ceiling_nor.jpg-fcd911b67fa53a153bc248e7f1a5a9a2.ctex"
+path.s3tc="res://.godot/imported/hospital_room_hosp_ceiling_nor.jpg-fcd911b67fa53a153bc248e7f1a5a9a2.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a960cd03221177bd6e1658b17ac74dc9"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/hospital_room_hosp_ceiling_nor.jpg"
-dest_files=["res://.godot/imported/hospital_room_hosp_ceiling_nor.jpg-fcd911b67fa53a153bc248e7f1a5a9a2.ctex"]
+dest_files=["res://.godot/imported/hospital_room_hosp_ceiling_nor.jpg-fcd911b67fa53a153bc248e7f1a5a9a2.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

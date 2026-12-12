@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://du0j0a1w6srts"
-path="res://.godot/imported/char_f3_female_sportsuit01_normal.jpg-71c7d8f40ff9bbbb09ce8940d29e7b3a.ctex"
+path.s3tc="res://.godot/imported/char_f3_female_sportsuit01_normal.jpg-71c7d8f40ff9bbbb09ce8940d29e7b3a.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d53a3808ed83c983e4f0f83444757cf9"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/char_f3_female_sportsuit01_normal.jpg"
-dest_files=["res://.godot/imported/char_f3_female_sportsuit01_normal.jpg-71c7d8f40ff9bbbb09ce8940d29e7b3a.ctex"]
+dest_files=["res://.godot/imported/char_f3_female_sportsuit01_normal.jpg-71c7d8f40ff9bbbb09ce8940d29e7b3a.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

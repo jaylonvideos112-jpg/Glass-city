@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cwai6xmwixnf"
-path="res://.godot/imported/concrete_road_barrier_concrete_road_barrier_diff_1k.jpg-cb53a598198655778f62838dc772c3a4.ctex"
+path.s3tc="res://.godot/imported/concrete_road_barrier_concrete_road_barrier_diff_1k.jpg-cb53a598198655778f62838dc772c3a4.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a4c5c3af43637fe5ee31c51a90a875e5"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/concrete_road_barrier_concrete_road_barrier_diff_1k.jpg"
-dest_files=["res://.godot/imported/concrete_road_barrier_concrete_road_barrier_diff_1k.jpg-cb53a598198655778f62838dc772c3a4.ctex"]
+dest_files=["res://.godot/imported/concrete_road_barrier_concrete_road_barrier_diff_1k.jpg-cb53a598198655778f62838dc772c3a4.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

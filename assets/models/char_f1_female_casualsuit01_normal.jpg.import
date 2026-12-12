@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmjhysywbpvpy"
-path="res://.godot/imported/char_f1_female_casualsuit01_normal.jpg-104fc1e1ae4669102760c40bbd5eda1f.ctex"
+path.s3tc="res://.godot/imported/char_f1_female_casualsuit01_normal.jpg-104fc1e1ae4669102760c40bbd5eda1f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "61f55bcb3a4c5c52845b553ca3a83a82"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/char_f1_female_casualsuit01_normal.jpg"
-dest_files=["res://.godot/imported/char_f1_female_casualsuit01_normal.jpg-104fc1e1ae4669102760c40bbd5eda1f.ctex"]
+dest_files=["res://.godot/imported/char_f1_female_casualsuit01_normal.jpg-104fc1e1ae4669102760c40bbd5eda1f.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

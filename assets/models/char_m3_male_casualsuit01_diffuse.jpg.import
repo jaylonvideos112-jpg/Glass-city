@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dl15bt0sxjuyy"
-path="res://.godot/imported/char_m3_male_casualsuit01_diffuse.jpg-68a85ec5debe5fdf8e27542f0e84e8a6.ctex"
+path.s3tc="res://.godot/imported/char_m3_male_casualsuit01_diffuse.jpg-68a85ec5debe5fdf8e27542f0e84e8a6.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e2c97a6321f3df60a4ff32cd6a5d19c4"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/char_m3_male_casualsuit01_diffuse.jpg"
-dest_files=["res://.godot/imported/char_m3_male_casualsuit01_diffuse.jpg-68a85ec5debe5fdf8e27542f0e84e8a6.ctex"]
+dest_files=["res://.godot/imported/char_m3_male_casualsuit01_diffuse.jpg-68a85ec5debe5fdf8e27542f0e84e8a6.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

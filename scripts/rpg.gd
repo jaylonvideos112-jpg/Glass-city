@@ -233,4 +233,5 @@ func _apply_appearance() -> void:
 	var ch := {"hair": O.HAIR[int(appearance.get("hair", 0))][1]}
 	var cc = O.CLOTHES[int(appearance.get("clothes", 0))][1]
 	if cc != null: ch["uniform"] = cc
-	main.player.set_appearance(str(appearance.get("variant", "p1")), ch)
+	var pv := str(appearance.get("variant", "m1"))
+	main.player.set_appearance("m1" if pv == "p1" else pv, ch)      # old saves with the Schoolyard body get a lifelike one

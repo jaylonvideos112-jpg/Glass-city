@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://rybjoh8q4k2m"
-path="res://.godot/imported/char_f2_female_elegantsuit01_diffuse.jpg-16a2469bf9a0d09ced419aa31e880afa.ctex"
+path.s3tc="res://.godot/imported/char_f2_female_elegantsuit01_diffuse.jpg-16a2469bf9a0d09ced419aa31e880afa.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3307bb5c0fc26c149ee019a562358f1c"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/char_f2_female_elegantsuit01_diffuse.jpg"
-dest_files=["res://.godot/imported/char_f2_female_elegantsuit01_diffuse.jpg-16a2469bf9a0d09ced419aa31e880afa.ctex"]
+dest_files=["res://.godot/imported/char_f2_female_elegantsuit01_diffuse.jpg-16a2469bf9a0d09ced419aa31e880afa.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

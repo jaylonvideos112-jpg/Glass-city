@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b8ts8abrl3g04"
-path="res://.godot/imported/hospital_room_hosp_curtain_rough.jpg-eb18a0b4f2eff8b7dd14cb4fe5be7e0e.ctex"
+path.s3tc="res://.godot/imported/hospital_room_hosp_curtain_rough.jpg-eb18a0b4f2eff8b7dd14cb4fe5be7e0e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d87987e6fa32ac3015a48b7112a42410"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/hospital_room_hosp_curtain_rough.jpg"
-dest_files=["res://.godot/imported/hospital_room_hosp_curtain_rough.jpg-eb18a0b4f2eff8b7dd14cb4fe5be7e0e.ctex"]
+dest_files=["res://.godot/imported/hospital_room_hosp_curtain_rough.jpg-eb18a0b4f2eff8b7dd14cb4fe5be7e0e.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

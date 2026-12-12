@@ -84,7 +84,10 @@
     0.9
    ],
    "body": "bus",
-   "_doc": "buses run on source_data/bus_routes.json (services.gd), not random"
+   "_doc": "buses run on source_data/bus_routes.json (services.gd), not random",
+   "glb": "bus_city",
+   "axle": 0.27,
+   "wr": 0.5
   },
   {
    "id": "police",
@@ -151,7 +154,7 @@
   "#d9d4c7",
   "#40464c"
  ],
- "bus_paint": "#f2c230",
+ "bus_paint": "#ebebe8",
  "services": {
   "_doc": "scripts/services.gd: buses on routes, emergency dispatch, pull-over for sirens",
   "max_buses": 4,
@@ -245,5 +248,6 @@
   "Friday": 1.06,
   "Saturday": 0.86,
   "Sunday": 0.7
- }
+ },
+ "bus_paint2": "#1d4fa8"
 }

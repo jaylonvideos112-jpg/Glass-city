@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ce4e7ixgj5phv"
-path="res://.godot/imported/char_f6_brown_eye.jpg-3e5874c3ca0adf2e4fb5a4024ed4788a.ctex"
+path.s3tc="res://.godot/imported/char_f6_brown_eye.jpg-3e5874c3ca0adf2e4fb5a4024ed4788a.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "dffcae7fd82215384718285825d26a29"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/char_f6_brown_eye.jpg"
-dest_files=["res://.godot/imported/char_f6_brown_eye.jpg-3e5874c3ca0adf2e4fb5a4024ed4788a.ctex"]
+dest_files=["res://.godot/imported/char_f6_brown_eye.jpg-3e5874c3ca0adf2e4fb5a4024ed4788a.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1
