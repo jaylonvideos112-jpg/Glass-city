@@ -42,7 +42,7 @@ for t, w in FACE.items():
 # ---------------------------------------------------------------- skin, eyes, brows, lashes, hair
 skin = "middleage_african_male"
 HumanService.set_character_skin(os.path.join(D, "skins", skin, skin + ".mhmat"), h, skin_type="ENHANCED_SSS")
-TONE = {"a": (1.0, 0.82, 1.78), "b": (1.0, 0.85, 1.75)}.get(VAR, (1, 1, 1))     # hue, saturation, value: light-medium brown
+TONE = {"a": (1.0, 0.82, 1.78), "b": (1.0, 0.80, 2.05)}.get(VAR, (1, 1, 1))     # hue, saturation, value: light-medium brown
 def skin_tree():
     m = h.material_slots[0].material
     for n in m.node_tree.nodes:
@@ -66,7 +66,7 @@ def clo(rel, kind="Clothes", sub=0):
 clo("eyes/high-poly/high-poly.mhclo", "Eyes")
 clo("eyebrows/eyebrow001/eyebrow001.mhclo", "Eyebrows")
 clo("eyelashes/eyelashes02/eyelashes02.mhclo", "Eyelashes")
-hair = clo("hair/cortu_strawberry_cloud_hair/cortu_strawberry_cloud_hair.mhclo", "Hair", 1)   # chin-length curls
+hair = clo("hair/cortu_strawberry_cloud_hair/cortu_strawberry_cloud_hair.mhclo", "Hair", 1) if VAR == "a" else None   # chin-length curls (B grows its own)
 shirt = clo("clothes/male_casualsuit02/male_casualsuit02.mhclo", "Clothes", 1)              # long sleeves + trousers
 shoes = clo("clothes/shoes05/shoes05.mhclo", "Clothes", 0)
 
@@ -150,6 +150,53 @@ ch = bpy.context.object; ch.name = "chain"; ch.rotation_euler = (math.radians(62
 for dims, off in (((0.006, 0.004, 0.032), (0, 0, 0)), ((0.02, 0.004, 0.006), (0, 0, 0.006))):
     bpy.ops.mesh.primitive_cube_add(size=1, location=Vector((0, -0.118, neck_z - 0.155)) + Vector(off))
     cr = bpy.context.object; cr.scale = dims; cr.data.materials.append(SILVER); cr.name = "cross"
+# ---------------------------------------------------------------- version B: hand-built coils and a real zip hoodie
+if VAR == "b":
+    import random
+    rnd = random.Random(11)
+    HAIR = mat("coils", (0.022, 0.015, 0.011), 0.5)
+    hp = HAIR.node_tree.nodes["Principled BSDF"]
+    try: hp.inputs["Coat Weight"].default_value = 0.15
+    except Exception: pass
+    # scalp: head vertices above the ears, not the face, not under the band's front
+    scalp = [v for v in hv if v.z > top - 0.125 and (v.z > top - 0.040 or v.y > head_c.y - 0.022) and v.y < head_c.y + 0.12]
+    rnd.shuffle(scalp)
+    cu = bpy.data.curves.new("coils", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = 0.0021; cu.bevel_resolution = 1; cu.resolution_u = 2
+    for root in (scalp * 3)[:3200]:
+        root = root + Vector((rnd.uniform(-0.004, 0.004), rnd.uniform(-0.004, 0.004), rnd.uniform(-0.003, 0.003)))
+        out = (root - head_c); out.z *= 0.6; out.y += 0.25 * max(0.0, 0.05 - (root.z - (top - 0.06))) * 10; out.normalize()   # side hair sweeps back, off the face
+        L = rnd.uniform(0.045, 0.095) * (0.7 if root.z > top - 0.03 else 1.0)      # shorter on top, fuller round the sides and back
+        r = rnd.uniform(0.0035, 0.0055); turns = L / rnd.uniform(0.008, 0.012); ph = rnd.uniform(0, math.tau)
+        # a frame along the strand: out from the scalp, then falling under its own weight
+        n = max(8, int(turns * 8)); sp = cu.splines.new("POLY"); sp.points.add(n - 1)
+        side = out.cross(Vector((0, 0, 1))); side = side.normalized() if side.length > 1e-4 else Vector((1, 0, 0))
+        for i in range(n):
+            t = i / (n - 1)
+            d = (out * (1 - t * 0.7) + Vector((0, 0, -1)) * t * 0.9).normalized()
+            up = d.cross(side).normalized()
+            centre = root + out * 0.003 + (out * 0.7 + Vector((0, 0, -0.3))) * L * t + out * 0.012 * math.sin(t * math.pi)
+            a2 = ph + t * turns * math.tau
+            p2 = centre + (side * math.cos(a2) + up * math.sin(a2)) * r * min(1.0, t * 4)
+            sp.points[i].co = (p2.x, p2.y, p2.z, 1)
+    coils = bpy.data.objects.new("coils", cu); bpy.context.collection.objects.link(coils); cu.materials.append(HAIR)
+    # hoodie: zip down the front, kangaroo pocket seam, ribbed cuffs and hem (dark lines on the grey top), hood down
+    DARK = mat("zip", (0.08, 0.08, 0.085), 0.4, 0.6)
+    sv = [shirt.matrix_world @ v.co for v in shirt.data.vertices] if shirt else []
+    if sv:
+        fz = [v for v in sv if abs(v.x) < 0.012]
+        zt = max(v.z for v in fz if v.z < top - 0.22); zb = min(v.z for v in fz)
+        yf = min(v.y for v in fz if zb + 0.05 < v.z < zt - 0.05)
+        pts = []
+        for i in range(24):
+            z = zt - (zt - zb) * i / 23
+            near = [v for v in fz if abs(v.z - z) < 0.02]
+            y = min(v.y for v in near) if near else yf
+            pts.append(Vector((0, y - 0.004, z)))
+        zc = bpy.data.curves.new("zip", "CURVE"); zc.dimensions = "3D"; zc.bevel_depth = 0.0035
+        sp = zc.splines.new("POLY"); sp.points.add(len(pts) - 1)
+        for i, q in enumerate(pts): sp.points[i].co = (q.x, q.y, q.z, 1)
+        zo = bpy.data.objects.new("zip", zc); bpy.context.collection.objects.link(zo); zc.materials.append(DARK)
+
 # facial hair: a thin moustache and chin beard painted into the skin texture (stubble speckle through the UVs)
 def paint_beard(basemesh):
     import numpy as np

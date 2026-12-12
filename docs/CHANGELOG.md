@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-12 — Player likeness, MPFB2 version
-- tools/blender/player_mpfb.py: the player built in MPFB2 (CC0 MakeHuman assets) from the owner's reference photo (photo not stored): body/face sliders, warm light-brown skin, beard painted into the skin texture, chin-length curls, black headband fitted to the head, grey top with the hood down, grey sweats, chain. Renders front / 3/4 / side / full. Version A of the "couple of programs" comparison; the Schoolyard generator is out (owner: "looked horrible").
+- tools/blender/player_mpfb.py: the player built in MPFB2 (CC0 MakeHuman assets) from the owner's reference photo (photo not stored): body/face sliders, warm light-brown skin, beard painted into the skin texture, chin-length curls, black headband fitted to the head, grey top with the hood down, grey sweats, chain. Renders front / 3/4 / side / full. Version A of the "couple of programs" comparison; the Schoolyard generator is out (owner: "looked horrible"). Version B (`-- OUT b`, owner: "whatever you could do on your own"): same face with hand-built coils (3,200 helix strands from the scalp, swept off the face), a zip line and drawstrings on the hoodie, lighter skin.
 
 ## 2026-12-12 — The game runs on the condensed photoreal map
 - tools/condense_chunks.gd: game chunks rebuilt for the condensed layout (main kept, moved town cores moved with dx/dy/dz, ring roads added and linked, dropped land removed): 52,734 -> 6,362 chunks. Old 1:1 chunks kept in WORK/chunks_real.
