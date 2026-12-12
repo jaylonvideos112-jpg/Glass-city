@@ -668,6 +668,7 @@ The owner moved to a new Claude account. Everything below is the state at handof
   ```
 
 ## 11. Decisions log (short; full table in `docs/DECISIONS.md`)
+- 2026-12-12: gameplay models: systems like Fallout / Skyrim (dialogue choices and speech checks, loot and carry weight, crafting and upgrades, companions), combat like Breath of the Wild (lock-on, dodge with a slow-mo counter, perfect parry), world feel like GTA 6 (living busy streets, weighty movement and driving, cinematic look and camera). GTA 6 world feel first.
 
 | Date | Decision |
 |---|---|

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-12 — Player likeness, MPFB2 version
+- tools/blender/player_mpfb.py: the player built in MPFB2 (CC0 MakeHuman assets) from the owner's reference photo (photo not stored): body/face sliders, warm light-brown skin, beard painted into the skin texture, chin-length curls, black headband fitted to the head, grey top with the hood down, grey sweats, chain. Renders front / 3/4 / side / full. Version A of the "couple of programs" comparison; the Schoolyard generator is out (owner: "looked horrible").
+
 ## 2026-12-12 — The game runs on the condensed photoreal map
 - tools/condense_chunks.gd: game chunks rebuilt for the condensed layout (main kept, moved town cores moved with dx/dy/dz, ring roads added and linked, dropped land removed): 52,734 -> 6,362 chunks. Old 1:1 chunks kept in WORK/chunks_real.
 - tools/pipeline/condense_positions.py: workplaces, homes, ATMs, activities, dealers, stations, gun stores moved into the moved towns or removed where the land is gone. Hospitals: the three side hospitals; East's (Oregon) is off the map, so East wakes at the North one for now.

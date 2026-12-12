@@ -668,6 +668,7 @@ The owner moved to a new Claude account. Everything below is the state at handof
   ```
 
 ## 11. Decisions log (short; full table in `docs/DECISIONS.md`)
+- 2026-12-12: gameplay models: systems like Fallout / Skyrim (dialogue choices and speech checks, loot and carry weight, crafting and upgrades, companions), combat like Breath of the Wild (lock-on, dodge with a slow-mo counter, perfect parry), world feel like GTA 6 (living busy streets, weighty movement and driving, cinematic look and camera). GTA 6 world feel first.
 
 | Date | Decision |
 |---|---|
@@ -1294,6 +1295,7 @@ Run `build_city.py` with a small lat/lon bbox into `/tmp/x`, then copy just thos
 | `tools/blender/park_props.py` | Blender (bpy) park & sports equipment, exported as .glb into assets/models/ (placed from OSM leisure=pitch / playground by tools/pipeline/build_city.py). Blender +Y = Godot -Z = the prop's 'front'. usage: bpyenv/bin/python tools/blender/park_props.py OUTDIR |
 | `tools/blender/people.py` | Blender (bpy) realistic people for GLASS CITY, built from the MakeHuman CC0 base mesh (tools/blender/mh/). For each body variant (gender x ethnicity, + build): apply the MakeHuman targets, repose the A-pose arms down to the sides with the real rig's skin weights (linear blend), drop the elbows a touch, convert to metres / Godot facing, decimate (keeping the face dense) and tag every vertex for the animation shader: UV2 = (part + (1 - weight) * 0.9, joint height) part 0 body, 1/2 legs, 3/4 arms (weighted near hips/shoulders) UV = (bend weight, bend joint height) knees / elbows Faces carry region materials (head, scalp, jaw, lips, neck, chest, hips, upperarm, forearm, hand, thigh, shin, foot) … |
 | `tools/blender/photocar.py` | Photoreal car builder (owner, 2026-12-06: "Let's do the cars now"; the earlier fleet_cars.py models were paused on 2026-12-01 as not good enough). Parody makes and models only (tools/pipeline/fleet_names.py), never real badges. A car is a parameter set (SPECS): side silhouette (top / belt / bottom lines along the length), plan width, wheelbase, tyre size, greenhouse and lamp shapes. The body is one smooth surface lofted through ~220 cross-sections (each a resampled spline from the rocker over the shoulder and greenhouse to the roof centre), mirrored, with wheel arches cut by booleans and black wheel-house liners behind them. Detail parts are 2D outlines (side or front / rear view) projected … |
+| `tools/blender/player_mpfb.py` | The player character (owner, 2026-12-12: "create a player using a couple different programs and we'll go with what looks best"), version A: MPFB2 (MakeHuman Plugin for Blender, CC0 assets) matched by eye to the owner's reference photo (the photo itself is never stored in the repo). Builds the human with macro + face sliders, skin, brown eyes, eyebrows, curly hair, and the outfit from the photo: grey zip hoodie with the hood up over a black headband, black tee, silver chain with a cross, grey sweatpants, black watch. Renders front / three-quarter / side portraits with Cycles. usage: bpyenv/bin/python -I tools/blender/player_mpfb.py -- OUTDIR [variant] needs MPFB2 enabled as the extension … |
 | `tools/blender/preview.py` | Render a quick turnaround preview (workbench) of a .glb: preview.py IN.glb OUT.png |
 | `tools/blender/preview_anim.py` | Render a contact sheet of a glTF character's animation clips (workbench, side view). usage: bpyenv/bin/python tools/blender/preview_anim.py IN.glb OUT.png clip1,clip2,... [frames_per_clip] |
 | `tools/blender/preview_replica.py` | Render a replica .glb with stand-in colours per material name, from a raised corner view (compare to photos). usage: preview_replica.py IN.glb OUT.png [azimuth_deg] [elev_deg] |
@@ -3366,6 +3368,205 @@ Top-level keys: `_doc`, `stations`, `_layout`
 }
 ```
 
+### `street_life.json` (3 KB)
+Street life (scripts/street_life.gd, GTA 6 feel, owner 2026-12-12): what people on the sidewalks do besides walk, how they react to you and to trouble, and the little street events that happen around you. Chances are per check (every 0.5 s per person in range). Lines are drafts the owner can edit; {name} = the player's name, {crew} = the crew whose turf it is.
+
+Top-level keys: `_doc`, `range_m`, `bubble_m`, `max_bubbles`, `scenes`, `react`, `events`, `lines`
+
+```json
+{
+ "_doc": "Street life (scripts/street_life.gd, GTA 6 feel, owner 2026-12-12): what people on the sidewalks do besides walk, how they react to you and to trouble, and the little street events that happen around you. Chances are per check (every 0.5 s per person in range). Lines are drafts the owner can edit; {name} = the player's name, {crew} = the crew whose turf it is.",
+ "range_m": 70,
+ "bubble_m": 26,
+ "max_bubbles": 4,
+ "scenes": {
+  "chat": {
+   "chance": 0.01,
+   "pair_m": 4.0,
+   "dur": [
+    8,
+    24
+   ]
+  },
+  "phone": {
+   "chance": 0.004,
+   "dur": [
+    5,
+    14
+   ]
+  },
+  "stoop": {
+   "chance": 0.012,
+   "seat_m": 14.0,
+   "dur": [
+    25,
+    70
+   ],
+   "only_area": [
+    "residential"
+   ]
+  },
+  "smoke": {
+   "chance": 0.003,
+   "dur": [
+    6,
+    14
+   ]
+  }
+ },
+ "react": {
+  "bump_speed": 2.4,
+  "bump_m": 0.95,
+  "greet_m": 4.0,
+  "greet_chance": 0.25,
+  "watch_m": [
+   10,
+   45
+  ],
+  "film_share": 0.35,
+  "flee_share": 0.45
+ },
+ "events": {
+  "every_s": [
+   55,
+   140
+  ],
+  "near_m": [
+   22,
+   60
+  ],
+  "kinds": {
+   "argument": {
+    "weight": 3,
+    "hours": [
+     10,
+     26
+    ]
+   },
+   "mugging": {
+    "weight": 2,
+    "hours": [
+     17,
+     29
+    ],
+    "reward": [
+     40,
+     160
+    ],
+    "xp": 60
+   },
+   "preacher": {
+    "weight": 1,
+    "hours": [
+     9,
+     20
+    ],
+    "downtown_only": true
+   },
+   "dice": {
+    "weight": 2,
+    "hours": [
+     19,
+     28
+    ],
+    "not_downtown": true
+   }
+  }
+ },
+ "lines": {
+  "chat": [
+   "Nah, he still owes me forty.",
+   "You goin' to the Rats game Friday?",
+   "Swear the Jeep plant hiring again.",
+   "Who parked like that?",
+   "My cousin said the sewers be talkin' at night.",
+   "Tommy Paprika's or nothin'.",
+   "It's colder than a Buckeye's heart out here.",
+   "Light rail? In Glass City? Never.",
+   "That pothole ate my rim, bro.",
+   "They tore down the old Southwyck lot again.",
+   "Girl, stop.",
+   "I'm not even mad, I'm just disappointed."
+  ],
+  "phone": [
+   "...nah, I'm on my way.",
+   "Send it again, it didn't come through.",
+   "Why you callin' me private?",
+   "I'm outside. I said I'm OUTSIDE."
+  ],
+  "greet_home": [
+   "What's good, {name}.",
+   "Ayy, you good?",
+   "Look who's out.",
+   "Stay up.",
+   "There go {name}."
+  ],
+  "glare_enemy": [
+   "You lost?",
+   "Wrong block.",
+   "{crew} out here. Keep walkin'.",
+   "Nah. Not over here.",
+   "Who you with?"
+  ],
+  "bump": [
+   "Watch it!",
+   "Excuse YOU.",
+   "Damn, bro.",
+   "You blind?",
+   "Really?",
+   "Move!"
+  ],
+  "film": [
+   "I'm postin' this.",
+   "Yo, you seein' this?",
+   "WorldWide!",
+   "Somebody call somebody.",
+   "Not on my street, man.",
+   "That's goin' up tonight."
+  ],
+  "argue": [
+   "You said Tuesday!",
+   "Don't touch my car again.",
+   "Say it to my face.",
+   "That was MY parking spot.",
+   "I know you took it.",
+   "Keep my name out your mouth."
+  ],
+  "shove": [
+   "Get off me!",
+   "Oh, it's like that?"
+  ],
+  "mug_victim": [
+   "Hey! He took my bag!",
+   "Somebody stop him!",
+   "My phone! He got my phone!"
+  ],
+  "mug_robber": [
+   "Move!",
+   "Out the way!"
+  ],
+  "mug_thanks": [
+   "You got it back? You're real for that.",
+   "Bless you. Here, for your trouble.",
+   "Thank you! Take this."
+  ],
+  "preacher": [
+   "The glass will break, children!",
+   "Brother Ezekiel hears the city under the city!",
+   "Repent before the sirens!",
+   "The river remembers what you did!",
+   "Come down where it's warm. Come down below."
+  ],
+  "dice": [
+   "Come on, seven!",
+   "Snake eyes. Pay up.",
+   "Shoot again, scared money.",
+   "Nah, that hit the curb, re-roll."
+  ]
+ }
+}
+```
+
 ### `street_names.json` (156 KB)
 Street name parodies. Generated by tools/pipeline/make_street_names.py; put hand-picked names in _fixed (they win).
 
@@ -4045,10 +4246,14 @@ Changes to the development bible made by the project owner. The latest explicit 
 | 2026-12-11 | North traitor crew: Ashton 1200; drive-by orderer: different each playthrough; endings: King of the city, Peace, Locked up, Dead (on the final mission, die and choose to retry or accept defeat; accepting ends the character for good). |
 | 2026-12-11 | Detective: Det. Ray Kowalczyk; preacher: Brother Ezekiel (owner said "Random"); cartel man: Esteban "El Contador" Ruiz; West family member: your older brother. |
 | 2026-12-11 | East projects leader: Darnell "Big D" Wiggins; narcotics cop: Sgt. Frank Dolan; Ashton 1200 leader: Jerome "Twelve" Banks; West older brother: Grant. |
+| 2026-12-12 | Gameplay models | (RPG layer 2026-12-10/11) | **Systems like Fallout / Skyrim, combat like Zelda: Breath of the Wild, world feel like GTA 6.** Owner's picks: combat = lock-on, dodge (side hop / backflip with a slow-mo counter window), perfect parry that knocks the enemy open (no weapon wear, no climbing for now); RPG systems = dialogue with choices and speech checks, loot with carry weight, crafting and upgrades (guns, cars, gear), companions; GTA 6 feel = living busy streets, weighty movement and driving, cinematic look and camera. **Built first: the GTA 6 world feel.** |
 
 ## 28. Changelog (full feature history) (`docs/CHANGELOG.md`, inlined)
 
 ### Changelog
+
+#### 2026-12-12 — Player likeness, MPFB2 version
+- tools/blender/player_mpfb.py: the player built in MPFB2 (CC0 MakeHuman assets) from the owner's reference photo (photo not stored): body/face sliders, warm light-brown skin, beard painted into the skin texture, chin-length curls, black headband fitted to the head, grey top with the hood down, grey sweats, chain. Renders front / 3/4 / side / full. Version A of the "couple of programs" comparison; the Schoolyard generator is out (owner: "looked horrible").
 
 #### 2026-12-12 — The game runs on the condensed photoreal map
 - tools/condense_chunks.gd: game chunks rebuilt for the condensed layout (main kept, moved town cores moved with dx/dy/dz, ring roads added and linked, dropped land removed): 52,734 -> 6,362 chunks. Old 1:1 chunks kept in WORK/chunks_real.
