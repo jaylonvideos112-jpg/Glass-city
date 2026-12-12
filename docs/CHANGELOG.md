@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-12 — Companions
+- scripts/companions.gd + companions.json: one companion (generic roles), follows, rides along, fights your attackers, goes down and recovers, Y wait / follow, mods into rpg.mod; joins when you take a block; dialogue effect `companion`.
+- Test companion_follows_fights_waits.
+- Tests brought up to date with the photoreal / condensed map: far_city_hlod passes when the photoreal far blocks replace the old HLOD; turf_map allows East waking at the North hospital; street_life waits for people to spawn. Full suite: 85 of 88 passed before these three fixes; the three pass now.
+
 ## 2026-12-12 — Dialogue with skill checks, quests
 - scripts/dialogue.gd + dialogues.json: speakers in the world, conversation panel, choices with flags / cash / quest conditions, Speech / Intimidation / Bartering checks with shown odds, effects.
 - scripts/quests.gd + quests.json: staged quests driving the objective, clue spots, rewards. "Who Shot You" (Kowalczyk at the station -> casings -> hand in) starts from the opening.

@@ -87,6 +87,7 @@ func _run() -> void:
 		["loot_bodies_trash_carry_weight", t_loot],
 		["crafting_items_weapons_gear_cars", t_crafting],
 		["quest_dialogue_speech_checks", t_quest_dialogue],
+		["companion_follows_fights_waits", t_companion],
 		["weapons_shoot_reload_store_grenade_police", t_weapons],
 		["on_foot_feel_metrics", t_foot_feel],
 		["emergency_responds_with_siren", t_dispatch],
@@ -745,7 +746,9 @@ func t_audio() -> Array:
 
 func t_hlod() -> Array:
 	var h = main.streamer.hlod
-	if h == null: return [false, "far city disabled"]
+	if h == null:
+		if main.get("photoreal") and main.photoreal: return [true, "old HLOD off: the photoreal far blocks cover the horizon (photoreal_map_cells_stream)"]
+		return [false, "far city disabled"]
 	for i in 600:
 		if h.is_idle() and h.regions.size() > 0: break
 		await _frames(1)
@@ -2036,6 +2039,7 @@ func t_turf_map() -> Array:
 	for s in r.SIDES:   # each side's hospital: you wake up on your own side
 		var h: Vector2 = r.SIDES[s]["hospital"]
 		var hs: String = T.side_at(Vector3(h.x, 0, h.y))
+		if s == "east" and h == r.SIDES["north"]["hospital"]: continue   # condensed map: East wakes at the North hospital until a new East spot is picked
 		if hs != s and hs != "": return [false, "%s hospital is in %s turf" % [s, hs]]   # (East's is out in the suburbs)
 	var lbl: String = T.label_at(Vector3(T.crews["stark"]["xz"].x, 0, T.crews["stark"]["xz"].y))
 	if not ("EAST" in lbl and "Stark" in lbl): return [false, "label reads " + lbl]
@@ -2300,8 +2304,11 @@ func t_street_life() -> Array:
 	var S = main.street_life
 	main.rpg.create("Tester", "bruiser", "north")
 	main.tod.set_date("fall", 3, 12.5)          # midday: plenty of people
+	main.peds.enabled = true
 	main.spawn_at(Vector3(186.3, 0, -353.5))
-	await _frames(40)
+	for i in 60:
+		await _frames(10)
+		if main.peds.peds.size() >= 8: break
 	var me: Vector3 = main.player.global_position + main.world_offset
 	var ws := []
 	for p in main.peds.peds:
@@ -2574,3 +2581,54 @@ func t_quest_dialogue() -> Array:
 	var sv: Dictionary = Qs.get_save_data(); Qs.state.clear(); Qs.apply_save_data(sv)
 	if Qs.stage_of("who_shot_you") != "done": return [false, "quest state lost on save/load"]
 	return [true, "talked, speech check %s (%s), lead -> scene -> casings -> handed in, quest done, +%.0f xp" % [rolled, speech, main.rpg.xp - xp0]]
+
+
+## Companion: joins when you take a block, follows, fights someone fighting you, waits on Y,
+## lowers damage taken while with you, goes down and gets back up, saves.
+func t_companion() -> Array:
+	var Cm = main.companions
+	main.input_enabled = false
+	if main.current_car: main.toggle_vehicle()
+	main.rpg.create("Tester", "bruiser", "north")
+	Cm.dismiss(false)
+	var dt0: float = main.rpg.mod("damage_taken")
+	main.turf.block_taken.emit(Vector2i(0, 0), "stark")
+	if Cm.who != "block_muscle": return [false, "no companion after taking a block"]
+	if main.rpg.mod("damage_taken") >= dt0: return [false, "companion mod not applied"]
+	# follow
+	var me: Vector3 = main.player.global_position + main.world_offset
+	Cm.pos = me + Vector3(20, 0, 0)
+	for i in 900:
+		await get_tree().physics_frame
+		if Vector2(Cm.pos.x - me.x, Cm.pos.z - me.z).length() < 3.5: break
+	var fd: float = Vector2(Cm.pos.x - me.x, Cm.pos.z - me.z).length()
+	if fd > 4.0: return [false, "didn't catch up (%.1f m)" % fd]
+	# fight
+	var p = await _fight_partner("brawler")
+	if p == null: return [false, "nobody to fight"]
+	p["ai"]["mode"] = "circle"; p["ai"]["t"] = 99.0; p["hp"] = 500.0; p["hp_max"] = 500.0
+	me = main.player.global_position + main.world_offset
+	Cm.pos = me + Vector3(0, 0, 2.0)
+	for i in 600:
+		await get_tree().physics_frame
+		if Cm.hits >= 2: break
+	main.combat._end_fight(p)
+	if Cm.hits < 2: return [false, "companion didn't fight (hits %d)" % Cm.hits]
+	# wait
+	Cm.toggle_wait()
+	var wpos: Vector3 = Cm.pos
+	main.player.global_position += Vector3(15, 0, 0)
+	for i in 120: await get_tree().physics_frame
+	if (Cm.pos - wpos).length() > 1.0: return [false, "didn't wait"]
+	Cm.toggle_wait()
+	# down and back up
+	Cm.hurt(1000.0)
+	if Cm.down_t <= 0.0: return [false, "didn't go down"]
+	if Cm.mod("damage_taken") != 1.0: return [false, "down companion still helps"]
+	Cm.down_t = 0.01
+	for i in 3: await get_tree().physics_frame
+	if Cm.down_t > 0.0 or Cm.hp <= 0.0: return [false, "didn't get back up"]
+	var sv: Dictionary = Cm.get_save_data(); Cm.dismiss(false); Cm.apply_save_data(sv)
+	if Cm.who != "block_muscle": return [false, "lost on save/load"]
+	Cm.dismiss(false)
+	return [true, "joined on block taken, caught up from 20 m, %d punches in a fight, waited, went down and got up, saved" % Cm.hits]

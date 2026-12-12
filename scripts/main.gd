@@ -51,6 +51,7 @@ var inventory: Node = null
 var crafting: Node = null     # recipes, weapon / gear / car upgrades from looted parts (scripts/crafting.gd)
 var dialogue: Node = null     # talking with choices and skill checks (scripts/dialogue.gd)
 var quests: Node = null       # quest stages -> objective (scripts/quests.gd)
+var companions: Node = null   # one person who rolls with you (scripts/companions.gd)
 var loot: Node = null         # E searches knocked-down people and trash cans (scripts/loot.gd)
 var activities: Node = null
 var phone: Node = null
@@ -185,6 +186,8 @@ func _ready() -> void:
 	turf = load("res://scripts/turf.gd").new(); turf.name = "Turf"; turf.main = self; add_child(turf)
 	street_life = load("res://scripts/street_life.gd").new(); street_life.name = "StreetLife"; street_life.main = self; add_child(street_life)
 	world_state.register("turf", turf)
+	companions = load("res://scripts/companions.gd").new(); companions.name = "Companions"; companions.main = self; add_child(companions)
+	world_state.register("companions", companions)
 	objective = load("res://scripts/objective.gd").new(); objective.name = "Objective"; objective.main = self; add_child(objective)
 	world_state.register("objective", objective)
 	if OS.get_cmdline_user_args().has("--load-world"):

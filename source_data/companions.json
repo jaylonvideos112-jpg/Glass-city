@@ -1,0 +1,24 @@
+{
+  "_doc": "Companions (scripts/companions.gd). Generic roles until the owner names real companion characters (names and lines are drafts). variant = RigChar body; hp; damage per punch; down_s = seconds down before getting back up; mods = rpg.mod multipliers while they're with you and standing (e.g. damage_taken 0.9 = you take 10% less). block_offer = who offers to roll with you when you take a block.",
+  "block_offer": "block_muscle",
+  "kinds": {
+    "block_muscle": {"name": "Block muscle", "variant": "m3", "hp": 140, "damage": 11, "down_s": 20,
+      "mods": {"damage_taken": 0.92},
+      "lines": {
+        "join": ["You took the block. I'm with you.", "Aight. Where we goin'?"],
+        "idle": ["You ever eat at that fish place on Main? Me neither.", "Cold out.", "I got your back, I'm just sayin'."],
+        "fight": ["Come on then!", "I got this one!", "Bad idea, bro."],
+        "down": ["Ah- I'm good, I'm good. Gimme a sec."],
+        "wait": ["I'll be right here."],
+        "follow": ["Let's go."]}},
+    "lookout": {"name": "Lookout", "variant": "f12", "hp": 90, "damage": 6, "down_s": 15,
+      "mods": {"witness": 0.8, "heat_decay": 1.2},
+      "lines": {
+        "join": ["I see everything on these blocks. Stick with me."],
+        "idle": ["Cops two streets over. Relax.", "That car's been round twice."],
+        "fight": ["Behind you!", "Watch his hands!"],
+        "down": ["Okay, ow."],
+        "wait": ["Waiting. Don't be long."],
+        "follow": ["Right behind you."]}}
+  }
+}

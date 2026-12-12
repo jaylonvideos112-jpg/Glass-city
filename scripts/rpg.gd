@@ -124,6 +124,7 @@ func mod(name: String) -> float:
 		"sprint": m *= 1.0 + 0.1 * (skill("stamina") - 1) / 99.0
 		"damage_taken": m *= 1.0 - 0.25 * (skill("strength") - 1) / 99.0
 	if main and main.get("crafting") and main.crafting: m *= main.crafting.gear_mod(name)     # worn crafted gear
+	if main and main.get("companions") and main.companions: m *= main.companions.mod(name)     # who's with you
 	return m
 
 func has_perk(p: String) -> bool:
