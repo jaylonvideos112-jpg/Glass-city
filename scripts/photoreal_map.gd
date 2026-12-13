@@ -346,6 +346,7 @@ const MAT_RULES := [
 	["^house_brick", "brick_wall_003", 2.0, false],
 	["^house_(?!roof|trim|part)", "exterior_wall_cladding", 2.5, true],
 	["^shingles_", "grey_roof_01", 1.2, true],
+	["^(roof_gravel|roof_membrane)", "concrete_pavement", 3.0, false],      # flat commercial roofs (were flat colour)
 	["stucco", "white_stucco", 2.0, true],
 	["^(metal_roof|roof_metal|corrugated|box_metal)", "box_profile_metal_sheet", 2.0, true],
 	["^(sand|beach)", "coast_sand_01", 3.0, false],
@@ -376,6 +377,23 @@ func _tint_of(name: String) -> Color:
 func _has_tint(name: String) -> bool:
 	return _tint_of(name) != Color.WHITE
 
+const MACRO_SETS := ["asphalt_02", "asphalt_04", "concrete_pavement", "brushed_concrete", "grass_ground", "coast_sand_01"]
+static var _macro := {}
+static func _macro_tex(grass: bool) -> Texture2D:
+	if _macro.has(grass): return _macro[grass]
+	var n := FastNoiseLite.new()
+	n.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH; n.frequency = 0.012; n.fractal_octaves = 4; n.seed = 7 if grass else 3
+	var g := Gradient.new()
+	if grass:      # dry yellow-brown patches to lush darker green
+		g.set_color(0, Color(0.86, 0.8, 0.6)); g.set_color(1, Color(0.82, 1.0, 0.78))
+		g.add_point(0.5, Color(0.95, 0.95, 0.85))
+	else:          # darker worn / damp patches on paving
+		g.set_color(0, Color(0.7, 0.7, 0.69)); g.set_color(1, Color(1.0, 1.0, 1.0))
+	var t := NoiseTexture2D.new()
+	t.width = 512; t.height = 512; t.seamless = true; t.noise = n; t.color_ramp = g; t.generate_mipmaps = true
+	_macro[grass] = t
+	return t
+
 func _game_mat(rule: Array, vc: bool, tint := Color.WHITE) -> Material:
 	var key := "%s|%s|%s" % [rule[1], vc, tint.to_html()]
 	_mutex.lock()
@@ -389,8 +407,16 @@ func _game_mat(rule: Array, vc: bool, tint := Color.WHITE) -> Material:
 	m.roughness_texture = load(b + "rough.jpg"); m.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED
 	m.uv1_triplanar = true; m.uv1_world_triplanar = true; m.uv1_scale = Vector3.ONE / float(rule[2])
 	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
-	m.albedo_color = Color(0.78, 0.9, 0.62) if rule[1] == "grass_ground" else tint
+	m.albedo_color = Color(0.68, 0.78, 0.54) if rule[1] == "grass_ground" else tint     # (was 0.78/0.9/0.62: lawns read lime)
 	m.vertex_color_use_as_albedo = vc
+	if rule[1] in MACRO_SETS:
+		# large-scale patchiness (worn, wet, dry, dirty) laid over in world space every ~45 m, so wide lawns and roads
+		# don't show one tile repeated
+		m.detail_enabled = true
+		m.detail_blend_mode = BaseMaterial3D.BLEND_MODE_MUL
+		m.detail_uv_layer = BaseMaterial3D.DETAIL_UV_2
+		m.uv2_triplanar = true; m.uv2_world_triplanar = true; m.uv2_scale = Vector3.ONE / 45.0
+		m.detail_albedo = _macro_tex(rule[1] == "grass_ground")
 	_mutex.lock(); _mat_cache[key] = m; _mutex.unlock()
 	return m
 
@@ -424,9 +450,55 @@ func _fix_materials(root: Node) -> void:
 					if tx is ImageTexture and not _mip_done.has(tx.get_instance_id()):
 						_mip_done[tx.get_instance_id()] = true
 						var img: Image = tx.get_image()
-						if img and not img.has_mipmaps():
+						var cut: bool = prop == "albedo_texture" and bm.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+						if img and (not img.has_mipmaps() or cut):
 							if img.is_compressed(): img.decompress()
-							img.generate_mipmaps(); (tx as ImageTexture).set_image(img)
+							if not img.has_mipmaps(): img.generate_mipmaps()
+							if cut: img = _keep_coverage(img, bm.alpha_scissor_threshold)
+							(tx as ImageTexture).set_image(img)
+				if bm.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR:
+					bm.alpha_antialiasing_mode = BaseMaterial3D.ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE   # softer leaf edges where MSAA is on
+
+## Leaf cards (alpha-scissor) thin out and sparkle in the distance because mipmapping averages their alpha below the
+## cut-off. Scale each mip level's alpha so the share of pixels above the cut-off stays what it is at full size
+## ("coverage-preserving mipmaps"). Runs once per leaf texture.
+static func _keep_coverage(img: Image, cut: float) -> Image:
+	if img.get_format() != Image.FORMAT_RGBA8: img.convert(Image.FORMAT_RGBA8)
+	var w := img.get_width(); var h := img.get_height()
+	var data := img.get_data()
+	var levels := img.get_mipmap_count() + 1
+	var c255 := cut * 255.0
+	var target := _coverage(_alpha_hist(data, 0, w * h), c255, 1.0)
+	if target <= 0.0: return img
+	for lv in range(1, levels):
+		var off := img.get_mipmap_offset(lv)
+		var n := maxi(1, w >> lv) * maxi(1, h >> lv)
+		var hist := _alpha_hist(data, off, n)
+		var lo := 1.0; var hi := 8.0
+		for it in 12:                     # the alpha scale that gives the same coverage (histogram, not pixels)
+			var mid := (lo + hi) * 0.5
+			if _coverage(hist, c255, mid) < target: lo = mid
+			else: hi = mid
+		var sc := (lo + hi) * 0.5
+		if sc <= 1.001: continue
+		var lut := PackedByteArray(); lut.resize(256)
+		for a in 256: lut[a] = int(minf(255.0, a * sc))
+		for i2 in n:
+			var k := off + i2 * 4 + 3
+			data[k] = lut[data[k]]
+	return Image.create_from_data(w, h, true, Image.FORMAT_RGBA8, data)
+
+static func _alpha_hist(data: PackedByteArray, off: int, n: int) -> PackedInt32Array:
+	var hist := PackedInt32Array(); hist.resize(256)
+	for i in n: hist[data[off + i * 4 + 3]] += 1
+	return hist
+
+static func _coverage(hist: PackedInt32Array, c255: float, sc: float) -> float:
+	var tot := 0; var above := 0
+	for a in 256:
+		tot += hist[a]
+		if a * sc > c255: above += hist[a]
+	return float(above) / float(maxi(tot, 1))
 
 # ------------------------------------------------------------------ the old generated city under photoreal cells
 ## Move each instance of a chunk multimesh to the photoreal ground height (Terrain.height reads ground.bin).

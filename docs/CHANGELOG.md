@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13 — Look: lawns, ground variation, leaves, flat roofs, bus arches
+- photoreal_map.gd: lawns lose the lime tint (grass tint 0.68/0.78/0.54); ground sets (asphalt, concrete, grass, sand) get a world-space "macro" layer every ~45 m (worn / damp / dry patches) so wide lawns and roads don't repeat one tile; leaf cards get coverage-preserving mipmaps (they thinned out and sparkled in the distance) and alpha-to-coverage edges; flat commercial roofs (roof_gravel / roof_membrane) get a concrete set instead of flat colour.
+- city_bus.py: real wheel arches cut into the body (boolean) with a dark wheel house behind, instead of painted black shapes.
+
 ## 2026-12-12 — Look: city bus, darker streets, lifelike player body, compressed textures
 - tools/blender/city_bus.py -> assets/models/bus_city.glb: a 40-foot low-floor Glass City Transit bus (white with a blue band, window band with pillars, doors, windshield and destination sign, wheel arches, bike rack); traffic.json bus uses it (glb, axle 0.27, wheels 0.5 m); traffic.gd colours the "stripe" material from bus_paint2; the opening bus ride adds its wheels.
 - photoreal_map.gd: streets use the darker asphalt_02 scan (asphalt_04, which read nearly white, stays for parking lots).

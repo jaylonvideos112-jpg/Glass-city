@@ -32,6 +32,16 @@ def box(name, mname, cx, cy, cz, sx, sy, sz, bevel=0.0, segs=3):
     ob = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(ob)
     me.materials.append(mats[mname]); objs.append(ob); return ob
 
+def arch(name, x, y, z, r):
+    """a thin dark disc on the body side, centred on the axle: reads as the wheel arch"""
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=28, radius1=r, radius2=r, depth=0.014)
+    for v in bm.verts:
+        v.co = Vector((x + v.co.z, y + v.co.x, z + v.co.y))
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    ob = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(ob)
+    me.materials.append(mats["trim"]); objs.append(ob); return ob
+
 # body shell: rounded box
 box("body", "paint", 0, 0, FLOOR + (H - FLOOR) / 2, W, L, H - FLOOR, bevel=0.16, segs=4)
 # roof pod (air conditioning) and a low roof fairing
@@ -69,7 +79,27 @@ AXLE = 0.27 * L                   # traffic.json "axle": 0.27
 for sx in (-1, 1):
     box("skirt_%d" % sx, "trim", sx * (hw + 0.002), 0, FLOOR + 0.08, 0.012, L - 0.6, 0.16)
     for ay in (AXLE, -AXLE):
-        box("well_%d_%.1f" % (sx, ay), "trim", sx * (hw + 0.008), ay, 0.66, 0.014, 1.3, 0.82)   # dark arch over the wheel
+        pass
+# wheel arches: cut round openings out of the body (and its skirt / stripes) over each axle, with a dark wheel house
+# inside so you see the wheel against shadow, not through the bus
+cutters = []
+for ay in (AXLE, -AXLE):
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=0.64, radius2=0.64, depth=W + 0.4)
+    for v in bm.verts:
+        v.co = Vector((v.co.z, ay + v.co.x, 0.5 + v.co.y))
+    me = bpy.data.meshes.new("cut"); bm.to_mesh(me); bm.free()
+    cu = bpy.data.objects.new("cut", me); bpy.context.collection.objects.link(cu); cutters.append(cu)
+    box("wheelhouse_%.1f" % ay, "trim", 0, ay, 0.72, W - 0.06, 1.34, 0.86)
+for ob in list(objs):
+    if ob.name.startswith(("body", "skirt", "stripe", "pillar", "winband", "door", "wheelhouse")):
+        if ob.name.startswith("wheelhouse"): continue
+        for cu in cutters:
+            mod = ob.modifiers.new("arch", "BOOLEAN"); mod.operation = 'DIFFERENCE'; mod.object = cu; mod.solver = 'EXACT'
+        bpy.context.view_layer.objects.active = ob
+        for mname in [m.name for m in ob.modifiers]: bpy.ops.object.modifier_apply(modifier=mname)
+for cu in cutters: bpy.data.objects.remove(cu)
+
 # lights
 for sx in (-1, 1):
     box("head_%d" % sx, "head", sx * (hw - 0.32), hl + 0.012, FLOOR + 0.62, 0.42, 0.012, 0.16)
