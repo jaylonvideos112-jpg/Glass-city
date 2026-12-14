@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13 — Bus: real windows, interior, steel wheels
+- Owner: "why does that bus look like shit?" It was flat boxes with solid black glass. city_bus.py now cuts real window, windshield and door openings through the shell and builds the cabin behind them: low floor, ceiling with light strips, wall panels, forward-facing seat pairs and side-facing front seats, a rear bench, yellow grab poles and overhead rails, the driver's seat, dash, wheel and farebox; door frames are open rubber surrounds with kick panels; bevelled edges are smooth-shaded.
+- traffic.gd: vehicles with "see_through" (the bus) keep their glass as its own transit-tint surface so the cabin shows faintly; interior materials (seat, floor, pole, cabin) mapped. wheel_mesh.gd make_steel(): heavy-vehicle steel disc wheels with ten hand holes, raised hub and lug nuts (buses).
+
 ## 2026-12-13 — The city bus, modelled on TARTA's Gillig Low Floor
 - tools/blender/city_bus.py rewritten from the real fleet (owner: "study actual TARTA bus model"): TARTA runs Gillig Low Floor buses (newest are 29- and 35-foot; all carry bike racks), brand colours navy #1D396A on white. Now a 35-foot (10.67 m x 2.59 m) Gillig-style bus: front door ahead of the front axle, rear door ahead of the rear axle, no windows over the rear engine bay, louvred engine door and radiator, AC pod and engine hump on the roof, destination sign band, corner headlight clusters, mirrors on arms, bike rack; parody livery (white, navy skirt band sweeping up at the rear, navy window surround; no real logos).
 - traffic.gd `axle_z()`: vehicles can give real, uneven axle positions ("axles": [front m, rear m]); the bus uses the Gillig's 2.3 m front overhang and 5.82 m wheelbase. traffic.json bus_paint2 = TARTA-like navy.

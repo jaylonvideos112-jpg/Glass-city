@@ -91,7 +91,8 @@
     3.035,
     2.755
    ],
-   "_model": "35-foot low-floor city bus modelled on TARTA's Gillig Low Floor fleet (tools/blender/city_bus.py): front axle 2.3 m behind the nose, 5.82 m wheelbase"
+   "_model": "35-foot low-floor city bus modelled on TARTA's Gillig Low Floor fleet (tools/blender/city_bus.py): front axle 2.3 m behind the nose, 5.82 m wheelbase",
+   "see_through": true
   },
   {
    "id": "police",

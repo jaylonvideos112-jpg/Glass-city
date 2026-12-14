@@ -213,6 +213,7 @@ func _box(st: SurfaceTool, size: Vector3, pos: Vector3, col: Color) -> void:
 const GLASS := Color(0.07, 0.09, 0.12)
 var _glass_st: SurfaceTool = null     # while set, glass faces go here (a see-through surface for drivable cars)
 var _glass_mat: StandardMaterial3D
+var _bus_glass: StandardMaterial3D
 
 func _hexa(st: SurfaceTool, b: Array, t: Array, cols: Dictionary) -> void:
 	# b, t: [front-left, front-right, rear-right, rear-left] (front is -Z); cols: side/top/front/rear/bottom colours
@@ -413,7 +414,7 @@ func _model_mesh(v: Dictionary, paint: Color, with_wheels: bool) -> ArrayMesh:
 	var head := SurfaceTool.new(); head.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var tail := SurfaceTool.new(); tail.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var glass: SurfaceTool = null
-	if not with_wheels:
+	if not with_wheels or v.get("see_through", false):      # drivable cars, and buses (you see the cabin through the glass)
 		glass = SurfaceTool.new(); glass.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var lv: String = v.get("livery", "")
 	for i in src.get_surface_count():
@@ -430,6 +431,10 @@ func _model_mesh(v: Dictionary, paint: Color, with_wheels: bool) -> ArrayMesh:
 			"chrome": col = Color(0.62, 0.64, 0.66, 0.3)
 			"stripe": col = Color(Color(T.get("bus_paint2", "#1d4fa8")), 1.0)     # livery band (city bus)
 			"trim": col = Color(0.05, 0.05, 0.055, 0.0)
+			"seat": col = Color(0.12, 0.16, 0.26, 0.0)        # bus interior (seen through the glass)
+			"floor": col = Color(0.2, 0.2, 0.21, 0.0)
+			"pole": col = Color(0.85, 0.66, 0.08, 0.3)
+			"cabin": col = Color(0.74, 0.74, 0.72, 0.0)
 			"head": st = head; col = Color.WHITE
 			"tail": st = tail; col = Color.WHITE
 			_: col = Color(paint, 1.0)
@@ -449,7 +454,13 @@ func _model_mesh(v: Dictionary, paint: Color, with_wheels: bool) -> ArrayMesh:
 			_glass_mat = StandardMaterial3D.new(); _glass_mat.albedo_color = Color(0.015, 0.02, 0.025, 0.9)
 			_glass_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; _glass_mat.roughness = 0.05; _glass_mat.metallic_specular = 0.45
 			_glass_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-		glass.commit(am); am.surface_set_material(3, _glass_mat)
+		if v.get("see_through", false):
+			if _bus_glass == null:      # lighter tint: the seats, poles and lights inside show through
+				_bus_glass = _glass_mat.duplicate(); _bus_glass.albedo_color = Color(0.015, 0.02, 0.025, 0.72)
+				_bus_glass.metallic_specular = 0.5; _bus_glass.roughness = 0.04          # transit tint: dark and reflective, the cabin faintly behind
+			glass.commit(am); am.surface_set_material(3, _bus_glass)
+		else:
+			glass.commit(am); am.surface_set_material(3, _glass_mat)
 	return am
 
 func vehicle_mesh(v: Dictionary, paint: Color, with_wheels := true) -> ArrayMesh:
@@ -594,7 +605,7 @@ func _spawn_on(eid: int, s: float, type_id := "") -> Dictionary:
 		var wr2: float = wheel_r(v)
 		for az in [-1.0, 1.0]:
 			for sx in [-1.0, 1.0]:
-				var wm := MeshInstance3D.new(); wm.mesh = WheelMesh.make(wr2, 0.24)
+				var wm := MeshInstance3D.new(); wm.mesh = WheelMesh.make_steel(wr2, 0.3) if v.get("body", "") == "bus" else WheelMesh.make(wr2, 0.24)
 				wm.position = Vector3(sx * (float(v["size"][1]) * 0.5 - 0.12), wr2, axle_z(v, az))
 				body.add_child(wm)
 	main.world.add_child(body)
