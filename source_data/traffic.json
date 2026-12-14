@@ -75,8 +75,8 @@
    "name": "Glass City Transit",
    "share": 0.0,
    "size": [
-    12.2,
-    2.6,
+    10.67,
+    2.59,
     3.2
    ],
    "cabin": [
@@ -86,8 +86,12 @@
    "body": "bus",
    "_doc": "buses run on source_data/bus_routes.json (services.gd), not random",
    "glb": "bus_city",
-   "axle": 0.27,
-   "wr": 0.5
+   "wr": 0.5,
+   "axles": [
+    3.035,
+    2.755
+   ],
+   "_model": "35-foot low-floor city bus modelled on TARTA's Gillig Low Floor fleet (tools/blender/city_bus.py): front axle 2.3 m behind the nose, 5.82 m wheelbase"
   },
   {
    "id": "police",
@@ -154,7 +158,7 @@
   "#d9d4c7",
   "#40464c"
  ],
- "bus_paint": "#ebebe8",
+ "bus_paint": "#f2f2ef",
  "services": {
   "_doc": "scripts/services.gd: buses on routes, emergency dispatch, pull-over for sirens",
   "max_buses": 4,
@@ -249,5 +253,5 @@
   "Saturday": 0.86,
   "Sunday": 0.7
  },
- "bus_paint2": "#1d4fa8"
+ "bus_paint2": "#1d396a"
 }

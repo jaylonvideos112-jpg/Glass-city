@@ -392,6 +392,12 @@ static func wheel_r(v: Dictionary) -> float:
 	if v.get("body", "") in ["van", "box", "bus"]: wr2 = 0.46 if v["body"] != "van" else 0.4
 	return wr2
 
+## wheel z for the front (az = -1) or rear (az = +1) axle: "axles": [front m, rear m] from the middle when the real
+## vehicle's axles aren't symmetric (a city bus), else a share of the length
+func axle_z(v: Dictionary, az: float) -> float:
+	if v.has("axles"): return -float(v["axles"][0]) if az < 0.0 else float(v["axles"][1])
+	return az * float(v["size"][0]) * axle_f(v)
+
 func axle_f(v: Dictionary) -> float:
 	return float(v["axle"]) if v.has("axle") else (0.32 if has_model(v) else 0.33)
 
@@ -589,7 +595,7 @@ func _spawn_on(eid: int, s: float, type_id := "") -> Dictionary:
 		for az in [-1.0, 1.0]:
 			for sx in [-1.0, 1.0]:
 				var wm := MeshInstance3D.new(); wm.mesh = WheelMesh.make(wr2, 0.24)
-				wm.position = Vector3(sx * (float(v["size"][1]) * 0.5 - 0.12), wr2, az * float(v["size"][0]) * axle_f(v))
+				wm.position = Vector3(sx * (float(v["size"][1]) * 0.5 - 0.12), wr2, axle_z(v, az))
 				body.add_child(wm)
 	main.world.add_child(body)
 	var per_dir: int = e["lanes"] if e["oneway"] else max(1, e["lanes"] / 2)

@@ -70,7 +70,7 @@ func _make_bus() -> void:
 		for az in [-1.0, 1.0]:
 			for sx in [-1.0, 1.0]:
 				var wm := MeshInstance3D.new(); wm.mesh = tr.WheelMesh.make(wr, 0.3)
-				wm.position = Vector3(sx * (float(v["size"][1]) * 0.5 - 0.15), wr, az * float(v["size"][0]) * tr.axle_f(v))
+				wm.position = Vector3(sx * (float(v["size"][1]) * 0.5 - 0.15), wr, tr.axle_z(v, az))
 				bus.add_child(wm)
 	main.world.add_child(bus)
 

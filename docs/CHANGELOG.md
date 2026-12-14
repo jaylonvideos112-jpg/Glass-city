@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13 — The city bus, modelled on TARTA's Gillig Low Floor
+- tools/blender/city_bus.py rewritten from the real fleet (owner: "study actual TARTA bus model"): TARTA runs Gillig Low Floor buses (newest are 29- and 35-foot; all carry bike racks), brand colours navy #1D396A on white. Now a 35-foot (10.67 m x 2.59 m) Gillig-style bus: front door ahead of the front axle, rear door ahead of the rear axle, no windows over the rear engine bay, louvred engine door and radiator, AC pod and engine hump on the roof, destination sign band, corner headlight clusters, mirrors on arms, bike rack; parody livery (white, navy skirt band sweeping up at the rear, navy window surround; no real logos).
+- traffic.gd `axle_z()`: vehicles can give real, uneven axle positions ("axles": [front m, rear m]); the bus uses the Gillig's 2.3 m front overhang and 5.82 m wheelbase. traffic.json bus_paint2 = TARTA-like navy.
+
 ## 2026-12-13 — Look: lawns, ground variation, leaves, flat roofs, bus arches
 - photoreal_map.gd: lawns lose the lime tint (grass tint 0.68/0.78/0.54); ground sets (asphalt, concrete, grass, sand) get a world-space "macro" layer every ~45 m (worn / damp / dry patches) so wide lawns and roads don't repeat one tile; leaf cards get coverage-preserving mipmaps (they thinned out and sparkled in the distance) and alpha-to-coverage edges; flat commercial roofs (roof_gravel / roof_membrane) get a concrete set instead of flat colour.
 - city_bus.py: real wheel arches cut into the body (boolean) with a dark wheel house behind, instead of painted black shapes.
